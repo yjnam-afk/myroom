@@ -112,10 +112,12 @@ export function MapView({
   query,
   stats,
   chipHits,
+  examKeys,
 }: {
   query: string;
   stats: Record<string, TopicStat>;
   chipHits: Record<string, number>;
+  examKeys: Record<string, string[]>;
 }) {
   const doms = sortDomains(Object.keys(TOPICS_BY_CAT).filter((c) => TOPICS_BY_CAT[c].length > 0));
   const cats = ["전체", ...doms];
@@ -230,7 +232,8 @@ export function MapView({
   const Family = ({ t, color, depth = 0 }: { t: MapTopic; color: string; depth?: number }) => {
     const kids = depth < 4 ? kidsOf(t.title) : [];
     // 토픽 안 갈래 — 교재 표의 종류·구성(topicInner)과 서브 토픽(subTopics). 갈래를 접으면 서브 토픽만 남는다
-    const inner = innerOf(t.title);
+    // 교재 밖 토픽은 해설집·답안에서 옮긴 정리의 키워드를 잎으로 단다(서버가 넘겨 준 examKeys)
+    const inner: InnerNode[] = t.exam ? (examKeys[t.title] ?? []).map((k) => ({ name: k, kids: [] })) : innerOf(t.title);
     const nodes = showInner ? inner : flatSubs(inner);
     if (!kids.length && !nodes.length) return <Chip t={t} />;
     // 하위 토픽은 상위 칩 아래 들여쓴 줄에 — 옆으로 붙이면 깊어질수록 칸이 좁아져 글자가 세로로 섰다
@@ -268,7 +271,7 @@ export function MapView({
     return (
       <span
         title={`교재 표 속 갈래 — ${short(parent)}`}
-        className={`rounded-md border px-1.5 py-0.5 text-[11px] leading-tight ${
+        className={`max-w-full rounded-md border px-1.5 py-0.5 text-[11px] leading-tight [overflow-wrap:anywhere] ${
           head ? "border-slate-300 bg-white font-semibold text-slate-700" : "border-slate-200 bg-slate-50 text-slate-600"
         }`}
       >
@@ -292,7 +295,7 @@ export function MapView({
       );
     return (
       <div className="flex w-full min-w-0 flex-wrap items-start gap-1 sm:flex-nowrap">
-        <span className="flex shrink-0 items-center gap-1">
+        <span className="flex max-w-full shrink-0 items-center gap-1">
           <Leaf node={node} parent={parent} head />
           <span className="text-[10px] text-slate-400">›</span>
         </span>

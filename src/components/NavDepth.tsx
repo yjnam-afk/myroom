@@ -37,7 +37,8 @@ function write(stack: string[]) {
 
 /** 앱 안에 돌아갈 페이지가 있는가. */
 export function canGoBack(): boolean {
-  return read().length > 1;
+  // 새 탭으로 연 경우 sessionStorage 는 따라오지만 브라우저 기록은 이 화면 하나뿐이다
+  return read().length > 1 && window.history.length > 1;
 }
 
 /**
@@ -50,13 +51,40 @@ export function canGoBack(): boolean {
 let freshDocument = true;
 
 /**
+ * 이 문서가 어떻게 열렸나 — 주소 입력·바깥 링크(navigate) / 뒤로·앞으로(back_forward) / 새로고침(reload).
+ *
+ * 2026-11-29 "토픽지도에서 토픽 눌러서 교재 갔다가 뒤로가기 시 맨 앞 화면으로 가는 건 여전히 수정 안 됨":
+ * 새 배포가 올라간 뒤에는 Next 가 화면 이동을 **문서를 통째로 새로 여는 이동**으로 바꾼다(탭이 받아 둔 빌드와 서버 빌드가 달라서).
+ * 그러면 토픽 설명이 「새 문서」로 열려 아래 스택이 [설명] 하나로 초기화되고, 「← 뒤로」가 돌아갈 곳이 없다고 보고 메인으로 보냈다.
+ * 브라우저 뒤로로 지도에 돌아와도 문서가 새로 떠서(popstate 가 없다) 읽던 자리로 되돌리지 않았다. 배포가 잦은 날마다 이랬다.
+ * 그래서: 앱 안에서 넘어온 새 문서(같은 사이트 referrer)·뒤로/앞으로·새로고침으로 열린 문서는 스택을 잇고, 뒤로/앞으로·새로고침이면 자리도 되돌린다.
+ */
+const loadType = (): string => {
+  try {
+    return (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type ?? "navigate";
+  } catch {
+    return "navigate";
+  }
+};
+const fromThisSite = (): boolean => {
+  try {
+    return !!document.referrer && new URL(document.referrer).origin === location.origin;
+  } catch {
+    return false;
+  }
+};
+/** 새 문서지만 이 탭의 앱 안 이동이 이어지는 경우 */
+const continues = typeof window !== "undefined" && (loadType() !== "navigate" || fromThisSite());
+
+/**
  * 뒤로 왔을 때 보던 자리로 되돌린다(2026-10-09 — "백버튼 누르면 맨 위가 아니라 그 위치로").
  * 토픽 설명·학습계획은 돌아올 때 서버 데이터로 다시 그려져 Next 가 맨 위로 올려 버린다.
  * 그래서 주소마다 스크롤 위치를 이 탭에 적어 두고, 뒤로/앞으로(popstate)로 온 경우에만
  * 내용 높이가 그 위치까지 자랄 때를 기다려 되돌린다. 링크를 눌러 새로 간 경우는 맨 위 그대로.
  */
 const POS_KEY = "myroom:scrollPos";
-let popped = false;
+// 뒤로·앞으로·새로고침으로 문서가 통째로 다시 뜬 경우도 「돌아온 것」이다 — popstate 가 안 오므로 여기서 켠다
+let popped = typeof window !== "undefined" && loadType() !== "navigate";
 /**
  * 마지막으로 누른 순간의 주소·자리. Next 는 새 화면 머리로 올리는 스크롤을 주소를 바꾸기 전에 해서,
  * 그 0 이 떠나는 화면(목록) 자리로 적혔다 — 토픽 설명 목록에서 토픽을 열고 뒤로 오면 맨 위였다(2026-10-22).
@@ -173,8 +201,11 @@ function Tracker() {
     }
     if (freshDocument) {
       freshDocument = false;
-      write([here]); // 새 문서 — 여기서부터 다시 센다
-      return;
+      if (!continues) {
+        write([here]); // 바깥에서 들어온 새 문서 — 여기서부터 다시 센다
+        return;
+      }
+      // 앱 안에서 넘어온 새 문서 — 아래에서 스택을 잇는다
     }
     const stack = read();
     const last = stack[stack.length - 1];

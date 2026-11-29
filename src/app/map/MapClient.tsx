@@ -14,7 +14,7 @@ import { GroupsView } from "./GroupsView";
 
 export type { TopicStat } from "./mapData";
 
-export default function MapClient({ stats, chipHits }: { stats: Record<string, TopicStat>; chipHits: Record<string, number> }) {
+export default function MapClient({ stats, chipHits, examKeys }: { stats: Record<string, TopicStat>; chipHits: Record<string, number>; examKeys: Record<string, string[]> }) {
   const [view, setView] = useSessionState<"map" | "compare" | "tables" | "groups">("map:view", "map");
   const [cat, setCat] = useSessionState("map:gcat", CATS[0]);
   const [legacy, setLegacy] = useSessionState("map:legacy", false);
@@ -119,7 +119,7 @@ export default function MapClient({ stats, chipHits }: { stats: Record<string, T
       </div>
 
       {view === "map" ? (
-        <MapView query={query} stats={stats} chipHits={chipHits} />
+        <MapView query={query} stats={stats} chipHits={chipHits} examKeys={examKeys} />
       ) : view === "compare" ? (
         <CompareView cmpResults={cmpResults} q={q} searching={searching} />
       ) : view === "tables" ? (

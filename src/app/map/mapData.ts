@@ -286,6 +286,53 @@ export type TopicStat = { past: number; ns: number; mock: number; ans: number; c
 export type InnerNode = { name: string; sub?: SubTopic; kids: InnerNode[] };
 const headOf = (s: string) => s.replace(/\s*[(（].*$/, "").trim();
 const innerCache = new Map<string, InnerNode[]>();
+
+/**
+ * 교재 표·키워드에서 자동으로 뽑은 갈래 — 표 캡션 › 이름 칸(비교표는 비교 대상), 그리고 교재 키워드.
+ *
+ * 2026-11-29 "토픽지도에서 교재 안 들어가도 웬만한 키워드 다 보이도록": 손으로 적은 갈래(TOPIC_INNER)는 네트워크 47개 토픽뿐이라
+ * 나머지 과목은 토픽 이름만 보였다. 글자는 교재 서브노트 그대로다(지어 넣지 않는다) — 고르지 않고 뽑은 것이라 절차·비교 항목도 섞여 있다.
+ * 손으로 갈래를 적은 토픽은 이것을 쓰지 않는다.
+ */
+const DESC_HEAD = /설명|내용|특징|개요|역할|기능|의미|정의|개념|비고|방법|동작|원리|사례|예시|상세|활동|산출물|효과|목적/;
+const cellName = (c: string) => (c || "").replace(/\s*\n\s*/g, " ").replace(/^[①-⑳\d.)\s]+/, "").trim();
+const sqz = (x: string) => x.toLowerCase().replace(/[^0-9a-z가-힣]/g, "");
+function autoInner(title: string): Inner[] {
+  const s = subnoteByTitle(title);
+  if (!s) return [];
+  const seen = new Set<string>([sqz(title), sqz(headOf(title))]);
+  const take = (names: string[], max: number) => {
+    const out: string[] = [];
+    for (const raw of names) {
+      const n = cellName(raw);
+      const k = sqz(n);
+      if (k.length < 2 || n.length > 26 || seen.has(k)) continue;
+      seen.add(k);
+      out.push(n);
+      if (out.length >= max) break;
+    }
+    return out;
+  };
+  const out: Inner[] = [];
+  for (const t of s.tables.slice(0, 5)) {
+    const n = t.headers.length;
+    const last = t.headers[n - 1] ?? "";
+    const names =
+      n >= 3 && !DESC_HEAD.test(last)
+        ? t.headers.slice(1) // 비교표 — 비교 대상이 열 머리글이다
+        : n === 3
+          ? t.rows.map((r) => r[1]) // [구분 | 항목 | 설명] — 항목이 교재 이름 칸
+          : t.rows.map((r) => r[0]);
+    const kids = take(names, 8);
+    if (kids.length < 2) continue;
+    const cap = cellName(t.caption || "");
+    if (cap) out.push({ n: cap, kids });
+    else out.push(...kids);
+  }
+  const keys = take(s.keywords ?? [], 10);
+  if (keys.length) out.push({ n: "키워드", kids: keys });
+  return out;
+}
 /**
  * 토픽 아래 갈래. 적어 둔 갈래(TOPIC_INNER)가 있으면 그것, 없으면 교재가 따로 정의한 하위 개념(subDefs).
  * 이름이 서브 토픽이면 그 서브 토픽을 달고, 갈래에 안 나온 서브 토픽은 뒤에 붙인다(빠지는 것이 없게).
@@ -305,11 +352,13 @@ export function innerOf(title: string): InnerNode[] {
     return { name: sub?.name ?? n, sub, kids: typeof x === "string" ? [] : x.kids.map(build) };
   };
   const written = TOPIC_INNER[title];
+  // 갈래를 손으로 안 적은 토픽은 교재 표·키워드에서 뽑는다(autoInner)
+  const auto = written ? [] : autoInner(title);
   // 교재 하위 개념 — 이미 서브 토픽이 덮는 것(「선점형·비선점형 스케줄링」↔ 선점형 스케줄링)은 다시 그리지 않는다
   const concepts = (subnoteByTitle(title)?.subDefs ?? [])
     .map((d) => d.name)
     .filter((c) => !subs.some((st) => st.name.includes(headOf(c)) || st.aliases.some((a) => c.includes(a))));
-  const tree = written ? written.map(build) : concepts.map((c) => build(c));
+  const tree = written ? written.map(build) : [...concepts.map((c) => build(c)), ...auto.map(build)];
   const out = [...tree, ...subs.filter((st) => !used.has(st.name)).map((st) => ({ name: st.name, sub: st, kids: [] }))];
   innerCache.set(title, out);
   return out;

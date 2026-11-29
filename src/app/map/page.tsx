@@ -8,6 +8,7 @@ import { LEVEL_MAPS, chipKey, chipTopic } from "@/data/levelMaps";
 import { SUB_TOPICS } from "@/data/subTopics";
 import { myNotesFor } from "@/data/myNotes";
 import examTopics from "@/data/examTopics.json";
+import { examNoteFor } from "@/data/examNotes";
 
 /**
  * 토픽 지도 — 서버 컴포넌트.
@@ -48,5 +49,23 @@ export default function MapPage() {
         const s = t ? stats[t] : undefined;
         chipHits[key] = s ? s.past + s.ns + s.mock : pastExams(k).length + examHistory(k).length + mockExams(k).length;
       }
-  return <MapClient stats={stats} chipHits={chipHits} />;
+  // 교재 밖 토픽의 키워드 — 해설집·모범답안에서 옮긴 정리(examNotes)의 키워드·표 이름 칸. 지도에서 칩 아래에 보인다
+  const examKeys: Record<string, string[]> = {};
+  for (const e of examTopics as { name: string }[]) {
+    const n = examNoteFor(e.name);
+    if (!n) continue;
+    const seen = new Set<string>();
+    const out: string[] = [];
+    const add = (raw: string) => {
+      const k = (raw || "").replace(/\s*\n\s*/g, " ").trim();
+      if (k.length < 2 || k.length > 26 || seen.has(k)) return;
+      seen.add(k);
+      out.push(k);
+    };
+    for (const k of n.keywords ?? []) add(k);
+    // 키워드 칸이 없는 정리(손글씨 답안 등)는 표의 이름 칸에서
+    if (out.length < 4) for (const t of n.tables ?? []) for (const r of t.rows) if (t.headers.length >= 2) add(r[t.headers.length === 3 ? 1 : 0]);
+    if (out.length) examKeys[e.name] = out.slice(0, 8);
+  }
+  return <MapClient stats={stats} chipHits={chipHits} examKeys={examKeys} />;
 }
