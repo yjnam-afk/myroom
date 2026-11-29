@@ -44,6 +44,10 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
           { t: "MESI", rel: "구성·기법", why: "4상태 일관성 프로토콜" },
         ] },
       ] },
+      // 2026-11-29 전체 검수 — 프로세서와 메모리의 속도 격차라 「입출력·인터페이스」가 아니라 메모리 쪽이다
+      { name: "메모리 병목", items: [
+        "메모리 월(Memory Wall)",
+      ] },
     ] },
     { name: "입출력·인터페이스", groups: [
       { name: "입출력 전송", items: [
@@ -54,9 +58,6 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       ] },
       { name: "메모리 인터커넥트", items: [
         "CXL(Compute Express Link) 3.0",
-      ] },
-      { name: "메모리 병목", items: [
-        "메모리 월(Memory Wall)",
       ] },
     ] },
     { name: "고가용성·결함허용", groups: [
@@ -162,8 +163,9 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         { t: "소프트웨어 개발 방법론", kids: [
           { t: "테일러링 (Tailoring)", rel: "구성·기법", why: "방법론을 프로젝트에 맞춤" },
           { t: "AI-DLC(AI-Driven SDLC)", rel: "종류", why: "AI 주도형 개발방법론" },
+          // 2026-11-29 전체 검수 — 교재 「개발 방법론 유형 상세」 표가 Product Line 을 「자산 중심」 유형으로 둔다
+          { t: "Product Line", rel: "종류", why: "자산 중심 개발 방법론" },
         ] },
-        "Product Line",
       ] },
       // 2026-11-29 "토픽지도에 ddd tdd sdd 같이 있어야하지 않아?" — 교재 차례도 DDD · (이벤트 스토밍) · TDD · SDD 가 붙어 있다. DDD 는 「SW 아키텍처 › MSA·DDD」에 있었다
       { name: "주도 개발(DDD·TDD·SDD)", items: [

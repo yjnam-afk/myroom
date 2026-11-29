@@ -22,6 +22,8 @@ import { IMP_ORDER } from "@/lib/badges";
 import { TOPIC_INNER, type Inner } from "@/data/topicInner";
 import examTopics from "@/data/examTopics.json";
 import { subTopicsOf, type SubTopic } from "@/data/subTopics";
+import { cellName, isExampleTable, readTable, splitGroup } from "@/lib/tableNames";
+import innerFix from "@/data/topicInnerFix.json";
 
 export type Topic = {
   id: string;
@@ -294,102 +296,113 @@ const innerCache = new Map<string, InnerNode[]>();
  * 나머지 과목은 토픽 이름만 보였다. 글자는 교재 서브노트 그대로다(지어 넣지 않는다) — 고르지 않고 뽑은 것이라 절차·비교 항목도 섞여 있다.
  * 손으로 갈래를 적은 토픽은 이것을 쓰지 않는다.
  */
-/** 내용을 풀어 쓴 열의 머리글 — 이런 열은 이름 칸이 아니다 */
-const GENERIC_HEAD = /설명|내용|상세|세부|특징|개요|개념|정의|의미|표기|예시|사례|장점|단점|비고|역할|기능|목적|방법|동작|원리|산출물|활동|효과|고려|필요성|Test Case|수식|공식|지표|입력|출력|결과/i;
-/** 2열 머리글이 이것이면 2열은 설명이다(이름 칸이 아니다) */
-const DESC_ONLY = /^(설명|내용|상세|상세 설명|상세 내용|세부 내용|주요 내용|비고|의미|정의|개념|개요|표기법|예시|사례)$/;
-/** 이름이 못 되는 칸 글자 */
-const EMPTY_NAME = /^(설명|내용|특징|장점|단점|장단점|표기법|비고|세부|예시|사례|구분|항목|상세|역할|기능|정의|개념|개요|목적|필요성|기타)$/;
-/** 1열이 묶음 이름인 표의 머리글 */
-const GROUP_HEAD = /^(구분|분류|측면|영역|관점|범주|계층|단계|유형|대분류)$/;
-/** 칸 글자 다듬기 — 줄바꿈은 띄어쓰기로, 앞의 차례 번호(① · 1. · 1))만 뗀다. 「14개 …」「1분 …」의 숫자는 떼지 않는다 */
-const cellName = (c: string) => (c || "").replace(/\s*\n\s*/g, " ").replace(/^(?:[①-⑳]|\d+[.)])\s*/, "").trim();
-const cellLines = (c: string) => (c || "").split(/\n/).map((x) => cellName(x)).filter(Boolean);
+/** 이름이 못 되는 칸 글자 — 어느 표에나 있는 말, 클럭 번호(t0) 같은 것 */
+const EMPTY_NAME = /^(설명|내용|특징|장점|단점|장단점|표기법|비고|세부|예시|사례|구분|항목|상세|역할|기능|정의|개념|개요|목적|필요성|기타|공식|수식|평가|값|[a-zA-Z]\d)$/;
 const sqz = (x: string) => x.toLowerCase().replace(/[^0-9a-z가-힣]/g, "");
+/** 손으로 바로잡은 갈래 — { 토픽 제목: { 갈래 이름: [잎 …] | null(그 가지를 뺀다) } }. 글자는 교재 표에 있는 것만(check-topic-inner-fix.ts) */
+const INNER_FIX = innerFix as Record<string, Record<string, string[] | null>>;
+
 function autoInner(title: string): Inner[] {
+  return autoInnerParts(title).map((p) => p.node);
+}
+/** 「묶음[잎, 잎]」 표기 → 가지 */
+function parseFix(w: string): Inner {
+  const g = splitGroup(w);
+  return g.group ? { n: g.group, kids: g.names } : w;
+}
+/** 갈래를 표마다 — cap0 은 교재 표 이름 그대로(손으로 바로잡을 때의 열쇠). 검수 스크립트가 쓴다 */
+export function autoInnerParts(title: string): { cap0: string; node: Inner }[] {
   const s = subnoteByTitle(title);
   if (!s) return [];
-  const seen = new Set<string>([sqz(title), sqz(headOf(title))]);
-  const take = (names: string[], max: number, len = 26) => {
+  const fix = INNER_FIX[title] ?? {};
+  // 비교표 가리기에 쓰는 글자 — 이 토픽의 제목·키워드(비교 대상은 대개 토픽 자신이나 키워드다)
+  const ctx = [s.title, ...(s.keywords ?? [])].join(" ");
+  const self = new Set<string>([sqz(title), sqz(headOf(title))]);
+  /** 표에서 뽑은 이름 전부 — 키워드 가지에서 같은 말을 또 그리지 않으려고 모은다 */
+  const inTables = new Set<string>();
+  // 같은 이름은 **그 표 안에서만** 한 번으로 친다. 표 사이에서까지 지우면 뒤 표의 항목이 깎인다(PMBOK 12원칙에서 「팀」이, BSC 4관점이 통째로 빠졌다)
+  const take = (names: string[], max: number, seen: Set<string>, len = 60) => {
     const out: string[] = [];
     for (const raw of names) {
       const n = cellName(raw);
-      const k = sqz(n);
-      // 「장점 · 단점 · 특징 · 설명」처럼 어느 표에나 있는 말은 갈래가 못 된다
-      if (k.length < 2 || n.length > len || seen.has(k) || EMPTY_NAME.test(n)) continue;
+      // 같은 이름 가리기는 띄어쓰기만 떼고 본다 — 기호까지 떼면 O(N)·O(N²), H₀·H₁ 이 같은 말이 된다
+      const k = n.toLowerCase().replace(/\s/g, "");
+      if (Array.from(k).length < 2 || n.length > len || seen.has(k) || self.has(sqz(n)) || EMPTY_NAME.test(n)) continue;
       seen.add(k);
+      inTables.add(k);
       out.push(n);
       if (out.length >= max) break;
     }
     return out;
   };
-  const out: Inner[] = [];
-  for (const t of s.tables.slice(0, 5)) {
-    const H = t.headers;
-    const n = H.length;
-    // 표 이름 앞의 토픽 이름은 뗀다 — 「서버리스 아키텍처(Serverless Architecture) 동작 방식」 → 「동작 방식」
+  const out: { cap0: string; node: Inner }[] = [];
+  for (const t of s.tables.slice(0, 8)) {
+    // 표 이름 앞의 토픽 이름은 뗀다 — 「서버리스 아키텍처(Serverless Architecture) 동작 방식」 → 「동작 방식」. 「BSC & IT-BSC 4관점」처럼 이름이 이어지면 안 뗀다
     const cap0 = cellName(t.caption || "");
-    const cut = [title, headOf(title)].reduce((c, x) => (x.length >= 2 && c.startsWith(x) && c.length > x.length + 1 ? c.slice(x.length) : c), cap0);
-    const cap1 = cut.replace(/^\s*(?:[(（][^)）]*[)）])?\s*(?:의|에서의|에 대한)?\s*/, "").trim() || cap0;
-    // 긴 표 이름은 뒤에 붙은 괄호 풀이를 뗀다 — 「코드 커버리지 종류 (포함 관계: SC ⊂ DC ⊂ …)」 → 「종류」
-    const bare = cap1.replace(/\s*[(（[].*$/, "").trim();
+    const cut = [title, headOf(title)].reduce((c, x) => (x.length >= 2 && c.startsWith(x) && /^(?:\s*[(（][^)）]*[)）])?\s*(?:의\s|에서의\s|에 대한\s|\s)\s*[^&/,·와과\s]/.test(c.slice(x.length)) ? c.slice(x.length) : c), cap0);
+    // 「의」는 조사일 때만 뗀다(뒤가 띄어쓰기) — 「감리 의무 대상」의 「의」를 떼어 「무 대상」이 됐었다
+    const cut1 = cut.replace(/^\s*(?:[(（][^)）]*[)）])?\s*(?:(?:의|에서의|에 대한)\s+)?/, "").trim();
+    // 떼고 남은 것이 두음 표시뿐이면(「Isolation Level [언커리씨]」) 떼지 않는다
+    const cap1 = cut1.replace(/[(（[][^)）\]]*[)）\]]/g, "").trim().length >= 2 ? cut1 : cap0;
+    // 긴 표 이름은 **끝에 붙은** 괄호 풀이만 뗀다 — 「종류 (포함 관계: SC ⊂ DC ⊂ …)」 → 「종류」. 가운데 괄호(「최대 힙(Max Heap)과 최소 힙」)는 그대로
+    const bare = cap1.replace(/\s*[(（[][^)）\]]*[)）\]]\s*$/, "").trim();
     const cap = cap1.length > 22 && bare.length >= 2 ? bare : cap1;
-    let kids: Inner[] = [];
-    if (n >= 3 && H.slice(1).every((h) => !GENERIC_HEAD.test(h)) && (/비교/.test(cap) || /구분|비교|항목|기준|^$/.test(H[0]))) {
-      // 비교표 — 비교 대상이 열 머리글이다 ([구분 | 3점 추정 | 모수 산정 | 유사 산정])
-      kids = take(H.slice(1), 8);
-    } else if (n >= 3 && !DESC_ONLY.test(H[1].trim())) {
-      // [묶음 | 이름 | 설명 …] — 1열이 묶음이고 2열이 이름인 표인지 본다:
-      // 1열이 되풀이되거나, 1열 머리글이 「구분·측면 …」이거나, 2열이 여러 줄짜리 이름 목록일 때. 2열이 긴 글(설명)이면 아니다
-      const groups = new Map<string, string[]>();
-      for (const r of t.rows) {
-        const g = cellName(r[0]);
-        if (!groups.has(g)) groups.set(g, []);
-        groups.get(g)!.push(...cellLines(r[1]));
+    // 손으로 바로잡은 갈래 — 열쇠는 교재 표 이름 그대로(cap0)
+    if (cap0 in fix) {
+      const want = fix[cap0];
+      if (want?.length) {
+        const kids = want.map(parseFix);
+        for (const k of kids) for (const w of typeof k === "string" ? [k] : (k.kids as string[])) inTables.add(w.toLowerCase().replace(/\s/g, ""));
+        out.push({ cap0, node: { n: cap, kids } });
       }
-      const all = Array.from(groups.values()).flat();
-      const short = all.length > 0 && all.reduce((a, x) => a + x.length, 0) / all.length <= 15;
-      const multi = t.rows.filter((r) => cellLines(r[1]).length > 1).length;
-      const grouped = short && (groups.size < t.rows.length || GROUP_HEAD.test(H[0].trim()) || (multi * 2 >= t.rows.length && !GENERIC_HEAD.test(H[1])));
-      if (!grouped) kids = take(t.rows.map((r) => r[0]), 8);
-      else if (Array.from(groups.values()).every((v) => v.length <= 1)) {
-        // 묶음마다 이름이 하나뿐이면 한 잎으로 — 「SC 구문(Statement)」. 너무 길면 이름(2열)만
-        kids = take(
-          Array.from(groups, ([g, v]) => {
-            if (!v[0] || sqz(v[0]) === sqz(g)) return g;
-            const both = /[(（]/.test(g + v[0]) ? `${g} · ${v[0]}` : `${g}(${v[0]})`;
-            return both.length <= 34 ? both : v[0];
-          }),
-          8,
-          36,
-        );
+      continue;
+    }
+    // 값을 따라가 본 풀이·예제 표는 갈래가 아니다(버블 정렬 단계, 다익스트라 계산 …)
+    if (isExampleTable(cap0)) continue;
+    const read = readTable(t, ctx);
+    const seen = new Set<string>();
+    let kids: Inner[] = [];
+    // 비교표의 비교 대상에는 토픽 자신도 든다(FMEA 비교표의 FMEA)
+    if (read.kind === "compare") kids = read.names.map(cellName).filter((x, i, a) => x.length >= 2 && !EMPTY_NAME.test(x) && a.indexOf(x) === i).slice(0, 8);
+    else if (read.kind === "names") kids = take(read.items.map((x) => x.name), 14, seen);
+    else {
+      const groups = new Map<string, string[]>();
+      for (const it of read.items) groups.set(it.group ?? "", [...(groups.get(it.group ?? "") ?? []), it.name]);
+      const pairs = Array.from(groups, ([g, v]) => (!g || sqz(v[0] ?? "") === sqz(g) || EMPTY_NAME.test(g) ? v[0] : /[(（]/.test(g + v[0]) ? `${g} · ${v[0]}` : `${g}(${v[0]})`));
+      if (Array.from(groups.values()).every((v) => v.length === 1) && pairs.every((x) => x.length <= 40)) {
+        // 묶음마다 이름이 하나뿐이면 한 잎으로 — 「SC 구문(Statement)」「연속 점유(Burst Mode)」
+        kids = take(pairs, 14, seen, 60);
       } else {
-        for (const [g, v] of Array.from(groups).slice(0, 6)) {
-          const items = take(v, 6);
-          if (g && g.length <= 26 && items.length) kids.push({ n: g, kids: items });
+        for (const [g, v] of Array.from(groups).slice(0, 10)) {
+          // 같은 이름 가리기는 묶음 안에서만 — 묶음을 넘어 지우면 단계마다 되풀이되는 항목이 뒤 묶음에서 통째로 빠진다(감리 점검 표)
+          const items = take(v, 10, new Set<string>());
+          if (!items.length) continue;
+          // 묶음에 이름이 하나이고 묶음 이름과 같은 말이면(「요구사항 분석[요구사항 분석]」) 잎으로만
+          if (g && g.length <= 30 && !(items.length === 1 && sqz(items[0]) === sqz(g))) kids.push({ n: g, kids: items });
           else kids.push(...items);
         }
       }
-    } else {
-      // [이름 | 설명 …] — 1열이 이름. 1열짜리 목록은 칸 안의 줄이 항목이다
-      kids = take(n === 1 ? t.rows.flatMap((r) => cellLines(r[0])) : t.rows.map((r) => r[0]), 8);
     }
-    if (kids.length < 2) continue;
-    if (cap) out.push({ n: cap, kids });
-    else out.push(...kids);
+    if (kids.length < 2 && !(kids.length === 1 && typeof kids[0] !== "string")) continue;
+    if (cap) out.push({ cap0, node: { n: cap, kids } });
+    else out.push(...kids.map((k) => ({ cap0, node: k })));
   }
-  // 교재 키워드 — 앞의 [두음] 표시는 떼고, 「구성요소들 전부」 같은 교재 메모는 뺀다
-  const keys = take(
-    (s.keywords ?? []).map((k) => k.replace(/^\[[^\]]+\]\s*(?=\S)/, "")).filter((k) => !/전부$|명칭$/.test(k.trim())),
-    10,
-  );
-  if (keys.length) out.push({ n: "키워드", kids: keys });
+  // 교재 키워드 — 앞의 [두음] 표시는 떼고, 「구성요소들 전부」 같은 교재 메모와 표에서 이미 나온 말은 뺀다
+  if ("키워드" in fix) {
+    const want = fix["키워드"];
+    if (want?.length) out.push({ cap0: "키워드", node: { n: "키워드", kids: want } });
+  } else {
+    const keys = take(
+      (s.keywords ?? []).map((k) => k.replace(/^\[[^\]]+\]\s*(?=\S)/, "")).filter((k) => !/전부$|명칭$/.test(k.trim())),
+      12,
+      new Set(inTables),
+      30,
+    );
+    if (keys.length) out.push({ cap0: "키워드", node: { n: "키워드", kids: keys } });
+  }
   return out;
 }
-/**
- * 토픽 아래 갈래. 적어 둔 갈래(TOPIC_INNER)가 있으면 그것, 없으면 교재가 따로 정의한 하위 개념(subDefs).
- * 이름이 서브 토픽이면 그 서브 토픽을 달고, 갈래에 안 나온 서브 토픽은 뒤에 붙인다(빠지는 것이 없게).
- */
+
 export function innerOf(title: string): InnerNode[] {
   const hit = innerCache.get(title);
   if (hit) return hit;

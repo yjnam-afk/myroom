@@ -12,7 +12,7 @@ import { GAP, MAX_LV, fail, learned, loadStore, pass, saveStore, tally, today, t
  * · 같은 날 "기술사는 객관식이 아니라 답안지에 적어야할 키워드 하나하나가 중요하니까 퀴즈도 그렇게 내야해".
  *
  * 새 토픽 = 「배우기」 네 걸음. 걸음마다 **짧게 읽고 → 방금 읽은 것만 묻는다**:
- *   ① 왜 있나 · 먼저 알아둘 말 → 뜻을 보고 말 고르기      ② 어떻게 돌아가나 → 둘 중 먼저 일어나는 일
+ *   ① 왜 있나 · 먼저 알아둘 말 → 뜻을 보고 말 고르기      ② 어떻게 돌아가나 → 읽은 문장의 빈칸에 들어갈 이름 고르기
  *   (①②는 처음 보는 사람용 풀이라 고르기로 가볍게 묻는다 — 답안지에 쓰는 글이 아니다)
  *   ③ 교재 정의 · 특징 → 정의의 핵심어 빈칸 + 특징 3개 적기   ④ 표 한 장 → 설명을 보고 항목 이름 적기
  * 배운 토픽은 날을 띄워 다시 묻는다 — **전부 적기 문제**이고 단계가 오를수록 도움말이 줄어든다:
@@ -115,17 +115,39 @@ const conceptSection = (t: QuizTopic): Section => ({ title: "개념별 정의", 
 const featSection = (t: QuizTopic): Section => ({ title: `특징 ${t.features.length}개`, any: true, blanks: t.features.map((f) => ({ answer: f })) });
 const keySection = (t: QuizTopic): Section => ({ title: `교재 키워드 ${t.keywords.length}개`, any: true, blanks: t.keywords.map((k) => ({ answer: k })) });
 /** 표 한 장의 항목 이름 — hints 면 설명을 보여 주고 그 자리에 이름을 적는다. 아니면 표 이름만 보고 전부 적는다 */
-const tableSection = (tb: QuizTopic["tables"][number], hints: boolean): Section => ({
-  title: hints ? `${tb.caption} — 설명을 보고 이름 적기` : `${tb.caption} — 항목 ${tb.items.length}개`,
-  any: !hints,
-  blanks: tb.items.map((it) => ({ hint: hints ? hide(it.desc, it.name) : undefined, answer: it.name })),
-});
+const tableSection = (tb: QuizTopic["tables"][number], wantHints: boolean): Section => {
+  const hints = wantHints && tb.hinted;
+  return {
+    title: hints ? `${tb.caption} — 설명을 보고 이름 적기` : `${tb.caption} — 항목 ${tb.items.length}개`,
+    any: !hints,
+    blanks: tb.items.map((it) => ({ hint: hints ? `${it.group ? `[${it.group}] ` : ""}${hide(it.desc, it.name)}` : undefined, answer: it.name })),
+  };
+};
+/**
+ * 「어떻게 돌아가나」 걸음의 문제 — 방금 읽은 문장에서 이 토픽의 이름(표 항목·먼저 알아둘 말·키워드) 하나를 가리고 고르게 한다.
+ * 예전엔 「둘 중 먼저 일어나는 일은?」이었는데, 절차가 아닌 설명(방법론의 유형 …)에서는 물음 자체가 말이 안 됐다.
+ */
+function blankQuestion(t: QuizTopic): Question | null {
+  const words = Array.from(
+    new Set([...t.tables.flatMap((tb) => tb.items.map((it) => bare(it.name))), ...t.terms.map((x) => bare(x[0])), ...t.keywords.map(bare)].filter((w) => w.length >= 2 && w.length <= 20 && w !== t.name)),
+  );
+  const hits = t.how.flatMap((h) => words.filter((w) => h.includes(w)).map((w) => ({ h, w })));
+  if (!hits.length) return null;
+  const { h, w } = pick(hits);
+  const others = shuffle(words.filter((x) => x !== w && !h.includes(x) && !x.includes(w) && !w.includes(x))).slice(0, 3);
+  if (!others.length) return null;
+  const opts = shuffle([w, ...others]);
+  return { form: "choice", label: "빈칸", prompt: "방금 읽은 글에서, 빈칸에 들어갈 말은?", body: h.replace(new RegExp(esc(w), "g"), "＿＿＿"), options: opts, answer: opts.indexOf(w), note: h };
+}
 const write = (t: QuizTopic, label: string, sections: Section[]): Question => ({
   form: "write",
   label,
   prompt: `「${t.name}」 — 답안지에 쓸 키워드를 적어 보세요.`,
   sections: sections.filter((s) => s.blanks.length > 0),
 });
+
+/** 배우기 넷째 걸음에 보여 주고 묻는 표 — 이름마다 설명이 붙은 첫 표 */
+const learnTable = (t: QuizTopic) => t.tables.find((x) => x.hinted) ?? t.tables[0];
 
 /** 배우기 걸음의 문제 — 방금 본 카드 안에서만 낸다. 낼 것이 없으면 null(읽기만 하고 넘어간다) */
 function learnQuestion(t: QuizTopic, step: LearnKind): Question | null {
@@ -135,14 +157,9 @@ function learnQuestion(t: QuizTopic, step: LearnKind): Question | null {
     const opts = shuffle(t.terms.map((x) => x[0]));
     return { form: "choice", label: "말 고르기", prompt: "방금 읽은 말 가운데, 이 뜻에 맞는 것은?", body: hide(m, w), options: opts, answer: opts.indexOf(w), note: `${w} · ${m}` };
   }
-  if (step === "order") {
-    if (t.how.length < 2) return null;
-    const i = Math.floor(Math.random() * (t.how.length - 1));
-    const opts = shuffle([t.how[i], t.how[i + 1]]);
-    return { form: "choice", label: "차례", prompt: "둘 중 먼저 일어나는 일은?", options: opts, answer: opts.indexOf(t.how[i]) };
-  }
+  if (step === "order") return blankQuestion(t);
   if (step === "def") return write(t, "정의 핵심어 적기", [defSection(t), featSection(t)]);
-  return write(t, "표 항목 적기", [tableSection(t.tables[0], true)]);
+  return write(t, "표 항목 적기", [tableSection(learnTable(t), true)]);
 }
 
 /** 다시 물을 때의 문제 — 전부 적기. 단계가 오를수록 도움말이 줄고 적을 것이 는다 */
@@ -285,7 +302,7 @@ function Study({ t, step }: { t: QuizTopic; step: LearnKind }) {
         )}
       </div>
     );
-  const tb = t.tables[0];
+  const tb = learnTable(t);
   return (
     <div>
       <p className="text-[15px] font-bold text-brand-800">{tb.caption}</p>
@@ -293,9 +310,14 @@ function Study({ t, step }: { t: QuizTopic; step: LearnKind }) {
       <ul className="mt-2 space-y-1.5">
         {tb.items.map((it) => (
           <li key={it.name} className="text-[16px] leading-7 text-slate-800">
+            {it.group && <span className="mr-1 rounded bg-slate-100 px-1.5 py-0.5 text-[12px] text-slate-500">{it.group}</span>}
             <span className="font-semibold text-slate-900">{it.name}</span>
-            <span className="text-slate-400"> — </span>
-            {it.desc}
+            {it.desc && (
+              <>
+                <span className="text-slate-400"> — </span>
+                {it.desc}
+              </>
+            )}
           </li>
         ))}
       </ul>
@@ -448,7 +470,8 @@ export default function QuizClient({ d, label, topics }: { d: string; label: str
 
   // ── 적기 문제 ──
   const blanks = useMemo(() => (q?.form === "write" ? q.sections.flatMap((s) => s.blanks) : []), [q]);
-  const need = Math.max(1, Math.ceil(blanks.length * PASS));
+  // 4칸이면 3칸, 5칸이면 4칸 — 올림으로 하면 4칸짜리가 하나도 못 틀린다
+  const need = Math.max(1, Math.round(blanks.length * PASS));
   const got = marks.filter(Boolean).length;
   const passed = phase === "mark" && got >= need;
 
@@ -732,25 +755,46 @@ export default function QuizClient({ d, label, topics }: { d: string; label: str
                             {b.hint && <p className="mb-1 text-[15px] leading-7 text-slate-700">{b.hint}</p>}
                             <div className="flex items-center gap-2">
                               {no && <span className="w-5 shrink-0 text-center text-sm font-bold text-slate-400">{no}</span>}
-                              <input
-                                value={typed[i] ?? ""}
-                                onChange={(e) => {
-                                  const v = e.target.value;
-                                  setTyped((prev) => {
-                                    const next = prev.slice();
-                                    next[i] = v;
-                                    return next;
-                                  });
-                                }}
-                                placeholder={b.hint && !sec.text ? "이름" : "적거나 속으로 떠올리기"}
-                                autoComplete="off"
-                                autoCapitalize="off"
-                                autoCorrect="off"
-                                spellCheck={false}
-                                enterKeyHint="next"
-                                aria-label={`${sec.title} ${bi + 1}`}
-                                className="min-w-0 flex-1 rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 text-[16px] text-slate-900 outline-none placeholder:text-slate-300 focus:border-brand-500"
-                              />
+                              {b.answer.length > 30 ? (
+                                <textarea rows={3}
+                                  value={typed[i] ?? ""}
+                                  onChange={(e) => {
+                                    const v = e.target.value;
+                                    setTyped((prev) => {
+                                      const next = prev.slice();
+                                      next[i] = v;
+                                      return next;
+                                    });
+                                  }}
+                                  placeholder={b.hint && !sec.text ? "이름" : "적거나 속으로 떠올리기"}
+                                  autoComplete="off"
+                                  autoCapitalize="off"
+                                  autoCorrect="off"
+                                  spellCheck={false}
+                                                                  aria-label={`${sec.title} ${bi + 1}`}
+                                  className="min-w-0 flex-1 resize-none rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 text-[16px] text-slate-900 outline-none placeholder:text-slate-300 focus:border-brand-500"
+                                />
+                              ) : (
+                                <input
+                                  value={typed[i] ?? ""}
+                                  onChange={(e) => {
+                                    const v = e.target.value;
+                                    setTyped((prev) => {
+                                      const next = prev.slice();
+                                      next[i] = v;
+                                      return next;
+                                    });
+                                  }}
+                                  placeholder={b.hint && !sec.text ? "이름" : "적거나 속으로 떠올리기"}
+                                  autoComplete="off"
+                                  autoCapitalize="off"
+                                  autoCorrect="off"
+                                  spellCheck={false}
+                                  enterKeyHint="next"
+                                  aria-label={`${sec.title} ${bi + 1}`}
+                                  className="min-w-0 flex-1 rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 text-[16px] text-slate-900 outline-none placeholder:text-slate-300 focus:border-brand-500"
+                                />
+                              )}
                             </div>
                           </li>
                         );

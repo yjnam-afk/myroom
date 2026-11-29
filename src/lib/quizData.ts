@@ -12,13 +12,17 @@ import "server-only";
 import { subnoteByTitle, type SubnoteTable } from "@/data/textbookSubnotes";
 import { readFlow } from "@/lib/readFlow";
 import { glossFor } from "@/lib/gloss";
+import { cellLines, cellName, isExampleTable, readTable, splitGroup } from "@/lib/tableNames";
+import innerFix from "@/data/topicInnerFix.json";
 
 export type QuizTable = {
   caption: string;
   /** 이 표가 말하는 것 한 줄(간글) */
   gloss?: string;
-  /** 이름 — 설명 짝. 설명을 보고 이름을 고르는 문제와, 백지 떠올리기의 목차가 된다 */
-  items: { name: string; desc: string }[];
+  /** 이름 — 설명 짝. 설명을 보고 이름을 적는 문제와, 백지로 쓰기의 목차가 된다. group 은 [묶음 | 이름 | 설명] 표의 묶음 */
+  items: { name: string; desc: string; group?: string }[];
+  /** 모든 이름에 설명이 붙어 있나 — 아니면 「설명 보고 이름 적기」는 못 내고 표 이름만 보고 적게 한다 */
+  hinted: boolean;
 };
 export type QuizTopic = {
   /** 읽기 화면의 닻(#)이자 기록 열쇠 */
@@ -47,25 +51,53 @@ export type QuizTopic = {
   tables: QuizTable[];
 };
 
-const one = (c: string) => (c || "").replace(/\s*\n\s*/g, " ").trim();
-const DESC = /설명|내용|특징|개요|역할|기능|의미|정의|개념|비고|방법|동작|원리|사례|예시|상세|활동|산출물|효과|목적/;
+/** 손으로 바로잡은 갈래(지도와 같은 자료) — 값이 null 인 표는 외울 이름이 없는 표(풀이·근거 조문 …)라 문제로도 안 쓴다 */
+const INNER_FIX = innerFix as Record<string, Record<string, string[] | null>>;
 
-/** 표 한 장 → 이름·설명 짝. 비교표(축이 열인 표)와 1열 목록은 문제로 못 만든다 */
-function pairs(t: SubnoteTable): QuizTable | null {
-  const n = t.headers.length;
-  let items: { name: string; desc: string }[] = [];
-  if (n === 2) items = t.rows.map((r) => ({ name: one(r[0]), desc: one(r[1]) }));
-  else if (n === 3 && DESC.test(t.headers[2])) items = t.rows.map((r) => ({ name: one(r[1]), desc: one(r[2]) }));
-  else return null;
-  // 번호만 있는 이름(① · 1.)·빈 칸·같은 이름은 뺀다
+/**
+ * 표 한 장 → 외울 이름과 그 설명. 이름 칸은 지도 갈래와 같은 규칙(lib/tableNames)으로 고른다 —
+ * 예전엔 여기서 따로 「3열이면 2열이 이름」이라고만 봐서 「Phase-Activity-Task 를 보고 "단계별 활동 순서" 를 적으라」는 문제가 나왔다(이름은 「절차」다).
+ * 비교표와 풀이·예제 표는 문제로 못 만든다.
+ */
+function pairs(title: string, t: SubnoteTable): QuizTable | null {
+  const cap0 = cellName(t.caption || "");
+  if (isExampleTable(cap0) || INNER_FIX[title]?.[cap0] === null) return null;
+  const read = readTable(t, title);
+  const fixed = INNER_FIX[title]?.[cap0];
+  let raw: { name: string; desc: string; group?: string }[];
+  if (fixed) {
+    // 검수에서 손으로 바로잡은 표 — 이름은 그 목록대로, 설명은 그 이름이 든 행의 끝 칸(이름 칸이 끝 칸이면 설명 없음)
+    const flat = (x: string) => x.replace(/\s/g, "");
+    const descOf = (name: string) => {
+      for (const r of t.rows) {
+        const c = r.findIndex((cell) => cellLines(cell).some((l) => flat(l) === flat(name)) || flat(cellName(cell)) === flat(name));
+        if (c >= 0 && c < r.length - 1) {
+          const names = cellLines(r[c]);
+          const descs = cellLines(r[r.length - 1]);
+          const i = names.findIndex((l) => flat(l) === flat(name));
+          return names.length > 1 && names.length === descs.length && i >= 0 ? descs[i] : descs.join(", ");
+        }
+      }
+      return "";
+    };
+    raw = fixed.flatMap((w) => {
+      const g = splitGroup(w);
+      return g.names.map((name) => ({ name, desc: descOf(name), ...(g.group ? { group: g.group } : {}) }));
+    });
+  } else if (read.kind === "compare") return null;
+  else raw = read.items;
+  // 번호만 있는 이름·같은 이름은 뺀다
   const seen = new Set<string>();
-  items = items.filter((x) => {
-    const bare = x.name.replace(/^[①-⑳\d.)\s]+/, "");
-    if (bare.length < 2 || x.desc.length < 4 || seen.has(x.name)) return false;
-    seen.add(x.name);
-    return true;
-  });
-  return items.length >= 3 ? { caption: t.caption, items: items.slice(0, 10) } : null;
+  const items = raw
+    .map((x) => ({ name: x.name, desc: x.desc, ...(x.group && x.group !== x.name ? { group: x.group } : {}) }))
+    .filter((x) => {
+      const k = x.name.replace(/\s/g, "");
+      if (Array.from(k).length < 2 || x.name.length > 60 || seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  if (items.length < 3) return null;
+  return { caption: t.caption, items: items.slice(0, 12), hinted: items.every((x) => x.desc.replace(/\s/g, "").length >= 3) };
 }
 
 /** 과목 코드 → 문제 재료(토픽 지도 차례). 교재 서브노트가 없는 토픽은 뺀다 */
@@ -92,7 +124,7 @@ export function quizTopics(code: string): QuizTopic[] {
       concepts: (s.defPair ?? s.subDefs ?? []).map((p) => ({ name: p.name, def: p.def })),
       tables: s.tables
         .map((t, i): QuizTable | null => {
-          const p = pairs(t);
+          const p = pairs(s.title, t);
           return p ? { ...p, gloss: glossFor(s)?.t[i] || undefined } : null;
         })
         .filter((x): x is QuizTable => !!x)

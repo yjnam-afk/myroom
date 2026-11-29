@@ -154,6 +154,9 @@ details[open] > summary::after {
 .csheet svg { display: block; }
 
 
+/* ── 듣기(commute/ListenPlayer.tsx) — 지금 읽는 줄 ── */
+.say-now { background: #fef9c3; border-radius: 0.375rem; box-shadow: 0 0 0 4px #fef9c3; }
+
 /* ── 위 메뉴 숨기기 (components/GnbHide.tsx) ──────────────────────────────
    읽어 내려가면 머리말이 위로 빠지고, 위로 되돌아오면 다시 내려온다.
    머리말 아래에 붙어 있는 줄(.under-gnb)은 머리말이 빠진 만큼 맨 위로 올라간다. */
