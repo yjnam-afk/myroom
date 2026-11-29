@@ -10,7 +10,10 @@ import { useRouter } from "next/navigation";
  *   읽을 곳은 읽기 화면(`[d]/page.tsx`)이 `data-say` 를 단 곳 — 값이 있으면 그 글자, 비면 그 자리의 글.
  *
  * 🔁 주입(같은 날 "아무생각없이 들어도 머리에 들어오게 … 반복 주입식 / 머리에 다 넣고 싶다"): 답안지에 쓸 것만 짧게, 되풀이해서 읽는다.
- *   한 토픽 = 이름 → 정의 → 정의 한 번 더 → 특징 → 표마다 「○○의 △△?」 (잠깐 쉼) 「항목들」 · 두음 · 항목 한 번 더 → 키워드 → 이름과 정의로 닫기.
+ *   한 토픽은 **답안지 차례**로 읽는다(같은 날 "답안지에 도움될 듣기야?" — 처음엔 정의·특징·표 항목 이름만 읽어 리드문·표의 설명 칸·3단락이 없었다):
+ *     「1단락」 리드문 + 정의 → 정의 한 번 더 → 특징 3개
+ *     「2단락」 개념도 틀 이름 → 표마다 「○○의 △△?」 (잠깐 쉼) 「항목들」 → (첫 번째 돌 때만) 항목마다 이름과 설명 → 두음 → 항목 한 번 더 → 키워드
+ *     「3단락」 결론 유형과 대상(사용자의 돌려막기 시트 — topicFrames) → 이름과 정의로 닫기.
  *   이것을 ×1~×3 되풀이하고, **분류(토픽 서너 개)가 끝날 때마다 그 분류를 묻고 답하며 복습**하고, 바로 앞 분류도 한 번 더 복습한다.
  *   🔂 를 켜면 한 분류만 계속 돈다. 묻고 쉬는 틈은 속으로 따라 말할 자리다 — 안 따라 해도 같은 말이 여러 번 지나간다.
  *   읽는 글은 전부 교재 서브노트 그대로다(정의는 답안용 짧은 정의, 표 항목은 지도·퀴즈와 같은 「외울 이름」). 묻는 말(「…는?」)만 붙인다.
@@ -32,8 +35,12 @@ export type DrillTopic = {
   k: string[];
   /** 두 개념 토픽의 [이름, 정의] */
   c: [string, string][];
-  /** 표 — [표 이름, 외울 이름들, 두음] */
-  l: [string, string[], string?][];
+  /** 표 — [표 이름, 외울 이름들, 두음, 이름마다 설명(앞의 표 두 장만)] */
+  l: [string, string[], (string | null)?, string[]?][];
+  /** 1단락 제목의 리드문 — 「자원 점유의 무한 대기, 교착상태」 */
+  h?: string;
+  /** 답안 틀 — [개념도 틀 이름, 3단락 유형, 3단락 대상] */
+  e?: [string, string, string];
 };
 type Mode = "read" | "drill";
 type Step = { say?: string; wait?: number; el?: HTMLElement | null };
@@ -55,6 +62,8 @@ const clean = (s: string) =>
     .replace(/↔/g, ", 반대로 ")
     .replace(/[*_`「」『』\[\]]/g, " ")
     .replace(/\s+,/g, ",")
+    .replace(/,(\s*,)+/g, ",")
+    .replace(/\s+/g, " ")
     .trim();
 /** 주입에서는 괄호 속 영문 병기를 읽지 않는다 — 「상호 배제 (Mutual Exclusion)」 → 「상호 배제」. 한글이 안 남으면 그대로 */
 const core = (s: string) => {
@@ -158,24 +167,38 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
         }
         return out;
       }
-      // 주입 — 토픽 하나를 rounds 번
+      // 주입 — 토픽 하나를 rounds 번. 답안지 차례(1단락 정의 → 2단락 개념도·표 → 3단락 결론)로 읽는다
       const d = T(u.t);
       const name = core(d.n);
-      const one: Step[] = [{ say: `${name}.`, el: head }, { say: `정의. ${clean(d.d)}.`, el: head }, { wait: 300 }, { say: `한 번 더. ${name}${josa(name, "은", "는")}, ${clean(d.d)}.`, el: head }];
-      for (const [cn, cd] of d.c) one.push({ say: `${core(cn)}. ${clean(cd)}.`, el: head });
-      if (d.f.length) one.push({ say: `특징 ${COUNT[d.f.length] || d.f.length} 가지. ${d.f.map(clean).join(". ")}.`, el: head });
-      for (const [cap, names, mn] of d.l) {
-        const c = clean(cap);
-        one.push({ say: ask(name, c), el: head }, { wait: 1800 }, { say: `${list(names)}.`, el: head });
-        if (mn) one.push({ say: `두음, ${mn}.`, el: head });
-        one.push({ say: `다시. ${c}. ${list(names)}.`, el: head });
-      }
-      if (d.k.length) one.push({ say: `키워드. ${list(d.k)}.`, el: head });
-      one.push({ say: `${name}. ${clean(d.d)}.`, el: head }, { wait: 700 });
+      const pass = (full: boolean): Step[] => {
+        const one: Step[] = [{ say: `${name}.`, el: head }];
+        // 1단락 — 리드문이 붙은 제목, 정의, 특징
+        one.push({ say: d.h ? `1단락. ${clean(core(d.h))} 정의.` : "1단락. 정의.", el: head });
+        one.push({ say: `${clean(d.d)}.`, el: head }, { wait: 300 }, { say: `한 번 더. ${name}${josa(name, "은", "는")}, ${clean(d.d)}.`, el: head });
+        for (const [cn, cd] of d.c) one.push({ say: `${core(cn)}. ${clean(cd)}.`, el: head });
+        if (d.f.length) one.push({ say: `특징 ${COUNT[d.f.length] || d.f.length} 가지. ${d.f.map(clean).join(". ")}.`, el: head });
+        // 2단락 — 개념도 틀, 표(항목 이름 → 설명 → 두음 → 다시)
+        if (d.l.length || d.e) one.push({ say: `2단락.${d.e ? ` 개념도는 ${clean(d.e[0])} 틀.` : ""}`, el: head });
+        for (const [cap, names, mn, descs] of d.l) {
+          const c = clean(cap);
+          one.push({ say: ask(name, c), el: head }, { wait: 1800 }, { say: `${list(names)}.`, el: head });
+          if (full && descs?.some(Boolean)) {
+            one.push({ say: "하나씩.", el: head });
+            names.forEach((nm, i) => one.push({ say: descs[i] ? `${core(nm)}. ${clean(descs[i])}.` : `${core(nm)}.`, el: head }));
+          }
+          if (mn) one.push({ say: `두음, ${mn}.`, el: head });
+          one.push({ say: `다시. ${c}. ${list(names)}.`, el: head });
+        }
+        if (d.k.length) one.push({ say: `키워드. ${list(d.k)}.`, el: head });
+        // 3단락 — 결론 유형과 대상
+        if (d.e) one.push({ say: `3단락. 결론은 ${clean(d.e[1])}.${d.e[2] ? ` ${clean(d.e[2])}.` : ""}`, el: head });
+        one.push({ say: `${name}. ${clean(d.d)}.`, el: head }, { wait: 700 });
+        return one;
+      };
       const out: Step[] = [];
       for (let r = 0; r < st.current.rounds; r++) {
         if (r > 0) out.push({ say: `${name}, ${r === 1 ? "두" : "세"} 번째.`, el: head });
-        out.push(...one);
+        out.push(...pass(r === 0));
       }
       return out;
     },
