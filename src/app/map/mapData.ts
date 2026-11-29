@@ -294,19 +294,29 @@ const innerCache = new Map<string, InnerNode[]>();
  * 나머지 과목은 토픽 이름만 보였다. 글자는 교재 서브노트 그대로다(지어 넣지 않는다) — 고르지 않고 뽑은 것이라 절차·비교 항목도 섞여 있다.
  * 손으로 갈래를 적은 토픽은 이것을 쓰지 않는다.
  */
-const DESC_HEAD = /설명|내용|특징|개요|역할|기능|의미|정의|개념|비고|방법|동작|원리|사례|예시|상세|활동|산출물|효과|목적/;
-const cellName = (c: string) => (c || "").replace(/\s*\n\s*/g, " ").replace(/^[①-⑳\d.)\s]+/, "").trim();
+/** 내용을 풀어 쓴 열의 머리글 — 이런 열은 이름 칸이 아니다 */
+const GENERIC_HEAD = /설명|내용|상세|세부|특징|개요|개념|정의|의미|표기|예시|사례|장점|단점|비고|역할|기능|목적|방법|동작|원리|산출물|활동|효과|고려|필요성|Test Case|수식|공식|지표|입력|출력|결과/i;
+/** 2열 머리글이 이것이면 2열은 설명이다(이름 칸이 아니다) */
+const DESC_ONLY = /^(설명|내용|상세|상세 설명|상세 내용|세부 내용|주요 내용|비고|의미|정의|개념|개요|표기법|예시|사례)$/;
+/** 이름이 못 되는 칸 글자 */
+const EMPTY_NAME = /^(설명|내용|특징|장점|단점|장단점|표기법|비고|세부|예시|사례|구분|항목|상세|역할|기능|정의|개념|개요|목적|필요성|기타)$/;
+/** 1열이 묶음 이름인 표의 머리글 */
+const GROUP_HEAD = /^(구분|분류|측면|영역|관점|범주|계층|단계|유형|대분류)$/;
+/** 칸 글자 다듬기 — 줄바꿈은 띄어쓰기로, 앞의 차례 번호(① · 1. · 1))만 뗀다. 「14개 …」「1분 …」의 숫자는 떼지 않는다 */
+const cellName = (c: string) => (c || "").replace(/\s*\n\s*/g, " ").replace(/^(?:[①-⑳]|\d+[.)])\s*/, "").trim();
+const cellLines = (c: string) => (c || "").split(/\n/).map((x) => cellName(x)).filter(Boolean);
 const sqz = (x: string) => x.toLowerCase().replace(/[^0-9a-z가-힣]/g, "");
 function autoInner(title: string): Inner[] {
   const s = subnoteByTitle(title);
   if (!s) return [];
   const seen = new Set<string>([sqz(title), sqz(headOf(title))]);
-  const take = (names: string[], max: number) => {
+  const take = (names: string[], max: number, len = 26) => {
     const out: string[] = [];
     for (const raw of names) {
       const n = cellName(raw);
       const k = sqz(n);
-      if (k.length < 2 || n.length > 26 || seen.has(k)) continue;
+      // 「장점 · 단점 · 특징 · 설명」처럼 어느 표에나 있는 말은 갈래가 못 된다
+      if (k.length < 2 || n.length > len || seen.has(k) || EMPTY_NAME.test(n)) continue;
       seen.add(k);
       out.push(n);
       if (out.length >= max) break;
@@ -315,21 +325,64 @@ function autoInner(title: string): Inner[] {
   };
   const out: Inner[] = [];
   for (const t of s.tables.slice(0, 5)) {
-    const n = t.headers.length;
-    const last = t.headers[n - 1] ?? "";
-    const names =
-      n >= 3 && !DESC_HEAD.test(last)
-        ? t.headers.slice(1) // 비교표 — 비교 대상이 열 머리글이다
-        : n === 3
-          ? t.rows.map((r) => r[1]) // [구분 | 항목 | 설명] — 항목이 교재 이름 칸
-          : t.rows.map((r) => r[0]);
-    const kids = take(names, 8);
+    const H = t.headers;
+    const n = H.length;
+    // 표 이름 앞의 토픽 이름은 뗀다 — 「서버리스 아키텍처(Serverless Architecture) 동작 방식」 → 「동작 방식」
+    const cap0 = cellName(t.caption || "");
+    const cut = [title, headOf(title)].reduce((c, x) => (x.length >= 2 && c.startsWith(x) && c.length > x.length + 1 ? c.slice(x.length) : c), cap0);
+    const cap1 = cut.replace(/^\s*(?:[(（][^)）]*[)）])?\s*(?:의|에서의|에 대한)?\s*/, "").trim() || cap0;
+    // 긴 표 이름은 뒤에 붙은 괄호 풀이를 뗀다 — 「코드 커버리지 종류 (포함 관계: SC ⊂ DC ⊂ …)」 → 「종류」
+    const bare = cap1.replace(/\s*[(（[].*$/, "").trim();
+    const cap = cap1.length > 22 && bare.length >= 2 ? bare : cap1;
+    let kids: Inner[] = [];
+    if (n >= 3 && H.slice(1).every((h) => !GENERIC_HEAD.test(h)) && (/비교/.test(cap) || /구분|비교|항목|기준|^$/.test(H[0]))) {
+      // 비교표 — 비교 대상이 열 머리글이다 ([구분 | 3점 추정 | 모수 산정 | 유사 산정])
+      kids = take(H.slice(1), 8);
+    } else if (n >= 3 && !DESC_ONLY.test(H[1].trim())) {
+      // [묶음 | 이름 | 설명 …] — 1열이 묶음이고 2열이 이름인 표인지 본다:
+      // 1열이 되풀이되거나, 1열 머리글이 「구분·측면 …」이거나, 2열이 여러 줄짜리 이름 목록일 때. 2열이 긴 글(설명)이면 아니다
+      const groups = new Map<string, string[]>();
+      for (const r of t.rows) {
+        const g = cellName(r[0]);
+        if (!groups.has(g)) groups.set(g, []);
+        groups.get(g)!.push(...cellLines(r[1]));
+      }
+      const all = Array.from(groups.values()).flat();
+      const short = all.length > 0 && all.reduce((a, x) => a + x.length, 0) / all.length <= 15;
+      const multi = t.rows.filter((r) => cellLines(r[1]).length > 1).length;
+      const grouped = short && (groups.size < t.rows.length || GROUP_HEAD.test(H[0].trim()) || (multi * 2 >= t.rows.length && !GENERIC_HEAD.test(H[1])));
+      if (!grouped) kids = take(t.rows.map((r) => r[0]), 8);
+      else if (Array.from(groups.values()).every((v) => v.length <= 1)) {
+        // 묶음마다 이름이 하나뿐이면 한 잎으로 — 「SC 구문(Statement)」. 너무 길면 이름(2열)만
+        kids = take(
+          Array.from(groups, ([g, v]) => {
+            if (!v[0] || sqz(v[0]) === sqz(g)) return g;
+            const both = /[(（]/.test(g + v[0]) ? `${g} · ${v[0]}` : `${g}(${v[0]})`;
+            return both.length <= 34 ? both : v[0];
+          }),
+          8,
+          36,
+        );
+      } else {
+        for (const [g, v] of Array.from(groups).slice(0, 6)) {
+          const items = take(v, 6);
+          if (g && g.length <= 26 && items.length) kids.push({ n: g, kids: items });
+          else kids.push(...items);
+        }
+      }
+    } else {
+      // [이름 | 설명 …] — 1열이 이름. 1열짜리 목록은 칸 안의 줄이 항목이다
+      kids = take(n === 1 ? t.rows.flatMap((r) => cellLines(r[0])) : t.rows.map((r) => r[0]), 8);
+    }
     if (kids.length < 2) continue;
-    const cap = cellName(t.caption || "");
     if (cap) out.push({ n: cap, kids });
     else out.push(...kids);
   }
-  const keys = take(s.keywords ?? [], 10);
+  // 교재 키워드 — 앞의 [두음] 표시는 떼고, 「구성요소들 전부」 같은 교재 메모는 뺀다
+  const keys = take(
+    (s.keywords ?? []).map((k) => k.replace(/^\[[^\]]+\]\s*(?=\S)/, "")).filter((k) => !/전부$|명칭$/.test(k.trim())),
+    10,
+  );
   if (keys.length) out.push({ n: "키워드", kids: keys });
   return out;
 }
@@ -358,7 +411,16 @@ export function innerOf(title: string): InnerNode[] {
   const concepts = (subnoteByTitle(title)?.subDefs ?? [])
     .map((d) => d.name)
     .filter((c) => !subs.some((st) => st.name.includes(headOf(c)) || st.aliases.some((a) => c.includes(a))));
-  const tree = written ? written.map(build) : [...concepts.map((c) => build(c)), ...auto.map(build)];
+  // 교재 표에서 뽑은 갈래에 같은 이름이 있으면 낱개로 또 그리지 않는다(화이트박스 테스트 — 「제어 구조 테스트 …」가 두 번 나왔다)
+  const inAuto = new Set<string>();
+  const note = (x: Inner) => {
+    const n = typeof x === "string" ? x : x.n;
+    inAuto.add(sqz(n)).add(sqz(headOf(n)));
+    if (typeof x !== "string") x.kids.forEach(note);
+  };
+  auto.forEach(note);
+  const loose = concepts.filter((c) => !inAuto.has(sqz(c)) && !inAuto.has(sqz(headOf(c))));
+  const tree = written ? written.map(build) : [...loose.map((c) => build(c)), ...auto.map(build)];
   const out = [...tree, ...subs.filter((st) => !used.has(st.name)).map((st) => ({ name: st.name, sub: st, kids: [] }))];
   innerCache.set(title, out);
   return out;

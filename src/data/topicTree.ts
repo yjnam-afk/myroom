@@ -165,7 +165,11 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         ] },
         "Product Line",
       ] },
-      { name: "테스트·명세 주도", items: [
+      // 2026-11-29 "토픽지도에 ddd tdd sdd 같이 있어야하지 않아?" — 교재 차례도 DDD · (이벤트 스토밍) · TDD · SDD 가 붙어 있다. DDD 는 「SW 아키텍처 › MSA·DDD」에 있었다
+      { name: "주도 개발(DDD·TDD·SDD)", items: [
+        { t: "DDD (Domain Driven Design)", kids: [
+          { t: "이벤트 스토밍(Event Storming)과 헥사고날(Hexagonal) 아키텍처", rel: "구성·기법", why: "DDD 모델링·구현 기법" },
+        ] },
         "TDD (Test Driven Development)",
         "SDD(Spec-Driven Development)",
       ] },
@@ -230,13 +234,10 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
           { t: "Event Driven Architecture", rel: "종류", why: "이벤트 기반 스타일" },
         ] },
       ] },
-      { name: "MSA·DDD", items: [
+      { name: "MSA", items: [
         { t: "MSA (Micro Service Architecture)", kids: [
           { t: "API Gateway", rel: "구성·기법", why: "MSA 진입점 구성요소" },
           { t: "SAGA패턴", rel: "구성·기법", why: "MSA 분산 트랜잭션 처리" },
-        ] },
-        { t: "DDD (Domain Driven Design)", kids: [
-          { t: "이벤트 스토밍(Event Storming)과 헥사고날(Hexagonal) 아키텍처", rel: "구성·기법", why: "DDD 모델링·구현 기법" },
         ] },
       ] },
       { name: "아키텍처 평가", items: [

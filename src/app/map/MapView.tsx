@@ -8,8 +8,6 @@ import { DOMAINS, sortDomains } from "@/lib/domains";
 import { childLinks, parentLink } from "@/data/topicParents";
 import { LEVEL_MAPS, chipKey, chipTopic } from "@/data/levelMaps";
 import LevelMatrix from "./LevelMatrix";
-import { FRAME_GROUPS, FRAME_BY_CODE, frameOf, familiesOf } from "@/data/answerFrames";
-import FrameCard from "@/components/FrameCard";
 import { explainHref as topicHref, commuteHref } from "@/lib/links";
 import { ALL_MAP_TOPICS, type InnerNode, type MapTopic, TOPICS_BY_CAT, type TopicStat, innerOf, linksOf } from "./mapData";
 import { TableCard } from "./TablesView";
@@ -125,8 +123,10 @@ export function MapView({
   const doms = sortDomains(Object.keys(TOPICS_BY_CAT).filter((c) => TOPICS_BY_CAT[c].length > 0));
   const cats = ["전체", ...doms];
   const [cat, setCat] = useSessionState("map:cat", "전체");
-  // 「답안 틀」 보기 — 칩 색 = 개념도 그룹(돌려막기 시트, 2026-11-09)
-  const [mode, setMode] = useSessionState<"priority" | "heat" | "frame">("map:mode", "priority");
+  // 「정의·키워드」 보기 — 토픽 칩 아래에 교재 정의 한 줄을 함께 보인다. 2026-11-29 까지 이 자리는 「🧩 답안 틀」(칩 색 = 개념도 그룹 · 돌려막기 묶음)이었다
+  // ("토픽지도에서 답안틀보다 정의나 암기해야하는 키워드 나오는 게 어때?" · "답안틀 수정"). 답안 틀은 토픽 설명 화면의 답안지 템플릿 아래 카드로만 남았다
+  const [rawMode, setMode] = useSessionState<"priority" | "heat" | "memo" | "frame">("map:mode", "priority");
+  const mode = rawMode === "frame" ? "memo" : rawMode;
   const [sel, setSel] = useSessionState<string | null>("map:sel", null);
   const [showTables, setShowTables] = useSessionState("map:tables", false);
   // 토픽 안 갈래(교재 표의 종류·구성)를 지도에 펼쳐 둘지 — 접으면 서브 토픽 칩만 남는다
@@ -194,17 +194,7 @@ export function MapView({
     const up = upHere(t);
     // 교재 밖 토픽의 숫자는 조사 때 묶인 문항 수 — 이름 열쇠로 다시 세면 넓은 이름이 딴 문항까지 센다
     const n = t.exam ? (mode === "heat" ? t.exam.past : t.exam.n) : mode === "heat" ? s?.past ?? 0 : hits(s);
-    const fr = mode === "frame" ? frameOf(t.title) : undefined;
-    const color =
-      mode === "frame"
-        ? fr
-          ? FRAME_BY_CODE[fr.group].cls
-          : "border-slate-200 bg-white text-slate-400"
-        : mode === "heat"
-          ? heatCls(n)
-          : t.exam
-            ? EXAM_CHIP
-            : PRI_CHIP[t.priority ?? "하"] ?? PRI_CHIP.하;
+    const color = mode === "heat" ? heatCls(n) : t.exam ? EXAM_CHIP : PRI_CHIP[t.priority ?? "하"] ?? PRI_CHIP.하;
     const isSel = sel === t.title;
     return (
       <button
@@ -238,12 +228,29 @@ export function MapView({
     // 교재 밖 토픽은 해설집·답안에서 옮긴 정리의 키워드를 잎으로 단다(서버가 넘겨 준 examKeys)
     const inner: InnerNode[] = t.exam ? (examKeys[t.title] ?? []).map((k) => ({ name: k, kids: [] })) : innerOf(t.title);
     const nodes = showInner ? inner : flatSubs(inner);
-    if (!kids.length && !nodes.length) return <Chip t={t} />;
+    // 「정의·키워드」 보기 — 칩 바로 아래 정의 한 줄(교재 그대로, 두 개념이면 개념마다. 교재 밖 토픽은 옮긴 정리·기필반 카드의 정의)
+    const defs: string[] =
+      mode !== "memo"
+        ? []
+        : t.sub
+          ? t.sub.defPair?.length
+            ? t.sub.defPair.map((d) => `${d.name} — ${d.def}`)
+            : [(t.sub.defShort || t.sub.definition).replace(/\*\*/g, "")]
+          : examMemo[t.title]
+            ? [examMemo[t.title].d.replace(/\s*\n\s*/g, " ")]
+            : [];
+    if (!kids.length && !nodes.length && !defs.length) return <Chip t={t} />;
     // 하위 토픽은 상위 칩 아래 들여쓴 줄에 — 옆으로 붙이면 깊어질수록 칸이 좁아져 글자가 세로로 섰다
     return (
       <div className="w-full min-w-0">
         <Chip t={t} />
         <div className="ml-3 mt-1 flex min-w-0 flex-wrap items-center gap-1.5 border-l-2 pb-0.5 pl-3" style={{ borderColor: color }}>
+          {defs.map((d) => (
+            <p key={d} className="w-full text-[12px] leading-5 text-slate-800 [overflow-wrap:anywhere]">
+              <span className="mr-1 rounded bg-brand-100 px-1 py-px text-[10px] font-bold text-brand-800">정의</span>
+              {d.length > 150 ? d.slice(0, 150) + "…" : d}
+            </p>
+          ))}
           {nodes.map((n, i) => (
             <Branch key={`${n.name}-${i}`} node={n} parent={t.title} />
           ))}
@@ -298,7 +305,7 @@ export function MapView({
       );
     return (
       <div className="flex w-full min-w-0 flex-wrap items-start gap-1 sm:flex-nowrap">
-        <span className="flex max-w-full shrink-0 items-center gap-1">
+        <span className="flex max-w-full shrink-0 items-center gap-1 sm:max-w-[45%]">
           <Leaf node={node} parent={parent} head />
           <span className="text-[10px] text-slate-400">›</span>
         </span>
@@ -446,7 +453,7 @@ export function MapView({
             {[
               { k: "priority" as const, label: "중요도" },
               { k: "heat" as const, label: "출제 빈도" },
-              { k: "frame" as const, label: "🧩 답안 틀" },
+              { k: "memo" as const, label: "✍️ 정의·키워드" },
             ].map((m) => (
               <button
                 key={m.k}
@@ -462,18 +469,12 @@ export function MapView({
 
       {/* 범례 */}
       <div className="mb-3 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
-        {mode === "priority" ? (
+        {mode === "priority" || mode === "memo" ? (
           <>
             <span className={`rounded-full border px-2 py-0.5 ${PRI_CHIP.상}`}>상 ★★★</span>
             <span className={`rounded-full border px-2 py-0.5 ${PRI_CHIP.중}`}>중 ★★</span>
             <span className={`rounded-full border px-2 py-0.5 ${PRI_CHIP.하}`}>하 ★</span>
           </>
-        ) : mode === "frame" ? (
-          FRAME_GROUPS.map((g) => (
-            <span key={g.code} className={`rounded-full border px-2 py-0.5 ${g.cls}`}>
-              {g.code} {g.name}
-            </span>
-          ))
         ) : (
           HEAT_STEPS.map((h) => (
             <span key={h.label} className={`rounded-full border px-2 py-0.5 ${h.cls}`}>
@@ -483,47 +484,12 @@ export function MapView({
         )}
         <span className="ml-1">
           {overview
-            ? `· 영역 칩 숫자 = 토픽 수 · 색 = ${mode === "heat" ? "토픽당 평균 기출" : mode === "frame" ? "개념도 그룹" : "상 토픽 3개 이상 상 / 1개 이상 중"} · 영역을 누르면 그 과목 지도`
-            : mode === "frame"
-              ? "· 색 = 개념도 그룹(같은 색 = 같은 2단락 틀) · 토픽을 누르면 돌려막기 묶음·3단락 유형이 오른쪽에 · 흰 칩 = 아직 틀 안 정함"
+            ? `· 영역 칩 숫자 = 토픽 수 · 색 = ${mode === "heat" ? "토픽당 평균 기출" : "상 토픽 3개 이상 상 / 1개 이상 중"} · 영역을 누르면 그 과목 지도`
+            : mode === "memo"
+              ? "· 토픽마다 정의 한 줄(교재 그대로)과 그 아래 표 항목·키워드 · 토픽을 누르면 외울 것 전체가 나옵니다 · 노란 점선 칩 = 교재 밖 토픽(해설집·모범답안에서 옮긴 정의)"
               : `· 숫자 = ${mode === "heat" ? "기술사 기출 횟수" : "출제 횟수(기출·NS·모의)"} · ○ = 모범답안·해설 없음 · 점선 = 교재 정리 전 · 세로줄 안 = 하위 토픽(⊂ 종류 ◇ 구성·기법 ⚠ 문제·해결 ↗ 확장·발전) · 🔎 = 교재 표 속 서브 토픽 · 회색 글자 = 교재 표 속 갈래(가지 › 잎) · 노란 작은 칩 = 교재 밖 토픽(기출·모의고사에만 나옴)`}
         </span>
       </div>
-
-      {/* 🧩 돌려막기 묶음 — 같은 틀로 이름·항목만 갈아끼우는 토픽끼리(과목 지도에서만) */}
-      {mode === "frame" && !overview && (() => {
-        const code = DOMAINS.find((d) => d.label === cat)?.code;
-        const fams = code ? familiesOf(code) : [];
-        if (!fams.length) return null;
-        return (
-          <div className="mb-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
-            <p className="text-xs font-bold text-slate-800">
-              🔁 돌려막기 묶음 {fams.length}개 <span className="font-normal text-slate-400">· 묶음 안에서는 1단락 정의 틀·2단락 표 틀·3단락 꼴을 그대로 두고 이름·항목만 바꾼다</span>
-            </p>
-            <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {fams.map((f) => (
-                <div key={f.name} className="rounded-lg border border-slate-100 bg-slate-50/60 p-2">
-                  <p className="text-[11px] font-semibold text-slate-700">
-                    <span className={`mr-1 rounded-full border px-1.5 py-0.5 text-[10px] ${FRAME_BY_CODE[f.group].cls}`}>{f.group}</span>
-                    {f.name} <span className="font-normal text-slate-400">{f.topics.length}</span>
-                  </p>
-                  <div className="mt-1 flex flex-wrap gap-1">
-                    {f.topics.map((t) => (
-                      <button
-                        key={t}
-                        onClick={() => setSel(t)}
-                        className={`rounded-full border px-2 py-0.5 text-[11px] ${sel === t ? "ring-2 ring-brand-600" : ""} ${FRAME_BY_CODE[f.group].cls}`}
-                      >
-                        {short(t)}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-      })()}
 
       {/* 과목 지도 → 레벨 맵(토픽 아래 키워드 단계) */}
       {!overview && lmaps.length > 0 && (
@@ -679,7 +645,7 @@ export function MapView({
                     : "교재 정리 전 — CONTENTS 에만 있는 토픽"}
                 </p>
               )}
-              {/* 외울 것(정의·특징·키워드·표 항목) — 2026-11-29 까지는 이 자리에 답안 틀 카드가 있었다. 답안 틀은 「🧩 답안 틀」 보기에서만 */}
+              {/* 외울 것(정의·특징·키워드·표 항목) — 2026-11-29 까지는 이 자리에 답안 틀 카드가 있었다 */}
               <MemoBox topic={selected} memo={examMemo[selected.title]} keys={examKeys[selected.title]} />
               <div className="mt-2 grid grid-cols-3 gap-1 text-center text-[11px]">
                 {[
@@ -720,7 +686,6 @@ export function MapView({
                   🚇 여기서부터 술술 읽기 →
                 </Link>
               )}
-              {mode === "frame" && <FrameCard title={selected.title} compact />}
               {(() => {
                 const up = parentLink(selected.title);
                 const downs = childLinks(selected.title);
