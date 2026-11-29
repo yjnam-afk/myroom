@@ -9,6 +9,8 @@ import { SUB_TOPICS } from "@/data/subTopics";
 import { myNotesFor } from "@/data/myNotes";
 import examTopics from "@/data/examTopics.json";
 import { examNoteFor } from "@/data/examNotes";
+import { legacyDefFor } from "@/lib/explainData";
+import type { ExamMemo } from "./MemoBox";
 
 /**
  * 토픽 지도 — 서버 컴포넌트.
@@ -51,8 +53,15 @@ export default function MapPage() {
       }
   // 교재 밖 토픽의 키워드 — 해설집·모범답안에서 옮긴 정리(examNotes)의 키워드·표 이름 칸. 지도에서 칩 아래에 보인다
   const examKeys: Record<string, string[]> = {};
+  // 교재 밖 토픽의 정의·특징 — 지도에서 토픽을 고르면 「외울 것」 칸에 보인다. 옮긴 정리가 없으면 기필반 카드 정의
+  const examMemo: Record<string, ExamMemo> = {};
   for (const e of examTopics as { name: string }[]) {
     const n = examNoteFor(e.name);
+    if (n?.definition) examMemo[e.name] = { d: n.definition, f: n.features?.slice(0, 4), from: n.source.hand ? "모범답안" : "해설집" };
+    else {
+      const d = legacyDefFor(e.name);
+      if (d) examMemo[e.name] = { d, from: "기필반 자료" };
+    }
     if (!n) continue;
     const seen = new Set<string>();
     const out: string[] = [];
@@ -67,5 +76,5 @@ export default function MapPage() {
     if (out.length < 4) for (const t of n.tables ?? []) for (const r of t.rows) if (t.headers.length >= 2) add(r[t.headers.length === 3 ? 1 : 0]);
     if (out.length) examKeys[e.name] = out.slice(0, 8);
   }
-  return <MapClient stats={stats} chipHits={chipHits} examKeys={examKeys} />;
+  return <MapClient stats={stats} chipHits={chipHits} examKeys={examKeys} examMemo={examMemo} />;
 }

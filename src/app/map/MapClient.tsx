@@ -7,6 +7,7 @@ import { compareSets } from "@/data/compareSets";
 import { memoryTables } from "@/data/memoryTables";
 import ClearButton from "@/components/ClearButton";
 import { ALL, CATS, LEGACY_TOPICS, type TopicStat, groupsOf } from "./mapData";
+import type { ExamMemo } from "./MemoBox";
 import { MapView } from "./MapView";
 import { CompareView } from "./CompareView";
 import { TablesView } from "./TablesView";
@@ -14,7 +15,17 @@ import { GroupsView } from "./GroupsView";
 
 export type { TopicStat } from "./mapData";
 
-export default function MapClient({ stats, chipHits, examKeys }: { stats: Record<string, TopicStat>; chipHits: Record<string, number>; examKeys: Record<string, string[]> }) {
+export default function MapClient({
+  stats,
+  chipHits,
+  examKeys,
+  examMemo,
+}: {
+  stats: Record<string, TopicStat>;
+  chipHits: Record<string, number>;
+  examKeys: Record<string, string[]>;
+  examMemo: Record<string, ExamMemo>;
+}) {
   const [view, setView] = useSessionState<"map" | "compare" | "tables" | "groups">("map:view", "map");
   const [cat, setCat] = useSessionState("map:gcat", CATS[0]);
   const [legacy, setLegacy] = useSessionState("map:legacy", false);
@@ -119,7 +130,7 @@ export default function MapClient({ stats, chipHits, examKeys }: { stats: Record
       </div>
 
       {view === "map" ? (
-        <MapView query={query} stats={stats} chipHits={chipHits} examKeys={examKeys} />
+        <MapView query={query} stats={stats} chipHits={chipHits} examKeys={examKeys} examMemo={examMemo} />
       ) : view === "compare" ? (
         <CompareView cmpResults={cmpResults} q={q} searching={searching} />
       ) : view === "tables" ? (

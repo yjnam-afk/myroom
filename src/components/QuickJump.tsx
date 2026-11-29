@@ -118,7 +118,7 @@ export default function QuickJump() {
   };
 
   return (
-    <div ref={box} className="fixed bottom-[4.75rem] right-4 z-30 md:bottom-[5.5rem] md:right-8">
+    <div ref={box} className="fixed bottom-[4.75rem] right-4 z-20 md:bottom-[5.5rem] md:right-8">
       {open && (
         <div className="absolute bottom-14 right-0 w-64 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
           <div className="flex items-center justify-between border-b border-slate-100 bg-brand-50/70 px-3 py-2">

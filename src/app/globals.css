@@ -154,6 +154,20 @@ details[open] > summary::after {
 .csheet svg { display: block; }
 
 
+/* ── 위 메뉴 숨기기 (components/GnbHide.tsx) ──────────────────────────────
+   읽어 내려가면 머리말이 위로 빠지고, 위로 되돌아오면 다시 내려온다.
+   머리말 아래에 붙어 있는 줄(.under-gnb)은 머리말이 빠진 만큼 맨 위로 올라간다. */
+.gnb { transition: transform 0.22s ease; will-change: transform; }
+html[data-gnb="hide"] .gnb { transform: translateY(-100%); }
+.under-gnb { transition: top 0.22s ease; }
+html[data-gnb="hide"] .under-gnb { top: 0 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .gnb, .under-gnb { transition: none; }
+}
+@media print {
+  html[data-gnb="hide"] .gnb { transform: none; }
+}
+
 /* ── 크리스마스 꾸밈 (2026-11-29 "전체 디자인을 크리스마스 분위기로") ─────────────────────────────
    색은 tailwind.config.ts 의 brand(전나무 초록). 여기는 바탕·전구 줄·지팡이 사탕 줄·눈.
    철이 지나 걷어 낼 때: 이 덩어리와 layout.tsx 의 <Snow/>·.xmas-lights, brand 색을 되돌린다. */

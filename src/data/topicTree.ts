@@ -265,7 +265,6 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         "블랙박스 테스트",
         { t: "화이트박스 테스트", kids: [
           { t: "코드 커버리지(Code Coverage)", rel: "구성·기법", why: "화이트박스 커버리지 지표" },
-          { t: "McCabe 회전 복잡도", rel: "구성·기법", why: "기본 경로 복잡도 측정" },
         ] },
         { t: "경험 기반 테스트", kids: [
           { t: "탐색적 테스트", rel: "종류", why: "차터 기반 경험 테스트" },
@@ -296,6 +295,11 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       { name: "제품 품질·인증", items: [
         "ISO/IEC 25010:2023",
         "GS 인증",
+      ] },
+      // 교재 차례가 품질(25010 · 품질성능 평가 시험) 바로 뒤에 둔다 — 정의도 「SW 복잡도를 계산하는 방법」이다.
+      // 2026-11-29 까지 화이트박스 테스트 아래에 있었다("McCabe 회전 복잡도 토픽지도 위치 맞아?").
+      { name: "복잡도 측정", items: [
+        "McCabe 회전 복잡도",
       ] },
       { name: "프로세스 품질", items: [
         "CMMI 3.0",

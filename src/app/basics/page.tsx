@@ -69,7 +69,7 @@ export default function BasicsPage() {
         desc="기본은 교재 정의문 그대로 — 답안 서론에 쓰는 그 문장입니다. 낱말이 어려우면 왕초보 탭에서 찾으세요."
       />
 
-      <div className="sticky top-14 z-[5] -mx-1 mb-4 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-sm backdrop-blur">
+      <div className="under-gnb sticky top-14 z-[5] -mx-1 mb-4 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-sm backdrop-blur">
         {/* 탭 — 교재 정의가 기본 */}
         <div className="mb-2 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
           {(

@@ -46,7 +46,7 @@ export default function SheetView({ full }: { full: boolean }) {
       {/* 도메인 바로가기 + 보기 전환 — 위에 붙어 다닌다(줄바꿈, 가로 스크롤 없음) */}
       <nav
         aria-label="도메인 바로가기"
-        className="sticky top-[84px] z-[5] -mx-4 mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-slate-200 bg-white/90 px-4 py-2 backdrop-blur max-sm:static xl:top-[57px]"
+        className="under-gnb sticky top-[84px] z-[5] -mx-4 mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-slate-200 bg-white/90 px-4 py-2 backdrop-blur max-sm:static xl:top-[57px]"
       >
         <Link
           href={full ? "/sheet" : "/sheet/full"}

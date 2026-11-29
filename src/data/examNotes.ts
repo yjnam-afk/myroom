@@ -17,8 +17,8 @@ export type ExamNote = {
   figures?: string[];
   pros?: Record<string, string[]>;
   uses?: string[];
-  /** 옮겨 온 해설 — 답안 id · 출처 · 그 해설의 문제 */
-  source: { answerId: string; exam: string; question: string };
+  /** 옮겨 온 해설 — 답안 id · 출처 · 그 해설의 문제. hand = 해설집이 아니라 채점받은 손글씨 모범답안에서 옮긴 것 */
+  source: { answerId: string; exam: string; question: string; hand?: boolean };
 };
 
 const NOTES = notes as Record<string, ExamNote>;

@@ -93,6 +93,10 @@ for (const c of flashcards as LegacyCard[]) {
 }
 const EXTRA_BY_ID = answerExtras as unknown as Record<string, Partial<LegacyCard>>;
 /** 카드 id 로 — 제목이 같은 카드가 둘일 때(MDM = 마스터 데이터 관리 / 모바일 단말 관리) 제목으로는 딴 카드가 나온다 */
+/** 예전(기필반) 카드의 정의 한 줄 — 토픽 지도가 교재 밖 토픽의 「외울 것」 칸에 쓴다 */
+export function legacyDefFor(title: string): string | undefined {
+  return legacyCardFor(title)?.definition || undefined;
+}
 function legacyCardById(id: string): LegacyCard | undefined {
   const card = (flashcards as LegacyCard[]).find((c) => c.id === id);
   if (!card) return undefined;
@@ -308,7 +312,9 @@ export function explainTopicData(rawTitle: string): ExplainTopicData {
     gloss: glossFor(textbook),
     legacy,
     intro,
-    examNote: !textbook && !subTopicByName(title) ? examNoteFor(title) : undefined,
+    // 서브 토픽은 기필반 카드가 먼저다 — 카드가 없는 서브 토픽만 해설집·모범답안에서 옮긴 정리를 쓴다
+    // (2026-11-29 "정의 없는 토픽이 아직도 있냐 — 모범답안이나 해설지 있는 애들은 무조건")
+    examNote: !textbook && (!subTopicByName(title) || !subCards.length) ? examNoteFor(title) : undefined,
     peers: subTopicByName(title) ? subPeers(subTopicByName(title)!) : peersFor(title, textbook?.title),
     myNotes: (() => {
       // 예전 토픽 이름으로 열어도 화면이 보여 주는 교재 서브노트에 붙은 정리를 함께 건다(peersFor 와 같은 이유)

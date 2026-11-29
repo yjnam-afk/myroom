@@ -7,30 +7,41 @@ import { explainHref } from "@/lib/links";
 import { GAP, MAX_LV, fail, learned, loadStore, pass, saveStore, tally, today, type Rec, type Store } from "./quizStore";
 
 /**
- * 지하철 퀴즈 — 아무것도 모른다고 치고 시작한다.
- * 2026-11-29 "지하철은 퀴즈형태로 점진적 암기를 하고싶어" · "기초가 없다 생각하고 시작 — 매번 문제가 기초가 없는데 많은걸 요구한다는 점, 지루하다는 점".
+ * 지하철 퀴즈 — 아무것도 모른다고 치고 시작하고, **답안지에 쓸 키워드를 하나하나 직접 떠올려 적는다.**
+ * 2026-11-29 "지하철은 퀴즈형태로 점진적 암기를 하고싶어" · "기초가 없다 생각하고 시작 — 매번 문제가 기초가 없는데 많은걸 요구한다는 점, 지루하다는 점"
+ * · 같은 날 "기술사는 객관식이 아니라 답안지에 적어야할 키워드 하나하나가 중요하니까 퀴즈도 그렇게 내야해".
  *
- * 새 토픽 = 「배우기」 네 걸음. 걸음마다 **짧게 읽고 → 방금 읽은 것만 한 문제**:
+ * 새 토픽 = 「배우기」 네 걸음. 걸음마다 **짧게 읽고 → 방금 읽은 것만 묻는다**:
  *   ① 왜 있나 · 먼저 알아둘 말 → 뜻을 보고 말 고르기      ② 어떻게 돌아가나 → 둘 중 먼저 일어나는 일
- *   ③ 교재 정의 · 특징 → 둘 중 맞는 정의                  ④ 표 한 장 → 설명을 보고 항목 고르기
- * 틀려도 깎이지 않는다 — 카드를 다시 보여 주고 다시 풀게 한다.
- * 배운 토픽은 날을 띄워 한 문제씩 다시 묻는다(내일 정의 → 이틀 뒤 표·특징 → 나흘 뒤 정의 보고 토픽 → 이레 뒤 백지로 떠올리기).
- * 한 묶음은 복습 몇 개 + 새 토픽 한두 개로 짧게 끝난다. 글자는 지어내지 않는다(quizData.ts 머리말).
+ *   (①②는 처음 보는 사람용 풀이라 고르기로 가볍게 묻는다 — 답안지에 쓰는 글이 아니다)
+ *   ③ 교재 정의 · 특징 → 정의의 핵심어 빈칸 + 특징 3개 적기   ④ 표 한 장 → 설명을 보고 항목 이름 적기
+ * 배운 토픽은 날을 띄워 다시 묻는다 — **전부 적기 문제**이고 단계가 오를수록 도움말이 줄어든다:
+ *   내일 정의 핵심어·특징 → 이틀 뒤 표 항목(설명 보고) → 나흘 뒤 교재 키워드·표 항목(표 이름만 보고) → 이레 뒤 백지(정의 문장·특징·키워드·표 전부).
+ * 적은 것은 답과 견줘 키워드마다 ○/✗ 로 보인다. 적지 않고 속으로 떠올렸으면 답을 본 뒤 맞힌 것을 눌러 ○ 로 바꾼다.
+ * 키워드의 80% 이상을 맞혀야 다음 단계로 간다. 글자는 지어내지 않는다(quizData.ts 머리말).
  */
 type LearnKind = "term" | "order" | "def" | "item";
 const LEARN_LABEL: Record<LearnKind, string> = { term: "왜 있나", order: "어떻게 돌아가나", def: "교재 정의", item: "구성" };
 type Item = { id: string; mode: "learn"; step: LearnKind } | { id: string; mode: "review" };
-type Question = {
-  form: "choice" | "recall";
-  prompt: string;
-  /** 문제 본문(정의·설명) — **굵게** 가능 */
-  body?: string;
-  options: string[];
-  answer: number;
-  /** 답을 고른 뒤 보여 줄 한 줄 */
-  note?: string;
-  label: string;
-};
+/** 적을 칸 하나 — hint 는 그 칸의 도움말(표 설명 등), answer 는 교재 글자 */
+type Blank = { hint?: string; answer: string };
+/** 적을 칸 묶음. text = 빈칸(①②…)이 든 문장, any = 차례 없이 적어도 되는 묶음(특징·키워드·표 항목 이름) */
+type Section = { title: string; text?: string; any?: boolean; blanks: Blank[] };
+type Question =
+  | {
+      form: "choice";
+      prompt: string;
+      /** 문제 본문(정의·설명) — **굵게** 가능 */
+      body?: string;
+      options: string[];
+      answer: number;
+      /** 답을 고른 뒤 보여 줄 한 줄 */
+      note?: string;
+      label: string;
+    }
+  | { form: "write"; prompt: string; label: string; sections: Section[] };
+/** 키워드 가운데 이만큼 맞혀야 통과 */
+const PASS = 0.8;
 
 const PRI_KEY = "commute-quiz-pri";
 type Pri = "all" | "mid" | "top";
@@ -49,27 +60,7 @@ const pick = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const bare = (s: string) => s.replace(/\s*[(（].*$/, "").trim();
 
-/** 정의·설명 속 토픽 이름을 가린다 — 이름이 그대로 적혀 있으면 문제가 안 된다 */
-function mask(text: string, t: QuizTopic): string {
-  const names = [t.name, ...(t.title.match(/[(（]([^)）]+)[)）]/)?.[1].split(/[,，]/) ?? []), ...t.concepts.map((c) => bare(c.name))]
-    .map((x) => x.trim())
-    .filter((x) => x.length >= 2)
-    .sort((a, b) => b.length - a.length);
-  let out = text;
-  for (const n of names) out = out.replace(new RegExp(esc(n), "gi"), "○○");
-  return out;
-}
 const hide = (text: string, word: string) => (bare(word).length >= 2 ? text.replace(new RegExp(esc(bare(word)), "g"), "○○") : text);
-
-/** 가까운 토픽부터 — 같은 분류, 같은 영역, 그다음 차례가 가까운 순 */
-function neighbors(t: QuizTopic, all: QuizTopic[]): QuizTopic[] {
-  const i = all.indexOf(t);
-  return all
-    .filter((x) => x !== t && x.name !== t.name)
-    .map((x) => ({ x, d: (x.group === t.group && x.area === t.area ? 0 : x.area === t.area ? 1000 : 2000) + Math.abs(all.indexOf(x) - i) }))
-    .sort((a, b) => a.d - b.d)
-    .map((o) => o.x);
-}
 
 /** 이 토픽의 배우기 걸음 — 재료가 없는 걸음은 뺀다 */
 function learnSteps(t: QuizTopic): LearnKind[] {
@@ -81,28 +72,63 @@ function learnSteps(t: QuizTopic): LearnKind[] {
   return s;
 }
 
-function defChoice(t: QuizTopic, all: QuizTopic[], n: number, label: string): Question | null {
-  const others = Array.from(new Set(neighbors(t, all).map((x) => mask(x.short, x)).filter((s) => s !== t.short))).slice(0, n - 1);
-  if (!others.length) return null;
-  const opts = shuffle([t.short, ...others]);
-  return { form: "choice", label, prompt: `「${t.name}」의 정의는?`, options: opts.map((o) => (o === t.short ? mask(o, t) : o)), answer: opts.indexOf(t.short) };
+const CIRC = "①②③④⑤⑥⑦⑧⑨⑩";
+const plain = (s: string) => s.replace(/\*\*/g, "");
+
+/**
+ * 정의에서 적을 칸 — 교재가 색으로 강조한 낱말(**굵게**)을 비운다. 강조 표시가 없는 정의는 교재 키워드 가운데
+ * 정의에 그대로 나오는 말을 비우고, 그것도 없으면 정의 한 문장을 통째로 떠올리게 한다(스스로 채점).
+ */
+function defSection(t: QuizTopic): Section {
+  const parts = t.def.split("**");
+  const blanks: Blank[] = [];
+  let text = "";
+  if (parts.length >= 3) {
+    parts.forEach((p, i) => {
+      if (i % 2 && p.trim().length >= 2 && blanks.length < 6) {
+        blanks.push({ answer: p.trim() });
+        text += ` ${CIRC[blanks.length - 1]}＿＿＿ `;
+      } else text += p;
+    });
+  } else {
+    const def = plain(t.def);
+    const hits = Array.from(new Set(t.keywords.map(bare)))
+      .filter((k) => k.length >= 2 && k.length <= 14)
+      .map((k) => ({ k, at: def.indexOf(k) }))
+      .filter((x) => x.at >= 0)
+      .sort((x, y) => x.at - y.at);
+    let from = 0;
+    for (const h of hits) {
+      if (h.at < from || blanks.length >= 4) continue;
+      blanks.push({ answer: h.k });
+      text += def.slice(from, h.at) + ` ${CIRC[blanks.length - 1]}＿＿＿ `;
+      from = h.at + h.k.length;
+    }
+    text += def.slice(from);
+  }
+  // 강조 표시가 없는 정의에서 키워드가 하나만 걸리면 빈칸 하나짜리 문제가 된다 — 그럴 바엔 문장을 통째로 떠올린다
+  if (!blanks.length || (parts.length < 3 && blanks.length < 2)) return wholeDef(t);
+  return { title: "정의 — 빈칸에 들어갈 핵심어", text: text.replace(/\s+/g, " ").trim(), blanks };
 }
-function itemChoice(t: QuizTopic, tb: QuizTopic["tables"][number], label: string): Question {
-  const row = pick(tb.items);
-  const opts = shuffle([row.name, ...shuffle(tb.items.filter((x) => x.name !== row.name).map((x) => x.name)).slice(0, 3)]);
-  return {
-    form: "choice",
-    label,
-    prompt: `${tb.caption} — 이 설명에 맞는 것은?`,
-    body: hide(row.desc, row.name),
-    options: opts,
-    answer: opts.indexOf(row.name),
-    note: `${row.name} — ${row.desc}`,
-  };
-}
+const wholeDef = (t: QuizTopic): Section => ({ title: "정의 한 문장", blanks: [{ answer: plain(t.def) }] });
+const conceptSection = (t: QuizTopic): Section => ({ title: "개념별 정의", blanks: t.concepts.slice(0, 4).map((c) => ({ hint: c.name, answer: c.def })) });
+const featSection = (t: QuizTopic): Section => ({ title: `특징 ${t.features.length}개`, any: true, blanks: t.features.map((f) => ({ answer: f })) });
+const keySection = (t: QuizTopic): Section => ({ title: `교재 키워드 ${t.keywords.length}개`, any: true, blanks: t.keywords.map((k) => ({ answer: k })) });
+/** 표 한 장의 항목 이름 — hints 면 설명을 보여 주고 그 자리에 이름을 적는다. 아니면 표 이름만 보고 전부 적는다 */
+const tableSection = (tb: QuizTopic["tables"][number], hints: boolean): Section => ({
+  title: hints ? `${tb.caption} — 설명을 보고 이름 적기` : `${tb.caption} — 항목 ${tb.items.length}개`,
+  any: !hints,
+  blanks: tb.items.map((it) => ({ hint: hints ? hide(it.desc, it.name) : undefined, answer: it.name })),
+});
+const write = (t: QuizTopic, label: string, sections: Section[]): Question => ({
+  form: "write",
+  label,
+  prompt: `「${t.name}」 — 답안지에 쓸 키워드를 적어 보세요.`,
+  sections: sections.filter((s) => s.blanks.length > 0),
+});
 
 /** 배우기 걸음의 문제 — 방금 본 카드 안에서만 낸다. 낼 것이 없으면 null(읽기만 하고 넘어간다) */
-function learnQuestion(t: QuizTopic, step: LearnKind, all: QuizTopic[]): Question | null {
+function learnQuestion(t: QuizTopic, step: LearnKind): Question | null {
   if (step === "term") {
     if (t.terms.length < 2) return null;
     const [w, m] = pick(t.terms);
@@ -115,38 +141,53 @@ function learnQuestion(t: QuizTopic, step: LearnKind, all: QuizTopic[]): Questio
     const opts = shuffle([t.how[i], t.how[i + 1]]);
     return { form: "choice", label: "차례", prompt: "둘 중 먼저 일어나는 일은?", options: opts, answer: opts.indexOf(t.how[i]) };
   }
-  if (step === "def") return defChoice(t, all, 2, "정의 고르기");
-  return itemChoice(t, t.tables[0], "항목 고르기");
+  if (step === "def") return write(t, "정의 핵심어 적기", [defSection(t), featSection(t)]);
+  return write(t, "표 항목 적기", [tableSection(t.tables[0], true)]);
 }
 
-/** 다시 물을 때의 문제 — 단계가 오를수록 보기가 늘고, 마지막은 보기 없이 떠올린다 */
-function reviewQuestion(t: QuizTopic, lv: number, all: QuizTopic[]): Question {
-  const stage = lv >= MAX_LV ? pick([2, 3, 4, 4]) : Math.max(1, lv);
-  if (stage === 1) {
-    const q = defChoice(t, all, 3, "정의 고르기");
-    if (q) return q;
+/** 다시 물을 때의 문제 — 전부 적기. 단계가 오를수록 도움말이 줄고 적을 것이 는다 */
+function reviewQuestion(t: QuizTopic, lv: number): Question {
+  const stage = lv >= MAX_LV ? pick([3, 4, 4]) : Math.max(1, lv);
+  if (stage === 1) return write(t, "정의 핵심어 · 특징", [defSection(t), featSection(t)]);
+  if (stage === 2) return t.tables.length ? write(t, "표 항목 적기", [tableSection(pick(t.tables), true)]) : write(t, "교재 키워드", [keySection(t), featSection(t)]);
+  if (stage === 3) return write(t, "교재 키워드 · 표 항목", [keySection(t), ...(t.tables.length ? [tableSection(pick(t.tables), false)] : [featSection(t)])]);
+  return write(t, "백지로 쓰기", [wholeDef(t), conceptSection(t), featSection(t), keySection(t), ...t.tables.slice(0, 2).map((tb) => tableSection(tb, false))]);
+}
+
+// ── 적은 것과 답 견주기 ──
+const nz = (s: string) => s.toLowerCase().replace(/[\s·ㆍ,./()（）[\]\-–~'"‘’“”:;→]/g, "");
+/** 답의 여러 꼴 — 괄호를 뗀 것, 괄호 속(두음·영문), 짧은 답은 「/」「,」로 나눈 조각 */
+function variants(a: string): string[] {
+  const noParen = a.replace(/[(（][^)）]*[)）]/g, "");
+  const out = [a, noParen];
+  const m = a.match(/[(（]([^)）]+)[)）]/);
+  if (m) out.push(m[1]);
+  if (a.length <= 24) out.push(...noParen.split(/[/,]/));
+  return Array.from(new Set(out.map(nz).filter((x) => x.length >= 1)));
+}
+/** 적은 말이 답과 같은가 — 띄어쓰기·기호는 안 보고, 답의 대부분(6할)을 적었으면 같다고 본다 */
+function same(typed: string, answer: string): boolean {
+  const x = nz(typed);
+  if (!x) return false;
+  return variants(answer).some((v) => v === x || (x.length >= 2 && v.length >= 2 && ((v.includes(x) && x.length >= v.length * 0.6) || (x.includes(v) && v.length >= x.length * 0.6))));
+}
+/** 칸마다 맞았나 — 차례 없는 묶음은 적은 말을 아직 안 맞힌 답 어디에든 맞춰 본다 */
+function grade(sections: Section[], typed: string[]): boolean[] {
+  const marks: boolean[] = [];
+  let at = 0;
+  for (const sec of sections) {
+    const mine = typed.slice(at, at + sec.blanks.length);
+    const got = sec.blanks.map(() => false);
+    if (sec.any) {
+      for (const w of mine) {
+        const i = sec.blanks.findIndex((b, k) => !got[k] && same(w ?? "", b.answer));
+        if (i >= 0) got[i] = true;
+      }
+    } else sec.blanks.forEach((b, i) => (got[i] = same(mine[i] ?? "", b.answer)));
+    marks.push(...got);
+    at += sec.blanks.length;
   }
-  if (stage === 2) {
-    const mine = new Set(t.features);
-    const other = neighbors(t, all).find((x) => x.features.some((f) => !mine.has(f)));
-    if (t.features.length >= 3 && other && (!t.tables.length || Math.random() < 0.4)) {
-      const odd = pick(other.features.filter((f) => !mine.has(f)));
-      const opts = shuffle([...t.features, odd]);
-      return { form: "choice", label: "특징 가려내기", prompt: `「${t.name}」의 특징이 아닌 것은?`, options: opts, answer: opts.indexOf(odd), note: `「${odd}」는 ${other.name}의 특징입니다.` };
-    }
-    if (t.tables.length) {
-      const q = itemChoice(t, pick(t.tables), "항목 고르기");
-      return { ...q, prompt: `「${t.name}」 · ${q.prompt}` };
-    }
-  }
-  if (stage <= 3) {
-    const others = Array.from(new Set(neighbors(t, all).map((x) => x.name))).slice(0, 3);
-    if (others.length) {
-      const opts = shuffle([t.name, ...others]);
-      return { form: "choice", label: "토픽 고르기", prompt: "이 정의는 어떤 토픽일까요?", body: mask(t.def, t), options: opts, answer: opts.indexOf(t.name) };
-    }
-  }
-  return { form: "recall", label: "백지로 떠올리기", prompt: `「${t.name}」 — 백지에 쓴다고 생각하고 속으로 말해 보세요.`, options: [], answer: 0 };
+  return marks;
 }
 
 /** 이번 묶음 — 다시 물을 날이 된 토픽 몇 개(몸풀기) + 새 토픽 한두 개의 배우기 걸음 */
@@ -262,40 +303,6 @@ function Study({ t, step }: { t: QuizTopic; step: LearnKind }) {
   );
 }
 
-/** 백지 떠올리기의 답 — 정의·특징·표 항목(교재 그대로) */
-function Answer({ t }: { t: QuizTopic }) {
-  return (
-    <div className="mt-4 space-y-3 rounded-xl bg-slate-50 px-3 py-3 text-[15px] leading-7 text-slate-800">
-      <p>
-        <span className="mr-1 text-xs font-bold text-slate-500">① 정의</span>
-        <Bold text={t.def} />
-      </p>
-      {t.features.length > 0 && (
-        <p>
-          <span className="mr-1 text-xs font-bold text-slate-500">② 특징</span>
-          {t.features.join(" · ")}
-        </p>
-      )}
-      {t.tables.slice(0, 2).map((tb, i) => (
-        <div key={i}>
-          <p className="text-xs font-bold text-slate-500">
-            {"③④"[i]} {tb.caption}
-          </p>
-          <ul className="mt-0.5 space-y-0.5">
-            {tb.items.map((it) => (
-              <li key={it.name}>
-                <span className="font-semibold text-slate-900">{it.name}</span>
-                <span className="text-slate-400"> — </span>
-                <span className="text-slate-600">{it.desc}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function Controls({ pri, onPri, onReset }: { pri: Pri; onPri: (p: Pri) => void; onReset: () => void }) {
   return (
     <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -312,7 +319,8 @@ function Controls({ pri, onPri, onReset }: { pri: Pri; onPri: (p: Pri) => void; 
   );
 }
 
-type Phase = "card" | "q" | "right" | "wrong";
+/** card 배우기 카드 읽기 · q 문제 · right/wrong 고르기 문제의 결과 · mark 적기 문제의 답 맞추기 */
+type Phase = "card" | "q" | "right" | "wrong" | "mark";
 
 export default function QuizClient({ d, label, topics }: { d: string; label: string; topics: QuizTopic[] }) {
   const byId = useMemo(() => new Map(topics.map((t) => [t.id, t])), [topics]);
@@ -324,12 +332,14 @@ export default function QuizClient({ d, label, topics }: { d: string; label: str
   const [phase, setPhase] = useState<Phase>("card");
   const [q, setQ] = useState<Question | null>(null);
   const [chosen, setChosen] = useState<number | null>(null);
+  /** 적기 문제 — 칸마다 적은 말, 답을 맞춰 본 뒤의 ○/✗ */
+  const [typed, setTyped] = useState<string[]>([]);
+  const [marks, setMarks] = useState<boolean[]>([]);
   /** 배우기에서 같은 걸음을 틀린 횟수 — 두 번 틀리면 그냥 넘어갈 수 있다 */
   const [tries, setTries] = useState(0);
   const [peek, setPeek] = useState(false);
-  const [shown, setShown] = useState(false);
   const [combo, setCombo] = useState(0);
-  const [result, setResult] = useState<{ learned: string[]; ok: number; no: string[] }>({ learned: [], ok: 0, no: [] });
+  const [result, setResult] = useState<{ learned: string[]; ok: number; no: string[]; miss: Record<string, string[]> }>({ learned: [], ok: 0, no: [], miss: {} });
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const recs = useMemo(() => store?.[d] ?? {}, [store, d]);
@@ -340,23 +350,24 @@ export default function QuizClient({ d, label, topics }: { d: string; label: str
   const open = useCallback(
     (it: Item | undefined, s: Store) => {
       setChosen(null);
+      setTyped([]);
+      setMarks([]);
       setTries(0);
       setPeek(false);
-      setShown(false);
       const tp = it ? byId.get(it.id) : undefined;
       if (!it || !tp) {
         setQ(null);
         return;
       }
       if (it.mode === "learn") {
-        setQ(learnQuestion(tp, it.step, topics));
+        setQ(learnQuestion(tp, it.step));
         setPhase("card");
       } else {
-        setQ(reviewQuestion(tp, s[d]?.[tp.id]?.lv ?? 1, topics));
+        setQ(reviewQuestion(tp, s[d]?.[tp.id]?.lv ?? 1));
         setPhase("q");
       }
     },
-    [byId, topics, d],
+    [byId, d],
   );
 
   const start = useCallback(
@@ -364,7 +375,7 @@ export default function QuizClient({ d, label, topics }: { d: string; label: str
       const batch = buildBatch(topics, s[d] ?? {}, p, today(), ahead);
       setQueue(batch);
       setPos(0);
-      setResult({ learned: [], ok: 0, no: [] });
+      setResult({ learned: [], ok: 0, no: [], miss: {} });
       open(batch[0], s);
     },
     [topics, d, open],
@@ -420,46 +431,74 @@ export default function QuizClient({ d, label, topics }: { d: string; label: str
     else goNext(queue, s);
   };
 
+  /** 고르기 문제(배우기 ①②)에 답했다 */
   const answer = (i: number) => {
-    if (!q || !t || !item || !store || phase !== "q") return;
+    if (!q || q.form !== "choice" || !t || !item || !store || phase !== "q") return;
     setChosen(i);
-    const ok = q.form === "recall" ? i === 0 : i === q.answer;
+    const ok = i === q.answer;
     setCombo((c) => (ok ? c + 1 : 0));
+    if (ok) {
+      setPhase("right");
+      stepDone(true);
+    } else {
+      setPhase("wrong");
+      setTries((n) => n + 1);
+    }
+  };
+
+  // ── 적기 문제 ──
+  const blanks = useMemo(() => (q?.form === "write" ? q.sections.flatMap((s) => s.blanks) : []), [q]);
+  const need = Math.max(1, Math.ceil(blanks.length * PASS));
+  const got = marks.filter(Boolean).length;
+  const passed = phase === "mark" && got >= need;
+
+  /** 답 맞춰 보기 — 적은 말은 답과 견줘 ○ 를 미리 매긴다. 안 적은 칸은 답을 보고 스스로 누른다 */
+  const check = () => {
+    if (!q || q.form !== "write") return;
+    const m = grade(q.sections, typed);
+    setMarks(m);
+    setPhase("mark");
+    setPeek(false);
+    if (item?.mode === "learn" && m.filter(Boolean).length < need) setTries((n) => n + 1);
+    window.scrollTo({ top: 0 });
+  };
+  /** 채점을 끝내고 넘어간다 */
+  const finish = () => {
+    if (!q || q.form !== "write" || !t || !item || !store) return;
+    setCombo((c) => (passed ? c + 1 : 0));
     if (item.mode === "learn") {
-      if (ok) {
-        setPhase("right");
-        stepDone(true);
-      } else {
-        setPhase("wrong");
-        setTries((n) => n + 1);
-      }
+      stepDone(false);
       return;
     }
     const day = today();
-    if (ok) {
+    const missed = blanks.filter((_, i) => !marks[i]).map((b) => b.answer);
+    if (passed) {
       const s = commit(t.id, pass(recs[t.id], day));
-      setResult((r) => ({ ...r, ok: r.ok + 1 }));
-      setPhase("right");
-      if (q.form === "choice") later(queue, s);
+      setResult((r) => ({ ...r, ok: r.ok + 1, miss: missed.length ? { ...r.miss, [t.id]: missed } : r.miss }));
+      goNext(queue, s);
     } else {
-      commit(t.id, fail(recs[t.id], day));
-      setResult((r) => ({ ...r, no: r.no.includes(t.id) ? r.no : [...r.no, t.id] }));
+      const s = commit(t.id, fail(recs[t.id], day));
+      setResult((r) => ({ ...r, no: r.no.includes(t.id) ? r.no : [...r.no, t.id], miss: { ...r.miss, [t.id]: missed } }));
       // 틀린 토픽은 이번 묶음 끝에 한 번 더
-      if (queue.filter((x) => x.id === t.id && x.mode === "review").length < 2) setQueue((qu) => [...qu, { id: t.id, mode: "review" }]);
-      setPhase("wrong");
+      const qu: Item[] = queue.filter((x) => x.id === t.id && x.mode === "review").length < 2 ? [...queue, { id: t.id, mode: "review" }] : queue;
+      setQueue(qu);
+      goNext(qu, s);
     }
   };
 
-  /** 배우기에서 틀린 뒤 — 같은 걸음을 새 문제로 */
+  /** 배우기에서 틀린 뒤 — 같은 걸음을 다시 */
   const retry = () => {
     if (!t || !item || item.mode !== "learn") return;
-    setQ(learnQuestion(t, item.step, topics));
+    setQ(learnQuestion(t, item.step));
     setChosen(null);
-    setPeek(false);
+    setTyped([]);
+    setMarks([]);
+    setPeek(q?.form === "write");
     setPhase("q");
+    window.scrollTo({ top: 0 });
   };
 
-  /** 이미 아는 토픽 — 배우기를 건너뛰고 「백지로 떠올리기」만 남긴다 */
+  /** 이미 아는 토픽 — 배우기를 건너뛰고 「백지로 쓰기」만 남긴다 */
   const skip = () => {
     if (!t || !store) return;
     const s = commit(t.id, { lv: 4, due: today(), gap: 0, ok: recs[t.id]?.ok ?? 0, no: recs[t.id]?.no ?? 0 });
@@ -511,6 +550,7 @@ export default function QuizClient({ d, label, topics }: { d: string; label: str
     const solved = result.learned.length + result.ok + result.no.length > 0;
     const more = buildBatch(topics, recs, pri, today()).length > 0;
     const tomorrow = topics.filter((x) => recs[x.id] && recs[x.id].lv >= 1 && recs[x.id].due === today() + 1).length;
+    const missIds = Object.keys(result.miss);
     return (
       <div className="mx-auto max-w-xl break-keep pb-10">
         {head}
@@ -526,12 +566,12 @@ export default function QuizClient({ d, label, topics }: { d: string; label: str
                     {" · "}
                   </>
                 )}
-                복습 맞힘 <b className="text-emerald-600">{result.ok}</b> · 틀림 <b className="text-rose-600">{result.no.length}</b>
+                복습 통과 <b className="text-emerald-600">{result.ok}</b> · 다시 볼 것 <b className="text-rose-600">{result.no.length}</b>
               </p>
               {result.learned.length > 0 && (
                 <p className="mt-2 text-sm text-slate-700">
                   {result.learned.map((id) => byId.get(id)?.name).join(" · ")}
-                  <span className="block text-xs text-slate-400">내일 한 문제씩 다시 물어볼게요.</span>
+                  <span className="block text-xs text-slate-400">내일 정의 핵심어부터 다시 적어 봅니다.</span>
                 </p>
               )}
             </>
@@ -545,15 +585,21 @@ export default function QuizClient({ d, label, topics }: { d: string; label: str
               </p>
             </>
           )}
-          {result.no.length > 0 && (
-            <ul className="mt-3 space-y-1 text-left text-sm">
-              {result.no.map((id) => (
-                <li key={id} className="flex items-center justify-between gap-2 rounded-lg bg-rose-50 px-3 py-1.5">
-                  <span className="min-w-0 truncate text-slate-800">{byId.get(id)?.name}</span>
-                  <Link href={`/commute/${d}#${id}`} className="shrink-0 text-xs text-brand-700 hover:underline">📖 읽기</Link>
-                </li>
-              ))}
-            </ul>
+          {missIds.length > 0 && (
+            <div className="mt-3 text-left">
+              <p className="text-xs font-bold text-rose-600">놓친 키워드</p>
+              <ul className="mt-1 space-y-1.5 text-sm">
+                {missIds.map((id) => (
+                  <li key={id} className="rounded-lg bg-rose-50 px-3 py-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="min-w-0 truncate font-semibold text-slate-800">{byId.get(id)?.name}</span>
+                      <Link href={`/commute/${d}#${id}`} className="shrink-0 text-xs text-brand-700 hover:underline">📖 읽기</Link>
+                    </div>
+                    <p className="mt-0.5 text-[13px] leading-6 text-rose-900 [overflow-wrap:anywhere]">{result.miss[id].slice(0, 12).join(" · ")}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
           <div className="mt-4 space-y-2">
             {more ? (
@@ -580,8 +626,12 @@ export default function QuizClient({ d, label, topics }: { d: string; label: str
   const stepNo = learn ? steps.indexOf(item.step) + 1 : 0;
   const lv = recs[t.id]?.lv ?? 0;
   const done = phase === "right" || phase === "wrong";
+  const marking = phase === "mark";
   const showCard = learn && (phase === "card" || phase === "wrong" || peek);
   const showQ = !!q && phase !== "card";
+  /** 묶음마다 칸 번호가 어디서 시작하나 */
+  const offsets: number[] = [];
+  if (q?.form === "write") q.sections.reduce((n, s) => (offsets.push(n), n + s.blanks.length), 0);
 
   return (
     <div className="mx-auto max-w-xl break-keep pb-28">
@@ -601,7 +651,7 @@ export default function QuizClient({ d, label, topics }: { d: string; label: str
             {t.area} › {t.group}
           </span>
         </div>
-        {(learn || done) && <h2 className="mt-2 text-xl font-bold leading-snug text-slate-900">{t.title}</h2>}
+        <h2 className="mt-2 text-xl font-bold leading-snug text-slate-900">{t.title}</h2>
 
         {showCard && (
           <div className="mt-3">
@@ -610,11 +660,11 @@ export default function QuizClient({ d, label, topics }: { d: string; label: str
         )}
         {learn && phase === "card" && (
           <button type="button" onClick={() => (q ? setPhase("q") : stepDone(false))} className="mt-5 block w-full rounded-2xl bg-slate-900 px-5 py-3.5 text-base font-bold text-white">
-            {q ? "읽었어요 — 한 문제 풀기" : "읽었어요 →"}
+            {!q ? "읽었어요 →" : q.form === "write" ? "읽었어요 — 가리고 적어 보기" : "읽었어요 — 한 문제 풀기"}
           </button>
         )}
 
-        {showQ && q && (
+        {showQ && q && q.form === "choice" && (
           <div className={showCard ? "mt-5 border-t border-dashed border-slate-200 pt-4" : "mt-3"}>
             <p className="text-[17px] font-bold leading-7 text-slate-900">{q.prompt}</p>
             {q.body && (
@@ -622,96 +672,165 @@ export default function QuizClient({ d, label, topics }: { d: string; label: str
                 <Bold text={q.body} />
               </p>
             )}
-            {q.form === "choice" ? (
-              <div className="mt-4 space-y-2">
-                {q.options.map((o, i) => {
-                  const isAns = i === q.answer;
-                  const cls = !done
-                    ? "border-slate-200 bg-white text-slate-800 active:bg-slate-100"
-                    : isAns
-                      ? "border-emerald-500 bg-emerald-50 text-emerald-900"
-                      : i === chosen
-                        ? "border-rose-400 bg-rose-50 text-rose-900"
-                        : "border-slate-100 bg-white text-slate-400";
-                  return (
-                    <button key={i} type="button" disabled={done} onClick={() => answer(i)} className={`block min-h-[52px] w-full rounded-xl border-2 px-4 py-3 text-left text-[16px] leading-7 transition ${cls}`}>
-                      {done && isAns && "✓ "}
-                      {done && !isAns && i === chosen && "✗ "}
-                      {o}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="mt-3">
-                <ol className="space-y-1 text-[15px] leading-7 text-slate-700">
-                  <li>① 정의 한 문장</li>
-                  <li>② 특징 3개</li>
-                  {t.tables.slice(0, 2).map((tb, i) => (
-                    <li key={i}>
-                      {"③④"[i]} {tb.caption} — 항목 {tb.items.length}개
-                    </li>
-                  ))}
-                </ol>
-                {!shown ? (
-                  <button type="button" onClick={() => setShown(true)} className="mt-4 block w-full rounded-2xl bg-slate-900 px-5 py-3.5 text-base font-bold text-white">
-                    답 보기
+            <div className="mt-4 space-y-2">
+              {q.options.map((o, i) => {
+                const isAns = i === q.answer;
+                const cls = !done
+                  ? "border-slate-200 bg-white text-slate-800 active:bg-slate-100"
+                  : isAns
+                    ? "border-emerald-500 bg-emerald-50 text-emerald-900"
+                    : i === chosen
+                      ? "border-rose-400 bg-rose-50 text-rose-900"
+                      : "border-slate-100 bg-white text-slate-400";
+                return (
+                  <button key={i} type="button" disabled={done} onClick={() => answer(i)} className={`block min-h-[52px] w-full rounded-xl border-2 px-4 py-3 text-left text-[16px] leading-7 transition ${cls}`}>
+                    {done && isAns && "✓ "}
+                    {done && !isAns && i === chosen && "✗ "}
+                    {o}
                   </button>
-                ) : (
-                  <Answer t={t} />
-                )}
-                {shown && !done && (
-                  <div className="mt-4 grid grid-cols-2 gap-2">
-                    <button type="button" onClick={() => answer(1)} className="min-h-[52px] rounded-xl border-2 border-rose-300 bg-rose-50 px-3 py-3 text-base font-bold text-rose-700">
-                      😵 막혔다
-                    </button>
-                    <button type="button" onClick={() => answer(0)} className="min-h-[52px] rounded-xl border-2 border-emerald-400 bg-emerald-50 px-3 py-3 text-base font-bold text-emerald-700">
-                      ✅ 떠올랐다
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
-            {phase === "q" && learn && !peek && (
+                );
+              })}
+            </div>
+            {phase === "q" && !peek && (
               <button type="button" onClick={() => setPeek(true)} className="mt-3 block w-full text-center text-sm text-brand-700 underline decoration-brand-200 underline-offset-2">
                 🔎 카드 다시 보기
               </button>
             )}
-            {phase === "q" && !learn && q.form === "choice" && (
-              <button type="button" onClick={() => answer(-1)} className="mt-3 block w-full text-center text-sm text-slate-500 underline decoration-slate-200 underline-offset-2">
-                잘 모르겠어요 — 답 보기
+          </div>
+        )}
+
+        {showQ && q && q.form === "write" && (
+          <div className={showCard ? "mt-5 border-t border-dashed border-slate-200 pt-4" : "mt-3"}>
+            {marking ? (
+              <div className={`rounded-xl px-3 py-2.5 text-[15px] leading-7 ${passed ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}>
+                <p className="font-bold">
+                  키워드 {got} / {blanks.length} {passed ? "— 통과" : `— ${need}개는 맞혀야 해요`}
+                </p>
+                <p className="text-xs text-slate-600">적지 않고 떠올린 것은 아래 답을 보고, 맞힌 키워드를 눌러 ○ 로 바꾸세요.</p>
+              </div>
+            ) : (
+              <>
+                <p className="text-[16px] font-bold leading-7 text-slate-900">{q.prompt}</p>
+                <p className="mt-0.5 text-xs text-slate-500">적기 어려우면 속으로 떠올린 뒤 「답 맞춰 보기」를 누르세요. 띄어쓰기는 안 봅니다.</p>
+              </>
+            )}
+            {q.sections.map((sec, si) => {
+              const from = offsets[si];
+              const mine = typed.slice(from, from + sec.blanks.length).filter((x) => x?.trim());
+              return (
+                <div key={si} className="mt-4">
+                  <p className="text-[13px] font-bold text-brand-800">{sec.title}</p>
+                  {sec.text && <p className="mt-1 rounded-xl bg-slate-50 px-3 py-2.5 text-[16px] leading-8 text-slate-800">{sec.text}</p>}
+                  {marking && sec.any && mine.length > 0 && <p className="mt-1 text-xs text-slate-500 [overflow-wrap:anywhere]">내가 적은 것 — {mine.join(" · ")}</p>}
+                  <ul className="mt-1.5 space-y-1.5">
+                    {sec.blanks.map((b, bi) => {
+                      const i = from + bi;
+                      const no = sec.text ? CIRC[bi] : sec.blanks.length > 1 ? `${bi + 1}` : "";
+                      if (!marking)
+                        return (
+                          <li key={bi}>
+                            {b.hint && <p className="mb-1 text-[15px] leading-7 text-slate-700">{b.hint}</p>}
+                            <div className="flex items-center gap-2">
+                              {no && <span className="w-5 shrink-0 text-center text-sm font-bold text-slate-400">{no}</span>}
+                              <input
+                                value={typed[i] ?? ""}
+                                onChange={(e) => {
+                                  const v = e.target.value;
+                                  setTyped((prev) => {
+                                    const next = prev.slice();
+                                    next[i] = v;
+                                    return next;
+                                  });
+                                }}
+                                placeholder={b.hint && !sec.text ? "이름" : "적거나 속으로 떠올리기"}
+                                autoComplete="off"
+                                autoCapitalize="off"
+                                autoCorrect="off"
+                                spellCheck={false}
+                                enterKeyHint="next"
+                                aria-label={`${sec.title} ${bi + 1}`}
+                                className="min-w-0 flex-1 rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 text-[16px] text-slate-900 outline-none placeholder:text-slate-300 focus:border-brand-500"
+                              />
+                            </div>
+                          </li>
+                        );
+                      const ok = !!marks[i];
+                      const wrote = !sec.any ? typed[i]?.trim() : "";
+                      return (
+                        <li key={bi}>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setMarks((prev) => {
+                                const next = prev.slice();
+                                next[i] = !next[i];
+                                return next;
+                              })
+                            }
+                            aria-pressed={ok}
+                            className={`flex w-full items-start gap-2 rounded-xl border-2 px-3 py-2 text-left ${ok ? "border-emerald-400 bg-emerald-50" : "border-rose-200 bg-white"}`}
+                          >
+                            <span className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-sm font-bold ${ok ? "bg-emerald-500 text-white" : "bg-rose-100 text-rose-600"}`}>{ok ? "○" : "✗"}</span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block text-[16px] font-semibold leading-7 text-slate-900 [overflow-wrap:anywhere]">
+                                {no && <span className="mr-1 text-slate-400">{no}</span>}
+                                {b.answer}
+                              </span>
+                              {b.hint && <span className="block text-[13px] leading-6 text-slate-500">{b.hint}</span>}
+                              {wrote && !ok && <span className="block text-[13px] leading-6 text-rose-600">내가 적은 것 — {wrote}</span>}
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              );
+            })}
+            {!marking && (
+              <button type="button" onClick={check} className="mt-5 block w-full rounded-2xl bg-slate-900 px-5 py-3.5 text-base font-bold text-white">
+                답 맞춰 보기
               </button>
+            )}
+            {!marking && learn && !peek && (
+              <button type="button" onClick={() => setPeek(true)} className="mt-3 block w-full text-center text-sm text-brand-700 underline decoration-brand-200 underline-offset-2">
+                🔎 카드 다시 보기
+              </button>
+            )}
+            {marking && got < blanks.length && (
+              <button type="button" onClick={() => setMarks(blanks.map(() => true))} className="mt-3 block w-full text-center text-sm text-slate-500 underline decoration-slate-200 underline-offset-2">
+                전부 떠올렸어요 — 모두 ○
+              </button>
+            )}
+            {marking && (
+              <p className="mt-3 text-xs text-slate-600">
+                {learn
+                  ? passed
+                    ? stepNo === steps.length
+                      ? "배우기 끝 — 내일 정의 핵심어부터 다시 적어 봅니다."
+                      : `다음은 ${LEARN_LABEL[steps[stepNo]]}.`
+                    : "괜찮아요 — 카드를 다시 보고 한 번 더 적어 보세요."
+                  : passed
+                    ? lv >= MAX_LV
+                      ? "외운 토픽 — 두 주 넘게 뒤에 다시 확인합니다."
+                      : `${GAP[Math.min(lv + 1, MAX_LV)]}일 뒤에 도움말을 줄여 다시 묻습니다.`
+                    : "이번 묶음 끝에 한 번 더 나옵니다."}
+              </p>
+            )}
+            {marking && !learn && (
+              <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                <Link href={`/commute/${d}#${t.id}`} className="text-brand-700 hover:underline">📖 이 토픽 읽기</Link>
+                <Link href={explainHref(t.title)} className="text-brand-700 hover:underline">💡 토픽 설명·답안지</Link>
+              </p>
             )}
           </div>
         )}
 
         {done && (
           <div className={`mt-4 rounded-xl px-3 py-3 text-[15px] leading-7 ${phase === "right" ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}>
-            <p className="font-bold">{phase === "right" ? (learn && stepNo === steps.length ? `🎉 「${t.name}」 배우기 끝` : "맞았어요") : learn ? "괜찮아요 — 위 카드를 다시 보고 한 번 더" : "틀렸어요 — 이번 묶음 끝에 한 번 더 나옵니다"}</p>
-            {q?.note && <p className="mt-1">{q.note}</p>}
-            {!learn && (
-              <p className="mt-1 text-slate-800">
-                <span className="mr-1 text-xs font-bold text-slate-500">정의</span>
-                <Bold text={t.def} />
-              </p>
-            )}
-            {phase === "right" && (
-              <p className="mt-1 text-xs text-slate-600">
-                {learn
-                  ? stepNo === steps.length
-                    ? "내일 한 문제로 다시 물어볼게요."
-                    : `다음은 ${LEARN_LABEL[steps[stepNo]]}.`
-                  : lv >= MAX_LV
-                    ? `외운 토픽 — ${recs[t.id]?.gap ?? GAP[MAX_LV]}일 뒤에 다시 확인합니다.`
-                    : `${GAP[lv]}일 뒤에 조금 더 어렵게 다시 묻습니다.`}
-              </p>
-            )}
-            {!learn && (
-              <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-                <Link href={`/commute/${d}#${t.id}`} className="text-brand-700 hover:underline">📖 이 토픽 읽기</Link>
-                <Link href={explainHref(t.title)} className="text-brand-700 hover:underline">💡 토픽 설명·답안지</Link>
-              </p>
-            )}
+            <p className="font-bold">{phase === "right" ? "맞았어요" : "괜찮아요 — 위 카드를 다시 보고 한 번 더"}</p>
+            {q?.form === "choice" && q.note && <p className="mt-1">{q.note}</p>}
+            {phase === "right" && stepNo < steps.length && <p className="mt-1 text-xs text-slate-600">다음은 {LEARN_LABEL[steps[stepNo]]}.</p>}
           </div>
         )}
       </div>
@@ -723,23 +842,23 @@ export default function QuizClient({ d, label, topics }: { d: string; label: str
       )}
       <Controls pri={pri} onPri={changePri} onReset={reset} />
 
-      {done && (
+      {(done || marking) && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
           <div className="mx-auto flex max-w-xl gap-2">
-            {learn && phase === "wrong" ? (
+            {learn && (phase === "wrong" || (marking && !passed)) ? (
               <>
-                {tries >= 2 && (
+                {tries >= (marking ? 1 : 2) && (
                   <button type="button" onClick={() => stepDone(false)} className="rounded-2xl border border-slate-300 px-4 py-3.5 text-sm font-semibold text-slate-600">
                     넘어가기
                   </button>
                 )}
                 <button type="button" onClick={retry} className="flex-1 rounded-2xl bg-slate-900 px-5 py-3.5 text-base font-bold text-white">
-                  다시 풀기
+                  {marking ? "다시 적어 보기" : "다시 풀기"}
                 </button>
               </>
             ) : (
-              <button type="button" onClick={() => goNext()} className="flex-1 rounded-2xl bg-slate-900 px-5 py-3.5 text-base font-bold text-white">
-                {pos + 1 >= queue.length ? "결과 보기" : "다음 →"}
+              <button type="button" onClick={() => (marking ? finish() : goNext())} className="flex-1 rounded-2xl bg-slate-900 px-5 py-3.5 text-base font-bold text-white">
+                {pos + 1 >= queue.length && (!marking || passed || learn) ? "결과 보기" : "다음 →"}
               </button>
             )}
           </div>

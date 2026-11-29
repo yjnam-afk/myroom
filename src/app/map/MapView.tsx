@@ -13,6 +13,7 @@ import FrameCard from "@/components/FrameCard";
 import { explainHref as topicHref, commuteHref } from "@/lib/links";
 import { ALL_MAP_TOPICS, type InnerNode, type MapTopic, TOPICS_BY_CAT, type TopicStat, innerOf, linksOf } from "./mapData";
 import { TableCard } from "./TablesView";
+import MemoBox, { type ExamMemo } from "./MemoBox";
 
 /* ─────────────── 지도 뷰 ─────────────── */
 // 칩 색 — 중요도는 교재 CONTENTS 별 색(★★★ 빨강 · ★★ 파랑 · ★ 검정)을 따른다.
@@ -113,11 +114,13 @@ export function MapView({
   stats,
   chipHits,
   examKeys,
+  examMemo,
 }: {
   query: string;
   stats: Record<string, TopicStat>;
   chipHits: Record<string, number>;
   examKeys: Record<string, string[]>;
+  examMemo: Record<string, ExamMemo>;
 }) {
   const doms = sortDomains(Object.keys(TOPICS_BY_CAT).filter((c) => TOPICS_BY_CAT[c].length > 0));
   const cats = ["전체", ...doms];
@@ -669,11 +672,15 @@ export function MapView({
                 </button>
               </div>
               <h3 className="mt-0.5 font-bold text-slate-900">{selected.title}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                {selected.exam
-                  ? `교재 밖 토픽 — 교재에 쪽이 없고 기출·모의고사에만 나온 주제입니다(조사 때 기출 ${selected.exam.past} · 전체 ${selected.exam.n}문항).${selected.exam.legacy ? " 예전(기필반) 토픽 화면이 있습니다." : " 아직 정리한 내용이 없어 화면에는 출제 문항과 답안·해설만 모입니다."}`
-                  : selected.summary || "교재 정리 전 — CONTENTS 에만 있는 토픽"}
-              </p>
+              {(selected.exam || !selected.sub) && (
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
+                  {selected.exam
+                    ? `교재 밖 토픽 — 교재에 쪽이 없고 기출·모의고사에 나온 주제입니다(기출 ${selected.exam.past} · 전체 ${selected.exam.n}문항).`
+                    : "교재 정리 전 — CONTENTS 에만 있는 토픽"}
+                </p>
+              )}
+              {/* 외울 것(정의·특징·키워드·표 항목) — 2026-11-29 까지는 이 자리에 답안 틀 카드가 있었다. 답안 틀은 「🧩 답안 틀」 보기에서만 */}
+              <MemoBox topic={selected} memo={examMemo[selected.title]} keys={examKeys[selected.title]} />
               <div className="mt-2 grid grid-cols-3 gap-1 text-center text-[11px]">
                 {[
                   ["📜 기출", st?.past ?? 0],
@@ -713,7 +720,7 @@ export function MapView({
                   🚇 여기서부터 술술 읽기 →
                 </Link>
               )}
-              <FrameCard title={selected.title} compact />
+              {mode === "frame" && <FrameCard title={selected.title} compact />}
               {(() => {
                 const up = parentLink(selected.title);
                 const downs = childLinks(selected.title);

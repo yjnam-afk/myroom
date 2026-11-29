@@ -460,7 +460,7 @@ export default function ExplainClient({ data, loading }: { data: ExplainTopicDat
                   </Link>
                 </div>
               ))}
-              {!legacy && !data.sub.cards.length && (
+              {!legacy && !data.sub.cards.length && !data.examNote && (
                 <p className="rounded-lg bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-900">
                   이 서브 토픽은 교재에 쪽이 없고 기필반 자료에도 같은 이름의 토픽이 없어, 정의를 따로 적어 두지 않았어요(지어 넣지 않습니다).
                   아래 교재 표 행과 해설집·모범답안을 보세요.

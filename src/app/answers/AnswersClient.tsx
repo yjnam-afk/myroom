@@ -81,7 +81,7 @@ export default function AnswersClient({ rows: all }: { rows: AnswerRow[] }) {
         ]}
       />
 
-      <div className="sticky top-[84px] z-[5] -mx-4 mb-5 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur xl:top-[57px]">
+      <div className="under-gnb sticky top-[84px] z-[5] -mx-4 mb-5 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur xl:top-[57px]">
         <div className="mb-2 flex gap-1.5 text-sm">
           {[
             { v: false, label: `✍️ 모범답안 ${all.length - nNote}` },

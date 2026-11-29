@@ -6,6 +6,7 @@
  * 기필반 카드(정의·구성요소·두음)는 사용자의 자료라 지어낸 글이 아니다 — 이름·별칭이 맞는 카드를 찾아 서브 토픽 화면과 지하철 읽기에 붙인다.
  * 약어가 딴 뜻인 카드(MDM = 모바일 단말 관리, BaaS = 블록체인 서비스 …)는 NOT 으로 뺀다.
  */
+import { examNoteFor } from "@/data/examNotes";
 import flashcards from "@/data/flashcards.json";
 import { SUB_TOPICS, type SubTopic } from "@/data/subTopics";
 import { looseKey as normT, bareKey as bareT } from "@/lib/titleNorm";
@@ -103,5 +104,6 @@ const BY_NAME = new Map(SUB_TOPICS.map((s) => [s.name, s]));
 /** 서브 토픽 이름 → 한 줄 정의(지하철 읽기용). 카드가 없으면 undefined */
 export function subDefFor(name: string): string | undefined {
   const st = BY_NAME.get(name);
-  return st ? subCardsFor(st)[0]?.definition : undefined;
+  // 기필반 카드가 없으면 해설집·모범답안에서 옮긴 정리의 정의
+  return st ? subCardsFor(st)[0]?.definition || examNoteFor(name)?.definition || undefined : undefined;
 }

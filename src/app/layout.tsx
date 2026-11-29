@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import GnbHide from "@/components/GnbHide";
 import NavDepth from "@/components/NavDepth";
 import DeployBanner from "@/components/DeployBanner";
 import ScrollTop from "@/components/ScrollTop";
@@ -31,7 +32,7 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body>
-        <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/80 backdrop-blur">
+        <header className="gnb sticky top-0 z-10 border-b border-slate-200 bg-white/80 backdrop-blur">
           {/*
             메뉴는 화면이 좁아도 숨기지 않는다. 예전에는 xl 아래에서 nav 를 통째로
             감춰서 휴대폰에서는 로고 말고 메인으로 갈 길이 없었다.
@@ -62,6 +63,7 @@ export default function RootLayout({
           {/* 크리스마스 전구 줄 — globals.css 의 .xmas-lights */}
           <div className="xmas-lights" aria-hidden />
         </header>
+        <GnbHide />
         <NavDepth />
         <DeployBanner />
         <main className="mx-auto max-w-5xl px-4 py-8">

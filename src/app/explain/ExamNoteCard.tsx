@@ -9,8 +9,10 @@ export function ExamNoteCard({ title, note }: { title: string; note: ExamNote })
   return (
     <section className="mb-6 rounded-2xl border-2 border-indigo-200 bg-white shadow-sm">
       <div className="flex flex-wrap items-center gap-2 rounded-t-2xl bg-indigo-50 px-5 py-3">
-        <h2 className="text-sm font-bold text-indigo-900">📘 해설집에서 옮긴 정리 — {title.replace(/\s*\(.*$/, "")}</h2>
-        <span className="rounded-full bg-white px-2 py-0.5 text-[11px] text-indigo-700">교재 밖 토픽</span>
+        <h2 className="text-sm font-bold text-indigo-900">
+          {note.source.hand ? "✍️ 모범답안에서 옮긴 정리" : "📘 해설집에서 옮긴 정리"} — {title.replace(/\s*\(.*$/, "")}
+        </h2>
+        <span className="rounded-full bg-white px-2 py-0.5 text-[11px] text-indigo-700">교재에 쪽이 없는 토픽</span>
       </div>
       <div className="space-y-4 break-keep px-5 py-4">
         {(note.definition || note.lead) && (
@@ -80,16 +82,18 @@ export function ExamNoteCard({ title, note }: { title: string; note: ExamNote })
         )}
         {!!note.figures?.length && (
           <p className="text-[13px] leading-6 text-slate-500">
-            <span className="mr-1.5 font-bold">해설 그림</span>
-            {note.figures.join(" / ")} — 그림은 아래 해설집에서 봅니다.
+            <span className="mr-1.5 font-bold">그림</span>
+            {note.figures.join(" / ")} — 그림은 아래 원본에서 봅니다.
           </p>
         )}
         <p className="border-t border-slate-100 pt-2 text-[12px] leading-5 text-slate-400">
           출처 — {note.source.exam}
           <br />
-          해설 문제: {note.source.question}
+          {note.source.hand ? "답안 문제" : "해설 문제"}: {note.source.question}
           <br />
-          스캔을 읽어 옮긴 것이라 오탈자가 있을 수 있습니다. 아래 「📘 해설집」 원본이 기준입니다.
+          {note.source.hand
+            ? "채점받은 손글씨 답안을 읽어 옮긴 것입니다 — 수험생이 쓴 답이라 틀린 내용이 있을 수 있고, 안 읽히는 줄은 뺐습니다. 아래 「✍️ 모범답안」 원본이 기준입니다."
+            : "스캔을 읽어 옮긴 것이라 오탈자가 있을 수 있습니다. 아래 「📘 해설집」 원본이 기준입니다."}
         </p>
       </div>
     </section>
