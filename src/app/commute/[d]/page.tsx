@@ -5,7 +5,8 @@ import { readFlow, type FlowBlock } from "@/lib/readFlow";
 import { explainHref } from "@/lib/links";
 import PriorityBadge from "@/components/PriorityBadge";
 import ReadTracker from "../ReadTracker";
-import ListenPlayer from "../ListenPlayer";
+import ListenPlayer, { type DrillTopic } from "../ListenPlayer";
+import { quizTopics } from "@/lib/quizData";
 
 /** 과목마다 한 쪽 — 빌드할 때 13쪽을 미리 만들어 둔다(지하철에서 통신이 약해도 바로 뜬다) */
 export function generateStaticParams() {
@@ -161,6 +162,23 @@ export default function CommuteRead({ params }: { params: { d: string } }) {
   const dom = DOMAINS.find((x) => x.code === params.d);
   if (!dom) notFound();
   const flow = readFlow(dom.code);
+  // 🔁 주입식 듣기가 읽을 것 — 답안지에 쓸 것만(짧은 정의 · 특징 · 표의 외울 이름 · 키워드). 퀴즈와 같은 재료다
+  const drill: Record<string, DrillTopic> = {};
+  for (const q of quizTopics(dom.code)) {
+    drill[q.id] = {
+      n: q.name,
+      d: q.short,
+      f: q.features,
+      k: q.keywords.slice(0, 8),
+      c: q.concepts.slice(0, 4).map((c) => [c.name, c.def] as [string, string]),
+      l: q.tables.slice(0, 3).map((tb) => {
+        // 표 이름에 붙은 두음(「발생 조건 [상점비환]」)은 따로 읽는다
+        const mn = tb.caption.match(/[[(（]([가-힣 ]{3,12})[\])）]/)?.[1];
+        const cap = tb.caption.replace(/\s*[[(（][^\])）]*[\])）]/g, "").replace(/\s*[—–-]\s.*$/, "").trim() || tb.caption;
+        return [cap, tb.items.map((it) => it.name), mn] as [string, string[], string?];
+      }),
+    };
+  }
   const i = DOMAINS.findIndex((x) => x.code === dom.code);
   const nextDom = DOMAINS[(i + 1) % DOMAINS.length];
   return (
@@ -173,7 +191,7 @@ export default function CommuteRead({ params }: { params: { d: string } }) {
       </div>
       <ReadTracker d={dom.code} name={dom.label} items={flow.map((b) => ({ id: b.id, title: b.title.replace(/\s*\(.*$/, "") }))} />
       {/* 🎧 듣기 — data-say 를 단 곳을 토픽 차례대로 읽고, 과목이 끝나면 다음 과목으로 넘어간다 */}
-      <ListenPlayer ids={flow.map((b) => b.id)} nextHref={`/commute/${nextDom.code}`} />
+      <ListenPlayer ids={flow.map((b) => b.id)} groups={flow.map((b) => `${b.area} › ${b.group}`)} drill={drill} nextHref={`/commute/${nextDom.code}`} />
       {flow.map((b, k) => (
         <Block key={b.id} b={b} next={flow[k + 1]} />
       ))}
