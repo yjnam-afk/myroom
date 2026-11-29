@@ -141,9 +141,14 @@ export function answersForQuestion(text: string, id?: string, period?: string): 
   for (const a of byCloseness(ask, topical)) push(a);
   if (!period) return out;
   const want = periodGroup(period);
+  // 이 문항에 직접 걸린 답안은 교시가 달라도 맨 앞 — 해설집이 3교시 해설을 1교시 문제에 그대로 다시 실은 경우가 있다
+  // (2026-11-29 중복 해설을 지우고 남긴 해설에 문항을 걸었더니 SOLID·SBOM 해설이 15번째·7번째로 밀렸다).
+  const linked = (a: PeerAnswer) => !!id && !!a.questionIds?.includes(id);
+  const rest = out.filter((a) => !linked(a));
   return [
-    ...out.filter((a) => periodGroup(a.period) === want),
-    ...out.filter((a) => periodGroup(a.period) !== want),
+    ...out.filter(linked),
+    ...rest.filter((a) => periodGroup(a.period) === want),
+    ...rest.filter((a) => periodGroup(a.period) !== want),
   ];
 }
 

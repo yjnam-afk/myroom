@@ -14,11 +14,18 @@
  *      문맥 말만 다르다(능동 학습 = 액티브 러닝(Active Learning), 소프트웨어 회귀테스트 = 회귀시험(Regression Test)).
  *      글자 겹침(비슷도)으로 보지 않는다 — 「정규화↔반정규화」「802.11bn↔802.11bf」「SSPL↔SPL」이 같다고 나왔다.
  *   3) 소문항이 있는 지문 — 소문항 수가 같고 줄마다 같은 요구(머리말 유무는 넘긴다)
+ *
+ * 예외(scripts/reprint-links.json): 해설집이 **문구가 다른 문제에 같은 해설을 그대로 다시 실은** 경우. 2026-11-29 중복 해설을 지우면서
+ * 남긴 해설에 지운 쪽 문항을 걸었는데(은행가 알고리즘 124회 해설 ← NS 9주차 「…의 자료구조」), 문구만 보면 다른 요구다.
+ * 쪽 그림을 나란히 놓고 같은 해설임을 본 것만 그 파일에 적는다 — 문구가 비슷하다는 까닭으로 넣지 않는다.
  */
 import { writeFileSync } from "node:fs";
 import questions from "../src/data/questions.json";
 import { PEER_ANSWERS } from "../src/data/peerAnswers";
 import { sameQuestionText } from "../src/lib/questionText";
+import reprints from "./reprint-links.json";
+
+const REPRINT = new Set((reprints as { id: string; qid: string }[]).map((r) => `${r.id}|${r.qid}`));
 
 type Q = { id: string; text: string; round?: string };
 const BANK = new Map((questions as Q[]).map((q) => [q.id, q]));
@@ -158,7 +165,7 @@ export function sameAsk(a: string, b: string): boolean {
 function main() {
   const opsAt = process.argv.indexOf("--ops");
   const drop: { id: string; qid: string; title: string; q: string }[] = [];
-  let pairs = 0, same = 0, near = 0;
+  let pairs = 0, same = 0, near = 0, reprint = 0;
   const nearSample: string[] = [];
   for (const a of PEER_ANSWERS) {
     for (const qid of a.questionIds ?? []) {
@@ -166,13 +173,14 @@ function main() {
       if (!q) continue;
       pairs++;
       if (sameQuestionText(a.question, q.text)) same++;
+      else if (REPRINT.has(`${a.id}|${qid}`)) reprint++;
       else if (sameAsk(a.question, q.text)) {
         near++;
         if (near % 9 === 0) nearSample.push(`  = ${a.question.replace(/\n/g, " / ").slice(0, 70)}  ≒  ${qid} ${q.text.replace(/\n/g, " / ").slice(0, 70)}`);
       } else drop.push({ id: a.id, qid, title: a.question, q: q.text });
     }
   }
-  console.log(`직접 연결 ${pairs}쌍 — 같은 문제 ${same} · 같은 요구(표기 차이) ${near} · 다른 요구 ${drop.length}`);
+  console.log(`직접 연결 ${pairs}쌍 — 같은 문제 ${same} · 같은 요구(표기 차이) ${near} · 해설집이 다시 실은 해설 ${reprint} · 다른 요구 ${drop.length}`);
   if (opsAt > 0) {
     writeFileSync(process.argv[opsAt + 1], JSON.stringify(drop.map((d) => ({ op: "rm-qid", id: d.id, qid: d.qid })), null, 1));
     writeFileSync(process.argv[opsAt + 1].replace(/\.json$/, "") + ".list.json", JSON.stringify(drop, null, 1));
