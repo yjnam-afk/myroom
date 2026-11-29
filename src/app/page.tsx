@@ -135,10 +135,11 @@ export default function Home() {
   return (
     <div>
       {/* 나의 공간 — 개인 아지트 선언 배너 */}
-      <section className="mb-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-500 via-brand-600 to-indigo-700 p-5 text-white shadow-lg ring-1 ring-brand-900/40 sm:p-9">
+      <section className="mb-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-600 via-brand-700 to-red-800 p-5 text-white shadow-lg ring-1 ring-brand-900/40 sm:p-9">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-slate-100 ring-1 ring-white/20">
-          🏠 나만의 학습 아지트
+          🎄 나만의 학습 아지트
         </span>
+        <XmasDday />
         <h1 className="mt-3 text-2xl font-extrabold leading-tight text-white sm:text-4xl">
           {userName ? (
             <>
@@ -378,5 +379,24 @@ export default function Home() {
         ))}
       </div>
     </div>
+  );
+}
+
+
+/** 크리스마스까지 며칠 — 꾸밈(2026-11-29). 날짜는 보는 사람 기기 기준이라 화면에 붙은 뒤에 센다 */
+function XmasDday() {
+  const [d, setD] = useState<number | null>(null);
+  useEffect(() => {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    let x = new Date(now.getFullYear(), 11, 25).getTime();
+    if (today > x) x = new Date(now.getFullYear() + 1, 11, 25).getTime();
+    setD(Math.round((x - today) / 86400000));
+  }, []);
+  if (d == null) return null;
+  return (
+    <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-red-600/90 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/30">
+      {d === 0 ? "🎅 메리 크리스마스!" : `🎁 크리스마스까지 D-${d}`}
+    </span>
   );
 }

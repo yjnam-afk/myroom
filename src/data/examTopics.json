@@ -144,6 +144,7 @@
 {"name": "와이파이 콜링(Wi-Fi Calling) 서비스", "code": "NW", "area": "5G·6G 이동통신", "group": "이동통신 망·서비스", "n": 2, "past": 0, "legacy": true},
 {"name": "울트라이더넷(Ultra Ethernet)", "code": "NW", "area": "데이터링크 계층", "group": "이더넷·LAN", "n": 2, "past": 0, "legacy": true},
 {"name": "Test Case(TC)", "code": "SE", "area": "테스트", "group": "테스트 설계 기법", "n": 2, "past": 2, "legacy": true},
+{"name": "Fagan의 인스펙션(Inspection)", "code": "SE", "area": "테스트", "group": "테스트 설계 기법", "n": 3, "past": 0, "under": "리뷰(Review)", "rel": "종류"},
 {"name": "노코드(no-code)", "code": "DX", "area": "클라우드 네이티브·플랫폼", "group": "개발·운영 플랫폼", "n": 3, "past": 1, "under": "로우 코드(Low Code)", "rel": "확장·발전", "legacy": true},
 {"name": "Canary Test", "code": "SE", "area": "방법론·DevOps", "group": "릴리즈·배포", "n": 2, "past": 1, "under": "무중단 배포", "rel": "종류", "legacy": true},
 {"name": "SW중심사회", "code": "DX", "area": "데이터·디지털 사회·제도", "group": "법·제도·동향", "n": 2, "past": 1, "legacy": true},

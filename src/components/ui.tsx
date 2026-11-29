@@ -55,6 +55,7 @@ export function PageHeader({
         ))}
       </div>
       <h1 className="mt-2 text-2xl font-bold text-slate-900">{title}</h1>
+      <div className="xmas-cane mt-1.5" aria-hidden />
       <p className="mt-1 text-sm text-slate-500">{desc}</p>
     </div>
   );

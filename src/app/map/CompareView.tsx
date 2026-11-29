@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useSessionState } from "@/lib/useSessionState";
 import Link from "next/link";
 import { compareSets } from "@/data/compareSets";
 import { CMP_CATS, explainHref, hasAnyData } from "./mapData";
@@ -16,7 +16,7 @@ export function CompareView({
   searching: boolean;
 }) {
   // 기본은 첫 과목(커리큘럼 1주차) — "전체"로 두면 교재 세트 850개가 한 번에 그려진다.
-  const [pick, setPick] = useState<string>(CMP_CATS[0] ?? "전체");
+  const [pick, setPick] = useSessionState<string>("map:cmp", CMP_CATS[0] ?? "전체");
   // 검색 중엔 분류 필터 무시, 아니면 선택 분류로 좁힘
   const shown =
     searching || pick === "전체"

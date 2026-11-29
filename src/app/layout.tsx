@@ -3,6 +3,8 @@ import Link from "next/link";
 import NavDepth from "@/components/NavDepth";
 import DeployBanner from "@/components/DeployBanner";
 import ScrollTop from "@/components/ScrollTop";
+import QuickJump from "@/components/QuickJump";
+import Snow from "@/components/Snow";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -37,10 +39,11 @@ export default function RootLayout({
           */}
           <div className="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-2 xl:flex-row xl:items-center xl:justify-between xl:py-3">
             <Link href="/" prefetch={false} className="flex items-center gap-2 whitespace-nowrap font-bold text-slate-900 shrink-0">
-              <span className="grid h-8 w-8 place-items-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-500 text-base shadow-sm">
-                🏠
+              <span className="grid h-8 w-8 place-items-center rounded-2xl bg-gradient-to-br from-red-500 to-red-700 text-base shadow-sm">
+                🎄
               </span>
               나의 공간
+              <span className="text-xs font-medium text-red-600">Merry Christmas</span>
             </Link>
             {/* 무거운 쪽(홈·모범답안·정리표·용어사전·기출문제·문제은행·토픽지도)은 미리 받지 않는다 — lib/links.ts 의 prefetchFor 설명 참고 */}
             <nav className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-1 text-sm font-medium text-slate-600 xl:gap-4 xl:overflow-visible xl:pb-0">
@@ -56,6 +59,8 @@ export default function RootLayout({
               <Link href="/map" prefetch={false} className="shrink-0 hover:text-brand-600">🗺️ 토픽지도</Link>
             </nav>
           </div>
+          {/* 크리스마스 전구 줄 — globals.css 의 .xmas-lights */}
+          <div className="xmas-lights" aria-hidden />
         </header>
         <NavDepth />
         <DeployBanner />
@@ -63,8 +68,11 @@ export default function RootLayout({
           {children}
         </main>
         <footer className="mx-auto max-w-5xl px-4 py-10 text-center text-xs text-slate-400">
+          <div className="mb-1 text-sm">🎄 🎁 ⛄ 🔔 ⭐</div>
           나의 공간 · 정보관리기술사 학습 · AI 응답은 참고용이며 실제 채점 기준과 다를 수 있습니다.
+          <Snow />
         </footer>
+        <QuickJump />
         <ScrollTop />
       </body>
     </html>

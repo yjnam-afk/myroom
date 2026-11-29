@@ -9,7 +9,7 @@
 }
 
 body {
-  @apply bg-slate-50/60 text-slate-700 antialiased;
+  @apply text-slate-700 antialiased;
   font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
 }
@@ -88,7 +88,7 @@ details > summary::after {
 }
 details[open] > summary::after {
   transform: rotate(180deg);
-  color: #2563eb;
+  color: #1f7a45;
 }
 
 /* 커서 버디(이미지) — 마우스를 멀찌감치 따라옴. 파일 없으면 렌더 안 됨 */
@@ -152,3 +152,71 @@ details[open] > summary::after {
 .csheet .c.fig { padding: 0; display: flex; align-items: center; }
 .csheet .figrow { display: flex; align-items: center; }
 .csheet svg { display: block; }
+
+
+/* ── 크리스마스 꾸밈 (2026-11-29 "전체 디자인을 크리스마스 분위기로") ─────────────────────────────
+   색은 tailwind.config.ts 의 brand(전나무 초록). 여기는 바탕·전구 줄·지팡이 사탕 줄·눈.
+   철이 지나 걷어 낼 때: 이 덩어리와 layout.tsx 의 <Snow/>·.xmas-lights, brand 색을 되돌린다. */
+body {
+  background-color: #fbfaf6;
+  /* 눈 내린 바탕 — 아주 옅은 점 */
+  background-image:
+    radial-gradient(circle at 12px 14px, rgba(220, 38, 38, 0.05) 1.5px, transparent 2px),
+    radial-gradient(circle at 46px 40px, rgba(31, 122, 69, 0.06) 1.5px, transparent 2px);
+  background-size: 68px 68px;
+}
+::selection { background: #dbf0e0; }
+
+/* 머리말 아래 전구 줄 */
+.xmas-lights {
+  height: 12px;
+  background:
+    radial-gradient(circle at 12px 7px, #dc2626 0 4px, transparent 4.5px) 0 0 / 96px 12px repeat-x,
+    radial-gradient(circle at 36px 8px, #f59e0b 0 4px, transparent 4.5px) 0 0 / 96px 12px repeat-x,
+    radial-gradient(circle at 60px 7px, #16a34a 0 4px, transparent 4.5px) 0 0 / 96px 12px repeat-x,
+    radial-gradient(circle at 84px 8px, #2563eb 0 4px, transparent 4.5px) 0 0 / 96px 12px repeat-x,
+    linear-gradient(#14532d, #14532d) 0 1px / 100% 1.5px no-repeat;
+  animation: xmas-twinkle 2.4s ease-in-out infinite alternate;
+}
+@keyframes xmas-twinkle {
+  from { filter: saturate(0.85) brightness(0.92); }
+  to { filter: saturate(1.25) brightness(1.12); }
+}
+/* 지팡이 사탕 줄 — 화면 제목 아래 */
+.xmas-cane {
+  height: 4px;
+  width: 72px;
+  border-radius: 9999px;
+  background: repeating-linear-gradient(135deg, #dc2626 0 7px, #ffffff 7px 14px);
+  box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.18);
+}
+/* 눈 — 눌리지 않고, 읽는 데 방해되지 않게 작고 옅게 */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.xmas-snow i {
+  position: absolute;
+  top: -5vh;
+  font-style: normal;
+  color: #ffffff;
+  text-shadow: 0 0 3px rgba(96, 140, 190, 0.75), 0 0 1px rgba(96, 140, 190, 0.9);
+  opacity: 0.85;
+  animation: xmas-fall linear infinite;
+  will-change: transform;
+}
+@keyframes xmas-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  100% { transform: translate3d(var(--drift, 20px), 110vh, 0) rotate(240deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow { display: none; }
+  .xmas-lights { animation: none; }
+}
+@media print {
+  .xmas-snow, .xmas-lights { display: none; }
+  body { background: #fff; }
+}

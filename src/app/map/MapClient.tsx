@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useSessionState } from "@/lib/useSessionState";
+import { useMemo } from "react";
 import { PageHeader } from "@/components/ui";
 import { compareSets } from "@/data/compareSets";
 import { memoryTables } from "@/data/memoryTables";
@@ -14,13 +15,13 @@ import { GroupsView } from "./GroupsView";
 export type { TopicStat } from "./mapData";
 
 export default function MapClient({ stats, chipHits }: { stats: Record<string, TopicStat>; chipHits: Record<string, number> }) {
-  const [view, setView] = useState<"map" | "compare" | "tables" | "groups">("map");
-  const [cat, setCat] = useState(CATS[0]);
-  const [legacy, setLegacy] = useState(false);
+  const [view, setView] = useSessionState<"map" | "compare" | "tables" | "groups">("map:view", "map");
+  const [cat, setCat] = useSessionState("map:gcat", CATS[0]);
+  const [legacy, setLegacy] = useSessionState("map:legacy", false);
   // 묶음 탭은 이제 예전(기필반) 토픽만 — 교재 토픽은 토픽 탭이 교재 순서로 보여 준다.
   const pool = legacy ? ALL : LEGACY_TOPICS;
-  const [q, setQ] = useState("");
-  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const [q, setQ] = useSessionState("map:q", "");
+  const [expanded, setExpanded] = useSessionState<Set<string>>("map:expanded", new Set());
 
   const query = q.trim().toLowerCase();
   const searching = query.length > 0;

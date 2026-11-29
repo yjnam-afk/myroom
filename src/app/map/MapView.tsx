@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useSessionState } from "@/lib/useSessionState";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { memoryTables } from "@/data/memoryTables";
@@ -119,20 +119,20 @@ export function MapView({
 }) {
   const doms = sortDomains(Object.keys(TOPICS_BY_CAT).filter((c) => TOPICS_BY_CAT[c].length > 0));
   const cats = ["전체", ...doms];
-  const [cat, setCat] = useState("전체");
+  const [cat, setCat] = useSessionState("map:cat", "전체");
   // 「답안 틀」 보기 — 칩 색 = 개념도 그룹(돌려막기 시트, 2026-11-09)
-  const [mode, setMode] = useState<"priority" | "heat" | "frame">("priority");
-  const [sel, setSel] = useState<string | null>(null);
-  const [showTables, setShowTables] = useState(false);
+  const [mode, setMode] = useSessionState<"priority" | "heat" | "frame">("map:mode", "priority");
+  const [sel, setSel] = useSessionState<string | null>("map:sel", null);
+  const [showTables, setShowTables] = useSessionState("map:tables", false);
   // 토픽 안 갈래(교재 표의 종류·구성)를 지도에 펼쳐 둘지 — 접으면 서브 토픽 칩만 남는다
-  const [showInner, setShowInner] = useState(true);
+  const [showInner, setShowInner] = useSessionState("map:inner", true);
   // 교재 밖 토픽(기출·모의고사에 나오지만 교재에 없는 주제)을 지도에 함께 보일지
-  const [showExam, setShowExam] = useState(true);
+  const [showExam, setShowExam] = useSessionState("map:exam", true);
   // 펼친 가지 — 과목 지도는 영역을 다 편 채로, 전체 지도는 과목만 보이게 시작한다
-  const [open, setOpen] = useState<Set<string>>(new Set());
-  const [closed, setClosed] = useState<Set<string>>(new Set());
+  const [open, setOpen] = useSessionState<Set<string>>("map:open", new Set());
+  const [closed, setClosed] = useSessionState<Set<string>>("map:closed", new Set());
   // 과목 지도 아래 단계 — 레벨 맵(행 × 관점 매트릭스) 몇 번째 장을 보는지. null = 토픽 가지
-  const [lv, setLv] = useState<number | null>(null);
+  const [lv, setLv] = useSessionState<number | null>("map:lv", null);
 
   const overview = cat === "전체";
   const code = DOMAINS.find((d) => d.label === cat)?.code ?? "";
@@ -314,7 +314,7 @@ export function MapView({
     if (query && !hit) return null;
     const top = a.items.filter((t) => t.priority === "상").length;
     return (
-      <div className="flex min-w-0 flex-col">
+      <div className="flex min-w-0 flex-col" data-jump={overview ? undefined : a.name}>
         <button
           onClick={() => toggle(key, !overview)}
           className="flex w-full shrink-0 items-center justify-between gap-1 rounded-lg border-2 bg-white px-2.5 py-1 text-left text-[12.5px] font-bold sm:w-56"
@@ -567,7 +567,7 @@ export function MapView({
                 if (query && !hit) return null;
                 const top = byCat(c).filter((t) => t.priority === "상").length;
                 return (
-                  <div key={c} className="flex min-w-0 flex-col sm:flex-row sm:items-center">
+                  <div key={c} data-jump={c} className="flex min-w-0 flex-col sm:flex-row sm:items-center">
                     <button
                       onClick={() => go(c)}
                       title={`${c} 지도로`}

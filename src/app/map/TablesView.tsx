@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useSessionState } from "@/lib/useSessionState";
 import Link from "next/link";
 import { memoryTables } from "@/data/memoryTables";
 import { TBL_CATS, explainHref, hasAnyData, isLinkableName } from "./mapData";
@@ -16,7 +16,7 @@ export function TablesView({
   searching: boolean;
 }) {
   // 기본은 첫 과목 — "전체"는 교재 표 1,200개를 한 번에 그린다.
-  const [pick, setPick] = useState<string>(TBL_CATS[0] ?? "전체");
+  const [pick, setPick] = useSessionState<string>("map:tbl", TBL_CATS[0] ?? "전체");
   const shown =
     searching || pick === "전체"
       ? tblResults

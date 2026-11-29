@@ -70,7 +70,7 @@ export default function SheetView({ full }: { full: boolean }) {
         {groups.map((g) => (
           <section key={g.code} id={g.code} className="scroll-mt-36">
             <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h2 className="text-xl font-bold text-slate-900">{g.label}</h2>
+              <h2 data-jump={g.label} className="text-xl font-bold text-slate-900">{g.label}</h2>
               <span className="text-xs text-slate-400">
                 {g.rows.length}개 · 심화반 {g.week}주차
                 {!full && g.clusters.length > 0 && ` · 함께 출제 묶음 ${g.clusters.length}`}
