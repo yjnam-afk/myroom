@@ -38,7 +38,7 @@ export default function SubjectCards({ subjects }: { subjects: { code: string; l
               <p className="mt-2 rounded-xl bg-slate-900 py-2.5 text-center text-sm font-bold text-white">{t && t.done + t.learning > 0 ? "이어서 풀기 →" : "퀴즈 시작 →"}</p>
             </Link>
             <Link href={`/commute/${s.code}`} className="mt-2 block text-center text-xs text-slate-500 hover:underline">
-              📖 읽기 · 🔁 흘려듣기
+              📖 읽기만 하기
             </Link>
           </div>
         );

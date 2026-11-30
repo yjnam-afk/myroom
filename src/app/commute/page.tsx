@@ -14,7 +14,7 @@ export default function CommutePage() {
   const subjects = DOMAINS.map((d) => ({ code: d.code, label: d.label, ids: quizTopics(d.code).map((t) => t.id) })).filter((s) => s.ids.length > 0);
   return (
     <div>
-      <PageHeader title="🚇 지하철 — 퀴즈로 외우기" desc="아무것도 몰라도 됩니다. 토픽마다 짧게 읽고, 방금 읽은 것만 한 문제씩 풉니다. 배운 토픽은 다음 날부터 조금씩 어렵게 다시 물어봅니다. 소리로 듣고 싶으면 위 메뉴의 「🎧 듣기」로 가세요." />
+      <PageHeader title="🚇 지하철 — 퀴즈로 외우기" desc="아무것도 몰라도 됩니다. 토픽마다 짧게 읽고, 방금 읽은 것만 한 문제씩 풉니다. 배운 토픽은 다음 날부터 조금씩 어렵게 다시 물어봅니다." />
       <SubjectCards subjects={subjects} />
       <div className="mt-6">
         <ResumeLink />

@@ -37,7 +37,6 @@ const MENU: [string, string][] = [
   ["/sheet", "📋 정리표"],
   ["/basics", "🧱 용어사전"],
   ["/commute", "🚇 지하철"],
-  ["/listen", "🎧 듣기"],
   ["/drill", "✏️ 암기 연습"],
   ["/exam", "📝 기출문제"],
   ["/bank", "🏦 문제은행"],

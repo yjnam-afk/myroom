@@ -5,9 +5,7 @@ import { readFlow, type FlowBlock } from "@/lib/readFlow";
 import { explainHref } from "@/lib/links";
 import PriorityBadge from "@/components/PriorityBadge";
 import ReadTracker from "../ReadTracker";
-import ListenPlayer, { type DrillTopic } from "../ListenPlayer";
 import { quizTopics } from "@/lib/quizData";
-import { listenTopics } from "@/lib/listenData";
 
 /** 과목마다 한 쪽 — 빌드할 때 13쪽을 미리 만들어 둔다(지하철에서 통신이 약해도 바로 뜬다) */
 export function generateStaticParams() {
@@ -31,16 +29,16 @@ function Block({ b, next }: { b: FlowBlock; next?: FlowBlock }) {
           ↳ <span className="font-semibold">{b.from.parent.replace(/\s*\(.*$/, "")}</span>의 {b.from.rel} — {b.from.why}
         </p>
       )}
-      <h3 data-say={`${b.title.replace(/\s*[(（].*$/, "") || b.title}.`} className="flex flex-wrap items-center gap-2 text-xl font-bold leading-snug text-slate-900">
+      <h3 className="flex flex-wrap items-center gap-2 text-xl font-bold leading-snug text-slate-900">
         {b.title}
         <PriorityBadge p={b.priority} />
       </h3>
       {b.basics && b.basics.terms.length > 0 && (
         <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2">
-          <p data-say="먼저 알아둘 말." className="text-xs font-bold text-slate-500">먼저 알아둘 말</p>
+          <p className="text-xs font-bold text-slate-500">먼저 알아둘 말</p>
           <ul className="mt-1 space-y-1">
             {b.basics.terms.map(([w, m]) => (
-              <li key={w} data-say="" className="text-[15px] leading-7 text-slate-700">
+              <li key={w} className="text-[15px] leading-7 text-slate-700">
                 <span className="font-semibold text-slate-900">{w}</span> <span className="text-slate-400">·</span> {m}
               </li>
             ))}
@@ -49,23 +47,23 @@ function Block({ b, next }: { b: FlowBlock; next?: FlowBlock }) {
       )}
       {b.why && (
         <div className="mt-4 border-l-4 border-amber-300 pl-3">
-          <p data-say="왜 있나." className="text-xs font-bold text-amber-700">왜 있나</p>
-          <p data-say="" className="text-[16px] leading-8 text-slate-800">{b.why}</p>
+          <p className="text-xs font-bold text-amber-700">왜 있나</p>
+          <p className="text-[16px] leading-8 text-slate-800">{b.why}</p>
         </div>
       )}
       {b.basics && (
         <div className="mt-4 border-l-4 border-sky-300 pl-3">
-          <p data-say="어떻게 돌아가나." className="text-xs font-bold text-sky-700">어떻게 돌아가나</p>
+          <p className="text-xs font-bold text-sky-700">어떻게 돌아가나</p>
           <ol className="mt-0.5 space-y-2">
             {b.basics.how.map((h, i) => (
               <li key={i} className="flex gap-2 text-[16px] leading-8 text-slate-800">
                 <span className="mt-[7px] h-[18px] w-[18px] shrink-0 rounded-full bg-sky-100 text-center text-[11px] font-bold leading-[18px] text-sky-700">{i + 1}</span>
-                <span data-say="">{h}</span>
+                <span>{h}</span>
               </li>
             ))}
           </ol>
           {b.basics.ex && (
-            <p data-say={`예를 들면. ${b.basics.ex}`} className="mt-2 rounded-lg bg-sky-50 px-3 py-2 text-[15px] leading-7 text-slate-700">
+            <p className="mt-2 rounded-lg bg-sky-50 px-3 py-2 text-[15px] leading-7 text-slate-700">
               <span className="mr-1.5 text-xs font-bold text-sky-700">예</span>
               {b.basics.ex}
             </p>
@@ -73,7 +71,7 @@ function Block({ b, next }: { b: FlowBlock; next?: FlowBlock }) {
         </div>
       )}
       {b.def ? (
-        <p data-say={`교재 정의. ${b.def.replace(/\*\*/g, "")}`} className="mt-4 text-[17px] leading-8 text-slate-800">
+        <p className="mt-4 text-[17px] leading-8 text-slate-800">
           {b.why && <span className="mr-1.5 text-xs font-bold text-slate-400">교재 정의</span>}
           <Bold text={b.def} />
         </p>
@@ -81,12 +79,12 @@ function Block({ b, next }: { b: FlowBlock; next?: FlowBlock }) {
         <p className="mt-2 text-sm text-slate-400">교재 정리 전인 토픽입니다.</p>
       )}
       {b.features.length > 0 && b.concepts.length === 0 && (
-        <p data-say={`특징. ${b.features.join(", ")}.`} className="mt-1 text-[15px] leading-7 text-slate-600">
+        <p className="mt-1 text-[15px] leading-7 text-slate-600">
           <span className="font-semibold text-slate-500">특징</span> {b.features.join(" · ")}
         </p>
       )}
       {b.concepts.map((c) => (
-        <p key={c.name} data-say="" className="mt-2 text-[16px] leading-8 text-slate-800">
+        <p key={c.name} className="mt-2 text-[16px] leading-8 text-slate-800">
           <span className="font-bold text-slate-900">{c.name}</span> — {c.def}
           {c.features?.length ? <span className="text-[15px] text-slate-600"> ({c.features.join(" · ")})</span> : null}
         </p>
@@ -101,11 +99,11 @@ function Block({ b, next }: { b: FlowBlock; next?: FlowBlock }) {
       )}
       {b.paras.map((p, i) => (
         <div key={i} className="mt-5">
-          <p data-say={`${p.caption}.`} className="text-[15px] font-bold text-brand-800">{p.caption}</p>
-          {p.gloss && <p data-say="" className="mt-0.5 text-[15px] leading-7 text-slate-600">{p.gloss}</p>}
+          <p className="text-[15px] font-bold text-brand-800">{p.caption}</p>
+          {p.gloss && <p className="mt-0.5 text-[15px] leading-7 text-slate-600">{p.gloss}</p>}
           <ul className="mt-1 space-y-1">
             {p.lines.map((l, k) => (
-              <li key={k} data-say="" className="text-[16px] leading-8 text-slate-800">
+              <li key={k} className="text-[16px] leading-8 text-slate-800">
                 {l.head ? <span className="font-semibold text-slate-900">{l.head}</span> : null}
                 {l.head && l.body ? <span className="text-slate-400"> — </span> : null}
                 {l.body}
@@ -163,10 +161,6 @@ export default function CommuteRead({ params }: { params: { d: string } }) {
   const dom = DOMAINS.find((x) => x.code === params.d);
   if (!dom) notFound();
   const flow = readFlow(dom.code);
-  // 🔁 흘려듣기가 읽을 것 — 답안지 차례대로(1단락 리드문·정의·특징 → 2단락 개념도 틀·표의 이름과 설명·키워드 → 3단락 결론 유형·대상).
-  // 정의·표는 퀴즈와 같은 재료(교재 서브노트), 개념도 틀·3단락은 사용자의 돌려막기 시트(topicFrames)다
-  const drill: Record<string, DrillTopic> = {};
-  for (const { id, p: _p, g: _g, t: _t, ...card } of listenTopics(dom.code)) drill[id.slice(dom.code.length + 1)] = card;
   const i = DOMAINS.findIndex((x) => x.code === dom.code);
   const nextDom = DOMAINS[(i + 1) % DOMAINS.length];
   return (
@@ -178,8 +172,6 @@ export default function CommuteRead({ params }: { params: { d: string } }) {
         <Link href="/map" prefetch={false} className="ml-auto text-xs text-slate-500 hover:underline">🗺️ 지도</Link>
       </div>
       <ReadTracker d={dom.code} name={dom.label} items={flow.map((b) => ({ id: b.id, title: b.title.replace(/\s*\(.*$/, "") }))} />
-      {/* 🎧 듣기 — data-say 를 단 곳을 토픽 차례대로 읽고, 과목이 끝나면 다음 과목으로 넘어간다 */}
-      <ListenPlayer ids={flow.map((b) => b.id)} groups={flow.map((b) => `${b.area} › ${b.group}`)} drill={drill} nextHref={`/commute/${nextDom.code}`} />
       {flow.map((b, k) => (
         <Block key={b.id} b={b} next={flow[k + 1]} />
       ))}

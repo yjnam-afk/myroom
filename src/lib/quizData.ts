@@ -23,9 +23,6 @@ export type QuizTable = {
   items: { name: string; desc: string; group?: string }[];
   /** 모든 이름에 설명이 붙어 있나 — 아니면 「설명 보고 이름 적기」는 못 내고 표 이름만 보고 적게 한다 */
   hinted: boolean;
-  /** 묶음 열의 머리글(「구분」이면 서브노트를 옮기며 새로 지은 묶음일 때가 많다) · 손으로 바로잡은 표인가 — 듣기가 묶음을 읽을지 정할 때 본다 */
-  groupHead?: string;
-  fixed?: boolean;
 };
 export type QuizTopic = {
   /** 읽기 화면의 닻(#)이자 기록 열쇠 */
@@ -62,7 +59,7 @@ const INNER_FIX = innerFix as Record<string, Record<string, string[] | null>>;
  * 예전엔 여기서 따로 「3열이면 2열이 이름」이라고만 봐서 「Phase-Activity-Task 를 보고 "단계별 활동 순서" 를 적으라」는 문제가 나왔다(이름은 「절차」다).
  * 비교표와 풀이·예제 표는 문제로 못 만든다.
  */
-function pairs(title: string, t: SubnoteTable, nth: number, o: Required<QuizOpts>): QuizTable | null {
+function pairs(title: string, t: SubnoteTable, nth: number): QuizTable | null {
   const cap0 = cellName(t.caption || "");
   // 한 토픽 안에 이름이 같은 표가 또 있으면 둘째부터는 「표 이름#2」 열쇠를 먼저 본다(스마트 시티 「주요 기술과 서비스」가 두 장)
   const fkey = nth > 1 && `${cap0}#${nth}` in (INNER_FIX[title] ?? {}) ? `${cap0}#${nth}` : cap0;
@@ -97,27 +94,18 @@ function pairs(title: string, t: SubnoteTable, nth: number, o: Required<QuizOpts
   const items = raw
     .map((x) => ({ name: x.name, desc: x.desc, ...(x.group && x.group !== x.name ? { group: x.group } : {}) }))
     .filter((x) => {
-      // 듣기는 같은 이름을 묶음 안에서만 가린다 — 묶음마다 되풀이되는 이름(TCP 혼잡제어의 Slow Start)이 뒤 묶음에서 빠지지 않게
-      const k = (o.groupDup ? `${x.group ?? ""}|` : "") + x.name.replace(/\s/g, "");
-      // 「정의 · 개념 · 공식 · 장점」 같은 말은 외울 이름이 아니다(2026-11-30 듣기 검수 — 「인터럽트 중첩은, 정의, …」로 읽혔다)
-      if (Array.from(x.name.replace(/\s/g, "")).length < 2 || x.name.length > 60 || seen.has(k) || EMPTY_NAME.test(x.name.trim())) return false;
+      const k = x.name.replace(/\s/g, "");
+      // 「정의 · 개념 · 공식 · 장점」 같은 말은 외울 이름이 아니다(「인터럽트 중첩」 표의 「정의」가 답으로 나왔다)
+      if (Array.from(k).length < 2 || x.name.length > 60 || seen.has(k) || EMPTY_NAME.test(x.name.trim())) return false;
       seen.add(k);
       return true;
     });
-  if (items.length < o.min) return null;
-  return {
-    caption: t.caption,
-    items: items.slice(0, o.max),
-    hinted: items.every((x) => x.desc.replace(/\s/g, "").length >= 3),
-    ...(fixed ? { fixed: true } : read.kind === "grouped" ? { groupHead: (t.headers[0] || "").trim() } : {}),
-  };
+  if (items.length < 3) return null;
+  return { caption: t.caption, items: items.slice(0, 12), hinted: items.every((x) => x.desc.replace(/\s/g, "").length >= 3) };
 }
 
-/** 표를 고르는 문턱 — 퀴즈는 이름 3개 이상·12개까지·표 4장. 듣기는 2개짜리 표(RM·EDF, 점추정·구간추정)도 읽고 더 길게 읽는다 */
-export type QuizOpts = { min?: number; max?: number; tables?: number; groupDup?: boolean };
 /** 과목 코드 → 문제 재료(토픽 지도 차례). 교재 서브노트가 없는 토픽은 뺀다 */
-export function quizTopics(code: string, opts: QuizOpts = {}): QuizTopic[] {
-  const o = { min: 3, max: 12, tables: 4, groupDup: false, ...opts };
+export function quizTopics(code: string): QuizTopic[] {
   const out: QuizTopic[] = [];
   for (const b of readFlow(code)) {
     const s = subnoteByTitle(b.title);
@@ -141,11 +129,11 @@ export function quizTopics(code: string, opts: QuizOpts = {}): QuizTopic[] {
       tables: s.tables
         .map((t, i): QuizTable | null => {
           const cap = cellName(t.caption || "");
-          const p = pairs(s.title, t, s.tables.slice(0, i + 1).filter((x) => cellName(x.caption || "") === cap).length, o);
+          const p = pairs(s.title, t, s.tables.slice(0, i + 1).filter((x) => cellName(x.caption || "") === cap).length);
           return p ? { ...p, gloss: glossFor(s)?.t[i] || undefined } : null;
         })
         .filter((x): x is QuizTable => !!x)
-        .slice(0, o.tables),
+        .slice(0, 4),
     });
   }
   return out;

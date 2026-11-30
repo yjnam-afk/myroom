@@ -38,7 +38,7 @@ export function cellLines(c: string): string[] {
   return out.filter(Boolean);
 }
 /** 앞줄이 조사·관형형으로 끝나면 한 이름이 칸 너비 때문에 접힌 것이다 — 「자원 할당의 / 불공평성」 */
-export const OPEN_END = /(의|및|과|와|을|를|에|로|한|된|는|인|적|별|간|내|후|전|시|용|형|\/|·|,|-)$/;
+const OPEN_END = /(의|및|과|와|을|를|에|로|한|된|는|인|적|별|간|내|후|전|시|용|형|\/|·|,|-)$/;
 /** 이름 칸의 줄들을 이름으로 — 설명 칸과 줄 수가 같으면 줄마다 한 이름, 아니면 한 이름이 접힌 것으로 본다 */
 function nameLines(cell: string, descLines: number): string[] {
   const lines = cellLines(cell);
@@ -52,7 +52,7 @@ function nameLines(cell: string, descLines: number): string[] {
   // 설명이 한 덩어리인데 이름만 여러 줄 — 줄마다 짧은 낱말 목록이면(품질 / 프로세스 / 도구) 그대로, 아니면 한 이름
   return descLines <= 1 && joined.length === 2 ? [joined.join(" ")] : joined;
 }
-/** 이름이 못 되는 칸 글자 — 어느 표에나 있는 말(정의 · 개념 · 공식 · 장점 …), 「동작방식 ①」 같은 번호 붙은 말, 클럭 번호(t0). 지도 갈래·퀴즈·듣기에서 뺀다 */
+/** 이름이 못 되는 칸 글자 — 어느 표에나 있는 말(정의 · 개념 · 공식 · 장점 …), 「동작방식 ①」 같은 번호 붙은 말, 클럭 번호(t0). 지도 갈래·퀴즈에서 뺀다 */
 export const EMPTY_NAME = /^(설명|내용|특징|장점|단점|장단점|표기법|비고|세부|예시|사례|구분|항목|상세|역할|기능|정의|개념|개요|목적|필요성|기타|공식|수식|평가|값|동작 ?방식 ?[①-⑳\d]*|[a-zA-Z]\d)$/;
 /** 풀이·예제 표 — 값을 따라가 본 표라 외울 이름이 없다 */
 export const isExampleTable = (caption: string) => /예제|예시|풀이|계산|수식|산출식|공식|실시 과정|수행 과정|수행 개념도|적용 예|사례 ?\(|(^|\s)예(\s|$|:|\))/.test(caption || "");

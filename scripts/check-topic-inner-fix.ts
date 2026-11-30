@@ -56,25 +56,6 @@ for (const [title, byCap] of Object.entries(fix)) {
     }
   }
 }
-// 듣기에만 보태는 줄(src/data/listenExtra.json) — 이름·설명이 교재 글자인지 같은 방법으로 본다. 표 이름은 「종류」이거나 교재 글자
-const extra = JSON.parse(readFileSync("src/data/listenExtra.json", "utf8")) as Record<string, { cap: string; names: string[]; descs?: string[]; mn?: string }[]>;
-for (const [title, list] of Object.entries(extra)) {
-  const s = subnoteByTitle(title);
-  if (!s || s.title !== title) {
-    console.log(`✗ 듣기 보탬 — 토픽 없음: ${title}`);
-    errors++;
-    continue;
-  }
-  const text = sq([s.title, s.definition, ...(s.keywords ?? []), ...s.tables.flatMap((t) => [t.caption, ...t.headers, ...t.rows.flat()]), ...(s.notes ?? [])].join(" "));
-  for (const e of list) {
-    const words = [...(e.cap === "종류" ? [] : [e.cap]), ...e.names, ...(e.descs ?? []).flatMap((d) => d.split(", ")), ...(e.mn ? [e.mn] : [])];
-    const unknown = words.filter((w) => !text.includes(sq(w)));
-    if (unknown.length || (e.descs && e.descs.length !== e.names.length)) {
-      console.log(`✗ 듣기 보탬 — 교재에 없는 글자: ${title} › ${e.cap} — ${unknown.join(" | ")}`);
-      errors++;
-    }
-  }
-}
 console.log(`바로잡은 갈래 ${Object.keys(fix).length}개 토픽 · 표 ${tables}장`);
 console.log(errors ? `오류 ${errors}건 FAIL` : "PASS");
 if (errors) process.exit(1);
