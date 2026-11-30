@@ -13,9 +13,13 @@ import { useRouter } from "next/navigation";
  *   처음엔 묻고 쉬는 식(「…은?」 쉼 「답」)·「1단락 / 2단락 / 하나씩 / 다시」 같은 말을 붙였는데, 그것은 시험이지 흘려듣기가 아니었다.
  *   지금은 **토픽마다 늘 똑같은 짧은 문장 한 묶음(카드)** 을 만들고, 그것이 **간격을 두고 여러 번 돌아오게** 한다. 묻지 않는다. 따라 할 것도 없다.
  *     카드(짧은 것) = 리드문 → 「○○은, 정의」 → 「특징은, …」 → 표마다 「△△은, 항목들」(+ 교재 두음) → 「결론은, 유형, 대상」. 들을 때마다 글자 하나 안 바뀐다.
- *     처음 만나는 토픽은 긴 것 한 번(짧은 것 + 표 항목마다 설명 + 개념도 틀 + 키워드) → 짧은 것(「N번」 단추: 처음 들을 때 몇 번).
+ *     처음 만나는 토픽은 카드를 두 번 듣는다.
  *     그리고 새 토픽 하나가 끝날 때마다 **1 · 3 · 7 · 15개 앞의 토픽 카드가 한 번씩** 다시 나온다 — 한 토픽을 점점 벌어지는 간격으로 여섯 번쯤 듣는다.
  *   🔂 를 켜면 지금 분류(토픽 서너 개)만 계속 돈다.
+ *   **분량**(2026-11-30 "다 읽어달라는거 아니었는데" — 표 항목 설명·개념도 틀·키워드·결론까지 다 읽고 있었다): 기본은 「핵심」 = 「○○은, 정의」 + 첫 표의 항목 이름(+ 교재 두음)뿐이다. 한 토픽 10초쯤.
+ *     「보통」 = 리드문·정의·특징·표 전부의 항목 이름·결론, 「전부」 = 처음 한 번은 설명·개념도 틀·키워드까지. 단추로 바꾼다(기억).
+ *   **목소리**(같은 날 "목소리가 왜 이래"): 기기의 한국어 목소리 가운데 맨 앞 것을 집어 썼는데, 아이폰·맥은 맨 앞이 로봇 같은 목소리(Eddy · Flo · Grandma …)다.
+ *     이제 점수를 매겨 고른다(자연스러운 목소리 · 고품질 · Google · Yuna 먼저, 그 로봇 목소리는 맨 뒤). 🗣 단추로 다른 목소리로 바꿀 수 있다(기억).
  *   읽는 글은 답안지에 쓰는 것이다 — 리드문·짧은 정의·특징·표의 외울 이름과 설명·키워드(교재 서브노트), 개념도 틀·3단락(사용자의 돌려막기 시트). 지어 넣지 않는다.
  *
  * 공통:
@@ -50,6 +54,29 @@ type Unit = { kind: "read" | "new" | "again"; t: number; a: number; groupStart: 
 const LAGS = [1, 3, 7, 15];
 
 const RATE_KEY = "commute-listen-rate";
+const VOICE_KEY = "commute-listen-voice";
+const SIZES = ["핵심", "보통", "전부"];
+/** 한국어 목소리를 좋은 것부터 — 아이폰·맥의 목록 맨 앞은 로봇 같은 목소리(Eloquence)라 맨 뒤로 보낸다 */
+const voiceScore = (v: SpeechSynthesisVoice) => {
+  const n = `${v.name} ${v.voiceURI}`;
+  let p = 0;
+  if (/natural|neural|online/i.test(n)) p += 50;
+  if (/premium|프리미엄/i.test(n)) p += 40;
+  if (/enhanced|고품질|향상/i.test(n)) p += 30;
+  if (/siri/i.test(n)) p += 25;
+  if (/google/i.test(n)) p += 20;
+  if (/yuna|유나|sora|소라|minsu|민수|jian|지안/i.test(n)) p += 15;
+  if (v.default) p += 5;
+  if (/compact/i.test(n)) p -= 3;
+  if (/heami/i.test(n)) p -= 10;
+  if (/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i.test(n)) p -= 100;
+  return p;
+};
+const koVoices = () =>
+  window.speechSynthesis
+    .getVoices()
+    .filter((v) => v.lang.toLowerCase().replace("_", "-").startsWith("ko"))
+    .sort((a, b) => voiceScore(b) - voiceScore(a));
 const OPT_KEY = "commute-listen-opt";
 const AUTO_KEY = "commute-listen-auto";
 const RATES = [0.8, 1, 1.2, 1.4, 1.7];
@@ -90,12 +117,14 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
   const [ok, setOk] = useState(false);
   const [on, setOn] = useState<Mode | null>(null);
   const [rate, setRate] = useState(1);
-  const [rounds, setRounds] = useState(2);
+  const [size, setSize] = useState(0);
+  const [voiceName, setVoiceName] = useState("");
+  const [tip, setTip] = useState("");
   const [loop, setLoop] = useState(false);
   const [warn, setWarn] = useState("");
   const [now, setNow] = useState("");
   /** 늦게 불리는 콜백이 옛 값을 보지 않게 — 지금 상태는 여기 둔다 */
-  const st = useRef({ on: null as Mode | null, units: [] as Unit[], steps: [] as Step[], u: 0, k: 0, rate: 1, rounds: 2, loop: false, token: 0, mode: "read" as Mode });
+  const st = useRef({ on: null as Mode | null, units: [] as Unit[], steps: [] as Step[], u: 0, k: 0, rate: 1, size: 0, voice: "", loop: false, token: 0, mode: "read" as Mode });
   const keep = useRef<SpeechSynthesisUtterance | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lock = useRef<Lock | null>(null);
@@ -145,27 +174,30 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
       const d = drill[ids[u.t]];
       const name = core(d.n);
       const head = u.kind === "new" ? sec?.querySelector<HTMLElement>("h3") ?? null : null; // 다시 듣는 토픽은 화면을 옮기지 않는다
-      const card = (long: boolean): Step[] => {
-        const one: Step[] = [{ say: `${d.h ? clean(core(d.h)) : name}.`, el: head }, { say: `${name}${josa(name, "은", "는")}, ${clean(d.d)}.`, el: head }];
+      /** level 0 핵심(정의 + 첫 표 항목) · 1 보통(리드문·특징·표 전부·결론) · 2 전부(+ 설명·개념도 틀·키워드) */
+      const card = (level: number): Step[] => {
+        const one: Step[] = [];
+        if (level >= 1) one.push({ say: `${d.h ? clean(core(d.h)) : name}.`, el: head });
+        one.push({ say: `${name}${josa(name, "은", "는")}, ${clean(d.d)}.`, el: head });
         for (const [cn, cd] of d.c) one.push({ say: `${core(cn)}${josa(core(cn), "은", "는")}, ${clean(cd)}.`, el: head });
-        if (d.f.length) one.push({ say: `특징은, ${d.f.map(clean).join(", ")}.`, el: head });
-        if (long && d.e?.[0]) one.push({ say: `개념도는 ${clean(d.e[0])} 틀.`, el: head });
-        for (const [cap, names, mn, descs] of d.l) {
+        if (level >= 1 && d.f.length) one.push({ say: `특징은, ${d.f.map(clean).join(", ")}.`, el: head });
+        if (level >= 2 && d.e?.[0]) one.push({ say: `개념도는 ${clean(d.e[0])} 틀.`, el: head });
+        for (const [cap, names, mn, descs] of level >= 1 ? d.l : d.l.slice(0, 1)) {
           const c = clean(cap);
           one.push({ say: `${capOf(name, c)}${josa(c, "은", "는")}, ${list(names)}.`, el: head });
-          if (long && descs?.some(Boolean)) names.forEach((nm, i) => descs[i] && one.push({ say: `${core(nm)}, ${clean(descs[i])}.`, el: head }));
+          if (level >= 2 && descs?.some(Boolean)) names.forEach((nm, i) => descs[i] && one.push({ say: `${core(nm)}, ${clean(descs[i])}.`, el: head }));
           if (mn) one.push({ say: `두음, ${mn}.`, el: head });
         }
-        if (long && d.k.length) one.push({ say: `키워드는, ${list(d.k)}.`, el: head });
-        if (d.e) one.push({ say: `결론은 ${clean(d.e[1])}${d.e[2] ? `, ${clean(d.e[2])}` : ""}.`, el: head });
+        if (level >= 2 && d.k.length) one.push({ say: `키워드는, ${list(d.k)}.`, el: head });
+        if (level >= 1 && d.e) one.push({ say: `결론은 ${clean(d.e[1])}${d.e[2] ? `, ${clean(d.e[2])}` : ""}.`, el: head });
         one.push({ wait: 900 });
         return one;
       };
-      if (u.kind === "again") return card(false);
-      // 처음 듣는 토픽 — 긴 카드 한 번, 이어서 짧은 카드(「N번」 = 처음에 듣는 횟수)
-      const out = card(true);
-      for (let r = 1; r < st.current.rounds; r++) out.push(...card(false));
-      return out;
+      const size = st.current.size;
+      const base = Math.min(size, 1);
+      if (u.kind === "again") return card(base);
+      // 처음 듣는 토픽 — 두 번(「전부」는 긴 것 한 번 + 보통 한 번)
+      return [...card(size), ...card(base)];
     },
     [ids, drill],
   );
@@ -223,7 +255,8 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
       const ut = new SpeechSynthesisUtterance(step.say);
       ut.lang = "ko-KR";
       ut.rate = s.rate;
-      const voice = window.speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith("ko"));
+      const vs = koVoices();
+      const voice = vs.find((v) => v.name === s.voice) ?? vs[0];
       if (voice) ut.voice = voice;
       ut.onstart = () => setWarn("");
       ut.onend = next;
@@ -309,11 +342,14 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
         st.current.rate = r;
         setRate(r);
       }
-      const o = JSON.parse(window.localStorage.getItem(OPT_KEY) || "{}") as { rounds?: number; loop?: boolean };
-      if (o.rounds === 1 || o.rounds === 2 || o.rounds === 3) {
-        st.current.rounds = o.rounds;
-        setRounds(o.rounds);
+      const o = JSON.parse(window.localStorage.getItem(OPT_KEY) || "{}") as { size?: number; loop?: boolean };
+      if (o.size === 1 || o.size === 2) {
+        st.current.size = o.size;
+        setSize(o.size);
       }
+      const vn = window.localStorage.getItem(VOICE_KEY) || "";
+      st.current.voice = vn;
+      setVoiceName(vn);
       if (o.loop) {
         st.current.loop = true;
         setLoop(true);
@@ -362,7 +398,7 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
     u = Math.max(0, Math.min(s.units.length - 1, u));
     if (s.on) start(s.on, { u, k: 0 });
   };
-  const saveOpt = (o: { rounds: number; loop: boolean }) => {
+  const saveOpt = (o: { size: number; loop: boolean }) => {
     try {
       window.localStorage.setItem(OPT_KEY, JSON.stringify(o));
     } catch {
@@ -380,23 +416,53 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
     }
     if (st.current.on) start(st.current.on, { u: st.current.u, k: st.current.k });
   };
-  const moreRounds = () => {
-    const r = (rounds % 3) + 1;
-    st.current.rounds = r;
-    setRounds(r);
-    saveOpt({ rounds: r, loop });
+  const nextSize = () => {
+    const z = (size + 1) % SIZES.length;
+    st.current.size = z;
+    setSize(z);
+    saveOpt({ size: z, loop });
+    setTip(["핵심 — 정의와 첫 표 항목만", "보통 — 특징·표 전부·결론까지", "전부 — 처음 한 번은 설명·키워드까지"][z]);
+  };
+  /** 다른 한국어 목소리로 — 한 마디 들려준다 */
+  const nextVoice = () => {
+    const vs = koVoices();
+    if (vs.length <= 1) {
+      setTip(vs.length ? `이 기기의 한국어 목소리는 하나뿐입니다(${vs[0].name})` : "이 기기에 한국어 목소리가 없습니다");
+      return;
+    }
+    const cur = vs.findIndex((v) => v.name === (voiceName || vs[0].name));
+    const v = vs[(cur + 1) % vs.length];
+    st.current.voice = v.name;
+    setVoiceName(v.name);
+    try {
+      window.localStorage.setItem(VOICE_KEY, v.name);
+    } catch {
+      /* 이번에만 적용 */
+    }
+    setTip(`목소리 ${((cur + 1) % vs.length) + 1} / ${vs.length} · ${v.name}`);
+    window.speechSynthesis.cancel();
+    const ut = new SpeechSynthesisUtterance("이 목소리로 읽습니다.");
+    ut.lang = "ko-KR";
+    ut.rate = rate;
+    ut.voice = v;
+    keep.current = ut;
+    window.speechSynthesis.speak(ut);
   };
   const toggleLoop = () => {
     st.current.loop = !loop;
     setLoop(!loop);
-    saveOpt({ rounds, loop: !loop });
+    saveOpt({ size, loop: !loop });
   };
 
   if (!ok) return null;
   const btn = "grid h-10 min-w-10 place-items-center rounded-full px-2 text-[15px] font-bold text-white active:bg-white/20";
   return (
     <div className="fixed bottom-12 left-3 z-20 max-w-[calc(100vw-5.5rem)]">
-      {on === "drill" && now && <p className="mb-1 ml-2 max-w-full truncate text-[11px] font-semibold text-slate-600">🔁 {now}</p>}
+      {on === "drill" && now ? (
+        <p className="mb-1 ml-2 max-w-full truncate text-[11px] font-semibold text-slate-600">🔁 {now}</p>
+      ) : (
+        !on && tip && <p className="mb-1 ml-2 max-w-full truncate text-[11px] font-semibold text-slate-600">{tip}</p>
+      )}
       <div className="flex items-center gap-0.5 rounded-full bg-slate-900/90 p-1 shadow-lg backdrop-blur">
         {on ? (
           <>
@@ -414,8 +480,8 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
             </button>
             {on === "drill" && (
               <>
-                <button type="button" onClick={moreRounds} aria-label="새 토픽을 처음에 듣는 횟수(다음 토픽부터)" className={`${btn} text-[13px]`}>
-                  {rounds}번
+                <button type="button" onClick={nextSize} aria-label="읽는 분량(다음 토픽부터)" className={`${btn} text-[13px]`}>
+                  {SIZES[size]}
                 </button>
                 <button type="button" onClick={toggleLoop} aria-pressed={loop} aria-label="이 분류만 되풀이" className={`${btn} ${loop ? "bg-amber-500" : ""}`}>
                   🔂
@@ -430,6 +496,12 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
             </button>
             <button type="button" onClick={() => start("read")} className={`${btn} gap-1.5 px-3`}>
               🎧 <span className="text-[14px]">읽기</span>
+            </button>
+            <button type="button" onClick={nextSize} aria-label="흘려듣기 분량" className={`${btn} text-[13px]`}>
+              {SIZES[size]}
+            </button>
+            <button type="button" onClick={nextVoice} aria-label="목소리 바꾸기" className={btn}>
+              🗣
             </button>
           </>
         )}
