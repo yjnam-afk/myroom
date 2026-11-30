@@ -1,13 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { LAGS, RATES, cardLines, core, koVoices } from "@/lib/listenCore";
+import { LAGS, RATES, VOICE_KEY, cardLines, core, koVoices } from "@/lib/listenCore";
 import type { ListenTopic } from "@/lib/listenData";
 
 /**
  * 🎧 듣기 화면 본체 — 과목·범위를 고르고 ▶ 하나.
  * - 무엇을: 고른 과목의 토픽 가운데 중요도 범위(상 · 상·중 · 전체)에 드는 것. 차례는 토픽 지도 차례.
- * - 어떻게: 새 토픽은 카드(「○○은, 정의」 + 대표 표의 항목)를 두 번, 그 뒤 1·3·7·15개 앞 토픽의 카드를 한 번씩(LAGS). 끝나면 처음부터 다시.
+ * - 어떻게: 새 토픽은 카드(「○○은, 정의」 + 특징 + 표 전부의 항목)를 두 번, 그 뒤 1·3·7·15개 앞 토픽의 카드를 한 번씩(LAGS). 끝나면 처음부터 다시.
  * - 화면에는 지금 읽는 토픽과 문장을 크게 보인다(소리를 못 켜는 자리에서는 눈으로 따라 읽어도 된다).
  * - 소리는 브라우저의 읽어 주기다 — 휴대폰은 화면이 꺼지면 멈춘다(듣는 동안 화면을 붙잡아 둔다).
  * 고른 것·듣던 자리는 이 브라우저에 기억한다(`listen-v1`). 목소리·빠르기는 지하철 읽기 화면과 같은 열쇠를 쓴다.
@@ -19,9 +19,10 @@ type Saved = { subs: string[]; range: number; size: number; at: string };
 
 const KEY = "listen-v1";
 const RATE_KEY = "commute-listen-rate";
-const VOICE_KEY = "commute-listen-voice";
 const RANGES = ["상만", "상·중", "전체"];
-const SIZES = ["핵심", "보통"];
+const SIZES = ["핵심", "자세히"];
+/** 분량 → 카드 단계(listenCore.cardLines). 핵심 = 정의·특징·표 전부의 항목 / 자세히 = + 리드문·항목 설명·키워드·결론 */
+const levelOf = (size: number) => (size ? 2 : 0);
 const inRange = (p: string, range: number) => range === 2 || p === "상" || (range === 1 && p === "중");
 type Lock = { release: () => Promise<void> };
 
@@ -32,6 +33,8 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
   const [size, setSize] = useState(0);
   const [rate, setRate] = useState(1);
   const [voiceName, setVoiceName] = useState("");
+  /** 지금 쓰는 목소리 이름(고른 것이 없으면 이 기기에서 가장 나은 것 — 유나가 있으면 유나) */
+  const [voiceNow, setVoiceNow] = useState("");
   const [tip, setTip] = useState("");
   const [data, setData] = useState<Record<string, ListenTopic[]>>({});
   const [on, setOn] = useState(false);
@@ -70,6 +73,15 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
       /* 기본값 */
     }
     setReady(true);
+    // 목소리 목록은 늦게 오는 브라우저가 있다 — 오면 지금 쓸 목소리 이름을 다시 적는다
+    if (!("speechSynthesis" in window)) return;
+    const show = () => {
+      const vs = koVoices();
+      setVoiceNow((vs.find((v) => v.name === eng.current.voice) ?? vs[0])?.name ?? "");
+    };
+    show();
+    window.speechSynthesis.addEventListener?.("voiceschanged", show);
+    return () => window.speechSynthesis.removeEventListener?.("voiceschanged", show);
   }, [subjects]);
 
   const save = useCallback((patch: Partial<Saved>) => {
@@ -129,7 +141,7 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
 
   const stepsOf = useCallback(
     (u: Unit): Step[] => {
-      const lines = cardLines(list[u.t], eng.current.size);
+      const lines = cardLines(list[u.t], levelOf(eng.current.size));
       const once: Step[] = [...lines.map((say, li) => ({ say, li })), { wait: 900, li: lines.length - 1 }];
       return u.again ? once : [...once, ...once]; // 새 토픽은 두 번
     },
@@ -279,6 +291,7 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
     const i = (vs.findIndex((v) => v.name === (voiceName || vs[0].name)) + 1) % vs.length;
     eng.current.voice = vs[i].name;
     setVoiceName(vs[i].name);
+    setVoiceNow(vs[i].name);
     try {
       window.localStorage.setItem(VOICE_KEY, vs[i].name);
     } catch {
@@ -309,7 +322,7 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
   const unit = cur ? units[cur.u] : null;
   const topic = unit ? list[unit.t] : list.find((x) => x.id === at) ?? list[0];
   const topicNo = topic ? list.indexOf(topic) + 1 : 0;
-  const lines = topic ? cardLines(topic, size) : [];
+  const lines = topic ? cardLines(topic, levelOf(size)) : [];
   const chip = (active: boolean) => `rounded-full border px-3 py-1.5 text-sm font-semibold ${active ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-600"}`;
   const ctl = "grid h-11 min-w-11 place-items-center rounded-full border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 active:bg-slate-100";
 
@@ -345,7 +358,7 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
               {z}
             </button>
           ))}
-          <span className="text-xs text-slate-500">{size === 0 ? "정의 한 문장 + 대표 항목" : "+ 특징 · 표 전부 · 결론"}</span>
+          <span className="text-xs text-slate-500">{size === 0 ? "정의 · 특징 · 표 항목" : "+ 항목마다 설명 · 키워드 · 결론"}</span>
         </div>
       </section>
 
@@ -392,7 +405,7 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
                 {rate}×
               </button>
               <button type="button" onClick={nextVoice} aria-label="목소리 바꾸기" className={ctl}>
-                🗣 목소리
+                🗣 {voiceNow || "목소리"}
               </button>
               {!on && topicNo > 1 && (
                 <button type="button" onClick={() => start(0)} className={ctl}>

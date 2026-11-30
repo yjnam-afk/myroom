@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { type DrillTopic, LAGS, RATES, SIZES, cardLines, clean, koVoices } from "@/lib/listenCore";
+import { type DrillTopic, LAGS, RATES, SIZES, VOICE_KEY, cardLines, clean, koVoices } from "@/lib/listenCore";
 
 export type { DrillTopic };
 
@@ -36,7 +36,6 @@ type Step = { say?: string; wait?: number; el?: HTMLElement | null };
 /** 한 마디 — read: 읽기 화면 글 / new: 처음 듣는 토픽(긴 카드 + 짧은 카드) / again: 앞에서 들은 토픽의 짧은 카드. a = 이 마디가 딸린 새 토픽(화면 자리), groupStart = 그 분류의 첫 마디 */
 type Unit = { kind: "read" | "new" | "again"; t: number; a: number; groupStart: number };
 const RATE_KEY = "commute-listen-rate";
-const VOICE_KEY = "commute-listen-voice";
 const OPT_KEY = "commute-listen-opt";
 const AUTO_KEY = "commute-listen-auto";
 type Lock = { release: () => Promise<void> };
@@ -331,7 +330,7 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
     st.current.size = z;
     setSize(z);
     saveOpt({ size: z, loop });
-    setTip(["핵심 — 정의와 첫 표 항목만", "보통 — 특징·표 전부·결론까지", "전부 — 처음 한 번은 설명·키워드까지"][z]);
+    setTip(["핵심 — 정의·특징·표 항목", "보통 — 리드문·결론까지", "전부 — 처음 한 번은 설명·키워드까지"][z]);
   };
   /** 다른 한국어 목소리로 — 한 마디 들려준다 */
   const nextVoice = () => {

@@ -6,7 +6,7 @@ import type { DrillTopic } from "@/lib/listenCore";
 /**
  * 듣기가 읽을 것 — 토픽 한 개의 재료. 정의·특징·표는 퀴즈와 같은 재료(교재 서브노트), 리드문은 서브노트 `lead`,
  * 개념도 틀·3단락은 사용자의 돌려막기 시트(topicFrames)다. 지어 넣지 않는다.
- * full = 표 항목 설명·키워드까지(「전부」 분량에서만 읽는다 — 「🎧 듣기」 화면은 빼고 받는다).
+ * full = 표 항목 설명·키워드까지(「전부 / 자세히」 분량에서만 읽는다).
  */
 export function drillTopicOf(q: QuizTopic, full: boolean): DrillTopic {
   const f = frameOf(q.title);
@@ -32,5 +32,5 @@ export function drillTopicOf(q: QuizTopic, full: boolean): DrillTopic {
 /** 「🎧 듣기」 화면의 토픽 — id(기억용) · 중요도 · 분류 이름이 붙는다. 차례는 토픽 지도 차례 */
 export type ListenTopic = DrillTopic & { id: string; p: string; g: string };
 export function listenTopics(code: string): ListenTopic[] {
-  return quizTopics(code).map((q) => ({ ...drillTopicOf(q, false), id: `${code}:${q.id}`, p: q.priority ?? "", g: q.group }));
+  return quizTopics(code).map((q) => ({ ...drillTopicOf(q, true), id: `${code}:${q.id}`, p: q.priority ?? "", g: q.group }));
 }

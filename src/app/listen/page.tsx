@@ -19,7 +19,7 @@ export default function ListenPage() {
   }).filter((s) => s.n.상 + s.n.중 + s.n.하 > 0);
   return (
     <div className="mx-auto max-w-2xl pb-10">
-      <PageHeader title="🎧 듣기" desc="들을 과목과 범위를 고르고 ▶ 를 누르세요. 토픽마다 정의 한 문장과 대표 항목만 읽고, 앞에서 들은 토픽이 간격을 두고 다시 돌아옵니다. 묻지 않습니다 — 틀어 두기만 하면 됩니다." />
+      <PageHeader title="🎧 듣기" desc="들을 과목과 범위를 고르고 ▶ 를 누르세요. 토픽마다 정의·특징·표 항목을 읽고, 앞에서 들은 토픽이 간격을 두고 다시 돌아옵니다. 묻지 않습니다 — 틀어 두기만 하면 됩니다." />
       <ListenClient subjects={subjects} />
     </div>
   );

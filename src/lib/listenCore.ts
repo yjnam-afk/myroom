@@ -22,6 +22,8 @@ export type DrillTopic = {
 };
 /** 다시 듣는 간격 — 새 토픽 하나가 끝날 때마다 이만큼 앞의 토픽을 한 번씩 */
 export const LAGS = [1, 3, 7, 15];
+/** 고른 목소리를 기억하는 열쇠 — v2: 예전 열쇠에는 🗣 를 눌러 보다 남은 딴 목소리가 저장돼 있을 수 있어 버렸다 */
+export const VOICE_KEY = "listen-voice-v2";
 export const SIZES = ["핵심", "보통", "전부"];
 /** 한국어 목소리를 좋은 것부터 — 아이폰·맥의 목록 맨 앞은 로봇 같은 목소리(Eloquence)라 맨 뒤로 보낸다 */
 export const voiceScore = (v: SpeechSynthesisVoice) => {
@@ -32,7 +34,9 @@ export const voiceScore = (v: SpeechSynthesisVoice) => {
   if (/enhanced|고품질|향상/i.test(n)) p += 30;
   if (/siri/i.test(n)) p += 25;
   if (/google/i.test(n)) p += 20;
-  if (/yuna|유나|sora|소라|minsu|민수|jian|지안/i.test(n)) p += 15;
+  // 2026-11-30 사용자가 여러 목소리를 들어 보고 「유나 목소리 빼곤 다 개떡같네」 — 유나가 있으면 무조건 유나다
+  if (/yuna|유나/i.test(n)) p += 200;
+  if (/sora|소라|minsu|민수|jian|지안/i.test(n)) p += 10;
   if (v.default) p += 5;
   if (/compact/i.test(n)) p -= 3;
   if (/heami/i.test(n)) p -= 10;
@@ -77,7 +81,11 @@ export const capOf = (name: string, cap: string) => (cap.replace(/\s/g, "").incl
 
 
 /**
- * 토픽 한 개의 카드 — 읽을 문장들. level 0 핵심(정의 + 첫 표 항목) · 1 보통(리드문·특징·표 전부·결론) · 2 전부(+ 설명·개념도 틀·키워드).
+ * 토픽 한 개의 카드 — 읽을 문장들.
+ *   level 0 핵심 = 정의(개념별 정의) + 특징 + **표 전부의 항목 이름**(+ 교재 두음)
+ *   level 1 보통 = + 리드문 · 결론
+ *   level 2 전부 = + 개념도 틀 · 표 항목마다 설명 · 키워드
+ * (2026-11-30 "듣기에 적힌 내용이 좀 부실한데" — 핵심이 정의와 첫 표 하나뿐이었다. 특징과 나머지 표의 항목을 핵심에 넣었다.)
  * 같은 level 이면 들을 때마다 글자가 같다(같은 문장이 되풀이돼야 귀에 남는다). 붙이는 말은 「은/는」「특징은」「두음」「키워드는」「결론은」뿐이다.
  */
 export function cardLines(d: DrillTopic, level: number): string[] {
@@ -86,9 +94,9 @@ export function cardLines(d: DrillTopic, level: number): string[] {
   if (level >= 1) one.push(`${d.h ? clean(core(d.h)) : name}.`);
   one.push(`${name}${josa(name, "은", "는")}, ${clean(d.d)}.`);
   for (const [cn, cd] of d.c) one.push(`${core(cn)}${josa(core(cn), "은", "는")}, ${clean(cd)}.`);
-  if (level >= 1 && d.f.length) one.push(`특징은, ${d.f.map(clean).join(", ")}.`);
+  if (d.f.length) one.push(`특징은, ${d.f.map(clean).join(", ")}.`);
   if (level >= 2 && d.e?.[0]) one.push(`개념도는 ${clean(d.e[0])} 틀.`);
-  for (const [cap, names, mn, descs] of level >= 1 ? d.l : d.l.slice(0, 1)) {
+  for (const [cap, names, mn, descs] of d.l) {
     const c = clean(cap);
     one.push(`${capOf(name, c)}${josa(c, "은", "는")}, ${list(names)}.`);
     if (level >= 2 && descs?.some(Boolean)) names.forEach((nm, i) => descs[i] && one.push(`${core(nm)}, ${clean(descs[i])}.`));
