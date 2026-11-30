@@ -36,7 +36,7 @@ export const voiceScore = (v: SpeechSynthesisVoice) => {
   if (/enhanced|고품질|향상/i.test(n)) p += 30;
   if (/siri/i.test(n)) p += 25;
   if (/google/i.test(n)) p += 20;
-  // 2026-11-30 사용자가 여러 목소리를 들어 보고 「유나 목소리 빼곤 다 개떡같네」 — 유나가 있으면 무조건 유나다
+  // 2026-11-30 사용자가 여러 목소리를 들어 보고 「유나 목소리 빼곤 다 개떡같네」 — 유나가 있으면 유나다(좋다는 뜻은 아니고 그중 낫다는 것)
   if (/yuna|유나/i.test(n)) p += 200;
   if (/sora|소라|minsu|민수|jian|지안/i.test(n)) p += 10;
   if (v.default) p += 5;
