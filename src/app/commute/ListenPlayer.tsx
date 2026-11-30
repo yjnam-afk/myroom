@@ -9,14 +9,14 @@ import { useRouter } from "next/navigation";
  * 📖 읽기(2026-11-29 "하루종일 듣도록 할 수 있을까"): 화면의 글을 토픽 차례대로 한 번씩 읽는다.
  *   읽을 곳은 읽기 화면(`[d]/page.tsx`)이 `data-say` 를 단 곳 — 값이 있으면 그 글자, 비면 그 자리의 글.
  *
- * 🔁 주입(같은 날 "아무생각없이 들어도 머리에 들어오게 … 반복 주입식 / 머리에 다 넣고 싶다"): 답안지에 쓸 것만 짧게, 되풀이해서 읽는다.
- *   한 토픽은 **답안지 차례**로 읽는다(같은 날 "답안지에 도움될 듣기야?" — 처음엔 정의·특징·표 항목 이름만 읽어 리드문·표의 설명 칸·3단락이 없었다):
- *     「1단락」 리드문 + 정의 → 정의 한 번 더 → 특징 3개
- *     「2단락」 개념도 틀 이름 → 표마다 「○○의 △△?」 (잠깐 쉼) 「항목들」 → (첫 번째 돌 때만) 항목마다 이름과 설명 → 두음 → 항목 한 번 더 → 키워드
- *     「3단락」 결론 유형과 대상(사용자의 돌려막기 시트 — topicFrames) → 이름과 정의로 닫기.
- *   이것을 ×1~×3 되풀이하고, **분류(토픽 서너 개)가 끝날 때마다 그 분류를 묻고 답하며 복습**하고, 바로 앞 분류도 한 번 더 복습한다.
- *   🔂 를 켜면 한 분류만 계속 돈다. 묻고 쉬는 틈은 속으로 따라 말할 자리다 — 안 따라 해도 같은 말이 여러 번 지나간다.
- *   읽는 글은 전부 교재 서브노트 그대로다(정의는 답안용 짧은 정의, 표 항목은 지도·퀴즈와 같은 「외울 이름」). 묻는 말(「…는?」)만 붙인다.
+ * 🔁 흘려듣기(같은 날 "아무생각없이 들어도 머리에 들어오게 … 반복 주입식" → "답안지에 도움될 듣기야?" → "나도 모르게 자연스럽게 뇌에 박히도록 계속 듣는 학습법"):
+ *   처음엔 묻고 쉬는 식(「…은?」 쉼 「답」)·「1단락 / 2단락 / 하나씩 / 다시」 같은 말을 붙였는데, 그것은 시험이지 흘려듣기가 아니었다.
+ *   지금은 **토픽마다 늘 똑같은 짧은 문장 한 묶음(카드)** 을 만들고, 그것이 **간격을 두고 여러 번 돌아오게** 한다. 묻지 않는다. 따라 할 것도 없다.
+ *     카드(짧은 것) = 리드문 → 「○○은, 정의」 → 「특징은, …」 → 표마다 「△△은, 항목들」(+ 교재 두음) → 「결론은, 유형, 대상」. 들을 때마다 글자 하나 안 바뀐다.
+ *     처음 만나는 토픽은 긴 것 한 번(짧은 것 + 표 항목마다 설명 + 개념도 틀 + 키워드) → 짧은 것(「N번」 단추: 처음 들을 때 몇 번).
+ *     그리고 새 토픽 하나가 끝날 때마다 **1 · 3 · 7 · 15개 앞의 토픽 카드가 한 번씩** 다시 나온다 — 한 토픽을 점점 벌어지는 간격으로 여섯 번쯤 듣는다.
+ *   🔂 를 켜면 지금 분류(토픽 서너 개)만 계속 돈다.
+ *   읽는 글은 답안지에 쓰는 것이다 — 리드문·짧은 정의·특징·표의 외울 이름과 설명·키워드(교재 서브노트), 개념도 틀·3단락(사용자의 돌려막기 시트). 지어 넣지 않는다.
  *
  * 공통:
  * - 브라우저에 든 읽어 주기(speechSynthesis)를 쓴다. 소리 파일이 없다 — 글을 고치면 그 글을 읽는다.
@@ -44,13 +44,15 @@ export type DrillTopic = {
 };
 type Mode = "read" | "drill";
 type Step = { say?: string; wait?: number; el?: HTMLElement | null };
-type Unit = { kind: "read" | "drill" | "intro" | "review"; t: number; ts: number[]; label?: string; groupStart: number };
+/** 한 마디 — read: 읽기 화면 글 / new: 처음 듣는 토픽(긴 카드 + 짧은 카드) / again: 앞에서 들은 토픽의 짧은 카드. a = 이 마디가 딸린 새 토픽(화면 자리), groupStart = 그 분류의 첫 마디 */
+type Unit = { kind: "read" | "new" | "again"; t: number; a: number; groupStart: number };
+/** 다시 듣는 간격 — 새 토픽 하나가 끝날 때마다 이만큼 앞의 토픽을 한 번씩 */
+const LAGS = [1, 3, 7, 15];
 
 const RATE_KEY = "commute-listen-rate";
 const OPT_KEY = "commute-listen-opt";
 const AUTO_KEY = "commute-listen-auto";
 const RATES = [0.8, 1, 1.2, 1.4, 1.7];
-const COUNT = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열"];
 
 /** 읽기 좋게 — 화면 기호를 쉼으로 */
 const clean = (s: string) =>
@@ -78,10 +80,8 @@ const josa = (w: string, a: string, b: string) => {
   if (c >= 0xac00 && c <= 0xd7a3) return (c - 0xac00) % 28 ? a : b;
   return /[lmnrLMNR013678]/.test(ch) ? a : b;
 };
-/** 「○○의 △△은?」 — 표 이름에 토픽 이름이 이미 들어 있으면 되풀이하지 않는다(「커널, 커널의 주요 역할은?」) */
-const ask = (name: string, cap: string) => (cap.replace(/\s/g, "").includes(name.replace(/\s/g, "")) ? `${cap}${josa(cap, "은", "는")}?` : `${name}, ${cap}${josa(cap, "은", "는")}?`);
-/** 분류 이름 — 「영역 › 분류」에서 분류만 읽는다 */
-const groupName = (g: string) => g.split(" › ").pop() || g;
+/** 표 이름 앞에 토픽 이름 — 다시 들을 때 무엇의 표인지 알게. 표 이름에 이미 들어 있으면 되풀이하지 않는다(「커널, 커널의 주요 역할」) */
+const capOf = (name: string, cap: string) => (cap.replace(/\s/g, "").includes(name.replace(/\s/g, "")) ? cap : `${name} ${cap}`);
 
 type Lock = { release: () => Promise<void> };
 
@@ -119,27 +119,18 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
     lock.current = null;
   };
 
-  /** 차례표 — 읽기는 토픽마다 하나. 주입은 분류마다 [목차 → 토픽들 → 이 분류 복습 → 앞 분류 복습] */
+  /** 차례표 — 읽기는 토픽마다 하나. 흘려듣기는 새 토픽 → 1·3·7·15개 앞 토픽의 짧은 카드 */
   const plan = useCallback(
     (mode: Mode): Unit[] => {
-      if (mode === "read") return ids.map((_, t) => ({ kind: "read" as const, t, ts: [t], groupStart: t }));
+      if (mode === "read") return ids.map((_, t) => ({ kind: "read" as const, t, a: t, groupStart: t }));
       const out: Unit[] = [];
-      const has = ids.map((id) => !!drill[id]);
-      let prev: number[] = [];
-      for (let i = 0; i < ids.length; ) {
-        let j = i;
-        while (j < ids.length && groups[j] === groups[i]) j++;
-        const ts = Array.from({ length: j - i }, (_, k) => i + k).filter((t) => has[t]);
-        if (ts.length) {
-          const groupStart = out.length;
-          out.push({ kind: "intro", t: ts[0], ts, label: groupName(groups[i]), groupStart });
-          for (const t of ts) out.push({ kind: "drill", t, ts: [t], groupStart });
-          out.push({ kind: "review", t: ts[0], ts, label: `${groupName(groups[i])} 복습`, groupStart });
-          if (prev.length) out.push({ kind: "review", t: prev[0], ts: prev, label: "앞 분류 복습", groupStart });
-          prev = ts;
-        }
-        i = j;
-      }
+      const seq = ids.map((_, t) => t).filter((t) => !!drill[ids[t]]);
+      let groupStart = 0;
+      seq.forEach((t, i) => {
+        if (i === 0 || groups[t] !== groups[seq[i - 1]]) groupStart = out.length;
+        out.push({ kind: "new", t, a: t, groupStart });
+        for (const lag of LAGS) if (i - lag >= 0) out.push({ kind: "again", t: seq[i - lag], a: t, groupStart });
+      });
       return out;
     },
     [ids, groups, drill],
@@ -149,57 +140,31 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
   const stepsOf = useCallback(
     (u: Unit): Step[] => {
       const sec = document.getElementById(ids[u.t]);
-      const head = sec?.querySelector<HTMLElement>("h3") ?? null;
       if (u.kind === "read") return sec ? Array.from(sec.querySelectorAll<HTMLElement>("[data-say]")).map((el) => ({ say: clean(el.dataset.say || el.textContent || ""), el })) : [];
-      const T = (t: number) => drill[ids[t]];
-      if (u.kind === "intro") {
-        const names = u.ts.map((t) => T(t).n);
-        return [{ say: `${clean(u.label ?? "")}. 토픽 ${COUNT[names.length] || names.length} 개. ${list(names)}.`, el: head }, { wait: 500 }];
-      }
-      if (u.kind === "review") {
-        const out: Step[] = [{ say: `${clean(u.label ?? "")}.`, el: head }];
-        for (const t of u.ts) {
-          const d = T(t);
-          const h = document.getElementById(ids[t])?.querySelector<HTMLElement>("h3") ?? null;
-          out.push({ say: `${core(d.n)}${josa(core(d.n), "은", "는")}?`, el: h }, { wait: 1800 }, { say: `${clean(d.d)}.`, el: h });
-          if (d.l[0]) out.push({ say: ask(core(d.n), clean(d.l[0][0])), el: h }, { wait: 1800 }, { say: `${list(d.l[0][1])}.${d.l[0][2] ? ` ${d.l[0][2]}.` : ""}`, el: h });
-          out.push({ wait: 400 });
-        }
-        return out;
-      }
-      // 주입 — 토픽 하나를 rounds 번. 답안지 차례(1단락 정의 → 2단락 개념도·표 → 3단락 결론)로 읽는다
-      const d = T(u.t);
+      // 흘려듣기 — 카드. 짧은 카드는 들을 때마다 글자가 같아야 한다(같은 문장이 되풀이돼야 귀에 남는다)
+      const d = drill[ids[u.t]];
       const name = core(d.n);
-      const pass = (full: boolean): Step[] => {
-        const one: Step[] = [{ say: `${name}.`, el: head }];
-        // 1단락 — 리드문이 붙은 제목, 정의, 특징
-        one.push({ say: d.h ? `1단락. ${clean(core(d.h))} 정의.` : "1단락. 정의.", el: head });
-        one.push({ say: `${clean(d.d)}.`, el: head }, { wait: 300 }, { say: `한 번 더. ${name}${josa(name, "은", "는")}, ${clean(d.d)}.`, el: head });
-        for (const [cn, cd] of d.c) one.push({ say: `${core(cn)}. ${clean(cd)}.`, el: head });
-        if (d.f.length) one.push({ say: `특징 ${COUNT[d.f.length] || d.f.length} 가지. ${d.f.map(clean).join(". ")}.`, el: head });
-        // 2단락 — 개념도 틀, 표(항목 이름 → 설명 → 두음 → 다시)
-        if (d.l.length || d.e) one.push({ say: `2단락.${d.e ? ` 개념도는 ${clean(d.e[0])} 틀.` : ""}`, el: head });
+      const head = u.kind === "new" ? sec?.querySelector<HTMLElement>("h3") ?? null : null; // 다시 듣는 토픽은 화면을 옮기지 않는다
+      const card = (long: boolean): Step[] => {
+        const one: Step[] = [{ say: `${d.h ? clean(core(d.h)) : name}.`, el: head }, { say: `${name}${josa(name, "은", "는")}, ${clean(d.d)}.`, el: head }];
+        for (const [cn, cd] of d.c) one.push({ say: `${core(cn)}${josa(core(cn), "은", "는")}, ${clean(cd)}.`, el: head });
+        if (d.f.length) one.push({ say: `특징은, ${d.f.map(clean).join(", ")}.`, el: head });
+        if (long && d.e?.[0]) one.push({ say: `개념도는 ${clean(d.e[0])} 틀.`, el: head });
         for (const [cap, names, mn, descs] of d.l) {
           const c = clean(cap);
-          one.push({ say: ask(name, c), el: head }, { wait: 1800 }, { say: `${list(names)}.`, el: head });
-          if (full && descs?.some(Boolean)) {
-            one.push({ say: "하나씩.", el: head });
-            names.forEach((nm, i) => one.push({ say: descs[i] ? `${core(nm)}. ${clean(descs[i])}.` : `${core(nm)}.`, el: head }));
-          }
+          one.push({ say: `${capOf(name, c)}${josa(c, "은", "는")}, ${list(names)}.`, el: head });
+          if (long && descs?.some(Boolean)) names.forEach((nm, i) => descs[i] && one.push({ say: `${core(nm)}, ${clean(descs[i])}.`, el: head }));
           if (mn) one.push({ say: `두음, ${mn}.`, el: head });
-          one.push({ say: `다시. ${c}. ${list(names)}.`, el: head });
         }
-        if (d.k.length) one.push({ say: `키워드. ${list(d.k)}.`, el: head });
-        // 3단락 — 결론 유형과 대상
-        if (d.e) one.push({ say: `3단락. 결론은 ${clean(d.e[1])}.${d.e[2] ? ` ${clean(d.e[2])}.` : ""}`, el: head });
-        one.push({ say: `${name}. ${clean(d.d)}.`, el: head }, { wait: 700 });
+        if (long && d.k.length) one.push({ say: `키워드는, ${list(d.k)}.`, el: head });
+        if (d.e) one.push({ say: `결론은 ${clean(d.e[1])}${d.e[2] ? `, ${clean(d.e[2])}` : ""}.`, el: head });
+        one.push({ wait: 900 });
         return one;
       };
-      const out: Step[] = [];
-      for (let r = 0; r < st.current.rounds; r++) {
-        if (r > 0) out.push({ say: `${name}, ${r === 1 ? "두" : "세"} 번째.`, el: head });
-        out.push(...pass(r === 0));
-      }
+      if (u.kind === "again") return card(false);
+      // 처음 듣는 토픽 — 긴 카드 한 번, 이어서 짧은 카드(「N번」 = 처음에 듣는 횟수)
+      const out = card(true);
+      for (let r = 1; r < st.current.rounds; r++) out.push(...card(false));
       return out;
     },
     [ids, drill],
@@ -221,16 +186,16 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
       }
       if (k === 0 || u !== s.u || !s.steps.length) {
         s.steps = stepsOf(s.units[u]);
-        if (k === 0) document.getElementById(ids[s.units[u].t])?.scrollIntoView({ block: "start", behavior: "smooth" });
+        if (k === 0 && s.units[u].kind !== "again") document.getElementById(ids[s.units[u].t])?.scrollIntoView({ block: "start", behavior: "smooth" });
         const un = s.units[u];
-        setNow(un.kind === "drill" ? drill[ids[un.t]]?.n ?? "" : un.label ?? "");
+        setNow(un.kind === "again" ? `↺ ${drill[ids[un.t]]?.n ?? ""}` : drill[ids[un.t]]?.n ?? "");
       }
       s.u = u;
       s.k = k;
       if (k >= s.steps.length) {
-        // 한 분류만 되풀이 — 그 분류의 복습까지 끝나면 그 분류 처음으로
+        // 한 분류만 되풀이 — 그 분류의 마지막 마디가 끝나면 그 분류 처음으로
         const un = s.units[u];
-        if (s.loop && un.kind === "review" && s.units[u + 1]?.kind !== "review") {
+        if (s.loop && s.mode === "drill" && (u + 1 >= s.units.length || s.units[u + 1].groupStart !== un.groupStart)) {
           play(un.groupStart, 0);
           return;
         }
@@ -317,13 +282,10 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
       let pos = at;
       if (!pos) {
         const t = inView();
-        if (same && s.units[s.u] && (s.units[s.u].t === t || s.units[s.u].ts.includes(t))) pos = { u: s.u, k: s.k };
+        if (same && s.units[s.u] && s.units[s.u].a === t) pos = { u: s.u, k: s.k };
         else {
-          // 그 토픽의 마디(주입이면 그 분류의 목차부터가 아니라 그 토픽부터)
-          let u = s.units.findIndex((x) => (x.kind === "read" || x.kind === "drill") && x.t >= t);
+          let u = s.units.findIndex((x) => x.kind !== "again" && x.t >= t);
           if (u < 0) u = 0;
-          // 분류의 첫 토픽이면 그 분류의 목차부터
-          if (u > 0 && s.units[u - 1].kind === "intro" && s.units[u - 1].t === s.units[u].t) u--;
           pos = { u, k: 0 };
         }
       }
@@ -393,7 +355,7 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
   /** 앞·뒤 토픽으로 */
   const jump = (d: number) => {
     const s = st.current;
-    const isTopic = (x: Unit) => x.kind === "read" || x.kind === "drill";
+    const isTopic = (x: Unit) => x.kind !== "again";
     let u = s.u;
     do u += d;
     while (u > 0 && u < s.units.length - 1 && !isTopic(s.units[u]));
@@ -452,7 +414,7 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
             </button>
             {on === "drill" && (
               <>
-                <button type="button" onClick={moreRounds} aria-label="토픽마다 되풀이 횟수(다음 토픽부터)" className={`${btn} text-[13px]`}>
+                <button type="button" onClick={moreRounds} aria-label="새 토픽을 처음에 듣는 횟수(다음 토픽부터)" className={`${btn} text-[13px]`}>
                   {rounds}번
                 </button>
                 <button type="button" onClick={toggleLoop} aria-pressed={loop} aria-label="이 분류만 되풀이" className={`${btn} ${loop ? "bg-amber-500" : ""}`}>
@@ -464,7 +426,7 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
         ) : (
           <>
             <button type="button" onClick={() => start("drill")} className={`${btn} gap-1.5 bg-amber-500 px-4`}>
-              🔁 <span className="text-[14px]">{warn || "주입식"}</span>
+              🔁 <span className="text-[14px]">{warn || "흘려듣기"}</span>
             </button>
             <button type="button" onClick={() => start("read")} className={`${btn} gap-1.5 px-3`}>
               🎧 <span className="text-[14px]">읽기</span>

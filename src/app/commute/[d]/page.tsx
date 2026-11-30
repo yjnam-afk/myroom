@@ -164,7 +164,7 @@ export default function CommuteRead({ params }: { params: { d: string } }) {
   const dom = DOMAINS.find((x) => x.code === params.d);
   if (!dom) notFound();
   const flow = readFlow(dom.code);
-  // 🔁 주입식 듣기가 읽을 것 — 답안지 차례대로(1단락 리드문·정의·특징 → 2단락 개념도 틀·표의 이름과 설명·키워드 → 3단락 결론 유형·대상).
+  // 🔁 흘려듣기가 읽을 것 — 답안지 차례대로(1단락 리드문·정의·특징 → 2단락 개념도 틀·표의 이름과 설명·키워드 → 3단락 결론 유형·대상).
   // 정의·표는 퀴즈와 같은 재료(교재 서브노트), 개념도 틀·3단락은 사용자의 돌려막기 시트(topicFrames)다
   const drill: Record<string, DrillTopic> = {};
   for (const q of quizTopics(dom.code)) {
