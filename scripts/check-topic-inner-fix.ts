@@ -42,13 +42,35 @@ for (const [title, byCap] of Object.entries(fix)) {
   const text = sq([s.title, s.definition, ...(s.keywords ?? []), ...s.tables.flatMap((t) => [t.caption, ...t.headers, ...t.rows.flat()]), ...(s.notes ?? []), ...(s.subDefs ?? []).map((x) => x.name), ...(s.defPair ?? []).map((x) => x.name)].join(" "));
   for (const [cap, want] of Object.entries(byCap)) {
     tables++;
-    if (cap !== "키워드" && !s.tables.some((t) => cellName(t.caption) === cap)) {
+    // 「표 이름#2」 = 이름이 같은 표 가운데 둘째
+    const m = cap.match(/^(.*)#(\d+)$/);
+    const sameCap = m ? s.tables.filter((t) => cellName(t.caption) === m[1]).length >= Number(m[2]) : false;
+    if (cap !== "키워드" && !sameCap && !s.tables.some((t) => cellName(t.caption) === cap)) {
       console.log(`✗ 표 없음: ${title} › ${cap}`);
       errors++;
     }
     const unknown = (want ?? []).flatMap(pieces).filter((w) => !text.includes(sq(w)));
     if (unknown.length) {
       console.log(`✗ 교재에 없는 글자: ${title} › ${cap} — ${unknown.join(" | ")}`);
+      errors++;
+    }
+  }
+}
+// 듣기에만 보태는 줄(src/data/listenExtra.json) — 이름·설명이 교재 글자인지 같은 방법으로 본다. 표 이름은 「종류」이거나 교재 글자
+const extra = JSON.parse(readFileSync("src/data/listenExtra.json", "utf8")) as Record<string, { cap: string; names: string[]; descs?: string[]; mn?: string }[]>;
+for (const [title, list] of Object.entries(extra)) {
+  const s = subnoteByTitle(title);
+  if (!s || s.title !== title) {
+    console.log(`✗ 듣기 보탬 — 토픽 없음: ${title}`);
+    errors++;
+    continue;
+  }
+  const text = sq([s.title, s.definition, ...(s.keywords ?? []), ...s.tables.flatMap((t) => [t.caption, ...t.headers, ...t.rows.flat()]), ...(s.notes ?? [])].join(" "));
+  for (const e of list) {
+    const words = [...(e.cap === "종류" ? [] : [e.cap]), ...e.names, ...(e.descs ?? []).flatMap((d) => d.split(", ")), ...(e.mn ? [e.mn] : [])];
+    const unknown = words.filter((w) => !text.includes(sq(w)));
+    if (unknown.length || (e.descs && e.descs.length !== e.names.length)) {
+      console.log(`✗ 듣기 보탬 — 교재에 없는 글자: ${title} › ${e.cap} — ${unknown.join(" | ")}`);
       errors++;
     }
   }

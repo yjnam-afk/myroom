@@ -22,7 +22,7 @@ import { IMP_ORDER } from "@/lib/badges";
 import { TOPIC_INNER, type Inner } from "@/data/topicInner";
 import examTopics from "@/data/examTopics.json";
 import { subTopicsOf, type SubTopic } from "@/data/subTopics";
-import { cellName, isExampleTable, readTable, splitGroup } from "@/lib/tableNames";
+import { cellName, isExampleTable, readTable, splitGroup, EMPTY_NAME } from "@/lib/tableNames";
 import innerFix from "@/data/topicInnerFix.json";
 
 export type Topic = {
@@ -297,7 +297,6 @@ const innerCache = new Map<string, InnerNode[]>();
  * 손으로 갈래를 적은 토픽은 이것을 쓰지 않는다.
  */
 /** 이름이 못 되는 칸 글자 — 어느 표에나 있는 말, 클럭 번호(t0) 같은 것 */
-const EMPTY_NAME = /^(설명|내용|특징|장점|단점|장단점|표기법|비고|세부|예시|사례|구분|항목|상세|역할|기능|정의|개념|개요|목적|필요성|기타|공식|수식|평가|값|[a-zA-Z]\d)$/;
 const sqz = (x: string) => x.toLowerCase().replace(/[^0-9a-z가-힣]/g, "");
 /** 손으로 바로잡은 갈래 — { 토픽 제목: { 갈래 이름: [잎 …] | null(그 가지를 뺀다) } }. 글자는 교재 표에 있는 것만(check-topic-inner-fix.ts) */
 const INNER_FIX = innerFix as Record<string, Record<string, string[] | null>>;
@@ -336,6 +335,7 @@ export function autoInnerParts(title: string): { cap0: string; node: Inner }[] {
     return out;
   };
   const out: { cap0: string; node: Inner }[] = [];
+  const capCount = new Map<string, number>();
   for (const t of s.tables.slice(0, 8)) {
     // 표 이름 앞의 토픽 이름은 뗀다 — 「서버리스 아키텍처(Serverless Architecture) 동작 방식」 → 「동작 방식」. 「BSC & IT-BSC 4관점」처럼 이름이 이어지면 안 뗀다
     const cap0 = cellName(t.caption || "");
@@ -347,9 +347,12 @@ export function autoInnerParts(title: string): { cap0: string; node: Inner }[] {
     // 긴 표 이름은 **끝에 붙은** 괄호 풀이만 뗀다 — 「종류 (포함 관계: SC ⊂ DC ⊂ …)」 → 「종류」. 가운데 괄호(「최대 힙(Max Heap)과 최소 힙」)는 그대로
     const bare = cap1.replace(/\s*[(（[][^)）\]]*[)）\]]\s*$/, "").trim();
     const cap = cap1.length > 22 && bare.length >= 2 ? bare : cap1;
-    // 손으로 바로잡은 갈래 — 열쇠는 교재 표 이름 그대로(cap0)
-    if (cap0 in fix) {
-      const want = fix[cap0];
+    // 손으로 바로잡은 갈래 — 열쇠는 교재 표 이름 그대로(cap0). 이름이 같은 표가 또 있으면 둘째부터 「표 이름#2」를 먼저 본다
+    const nth = (capCount.get(cap0) ?? 0) + 1;
+    capCount.set(cap0, nth);
+    const fkey = nth > 1 && `${cap0}#${nth}` in fix ? `${cap0}#${nth}` : cap0;
+    if (fkey in fix) {
+      const want = fix[fkey];
       if (want?.length) {
         const kids = want.map(parseFix);
         for (const k of kids) for (const w of typeof k === "string" ? [k] : (k.kids as string[])) inTables.add(w.toLowerCase().replace(/\s/g, ""));

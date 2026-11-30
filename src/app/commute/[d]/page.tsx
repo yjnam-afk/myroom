@@ -7,7 +7,7 @@ import PriorityBadge from "@/components/PriorityBadge";
 import ReadTracker from "../ReadTracker";
 import ListenPlayer, { type DrillTopic } from "../ListenPlayer";
 import { quizTopics } from "@/lib/quizData";
-import { drillTopicOf } from "@/lib/listenData";
+import { listenTopics } from "@/lib/listenData";
 
 /** 과목마다 한 쪽 — 빌드할 때 13쪽을 미리 만들어 둔다(지하철에서 통신이 약해도 바로 뜬다) */
 export function generateStaticParams() {
@@ -166,7 +166,7 @@ export default function CommuteRead({ params }: { params: { d: string } }) {
   // 🔁 흘려듣기가 읽을 것 — 답안지 차례대로(1단락 리드문·정의·특징 → 2단락 개념도 틀·표의 이름과 설명·키워드 → 3단락 결론 유형·대상).
   // 정의·표는 퀴즈와 같은 재료(교재 서브노트), 개념도 틀·3단락은 사용자의 돌려막기 시트(topicFrames)다
   const drill: Record<string, DrillTopic> = {};
-  for (const q of quizTopics(dom.code)) drill[q.id] = drillTopicOf(q, true);
+  for (const { id, p: _p, g: _g, t: _t, ...card } of listenTopics(dom.code)) drill[id.slice(dom.code.length + 1)] = card;
   const i = DOMAINS.findIndex((x) => x.code === dom.code);
   const nextDom = DOMAINS[(i + 1) % DOMAINS.length];
   return (
