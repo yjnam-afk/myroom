@@ -192,7 +192,7 @@ function Bundle({ cl, rows }: { cl: SheetCluster; rows: SheetRow[] }) {
 }
 
 /** 영역 머리 — 토픽 지도의 영역 이름(학습 길잡이, 교재 용어가 아니다) */
-export function AreaHead({ name, n }: { name: string; n: number }) {
+function AreaHead({ name, n }: { name: string; n: number }) {
   return (
     <h3 data-jump={name} data-jump-depth="1" className="flex items-baseline gap-2 border-b border-slate-200 px-1 pb-1 pt-3 text-[13px] font-bold text-slate-600 first:pt-0">
       {name}

@@ -7,7 +7,7 @@
  *   lv1 다음 날 정의 핵심어·특징 적기 → lv2 이틀 뒤 표 항목(설명 보고) → lv3 나흘 뒤 교재 키워드·표 항목(표 이름만 보고) → lv4 이레 뒤 백지로 쓰기 → lv5 외움(그 뒤 두 주, 두 배씩)
  * 키워드의 80%를 못 맞히면 그 단계에 머물고 오늘 다시 묻는다.
  */
-export const QUIZ_KEY = "commute-quiz-v2";
+const QUIZ_KEY = "commute-quiz-v2";
 export const MAX_LV = 5;
 /** 그 단계에 오른 뒤 다음에 물을 때까지의 날 수 */
 export const GAP = [0, 1, 2, 4, 7, 14];

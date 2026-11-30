@@ -23,4 +23,3 @@ export type ExamNote = {
 
 const NOTES = notes as Record<string, ExamNote>;
 export const examNoteFor = (title?: string | null): ExamNote | undefined => (title ? NOTES[title.trim()] : undefined);
-export const EXAM_NOTE_TITLES = Object.keys(NOTES);

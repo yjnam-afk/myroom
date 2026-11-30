@@ -1,5 +1,6 @@
 import { yearMonth } from "@/lib/questionText";
 import { latinEdgeOk } from "@/lib/latinEdge";
+import { escapeRegExp } from "@/lib/titleNorm";
 import { TOPIC_ALIASES } from "@/lib/topicAliases";
 import { DROP_ANY, KEYS_FIXED, TRAP, EXTRA_ANY, type Keys } from "@/lib/topicRules";
 import questions from "@/data/questions.json";
@@ -105,6 +106,11 @@ function keysOf(title: string): Keys {
   if (fixed) return fixed;
   const all: string[] = [];
   const any: string[] = [];
+  const gap: Record<string, RegExp> = {};
+  const gapRe = (part: string, key: string) => {
+    const re = gapOf(part);
+    if (re && !gap[key]) gap[key] = re;
+  };
   const bare = title.replace(/\s*[(（][^)）]*[)）]/g, " ").replace(/\s+/g, " ").trim();
   const parts = bare
     .split(/(?:(?<=[가-힣])(?:와|과|및|vs\.?)\s+|\s+vs\.?\s+|[,/·ㆍ]\s*)/i)
@@ -162,7 +168,7 @@ function keysOf(title: string): Keys {
   if (drop) for (let i = any.length - 1; i >= 0; i--) if (drop.includes(any[i])) any.splice(i, 1);
   for (const k of EXTRA_ANY[title.trim()] ?? []) any.push(k);
   for (const k of ALIAS_ANY[title.trim()] ?? []) any.push(k);
-  return { all: Array.from(new Set(all)), any: Array.from(new Set(any)) };
+  return { all: Array.from(new Set(all)), any: Array.from(new Set(any)), gap };
 }
 
 function trapped(entry: { sq: string }, key: string): boolean {
@@ -197,23 +203,20 @@ function variants(key: string): string[] {
  * 나오는데, 공백을 지운 열쇠를 통째로 찾으면 '프로그래밍의' 때문에 못 잇는다.
  * 낱말 사이에 6자까지 끼는 것만 허용한다 — 낱말을 통째로 빼면(예전에 '방법론'을
  * 떼서 '소프트웨어 개발'이 된 사고) 엉뚱한 문항이 쏟아지므로 낱말은 다 있어야 한다.
+ *
+ * 틈 규칙은 **그 제목 자신의 띄어쓰기**로 만들어 열쇠와 함께 둔다(Keys.gap). 2026-11-30 까지는 눌러 쓴 열쇠(「공간컴퓨팅」)마다
+ * 하나씩 전체가 함께 쓰는 표에 두어서 **먼저 계산된 제목의 띄어쓰기**를 딴 제목이 물려받았다 — 「공간 컴퓨팅」이 먼저면 「공간컴퓨팅」도 틈을 허용하고,
+ * 거꾸로면 둘 다 안 했다. 같은 코드인데 계산 차례(빌드 때 어느 화면이 먼저 그려졌나)에 따라 토픽 38개의 출제 수가 달라졌다.
  */
-const GAP = new Map<string, RegExp | null>();
-const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-function gapRe(part: string, key: string): void {
-  if (GAP.has(key)) return;
+function gapOf(part: string): RegExp | null {
   const words = part.trim().split(/\s+/).map(squeeze).filter(Boolean);
-  if (words.length < 2) {
-    GAP.set(key, null);
-    return;
-  }
+  if (words.length < 2) return null;
   const pat = words.map((w) => {
     // 낱말마다 표기 차이를 함께 본다(원리 ↔ 원칙, 인공지능 ↔ AI).
-    const vs = variants(w).map(esc);
+    const vs = variants(w).map(escapeRegExp);
     return vs.length > 1 ? `(?:${vs.join("|")})` : vs[0];
   });
-  GAP.set(key, new RegExp(pat.join(".{0,6}")));
+  return new RegExp(pat.join(".{0,6}"));
 }
 
 /**
@@ -229,7 +232,7 @@ const HAND = new Set([...Object.values(EXTRA_ANY).flat(), ...Object.values(ALIAS
 
 const edgeOk = (e: Entry, k: string) => latinEdgeOk(e.low, k) || latinEdgeOk(e.lows, k);
 
-function has(entry: Entry, key: string): boolean {
+function has(entry: Entry, key: string, gap?: Record<string, RegExp>): boolean {
   if (isLatin(key) && !/\s/.test(key) && key.length <= 6 && !HAND.has(key))
     return entry.tokens.has(key);
   // 영문 낱말 경계도 본다 — "aiagent" 가 "AI(Agentic" 에 맞지 않게(latinEdge.ts).
@@ -237,13 +240,13 @@ function has(entry: Entry, key: string): boolean {
   // "프로세스와쓰레드" 가 아니다.
   if (variants(key).some((k) => (entry.sq.includes(k) || entry.sqs.includes(k)) && edgeOk(entry, k)))
     return true;
-  const re = GAP.get(key);
+  const re = gap?.[key];
   return re ? re.test(entry.sq) || re.test(entry.sqs) : false;
 }
 
 function hit(entry: Entry, keys: Keys): boolean {
-  if (keys.all.length && keys.all.every((k) => has(entry, k) && !trapped(entry, k))) return true;
-  return keys.any.some((k) => has(entry, k) && !trapped(entry, k));
+  if (keys.all.length && keys.all.every((k) => has(entry, k, keys.gap) && !trapped(entry, k))) return true;
+  return keys.any.some((k) => has(entry, k, keys.gap) && !trapped(entry, k));
 }
 
 /**
@@ -268,7 +271,7 @@ export function trappedTitle(text: string, title: string): boolean {
     KEYS.set(title, k);
   }
   if (hit(entry, k)) return false;
-  return [...k.all, ...k.any].some((key) => has(entry, key) && trapped(entry, key));
+  return [...k.all, ...k.any].some((key) => has(entry, key, k!.gap) && trapped(entry, key));
 }
 
 export function titlesMatching(text: string, titles: readonly string[]): string[] {

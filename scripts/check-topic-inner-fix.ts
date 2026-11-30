@@ -10,26 +10,9 @@
 import { readFileSync } from "node:fs";
 import { subnoteByTitle } from "@/data/textbookSubnotes";
 import { cellName } from "@/lib/tableNames";
+import { pieces, sq, subnoteText } from "./lib/inner-fix";
 
 const fix = JSON.parse(readFileSync("src/data/topicInnerFix.json", "utf8")) as Record<string, Record<string, string[] | null>>;
-const sq = (x: string) => x.toLowerCase().replace(/[\s·,./()（）[\]\-–~'"‘’“”:;→]/g, "");
-const pieces = (w: string): string[] => {
-  const m = w.match(/^([^[\]]+)\[(.+)\]$/);
-  if (!m) return [w];
-  const out = [m[1].trim()];
-  let depth = 0;
-  let cur = "";
-  for (const ch of m[2]) {
-    if (ch === "(" || ch === "（") depth++;
-    if (ch === ")" || ch === "）") depth--;
-    if (ch === "," && depth === 0) {
-      out.push(cur.trim());
-      cur = "";
-    } else cur += ch;
-  }
-  if (cur.trim()) out.push(cur.trim());
-  return out;
-};
 let errors = 0;
 let tables = 0;
 for (const [title, byCap] of Object.entries(fix)) {
@@ -39,7 +22,7 @@ for (const [title, byCap] of Object.entries(fix)) {
     errors++;
     continue;
   }
-  const text = sq([s.title, s.definition, ...(s.keywords ?? []), ...s.tables.flatMap((t) => [t.caption, ...t.headers, ...t.rows.flat()]), ...(s.notes ?? []), ...(s.subDefs ?? []).map((x) => x.name), ...(s.defPair ?? []).map((x) => x.name)].join(" "));
+  const text = subnoteText(s);
   for (const [cap, want] of Object.entries(byCap)) {
     tables++;
     // 「표 이름#2」 = 이름이 같은 표 가운데 둘째

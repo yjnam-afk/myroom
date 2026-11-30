@@ -35,26 +35,6 @@ const STOP = new Set(
     "client user device memory storage code program design analysis control access level type class object method pattern architecture algorithm structure language tool engine interface " +
     "인공지능ai 소프트웨어sw").split(" ").map(sq),
 );
-/** 문항의 주제 후보 — 「한글(English)」, 약어, 한 줄 문항의 주제부 */
-function terms(text: string): { key: string; label: string }[] {
-  const out = new Map<string, string>();
-  const add = (label: string) => {
-    const l = label.trim().replace(/\s+/g, " ");
-    const k = sq(l);
-    if (k.length < 2 || l.length > 60 || STOP.has(k)) return;
-    if (!out.has(k)) out.set(k, l);
-  };
-  for (const m of text.matchAll(/([가-힣A-Za-z0-9][가-힣A-Za-z0-9\- ]{0,24}?)\s*\(([A-Za-z][A-Za-z0-9 \-–,.&/'’]{1,60})\)/g)) add(m[2]);
-  for (const m of text.matchAll(/[A-Za-z][A-Za-z0-9\-+.]*(?: [A-Za-z0-9][A-Za-z0-9\-+.]*){0,4}/g)) {
-    const w = m[0].replace(/[.\-]+$/, "");
-    if (/^[A-Z][A-Z0-9\-+/]{1,9}$/.test(w) || /\s/.test(w) || w.length >= 4) add(w);
-  }
-  const first = text.split("\n")[0].replace(/\([^)]*\)/g, "").replace(/^[\s\d.\-)]+/, "").trim();
-  const m = first.match(/^(.{2,24}?)(?:에 대하여|에 대해|에 관하여|에 관해|을 설명|를 설명|이란|란 무엇|의 개념|의 정의|의 종류|의 유형|의 특징|의 구성|의 원리|의 동작|의 장단점|과 관련하여|와 관련하여)/);
-  if (m && /[가-힣]/.test(m[1]) && !/[,·]| 및 |와 |과 |\/| 비교/.test(m[1]) && m[1].trim().length >= 3) add(m[1]);
-  else if (!text.includes("\n") && first.length <= 24 && /[가-힣]/.test(first) && !/설명|하시오|비교/.test(first)) add(first); // 「익명 네트워크 TOR」처럼 이름만 적힌 단답형
-  return [...out].map(([key, label]) => ({ key, label }));
-}
 
 // ── 한글 이름 ↔ 영문 이름 — 문제은행 전체의 「한글(English)」에서 모은다(같은 주제를 한 묶음으로) ──
 const ko2en = new Map<string, Map<string, number>>();

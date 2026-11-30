@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { generateText, AIConfigError } from "@/lib/ai";
+import { generateText } from "@/lib/ai";
+import { aiErrorResponse, examPeriodOf } from "@/lib/aiRoute";
 import { gradePrompt, TUTOR_SYSTEM, ExamPeriod } from "@/lib/prompts";
 
 export const runtime = "nodejs";
@@ -23,7 +24,7 @@ export async function POST(req: NextRequest) {
         { status: 400 },
       );
     }
-    const examPeriod: ExamPeriod = period === "2교시" ? "2교시" : "1교시";
+    const examPeriod = examPeriodOf(period);
 
     const text = await generateText({
       system: TUTOR_SYSTEM,
@@ -33,10 +34,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ feedback: text });
   } catch (err) {
-    const status = err instanceof AIConfigError ? 503 : 500;
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : "채점에 실패했습니다." },
-      { status },
-    );
+    return aiErrorResponse(err, "채점에 실패했습니다.");
   }
 }

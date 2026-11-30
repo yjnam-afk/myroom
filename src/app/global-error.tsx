@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useChunkReload } from "@/lib/useChunkReload";
 
 /**
  * 루트(레이아웃) 수준 에러 바운더리. 청크 로드 에러는 조용히 새로고침해 복구한다.
@@ -13,35 +13,7 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  const isChunk =
-    /ChunkLoadError|Loading chunk|Loading CSS chunk|dynamically imported module|Failed to fetch/i.test(
-      `${error?.name} ${error?.message}`,
-    );
-
-  // 자동 새로고침을 한 번 시도하는 동안만 비운다. 막히면 안내와 오류 문구를 보여 준다.
-  const [reloading, setReloading] = useState(false);
-
-  useEffect(() => {
-    if (isChunk) {
-      const key = "chunk-reload-at";
-      let last = 0;
-      try {
-        last = Number(sessionStorage.getItem(key) || "0");
-      } catch {
-        /* 저장소 차단 환경 */
-      }
-      const now = Date.now();
-      if (now - last > 10000) {
-        try {
-          sessionStorage.setItem(key, String(now));
-        } catch {
-          /* 무시 */
-        }
-        setReloading(true);
-        window.location.reload();
-      }
-    }
-  }, [isChunk]);
+  const { isChunk, reloading } = useChunkReload(error);
 
   return (
     <html lang="ko">

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { generateText, AIConfigError } from "@/lib/ai";
+import { generateText } from "@/lib/ai";
+import { aiErrorResponse, examPeriodOf } from "@/lib/aiRoute";
 import { answerPrompt, TUTOR_SYSTEM, ExamPeriod } from "@/lib/prompts";
 import { buildGrounding } from "@/lib/grounding";
 import { cached, hashKey } from "@/lib/cache";
@@ -21,7 +22,7 @@ export async function POST(req: NextRequest) {
     if (!question?.trim()) {
       return NextResponse.json({ error: "문제를 입력하세요." }, { status: 400 });
     }
-    const examPeriod: ExamPeriod = period === "2교시" ? "2교시" : "1교시";
+    const examPeriod = examPeriodOf(period);
 
     // 토픽 실데이터(엑셀 서브노트) + 붙여넣은 교재를 근거로 답안 작성
     const grounding = buildGrounding({ topicId, topicTitle, reference });
@@ -39,10 +40,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ answer: text });
   } catch (err) {
-    const status = err instanceof AIConfigError ? 503 : 500;
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : "알 수 없는 오류" },
-      { status },
-    );
+    return aiErrorResponse(err, "알 수 없는 오류");
   }
 }

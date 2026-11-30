@@ -13,7 +13,8 @@
  *  all: 한글 개념 이름들 — "프로세스와 스레드 비교" → [프로세스, 스레드], 전부 들어 있어야 한다.
  *  any: 괄호 속 영문 이름 — 하나라도 들어 있으면 된다(한글 없이 영문만 쓴 문항용).
  */
-export type Keys = { all: string[]; any: string[] };
+/** gap = 열쇠마다 낱말 사이에 다른 말이 끼어도 되게 하는 규칙(examHistory.gapOf — 그 제목 자신의 띄어쓰기로 만든다). 손으로 적은 열쇠에는 없다 */
+export type Keys = { all: string[]; any: string[]; gap?: Record<string, RegExp> };
 
 /** 제목 괄호 속 영문 가운데 열쇠로 쓰지 않을 것(넓은 분야 이름) — keysOf 참고. */
 export const DROP_ANY: Record<string, string[]> = {

@@ -8,28 +8,11 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { subnoteByTitle } from "@/data/textbookSubnotes";
 import { cellName } from "@/lib/tableNames";
+import { pieces, sq, subnoteText } from "./lib/inner-fix";
 
 const dir = process.argv[2];
 const P = "src/data/topicInnerFix.json";
 const fix = JSON.parse(readFileSync(P, "utf8")) as Record<string, Record<string, string[] | null>>;
-const sq = (x: string) => x.toLowerCase().replace(/[\s·,./()（）[\]\-–~'"‘’“”:;→]/g, "");
-const pieces = (w: string): string[] => {
-  const m = w.match(/^([^[\]]+)\[(.+)\]$/);
-  if (!m) return [w];
-  const out = [m[1].trim()];
-  let depth = 0;
-  let cur = "";
-  for (const ch of m[2]) {
-    if (ch === "(" || ch === "（") depth++;
-    if (ch === ")" || ch === "）") depth--;
-    if (ch === "," && depth === 0) {
-      out.push(cur.trim());
-      cur = "";
-    } else cur += ch;
-  }
-  if (cur.trim()) out.push(cur.trim());
-  return out;
-};
 let ok = 0;
 let bad = 0;
 for (const f of readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
@@ -52,7 +35,7 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
       }
       key = cellName(near.caption);
     }
-    const text = sq([s.title, s.definition, ...(s.keywords ?? []), ...s.tables.flatMap((t) => [t.caption, ...t.headers, ...t.rows.flat()]), ...(s.notes ?? []), ...(s.subDefs ?? []).map((x) => x.name), ...(s.defPair ?? []).map((x) => x.name)].join(" "));
+    const text = subnoteText(s);
     const unknown = ((it.want ?? []) as string[]).flatMap(pieces).filter((w) => !text.includes(sq(w)));
     if (unknown.length) {
       bad++;

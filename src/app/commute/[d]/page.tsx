@@ -5,7 +5,6 @@ import { readFlow, type FlowBlock } from "@/lib/readFlow";
 import { explainHref } from "@/lib/links";
 import PriorityBadge from "@/components/PriorityBadge";
 import ReadTracker from "../ReadTracker";
-import { quizTopics } from "@/lib/quizData";
 
 /** 과목마다 한 쪽 — 빌드할 때 13쪽을 미리 만들어 둔다(지하철에서 통신이 약해도 바로 뜬다) */
 export function generateStaticParams() {

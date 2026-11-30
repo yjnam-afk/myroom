@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { SUBNOTES } from "@/data/textbookSubnotes";
 import { SUB_TOPICS } from "@/data/subTopics";
 import { titlesMatching } from "@/lib/examHistory";
+import { escapeRegExp } from "@/lib/titleNorm";
 
 type Q = { id: string; text: string; period?: string; kind?: string; round?: string };
 const MIN = Number(process.argv[2] || 4);
@@ -77,14 +78,13 @@ for (const q of un)
   }
 // 한글(English) 꼴 열쇠는 English 열쇠와 겹친다 — English 쪽으로 합친다
 const book = SUBNOTES.map((s) => ({ title: s.title, raw: JSON.stringify([s.definition, s.keywords, s.tables, s.notes]).replace(/\\n/g, " ") }));
-const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** 교재 글에 그 이름이 낱말로 서 있는가(영문은 앞뒤가 영문·숫자가 아닐 때, 한글은 그대로) */
 function inBook(label: string): string[] {
   const en = label.match(/\(([^)]+)\)$/)?.[1];
   const ko = label.replace(/\([^)]*\)$/, "").trim();
   const pats: RegExp[] = [];
-  for (const w of [en, /[가-힣]/.test(ko) ? null : ko].filter(Boolean) as string[]) pats.push(new RegExp(`(?<![A-Za-z0-9])${esc(w).replace(/[ \-]/g, "[ \\-]?")}(?![A-Za-z0-9])`, "i"));
-  if (/[가-힣]/.test(ko) && ko.replace(/\s/g, "").length >= 3) pats.push(new RegExp(esc(ko).replace(/ /g, " ?")));
+  for (const w of [en, /[가-힣]/.test(ko) ? null : ko].filter(Boolean) as string[]) pats.push(new RegExp(`(?<![A-Za-z0-9])${escapeRegExp(w).replace(/[ \-]/g, "[ \\-]?")}(?![A-Za-z0-9])`, "i"));
+  if (/[가-힣]/.test(ko) && ko.replace(/\s/g, "").length >= 3) pats.push(new RegExp(escapeRegExp(ko).replace(/ /g, " ?")));
   return book.filter((b) => pats.some((p) => p.test(b.raw))).map((b) => b.title);
 }
 /** 제목에 그 이름이 든 토픽(있는데 안 걸렸다 = 별칭·TRAP 문제) */

@@ -106,15 +106,3 @@ export function sameGroup(title: string): string[] {
     .filter(([t, x]) => t !== title && x.group === f.group && x.course === f.course)
     .map(([t]) => t);
 }
-
-/** 과목의 묶음 목록 — 이름 → 토픽들(2개 이상만) */
-export function familiesOf(course: string): { name: string; topics: string[]; group: FrameCode }[] {
-  const m = new Map<string, { topics: string[]; group: FrameCode }>();
-  for (const [t, x] of Object.entries(TOPIC_FRAMES)) {
-    if (x.course !== course || !x.family) continue;
-    const e = m.get(x.family) ?? { topics: [], group: x.group };
-    e.topics.push(t);
-    m.set(x.family, e);
-  }
-  return [...m.entries()].filter(([, e]) => e.topics.length >= 2).map(([name, e]) => ({ name, ...e })).sort((a, b) => b.topics.length - a.topics.length);
-}

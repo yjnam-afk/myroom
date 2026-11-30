@@ -310,7 +310,7 @@ function parseFix(w: string): Inner {
   return g.group ? { n: g.group, kids: g.names } : w;
 }
 /** 갈래를 표마다 — cap0 은 교재 표 이름 그대로(손으로 바로잡을 때의 열쇠). 검수 스크립트가 쓴다 */
-export function autoInnerParts(title: string): { cap0: string; node: Inner }[] {
+function autoInnerParts(title: string): { cap0: string; node: Inner }[] {
   const s = subnoteByTitle(title);
   if (!s) return [];
   const fix = INNER_FIX[title] ?? {};
