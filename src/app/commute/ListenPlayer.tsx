@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { type DrillTopic, LAGS, RATES, SIZES, cardLines, clean, koVoices } from "@/lib/listenCore";
+
+export type { DrillTopic };
 
 /**
  * 듣기 — 읽기 화면의 글을 소리로. 두 가지다.
@@ -28,88 +31,14 @@ import { useRouter } from "next/navigation";
  * - **휴대폰은 화면이 꺼지거나 다른 앱으로 가면 멈춘다**(브라우저 제약). 듣는 동안 화면이 꺼지지 않게 붙잡아 두고(Wake Lock), 돌아오면 그 자리부터 다시 읽는다.
  * - 멈춤은 자리를 기억해 두었다가 그 줄 처음부터 다시 읽는다.
  */
-export type DrillTopic = {
-  /** 짧은 이름 */
-  n: string;
-  /** 답안용 짧은 정의 */
-  d: string;
-  /** 특징 */
-  f: string[];
-  /** 교재 키워드 */
-  k: string[];
-  /** 두 개념 토픽의 [이름, 정의] */
-  c: [string, string][];
-  /** 표 — [표 이름, 외울 이름들, 두음, 이름마다 설명(앞의 표 두 장만)] */
-  l: [string, string[], (string | null)?, string[]?][];
-  /** 1단락 제목의 리드문 — 「자원 점유의 무한 대기, 교착상태」 */
-  h?: string;
-  /** 답안 틀 — [개념도 틀 이름, 3단락 유형, 3단락 대상] */
-  e?: [string, string, string];
-};
 type Mode = "read" | "drill";
 type Step = { say?: string; wait?: number; el?: HTMLElement | null };
 /** 한 마디 — read: 읽기 화면 글 / new: 처음 듣는 토픽(긴 카드 + 짧은 카드) / again: 앞에서 들은 토픽의 짧은 카드. a = 이 마디가 딸린 새 토픽(화면 자리), groupStart = 그 분류의 첫 마디 */
 type Unit = { kind: "read" | "new" | "again"; t: number; a: number; groupStart: number };
-/** 다시 듣는 간격 — 새 토픽 하나가 끝날 때마다 이만큼 앞의 토픽을 한 번씩 */
-const LAGS = [1, 3, 7, 15];
-
 const RATE_KEY = "commute-listen-rate";
 const VOICE_KEY = "commute-listen-voice";
-const SIZES = ["핵심", "보통", "전부"];
-/** 한국어 목소리를 좋은 것부터 — 아이폰·맥의 목록 맨 앞은 로봇 같은 목소리(Eloquence)라 맨 뒤로 보낸다 */
-const voiceScore = (v: SpeechSynthesisVoice) => {
-  const n = `${v.name} ${v.voiceURI}`;
-  let p = 0;
-  if (/natural|neural|online/i.test(n)) p += 50;
-  if (/premium|프리미엄/i.test(n)) p += 40;
-  if (/enhanced|고품질|향상/i.test(n)) p += 30;
-  if (/siri/i.test(n)) p += 25;
-  if (/google/i.test(n)) p += 20;
-  if (/yuna|유나|sora|소라|minsu|민수|jian|지안/i.test(n)) p += 15;
-  if (v.default) p += 5;
-  if (/compact/i.test(n)) p -= 3;
-  if (/heami/i.test(n)) p -= 10;
-  if (/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i.test(n)) p -= 100;
-  return p;
-};
-const koVoices = () =>
-  window.speechSynthesis
-    .getVoices()
-    .filter((v) => v.lang.toLowerCase().replace("_", "-").startsWith("ko"))
-    .sort((a, b) => voiceScore(b) - voiceScore(a));
 const OPT_KEY = "commute-listen-opt";
 const AUTO_KEY = "commute-listen-auto";
-const RATES = [0.8, 1, 1.2, 1.4, 1.7];
-
-/** 읽기 좋게 — 화면 기호를 쉼으로 */
-const clean = (s: string) =>
-  s
-    .replace(/\s+/g, " ")
-    .replace(/\s[—–-]\s/g, ", ")
-    .replace(/[·•|/]/g, ", ")
-    .replace(/→/g, ", 다음 ")
-    .replace(/↔/g, ", 반대로 ")
-    .replace(/[*_`「」『』\[\]]/g, " ")
-    .replace(/\s+,/g, ",")
-    .replace(/,(\s*,)+/g, ",")
-    .replace(/\s+/g, " ")
-    .trim();
-/** 주입에서는 괄호 속 영문 병기를 읽지 않는다 — 「상호 배제 (Mutual Exclusion)」 → 「상호 배제」. 한글이 안 남으면 그대로 */
-const core = (s: string) => {
-  const x = s.replace(/\s*[(（][^)）]*[)）]/g, "").trim();
-  return x.length >= 2 ? x : s;
-};
-const list = (xs: string[]) => xs.map(core).join(", ");
-/** 조사 고르기 — 받침이 있으면 a(은), 없으면 b(는). 영문·숫자로 끝나면 소리로 어림한다(Level → 은, API → 는) */
-const josa = (w: string, a: string, b: string) => {
-  const ch = w.trim().slice(-1);
-  const c = ch.charCodeAt(0);
-  if (c >= 0xac00 && c <= 0xd7a3) return (c - 0xac00) % 28 ? a : b;
-  return /[lmnrLMNR013678]/.test(ch) ? a : b;
-};
-/** 표 이름 앞에 토픽 이름 — 다시 들을 때 무엇의 표인지 알게. 표 이름에 이미 들어 있으면 되풀이하지 않는다(「커널, 커널의 주요 역할」) */
-const capOf = (name: string, cap: string) => (cap.replace(/\s/g, "").includes(name.replace(/\s/g, "")) ? cap : `${name} ${cap}`);
-
 type Lock = { release: () => Promise<void> };
 
 export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: string[]; groups: string[]; drill: Record<string, DrillTopic>; nextHref: string }) {
@@ -172,27 +101,8 @@ export default function ListenPlayer({ ids, groups, drill, nextHref }: { ids: st
       if (u.kind === "read") return sec ? Array.from(sec.querySelectorAll<HTMLElement>("[data-say]")).map((el) => ({ say: clean(el.dataset.say || el.textContent || ""), el })) : [];
       // 흘려듣기 — 카드. 짧은 카드는 들을 때마다 글자가 같아야 한다(같은 문장이 되풀이돼야 귀에 남는다)
       const d = drill[ids[u.t]];
-      const name = core(d.n);
       const head = u.kind === "new" ? sec?.querySelector<HTMLElement>("h3") ?? null : null; // 다시 듣는 토픽은 화면을 옮기지 않는다
-      /** level 0 핵심(정의 + 첫 표 항목) · 1 보통(리드문·특징·표 전부·결론) · 2 전부(+ 설명·개념도 틀·키워드) */
-      const card = (level: number): Step[] => {
-        const one: Step[] = [];
-        if (level >= 1) one.push({ say: `${d.h ? clean(core(d.h)) : name}.`, el: head });
-        one.push({ say: `${name}${josa(name, "은", "는")}, ${clean(d.d)}.`, el: head });
-        for (const [cn, cd] of d.c) one.push({ say: `${core(cn)}${josa(core(cn), "은", "는")}, ${clean(cd)}.`, el: head });
-        if (level >= 1 && d.f.length) one.push({ say: `특징은, ${d.f.map(clean).join(", ")}.`, el: head });
-        if (level >= 2 && d.e?.[0]) one.push({ say: `개념도는 ${clean(d.e[0])} 틀.`, el: head });
-        for (const [cap, names, mn, descs] of level >= 1 ? d.l : d.l.slice(0, 1)) {
-          const c = clean(cap);
-          one.push({ say: `${capOf(name, c)}${josa(c, "은", "는")}, ${list(names)}.`, el: head });
-          if (level >= 2 && descs?.some(Boolean)) names.forEach((nm, i) => descs[i] && one.push({ say: `${core(nm)}, ${clean(descs[i])}.`, el: head }));
-          if (mn) one.push({ say: `두음, ${mn}.`, el: head });
-        }
-        if (level >= 2 && d.k.length) one.push({ say: `키워드는, ${list(d.k)}.`, el: head });
-        if (level >= 1 && d.e) one.push({ say: `결론은 ${clean(d.e[1])}${d.e[2] ? `, ${clean(d.e[2])}` : ""}.`, el: head });
-        one.push({ wait: 900 });
-        return one;
-      };
+      const card = (level: number): Step[] => [...cardLines(d, level).map((say) => ({ say, el: head })), { wait: 900 }];
       const size = st.current.size;
       const base = Math.min(size, 1);
       if (u.kind === "again") return card(base);

@@ -7,8 +7,7 @@ import PriorityBadge from "@/components/PriorityBadge";
 import ReadTracker from "../ReadTracker";
 import ListenPlayer, { type DrillTopic } from "../ListenPlayer";
 import { quizTopics } from "@/lib/quizData";
-import { subnoteByTitle } from "@/data/textbookSubnotes";
-import { FRAME_BY_CODE, frameOf } from "@/data/answerFrames";
+import { drillTopicOf } from "@/lib/listenData";
 
 /** 과목마다 한 쪽 — 빌드할 때 13쪽을 미리 만들어 둔다(지하철에서 통신이 약해도 바로 뜬다) */
 export function generateStaticParams() {
@@ -167,25 +166,7 @@ export default function CommuteRead({ params }: { params: { d: string } }) {
   // 🔁 흘려듣기가 읽을 것 — 답안지 차례대로(1단락 리드문·정의·특징 → 2단락 개념도 틀·표의 이름과 설명·키워드 → 3단락 결론 유형·대상).
   // 정의·표는 퀴즈와 같은 재료(교재 서브노트), 개념도 틀·3단락은 사용자의 돌려막기 시트(topicFrames)다
   const drill: Record<string, DrillTopic> = {};
-  for (const q of quizTopics(dom.code)) {
-    drill[q.id] = {
-      n: q.name,
-      d: q.short,
-      f: q.features,
-      k: q.keywords.slice(0, 8),
-      c: q.concepts.slice(0, 4).map((c) => [c.name, c.def] as [string, string]),
-      h: subnoteByTitle(q.title)?.lead || undefined,
-      e: ((f) => (f ? ([FRAME_BY_CODE[f.group]?.name ?? "", f.type, f.target] as [string, string, string]) : undefined))(frameOf(q.title)),
-      l: q.tables.slice(0, 3).map((tb, ti) => {
-        // 표 이름에 붙은 두음(「발생 조건 [상점비환]」)은 따로 읽는다
-        const mn = tb.caption.match(/[[(（]([가-힣 ]{3,12})[\])）]/)?.[1];
-        const cap = tb.caption.replace(/\s*[[(（][^\])）]*[\])）]/g, "").replace(/\s*[—–-]\s.*$/, "").trim() || tb.caption;
-        // 설명 칸은 앞의 표 두 장만(1교시 답안의 표가 두 장이다). 설명이 없는 표는 이름만
-        const descs = ti < 2 && tb.hinted ? tb.items.map((it) => it.desc) : undefined;
-        return [cap, tb.items.map((it) => it.name), mn ?? null, descs] as [string, string[], string | null, string[] | undefined];
-      }),
-    };
-  }
+  for (const q of quizTopics(dom.code)) drill[q.id] = drillTopicOf(q, true);
   const i = DOMAINS.findIndex((x) => x.code === dom.code);
   const nextDom = DOMAINS[(i + 1) % DOMAINS.length];
   return (
