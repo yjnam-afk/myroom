@@ -14,7 +14,7 @@ const INNER_FIX = innerFix as Record<string, Record<string, string[] | null>>;
  */
 const EXTRA = listenExtra as Record<string, { cap: string; names: string[]; descs?: string[]; mn?: string }[]>;
 /** 듣기는 퀴즈보다 넉넉히 읽는다 — 이름 2개짜리 표도, 긴 표도, 묶음마다 되풀이되는 이름도 */
-const LISTEN_OPTS = { min: 2, max: 24, tables: 6, groupDup: true };
+export const LISTEN_OPTS = { min: 2, max: 24, tables: 6, groupDup: true };
 
 /**
  * 표 이름 괄호 속 글이 두음이 아니라 풀이인 것 — 「왜도(비대칭성)」「인증 심사 영역(개념도)」「품질 특성(평가 항목)」.

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LAGS, RATES, VOICE_KEY, cardLines, core, koVoices } from "@/lib/listenCore";
 import type { ListenTopic } from "@/lib/listenData";
+import AudioDeck, { type AudioManifest } from "./AudioDeck";
 
 /**
  * 🎧 듣기 화면 본체 — 과목·범위를 고르고 ▶ 하나.
@@ -41,6 +42,10 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
   const [cur, setCur] = useState<{ u: number; li: number } | null>(null);
   const [at, setAt] = useState("");
   const [ready, setReady] = useState(false);
+  /** 녹음(선히 · 인준) 차림표 — 답안 저장소에 소리 파일이 있는 토픽. 없으면 기기 목소리만 */
+  const [manifest, setManifest] = useState<AudioManifest | null>(null);
+  /** 녹음으로 들을까(기본) 기기 목소리로 들을까 */
+  const [rec, setRec] = useState(true);
 
   const eng = useRef({ on: false, units: [] as Unit[], steps: [] as Step[], u: 0, k: 0, token: 0, rate: 1, size: 0, voice: "" });
   const keep = useRef<SpeechSynthesisUtterance | null>(null);
@@ -73,6 +78,10 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
       /* 기본값 */
     }
     setReady(true);
+    fetch("/ans2/listen/manifest.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m: AudioManifest | null) => m?.items && setManifest(m))
+      .catch(() => {});
     // 목소리 목록은 늦게 오는 브라우저가 있다 — 오면 지금 쓸 목소리 이름을 다시 적는다
     if (!("speechSynthesis" in window)) return;
     const show = () => {
@@ -318,6 +327,16 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
     start(Math.max(0, Math.min(list.length - 1, t)));
   };
 
+  /** 고른 토픽 가운데 녹음이 있는 수 — 하나라도 있으면 녹음으로 듣기를 고를 수 있다 */
+  const recorded = useMemo(() => (manifest ? list.filter((t) => manifest.items[t.id]).length : 0), [manifest, list]);
+  const useRec = rec && recorded > 0;
+  const markAt = useCallback(
+    (id: string) => {
+      setAt(id);
+      save({ at: id });
+    },
+    [save],
+  );
   const count = (s: Sub) => (range === 2 ? s.n.상 + s.n.중 + s.n.하 : range === 1 ? s.n.상 + s.n.중 : s.n.상);
   const unit = cur ? units[cur.u] : null;
   const topic = unit ? list[unit.t] : list.find((x) => x.id === at) ?? list[0];
@@ -351,7 +370,23 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
             </button>
           ))}
         </div>
-        <h2 className="mt-4 text-sm font-bold text-slate-900">③ 분량</h2>
+        {recorded > 0 && (
+          <>
+            <h2 className="mt-4 text-sm font-bold text-slate-900">③ 소리</h2>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <button type="button" aria-pressed={useRec} onClick={() => (stop(), setRec(true))} className={chip(useRec)}>
+                🎙 녹음 <span className="font-normal opacity-70">{recorded}</span>
+              </button>
+              <button type="button" aria-pressed={!useRec} onClick={() => setRec(false)} className={chip(!useRec)}>
+                기기 목소리
+              </button>
+              <span className="text-xs text-slate-500">{useRec ? "화면을 꺼도 이어집니다 · 풀이 → 정리" : "화면이 꺼지면 멈춥니다"}</span>
+            </div>
+          </>
+        )}
+        {!useRec && (
+          <>
+        <h2 className="mt-4 text-sm font-bold text-slate-900">{recorded > 0 ? "④" : "③"} 분량</h2>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {SIZES.map((z, i) => (
             <button key={z} type="button" aria-pressed={size === i} onClick={() => pickSize(i)} className={chip(size === i)}>
@@ -360,6 +395,8 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
           ))}
           <span className="text-xs text-slate-500">{size === 0 ? "정의 · 특징 · 표 항목" : "+ 항목마다 설명 · 키워드 · 결론"}</span>
         </div>
+          </>
+        )}
       </section>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -369,6 +406,8 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
           <p className="py-6 text-center text-sm text-slate-500">불러오는 중…</p>
         ) : !list.length ? (
           <p className="py-6 text-center text-sm text-slate-500">이 범위에 드는 토픽이 없습니다. 범위를 넓혀 보세요.</p>
+        ) : useRec ? (
+          <AudioDeck list={list} manifest={manifest!} labelOf={labelOf} at={at} onAt={markAt} />
         ) : (
           <>
             <p className="text-xs text-slate-500">
@@ -418,7 +457,7 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
         )}
       </section>
 
-      {list.length > 0 && (
+      {list.length > 0 && !useRec && (
         <details className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
           <summary className="cursor-pointer text-sm font-bold text-slate-900">들을 토픽 {list.length}개 — 눌러서 그 토픽부터</summary>
           <ol className="mt-3 grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2">
@@ -435,7 +474,9 @@ export default function ListenClient({ subjects }: { subjects: Sub[] }) {
       )}
 
       <p className="px-1 text-xs leading-5 text-slate-500">
-        소리는 이 기기에 들어 있는 목소리로 읽습니다. 휴대폰은 화면이 꺼지거나 다른 앱으로 가면 멈춥니다 — 듣는 동안에는 화면이 꺼지지 않게 붙잡아 둡니다. 문장은 교재 정의와 표 항목 그대로입니다.
+        {useRec
+          ? "녹음은 두 목소리로 읽습니다 — 풀이(왜 있나 · 어떻게 돌아가나)는 선히, 정리(교재 정의 · 특징 · 표 항목)는 인준. 화면을 끄거나 다른 앱으로 가도 이어지고, 잠금 화면에서 넘길 수 있습니다."
+          : "소리는 이 기기에 들어 있는 목소리로 읽습니다. 휴대폰은 화면이 꺼지거나 다른 앱으로 가면 멈춥니다 — 듣는 동안에는 화면이 꺼지지 않게 붙잡아 둡니다. 문장은 교재 정의와 표 항목 그대로입니다."}
       </p>
     </div>
   );
