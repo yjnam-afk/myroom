@@ -396,16 +396,19 @@ export default function BankPage() {
                     </div>
                   {/* 해설집 원본 개념도 — 답안지에 6줄 내로 옮겨 그린다 */}
                   {q.image && (
-                    <details className="mt-2 ">
+                    <details className="mt-2">
                       <summary className="cursor-pointer text-xs font-semibold text-emerald-700 hover:underline">
                         📐 {q.imageLabel || "해설집 개념도"} 보기
                       </summary>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={q.image}
-                        alt={`${q.text.slice(0, 20)} 개념도`}
-                        className="mt-2 w-full max-w-2xl rounded-lg border border-slate-200 bg-white"
-                      />
+                      {/* 좁은 화면에서는 글자가 작다 — 누르면 원본 크기로 열린다 */}
+                      <a href={q.image} target="_blank" rel="noreferrer" className="mt-2 block">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={q.image}
+                          alt={`${q.text.slice(0, 20)} 개념도`}
+                          className="w-full max-w-2xl rounded-lg border border-slate-200 bg-white"
+                        />
+                      </a>
                     </details>
                   )}
 

@@ -13,6 +13,9 @@ import { TableCard } from "./TablesView";
 import MemoBox, { type ExamMemo } from "./MemoBox";
 import { EXAM_CHIP, PRI_CHIP, HEAT_STEPS, hits, heatCls, short, BRANCH, flatSubs, REL_MARK, areasOf, groupsIn, Twigs, type Area } from "./mapBits";
 
+/** 교재 표 속 이름(잎)에 딸린 하위 토픽 — 잎 이름 → 하위 토픽들 */
+type Hang = { by: Map<string, MapTopic[]>; color: string; depth: number };
+
 export function MapView({
   query,
   stats,
@@ -146,6 +149,18 @@ export function MapView({
             ? [examMemo[t.title].d.replace(/\s*\n\s*/g, " ")]
             : [];
     if (!kids.length && !nodes.length && !defs.length) return <Chip t={t} />;
+    // 교재 표 속 이름에 딸린 하위 토픽(topicTree 의 at)은 그 잎 바로 아래에 그린다 — 「진화 학습」 › 유전 알고리즘. 갈래를 접어 그 잎이 안 보이면 예전처럼 아래에
+    const leafNames = new Set<string>();
+    const collect = (ns: InnerNode[]) => ns.forEach((n) => (leafNames.add(n.name), collect(n.kids)));
+    collect(nodes);
+    const by = new Map<string, MapTopic[]>();
+    const rest: MapTopic[] = [];
+    for (const k of kids) {
+      const at = upHere(k)?.at;
+      if (at && leafNames.has(at)) by.set(at, [...(by.get(at) ?? []), k]);
+      else rest.push(k);
+    }
+    const hang: Hang = { by, color, depth };
     // 하위 토픽은 상위 칩 아래 들여쓴 줄에 — 옆으로 붙이면 깊어질수록 칸이 좁아져 글자가 세로로 섰다
     return (
       <div className="w-full min-w-0">
@@ -158,9 +173,9 @@ export function MapView({
             </p>
           ))}
           {nodes.map((n, i) => (
-            <Branch key={`${n.name}-${i}`} node={n} parent={t.title} />
+            <Branch key={`${n.name}-${i}`} node={n} parent={t.title} hang={hang} />
           ))}
-          {kids.map((k) => (
+          {rest.map((k) => (
             <Family key={k.title} t={k} color={color} depth={depth + 1} />
           ))}
         </div>
@@ -195,16 +210,31 @@ export function MapView({
       </span>
     );
   };
+  // 잎 + 그 이름에 딸린 하위 토픽(있을 때만) — 잎 아래 세로줄 안에 하위 토픽 칩과 그 갈래를 그린다
+  const LeafPlus = ({ node, parent, hang }: { node: InnerNode; parent: string; hang?: Hang }) => {
+    const ks = hang?.by.get(node.name);
+    if (!hang || !ks?.length) return <Leaf node={node} parent={parent} />;
+    return (
+      <div className="w-full min-w-0">
+        <Leaf node={node} parent={parent} head />
+        <div className="ml-2 mt-1 flex min-w-0 flex-wrap items-center gap-1.5 border-l-2 pb-0.5 pl-2" style={{ borderColor: hang.color }}>
+          {ks.map((k) => (
+            <Family key={k.title} t={k} color={hang.color} depth={hang.depth + 1} />
+          ))}
+        </div>
+      </div>
+    );
+  };
   // 갈래 가지 — 잎만 달린 가지는 한 줄(가지 › 잎 잎 잎), 가지가 또 달리면 세로줄 안에 내려 쓴다
-  const Branch = ({ node, parent }: { node: InnerNode; parent: string }) => {
-    if (!node.kids.length) return <Leaf node={node} parent={parent} />;
+  const Branch = ({ node, parent, hang }: { node: InnerNode; parent: string; hang?: Hang }) => {
+    if (!node.kids.length) return <LeafPlus node={node} parent={parent} hang={hang} />;
     if (node.kids.some((k) => k.kids.length))
       return (
         <div className="w-full min-w-0">
           <Leaf node={node} parent={parent} head />
           <div className="ml-2 mt-1 flex min-w-0 flex-wrap items-center gap-1 border-l border-slate-200 pl-2">
             {node.kids.map((k, i) => (
-              <Branch key={`${k.name}-${i}`} node={k} parent={parent} />
+              <Branch key={`${k.name}-${i}`} node={k} parent={parent} hang={hang} />
             ))}
           </div>
         </div>
@@ -218,7 +248,7 @@ export function MapView({
         {/* 넓은 화면은 잎이 가지 이름 오른쪽 칸 안에서 줄을 바꾼다. 좁은 화면은 칸을 풀어 가지 이름과 한 흐름으로 */}
         <div className="contents min-w-0 flex-1 flex-wrap items-center gap-1 sm:flex">
           {node.kids.map((k, i) => (
-            <Leaf key={`${k.name}-${i}`} node={k} parent={parent} />
+            <LeafPlus key={`${k.name}-${i}`} node={k} parent={parent} hang={hang} />
           ))}
         </div>
       </div>

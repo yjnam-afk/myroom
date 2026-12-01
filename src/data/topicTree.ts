@@ -12,7 +12,11 @@
  * 토픽 제목이 바뀌면 여기 제목도 같이 고친다.
  */
 export type TopicRel = "종류" | "구성·기법" | "문제·해결" | "확장·발전";
-export type TreeKid = { t: string; rel: TopicRel; why: string; kids?: TreeKid[] };
+/**
+ * at = 상위 토픽의 교재 표 속 이름(갈래의 잎) — 하위 토픽이 그 이름에 딸린 것이면 적는다. 지도가 그 잎 바로 아래에 하위 토픽을 그린다.
+ * (2026-12-01 "유전 알고리즘은 진화학습이라는데 왜 따로 있지?" — 머신러닝 학습방법 표의 「진화 학습」 잎과 유전 알고리즘 칩이 한 화면 넘게 떨어져 있었다.)
+ */
+export type TreeKid = { t: string; rel: TopicRel; why: string; kids?: TreeKid[]; at?: string };
 export type TreeItem = string | { t: string; kids: TreeKid[] };
 export type TreeGroup = { name: string; items: TreeItem[] };
 export type TreeArea = { name: string; groups: TreeGroup[] };
@@ -446,7 +450,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       { name: "학습 방법", items: [
         { t: "머신러닝 학습방법", kids: [
           { t: "자기지도학습(Self-supervised Learning)", rel: "종류", why: "스스로 레이블 만드는 학습" },
-          { t: "유전 알고리즘(Genetic Algorithm)", rel: "구성·기법", why: "진화학습 대표 알고리즘" },
+          { t: "유전 알고리즘(Genetic Algorithm)", rel: "구성·기법", why: "진화학습 대표 알고리즘", at: "진화 학습" },
         ] },
         "전이학습(Transfer Learning)",
         "연합학습(Federated Learning)",
@@ -1558,12 +1562,12 @@ export function treePlaces(code: string): Map<string, TreePlace> {
   return m;
 }
 
-export type TreeLink = { child: string; parent: string; rel: TopicRel; why: string };
+export type TreeLink = { child: string; parent: string; rel: TopicRel; why: string; at?: string };
 /** 계층의 상위–하위 관계 전부(과목 순서대로) */
 export const TREE_LINKS: TreeLink[] = (() => {
   const out: TreeLink[] = [];
   const walk = (parent: string, k: TreeKid) => {
-    out.push({ child: k.t, parent, rel: k.rel, why: k.why });
+    out.push({ child: k.t, parent, rel: k.rel, why: k.why, ...(k.at ? { at: k.at } : {}) });
     for (const c of k.kids ?? []) walk(k.t, c);
   };
   for (const areas of Object.values(TOPIC_TREE))
