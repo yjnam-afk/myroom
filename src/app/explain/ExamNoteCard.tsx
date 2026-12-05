@@ -1,5 +1,14 @@
 import type { ExamNote } from "@/data/examNotes";
+import type { ReactNode } from "react";
 import { DefTable, Features } from "@/components/answerTemplateParts";
+
+/** 「A: 정의 / B: 정의」 꼴이면 [이름, 정의] 쌍으로 — 아니면 undefined */
+function pairDefs(s?: string): [string, string][] | undefined {
+  if (!s || !s.includes(" / ")) return undefined;
+  const parts = s.split(" / ").map((p) => p.match(/^([^:：]{1,40})[:：]\s*(.+)$/));
+  if (parts.length < 2 || parts.some((m) => !m)) return undefined;
+  return parts.map((m) => [m![1].trim(), m![2].trim()]);
+}
 
 /**
  * 교재 밖 토픽의 「해설집에서 옮긴 정리」 — 정의·키워드·표를 해설에 적힌 대로 보인다(data/examNotes).
@@ -27,14 +36,18 @@ export function ExamNoteCard({ title, note, withDef = true }: { title: string; n
               <div className="mt-1 pl-4">
                 <DefTable
                   rows={[
-                    [
+                    // 두 개념 토픽은 줄인 정의가 「A: … / B: …」 꼴 — 개념마다 한 줄로(교재 토픽의 개념별 정의처럼)
+                    ...(!note.offTopic && pairDefs(note.defShort)
+                      ? pairDefs(note.defShort)!.map(([n, d]): [string, ReactNode] => [n, d])
+                      : []),
+                    ...(!note.offTopic && pairDefs(note.defShort) ? [] : [[
                       "정의",
                       note.offTopic ? (
                         <span className="text-slate-400">({note.offTopic})</span>
                       ) : (
                         note.defShort || note.definition || <span className="text-slate-400">({none})</span>
                       ),
-                    ],
+                    ] as [string, ReactNode]]),
                     ["특징", <Features key="f" f={note.features} empty={none} />],
                   ]}
                 />
