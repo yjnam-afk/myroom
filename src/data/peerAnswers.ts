@@ -97,6 +97,14 @@ for (const a of PEER_ANSWERS) {
   }
 }
 
+/** 이 문항들에 직접 걸린 답안(questionIds) — 차례는 문항 차례, 겹치면 한 번만 */
+export function peerAnswersForQuestionIds(ids: readonly string[]): PeerAnswer[] {
+  const seen = new Set<string>();
+  const out: PeerAnswer[] = [];
+  for (const id of ids) for (const a of BY_QID.get(id) ?? []) if (!seen.has(a.id)) (seen.add(a.id), out.push(a));
+  return out;
+}
+
 /**
  * 영문 약어가 문구 열쇠 안에 「낱말로」 있는 자리(없으면 -1).
  * 앞이 영문·숫자가 아니고, 뒤는 세대 숫자만 더 붙거나(HBM ↔ HBM4) 영문이 아니어야 한다 —

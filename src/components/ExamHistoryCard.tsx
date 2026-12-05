@@ -113,6 +113,13 @@ export function ExamHistoryCard({
         </>
       )}
 
+      {/* 기출이 한 번도 없으면 칸을 숨기지 않고 없다고 적는다 — 빠진 것처럼 보였다(2026-12-05 "기출이나 해설지는 왜 페이지에 없지?") */}
+      {past.length === 0 && (
+        <p className={`px-5 py-2.5 text-xs text-slate-500 ${hist.length > 0 ? "border-t border-slate-100" : ""}`}>
+          📜 기술사 기출 — 아직 본시험(정보관리·컴시응)에 나온 적이 없는 토픽입니다.
+        </p>
+      )}
+
       {/* 기술사 기출 — 몇 회 몇 교시 몇 번으로 나왔나 */}
       {past.length > 0 && (
         <>

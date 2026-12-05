@@ -27,7 +27,7 @@ import { answerSheetFor, type AnswerSheet } from "@/data/answerSheets";
 import { customSheetsFor, type CustomSheet } from "@/data/customSheets";
 import { extraComparesFor, type ExtraCompare } from "@/data/extraCompares";
 import { glossFor, type Gloss } from "@/lib/gloss";
-import { peerAnswersFor, type PeerAnswer } from "@/data/peerAnswers";
+import { peerAnswersFor, peerAnswersForQuestionIds, type PeerAnswer } from "@/data/peerAnswers";
 import {
   examHistory,
   pastExams,
@@ -257,6 +257,21 @@ function peersFor(title: string, subnote?: string): PeerAnswer[] {
   return [...own, ...peerAnswersFor(subnote).filter((a) => !seen.has(a.id))];
 }
 
+/**
+ * 교재 밖·예전 토픽 답안 — 제목에 걸린 것 + 이 화면의 출제 이력(기출·NS·모의·파이널) 문항에 직접 걸린 답안·해설 + 해설집 정리의 출처 해설.
+ * 2026-12-05 "기출이나 해설지는 왜 페이지에 없지?" — 교재 밖 토픽은 답안 topicTitles 에 그 이름을 적은 것만 떠서,
+ * 인공지능 가드레일은 출제 이력 4건과 「해설집에서 옮긴 정리」의 출처 해설이 있는데도 해설·모범답안 칸이 통째로 없었다.
+ */
+function outsidePeers(title: string): PeerAnswer[] {
+  const own = peersFor(title);
+  const seen = new Set(own.map((a) => a.id));
+  const ids = [...pastExams(title), ...examHistory(title), ...mockExams(title)].map((q) => q.id);
+  const src = examNoteFor(title)?.source.answerId;
+  const linked = peerAnswersForQuestionIds(ids);
+  const extra = src ? PEER_ANSWERS.filter((a) => a.id === src) : [];
+  return [...own, ...[...extra, ...linked].filter((a) => !seen.has(a.id) && (seen.add(a.id), true))];
+}
+
 /** 서브 토픽 답안 — 답안 문제 문구에 서브 토픽 이름·별칭이 들어 있는 것 */
 function subPeers(st: SubTopic): PeerAnswer[] {
   return PEER_ANSWERS.filter((a) => titlesMatching(a.question, [st.name]).length > 0);
@@ -315,7 +330,7 @@ export function explainTopicData(rawTitle: string): ExplainTopicData {
     // 서브 토픽은 기필반 카드가 먼저다 — 카드가 없는 서브 토픽만 해설집·모범답안에서 옮긴 정리를 쓴다
     // (2026-11-29 "정의 없는 토픽이 아직도 있냐 — 모범답안이나 해설지 있는 애들은 무조건")
     examNote: !textbook && (!subTopicByName(title) || !subCards.length) ? examNoteFor(title) : undefined,
-    peers: subTopicByName(title) ? subPeers(subTopicByName(title)!) : peersFor(title, textbook?.title),
+    peers: subTopicByName(title) ? subPeers(subTopicByName(title)!) : textbook ? peersFor(title, textbook.title) : outsidePeers(title),
     myNotes: (() => {
       // 예전 토픽 이름으로 열어도 화면이 보여 주는 교재 서브노트에 붙은 정리를 함께 건다(peersFor 와 같은 이유)
       const own = myNotesFor(title);
