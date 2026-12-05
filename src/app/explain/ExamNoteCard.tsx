@@ -20,7 +20,7 @@ export function ExamNoteCard({ title, note, withDef = true }: { title: string; n
     <section className="mb-6 rounded-2xl border-2 border-indigo-200 bg-white shadow-sm">
       <div className="flex flex-wrap items-center gap-2 rounded-t-2xl bg-indigo-50 px-5 py-3">
         <h2 className="text-sm font-bold text-indigo-900">
-          {note.source.hand ? "✍️ 모범답안에서 옮긴 정리" : "📘 해설집에서 옮긴 정리"} — {title.replace(/\s*\(.*$/, "")}
+          {note.source.hand ? "✍️ 모범답안에서 옮긴 정리" : "📘 해설집에서 옮긴 정리"} — {title.replace(/\s*\([^)]*\)/g, "")}
         </h2>
         <span className="rounded-full bg-white px-2 py-0.5 text-[11px] text-indigo-700">교재에 쪽이 없는 토픽</span>
       </div>
@@ -28,7 +28,7 @@ export function ExamNoteCard({ title, note, withDef = true }: { title: string; n
         {/* 리드문·정의·특징은 교재 토픽 답안지와 같은 꼴(「1. 리드문, 이름의 정의」 + 2열 표 — 지침 V37)로 그린다.
             해설에 없는 칸은 비워 두지 않고 적혀 있지 않다고 쓴다(2026-12-05 "인공지능 가드레일 리드문, 정의, 특징 왜 없지?" · "정의 특징 방식이 왜 달라") */}
         {withDef && (() => {
-          const name = title.replace(/\s*\(.*$/, "");
+          const name = title.replace(/\s*\([^)]*\)/g, "");
           const none = note.source.hand ? "답안에 따로 적혀 있지 않음" : "해설에 따로 적혀 있지 않음";
           return (
             <div className="text-slate-800">
@@ -43,7 +43,7 @@ export function ExamNoteCard({ title, note, withDef = true }: { title: string; n
                     ...(!note.offTopic && pairDefs(note.defShort) ? [] : [[
                       "정의",
                       note.offTopic ? (
-                        <span className="text-slate-400">({note.offTopic})</span>
+                        <span className="text-slate-400">({note.source.hand ? "답안" : "해설"}에는 {note.offTopic}만 있고, 이 토픽 자체의 정의는 없음)</span>
                       ) : (
                         note.defShort || note.definition || <span className="text-slate-400">({none})</span>
                       ),
