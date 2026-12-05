@@ -29847,6 +29847,13 @@ export function subnoteByTitle(title?: string): TextbookSubnote | undefined {
     (t.length >= 4
       ? SUBNOTES.find((s) => {
           const n = norm(s.title);
+          // 교재 제목이 짧은 영문 한 낱말(Stack·Queue·MESI …)이면, 그 낱말로 시작하거나 괄호 속이 그 낱말 그대로일 때만 같은 토픽이다 —
+          // 「AI풀스택(AI Full Stack)」「Dual Stack」「메시지 큐(Message Queue)」「MQTT(…Queue…)」가 자료구조 Stack·Queue 화면으로 열렸다(2026-12-05 "ai 풀스택에 왜 교재 stack이 붙어있지?")
+          if (/^[A-Za-z][A-Za-z0-9]{1,5}$/.test(s.title.trim()) && n !== t) {
+            const w = s.title.trim().toLowerCase();
+            const inner = (raw.match(/[(（]([^)）]*)[)）]/)?.[1] ?? "").trim().toLowerCase();
+            if (!raw.trim().toLowerCase().startsWith(w) && inner !== w) return false;
+          }
           if (n.includes(t)) return okLoose(raw, s.title);
           if (t.includes(n)) return okLoose(s.title, raw);
           // 괄호 영문을 지운 형태끼리 — "데이터 거버넌스(Data Governance)" ↔
