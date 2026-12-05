@@ -5,7 +5,7 @@ import { DefTable, Features } from "@/components/answerTemplateParts";
  * 교재 밖 토픽의 「해설집에서 옮긴 정리」 — 정의·키워드·표를 해설에 적힌 대로 보인다(data/examNotes).
  * 스캔을 읽어 옮긴 것이라 아래 해설집 원본이 기준이다.
  */
-export function ExamNoteCard({ title, note }: { title: string; note: ExamNote }) {
+export function ExamNoteCard({ title, note, withDef = true }: { title: string; note: ExamNote; withDef?: boolean }) {
   const pros = Object.entries(note.pros ?? {}).filter(([, v]) => v?.length);
   return (
     <section className="mb-6 rounded-2xl border-2 border-indigo-200 bg-white shadow-sm">
@@ -18,7 +18,7 @@ export function ExamNoteCard({ title, note }: { title: string; note: ExamNote })
       <div className="space-y-4 break-keep px-5 py-4">
         {/* 리드문·정의·특징은 교재 토픽 답안지와 같은 꼴(「1. 리드문, 이름의 정의」 + 2열 표 — 지침 V37)로 그린다.
             해설에 없는 칸은 비워 두지 않고 적혀 있지 않다고 쓴다(2026-12-05 "인공지능 가드레일 리드문, 정의, 특징 왜 없지?" · "정의 특징 방식이 왜 달라") */}
-        {(() => {
+        {withDef && (() => {
           const name = title.replace(/\s*\(.*$/, "");
           const none = note.source.hand ? "답안에 따로 적혀 있지 않음" : "해설에 따로 적혀 있지 않음";
           return (
@@ -27,11 +27,25 @@ export function ExamNoteCard({ title, note }: { title: string; note: ExamNote })
               <div className="mt-1 pl-4">
                 <DefTable
                   rows={[
-                    ["정의", note.definition || <span className="text-slate-400">({none})</span>],
+                    [
+                      "정의",
+                      note.offTopic ? (
+                        <span className="text-slate-400">({note.offTopic})</span>
+                      ) : (
+                        note.defShort || note.definition || <span className="text-slate-400">({none})</span>
+                      ),
+                    ],
                     ["특징", <Features key="f" f={note.features} empty={none} />],
                   ]}
                 />
               </div>
+              {/* 줄인 정의를 썼으면 해설 원문도 바로 아래에 — 줄이면서 뜻이 어긋났는지 견줄 수 있게 */}
+              {note.definition && (note.defShort || note.offTopic) && (
+                <p className="mt-1.5 pl-4 text-[12px] leading-5 text-slate-500">
+                  <span className="mr-1 font-semibold">{note.source.hand ? "답안" : "해설"} 원문</span>
+                  {note.definition}
+                </p>
+              )}
             </div>
           );
         })()}

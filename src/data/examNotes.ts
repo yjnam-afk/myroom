@@ -11,7 +11,12 @@ import notes from "./examNotes.json";
 export type ExamNote = {
   lead?: string;
   definition?: string;
+  /** 답안지용 정의 한 줄(27~30칸) — 정의 원문에서 조사·수식어만 덜어 냈다(2026-12-05 "정의가 왜 이래???") */
+  defShort?: string;
+  /** 특징 3개 — 해설에 「특징」이 없으면 그 정리의 정의·키워드·표에서 성질을 뽑아 적었다(2026-12-05 "특징은 왜 안쓰고??") */
   features?: string[];
+  /** 정의가 딴 개념의 것(SSD 정리에 FTL 정의) — 답안지 정의 칸에 쓰지 않는다 */
+  offTopic?: string;
   keywords?: string[];
   tables?: { caption: string; headers: string[]; rows: string[][] }[];
   figures?: string[];

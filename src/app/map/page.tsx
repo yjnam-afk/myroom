@@ -57,7 +57,7 @@ export default function MapPage() {
   const examMemo: Record<string, ExamMemo> = {};
   for (const e of examTopics as { name: string }[]) {
     const n = examNoteFor(e.name);
-    if (n?.definition) examMemo[e.name] = { d: n.definition, l: n.lead, f: n.features?.slice(0, 4), from: n.source.hand ? "모범답안" : "해설집" };
+    if (n?.definition && !n.offTopic) examMemo[e.name] = { d: n.defShort || n.definition, l: n.lead, f: n.features?.slice(0, 4), from: n.source.hand ? "모범답안" : "해설집" };
     else {
       const d = legacyDefFor(e.name);
       if (d) examMemo[e.name] = { d, from: "기필반 자료" };

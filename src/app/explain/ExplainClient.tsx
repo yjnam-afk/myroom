@@ -427,7 +427,8 @@ export default function ExplainClient({ data, loading }: { data: ExplainTopicDat
         {/* 예전 토픽 답안지 템플릿 — 교재 서브노트가 없어도 같은 시험지 형식으로 보여준다.
             정의는 커널 카드의 답안 한 줄(guide.exam)을 최우선, 개념도는 검증된 conceptMap 렌더. */}
         {legacy && <LegacyTemplate legacy={legacy} intro={intro} extra={extra} />}
-        {data?.examNote && <ExamNoteCard title={cur} note={data.examNote} />}
+        {/* 예전 토픽 템플릿이 이미 정의·특징을 그렸으면 해설집 정리에서는 정의 표를 다시 그리지 않는다 — 정의가 두 번, 서로 다르게 나왔다(2026-12-05 "정의가 왜 이래???") */}
+        {data?.examNote && <ExamNoteCard title={cur} note={data.examNote} withDef={!legacy} />}
 
         {/* 내 정리 — 손으로 정리한 공책·내 답안지에서 이 토픽 문항을 잘라 붙인 것. 답안지 템플릿 바로 아래(2026-10-20 "내 정리를 답안지 템플릿 밑으로") */}
         <MyNotes key={cur} items={data?.myNotes ?? []} />
