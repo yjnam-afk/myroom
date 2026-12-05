@@ -3,6 +3,7 @@ import { SUBNOTES } from "@/data/textbookSubnotes";
 import topics from "@/data/topics.json";
 import examTopics from "@/data/examTopics.json";
 import { askParts } from "@/lib/questionText";
+import { TRAP } from "@/lib/topicRules";
 
 /**
  * 문제 지문에서 관련 토픽을 찾아 준다 — 문제은행·기출에서 "관련 토픽" 링크를
@@ -24,6 +25,8 @@ const STOP = new Set([
   "서비스", "네트워크", "소프트웨어", "프로세스", "아키텍처",
   // 예전(기필반) 토픽 가운데 제목이 낱말 하나뿐인 것 — 「구성요소」「statement」가 아무 지문에나 붙었다(2026-11-28)
   "구성요소", "조정", "조건", "용어", "기타 용어", "종류", "자료", "해결방안", "문제점", "수행시점", "statement",
+  // 과목 이름 수준의 예전 토픽 — 「인공지능 가드레일」「AI 학습용 데이터 품질관리」에 「인공지능」 칩과 AGI·학습률·리터러시 답안이 붙었다(2026-12-05)
+  "인공지능",
 ]);
 const STOP_EN = new Set([
   "process", "service", "system", "data", "management", "security", "network",
@@ -285,6 +288,13 @@ export function relatedSubnote(text: string): string | undefined {
   return subnoteIn(focusOf(text));
 }
 
+/** 덫 낱말(topicRules 의 TRAP)을 지우면 열쇠가 남지 않는 문항 — 그 열쇠는 딴 뜻으로만 나온 것이다 */
+function trappedKey(sq: string, key: string): boolean {
+  const re = TRAP[key];
+  if (!re || !re.test(sq)) return false;
+  return !sq.replace(new RegExp(re.source, "g"), "").includes(key);
+}
+
 function subnoteIn(text: string): string | undefined {
   const sq = squeeze(text);
   const sqBare = squeeze(text.replace(/[(（][^)）]*[)）]/g, " "));
@@ -298,6 +308,8 @@ function subnoteIn(text: string): string | undefined {
   let bestWeak: Cand | undefined;
   for (const c of CANDS) {
     if (!c.book) continue;
+    // 딴 뜻 낱말에만 걸린 열쇠는 건너뛴다 — 「AI 풀스택(AI Full Stack)」이 자료구조 Stack 템플릿으로 갔다(2026-12-05)
+    if (trappedKey(sq, c.key)) continue;
     const short = isLatin(c.key) && c.key.length <= 5;
     const ok = short ? tokens.has(c.key) : (sq.includes(c.key) || sqBare.includes(c.key)) && edgeOk(c.key);
     if (!ok) {
