@@ -1,4 +1,5 @@
 import type { ExamNote } from "@/data/examNotes";
+import { DefTable, Features } from "@/components/answerTemplateParts";
 
 /**
  * 교재 밖 토픽의 「해설집에서 옮긴 정리」 — 정의·키워드·표를 해설에 적힌 대로 보인다(data/examNotes).
@@ -15,22 +16,25 @@ export function ExamNoteCard({ title, note }: { title: string; note: ExamNote })
         <span className="rounded-full bg-white px-2 py-0.5 text-[11px] text-indigo-700">교재에 쪽이 없는 토픽</span>
       </div>
       <div className="space-y-4 break-keep px-5 py-4">
-        {/* 리드문·정의·특징은 답안 1단락 차례대로 이름을 달아 늘 보인다 — 해설에 없는 칸은 비워 두지 않고 「해설에 없음」이라고 적는다
-            (2026-12-05 "인공지능 가드레일 리드문, 정의, 특징 왜 없지?" — 리드·정의는 이름 없이 글만 있었고, 특징은 해설에 없어 칸째 안 보였다) */}
-        <dl className="grid grid-cols-[3.5rem_1fr] gap-x-3 gap-y-2 rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-3">
-          {(
-            [
-              ["리드문", note.lead, "text-[14px] font-semibold text-slate-700"],
-              ["정의", note.definition, "text-[15px] leading-7 text-slate-900"],
-              ["특징", note.features?.length ? note.features.join(" · ") : "", "text-[14px] leading-6 text-slate-700"],
-            ] as const
-          ).map(([k, v, cls]) => (
-            <div key={k} className="contents">
-              <dt className="pt-0.5 text-[12px] font-bold text-indigo-700">{k}</dt>
-              <dd className={v ? cls : "text-[13px] text-slate-400"}>{v || (note.source.hand ? "답안에 따로 적혀 있지 않음" : "해설에 따로 적혀 있지 않음")}</dd>
+        {/* 리드문·정의·특징은 교재 토픽 답안지와 같은 꼴(「1. 리드문, 이름의 정의」 + 2열 표 — 지침 V37)로 그린다.
+            해설에 없는 칸은 비워 두지 않고 적혀 있지 않다고 쓴다(2026-12-05 "인공지능 가드레일 리드문, 정의, 특징 왜 없지?" · "정의 특징 방식이 왜 달라") */}
+        {(() => {
+          const name = title.replace(/\s*\(.*$/, "");
+          const none = note.source.hand ? "답안에 따로 적혀 있지 않음" : "해설에 따로 적혀 있지 않음";
+          return (
+            <div className="text-slate-800">
+              <p className="text-[13px] font-bold leading-relaxed">1. {note.lead ? `${note.lead}, ${name}` : name}의 정의</p>
+              <div className="mt-1 pl-4">
+                <DefTable
+                  rows={[
+                    ["정의", note.definition || <span className="text-slate-400">({none})</span>],
+                    ["특징", <Features key="f" f={note.features} empty={none} />],
+                  ]}
+                />
+              </div>
             </div>
-          ))}
-        </dl>
+          );
+        })()}
         {!!note.keywords?.length && (
           <div className="flex flex-wrap gap-1.5">
             {note.keywords.map((k) => (

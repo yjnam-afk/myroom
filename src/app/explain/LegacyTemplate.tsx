@@ -1,6 +1,7 @@
 "use client";
 
 import Mermaid from "@/components/Mermaid";
+import { DefTable, Features } from "@/components/answerTemplateParts";
 import type { ExplainTopicData } from "@/lib/explainData";
 
 /** 예전 토픽 답안지 템플릿 — 교재 서브노트가 없어도 같은 시험지 형식으로 보여준다.
@@ -43,6 +44,8 @@ export function LegacyTemplate({
           <p className="text-[13px] font-bold leading-relaxed text-slate-800">
             1. {intro?.lead ? `${intro.lead}의 정의` : `${legacy.title}의 정의`}
           </p>
+          {/* 정의·특징은 교재 토픽 답안지와 같은 2열 표(지침 V37)로 — 2026-12-05 "정의 특징 방식이 왜 달라"
+              (예전엔 이 화면만 글 두 줄 + 「특징)」, 해설집 정리 칸은 또 다른 꼴이었다) */}
           {intro?.pairs?.length ? (
             // 두 개념 토픽 — 개념마다 정의·특징을 따로(2026-11-15 "상호배제, 뮤텍스 정의를 각각 써야지")
             <div className="mt-1 space-y-2 pl-4">
@@ -52,31 +55,31 @@ export function LegacyTemplate({
                     {["가", "나", "다", "라"][pi] ?? "·"}. {p.lead ? `${p.lead}, ` : ""}
                     {p.name} 정의
                   </p>
-                  <p className="pl-4 text-[13px] leading-relaxed text-slate-800">{p.def}</p>
-                  {!!p.features?.length && (
-                    <p className="pl-4 text-[13px] leading-relaxed text-slate-800">
-                      <span className="mr-1 font-bold text-slate-500">특징)</span>
-                      {p.features.join(", ")}
-                    </p>
-                  )}
+                  <DefTable
+                    rows={[
+                      ["정의", p.def],
+                      ["특징", <Features key="f" f={p.features} empty="자료에 따로 적혀 있지 않음" />],
+                    ]}
+                  />
                 </div>
               ))}
             </div>
           ) : (
-          <div className="mt-1 space-y-1.5 pl-4">
-            <p className="text-[13px] leading-relaxed text-slate-800">
-              {intro?.defShort || extra?.guide?.exam || legacy.definition}
-            </p>
-            {!!(intro?.features?.length || legacy.features?.length) && (
-              <p className="text-[13px] leading-relaxed text-slate-800">
-                <span className="mr-1 font-bold text-slate-500">특징)</span>
-                {(intro?.features?.length
-                  ? intro.features
-                  : legacy.features || []
-                ).join(", ")}
-              </p>
-            )}
-          </div>
+            <div className="mt-1 pl-4 text-slate-800">
+              <DefTable
+                rows={[
+                  ["정의", intro?.defShort || extra?.guide?.exam || legacy.definition],
+                  [
+                    "특징",
+                    <Features
+                      key="f"
+                      f={intro?.features?.length ? intro.features : legacy.features}
+                      empty="자료에 따로 적혀 있지 않음"
+                    />,
+                  ],
+                ]}
+              />
+            </div>
           )}
         </div>
 

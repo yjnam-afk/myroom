@@ -100,8 +100,8 @@ export function DefTable({ rows }: { rows: [string, ReactNode][] }) {
   );
 }
 
-export function Features({ f }: { f?: string[] }) {
-  if (!f?.length) return <Hole>특징 3개 · 교재 원문 3~5자</Hole>;
+export function Features({ f, empty = "특징 3개 · 교재 원문 3~5자" }: { f?: string[]; empty?: string }) {
+  if (!f?.length) return <Hole>{empty}</Hole>;
   return <>{f.map((x, i) => `${i + 1}) ${x}`).join("  ")}</>;
 }
 
