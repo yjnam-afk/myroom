@@ -3,7 +3,7 @@
 import { type MapTopic, innerOf } from "./mapData";
 
 /** 교재 밖 토픽의 정의·특징 — 서버(map/page.tsx)가 해설집·모범답안에서 옮긴 정리나 기필반 카드에서 골라 넘긴다 */
-export type ExamMemo = { d: string; f?: string[]; from: string };
+export type ExamMemo = { d: string; l?: string; f?: string[]; from: string };
 
 const plain = (s: string) => s.replace(/\*\*/g, "").replace(/\s*\n\s*/g, " ").trim();
 
@@ -51,16 +51,26 @@ export default function MemoBox({ topic, memo, keys }: { topic: MapTopic; memo?:
     return (
       <div className="mt-3 space-y-2 rounded-xl border border-brand-200 bg-brand-50/40 p-3 text-[12px] leading-relaxed text-slate-800">
         <p className="text-[10px] font-bold text-slate-500">✍️ 외울 것 {memo && <span className="font-normal text-slate-400">· {memo.from}에서 옮김</span>}</p>
+        {memo?.l && (
+          <Row label="리드문">
+            <p>{plain(memo.l)}</p>
+          </Row>
+        )}
         {memo && (
           <Row label="정의">
             <p>{plain(memo.d)}</p>
           </Row>
         )}
-        {!!memo?.f?.length && (
-          <Row label="특징">
-            <Chips items={memo.f.map(plain)} />
-          </Row>
-        )}
+        {memo &&
+          (memo.f?.length ? (
+            <Row label="특징">
+              <Chips items={memo.f.map(plain)} />
+            </Row>
+          ) : (
+            <Row label="특징">
+              <p className="text-slate-400">{memo.from}에 따로 적혀 있지 않음</p>
+            </Row>
+          ))}
         {!!keys?.length && (
           <Row label="키워드">
             <Chips items={keys} strong />

@@ -15,18 +15,22 @@ export function ExamNoteCard({ title, note }: { title: string; note: ExamNote })
         <span className="rounded-full bg-white px-2 py-0.5 text-[11px] text-indigo-700">교재에 쪽이 없는 토픽</span>
       </div>
       <div className="space-y-4 break-keep px-5 py-4">
-        {(note.definition || note.lead) && (
-          <div>
-            {note.lead && <p className="text-[13px] font-semibold text-slate-500">{note.lead}</p>}
-            {note.definition && <p className="text-[15px] leading-7 text-slate-900">{note.definition}</p>}
-          </div>
-        )}
-        {!!note.features?.length && (
-          <p className="text-[14px] leading-6 text-slate-700">
-            <span className="mr-1.5 text-[12px] font-bold text-slate-500">특징</span>
-            {note.features.join(" · ")}
-          </p>
-        )}
+        {/* 리드문·정의·특징은 답안 1단락 차례대로 이름을 달아 늘 보인다 — 해설에 없는 칸은 비워 두지 않고 「해설에 없음」이라고 적는다
+            (2026-12-05 "인공지능 가드레일 리드문, 정의, 특징 왜 없지?" — 리드·정의는 이름 없이 글만 있었고, 특징은 해설에 없어 칸째 안 보였다) */}
+        <dl className="grid grid-cols-[3.5rem_1fr] gap-x-3 gap-y-2 rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-3">
+          {(
+            [
+              ["리드문", note.lead, "text-[14px] font-semibold text-slate-700"],
+              ["정의", note.definition, "text-[15px] leading-7 text-slate-900"],
+              ["특징", note.features?.length ? note.features.join(" · ") : "", "text-[14px] leading-6 text-slate-700"],
+            ] as const
+          ).map(([k, v, cls]) => (
+            <div key={k} className="contents">
+              <dt className="pt-0.5 text-[12px] font-bold text-indigo-700">{k}</dt>
+              <dd className={v ? cls : "text-[13px] text-slate-400"}>{v || (note.source.hand ? "답안에 따로 적혀 있지 않음" : "해설에 따로 적혀 있지 않음")}</dd>
+            </div>
+          ))}
+        </dl>
         {!!note.keywords?.length && (
           <div className="flex flex-wrap gap-1.5">
             {note.keywords.map((k) => (
