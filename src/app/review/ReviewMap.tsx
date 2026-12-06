@@ -11,7 +11,8 @@
  */
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import type { RMCourse, RMNode } from "@/lib/reviewMap";
+import type { RCard, RMCourse, RMNode } from "@/lib/reviewMap";
+import LapReader from "./LapReader";
 import { ReviewItem, getItem, daysUntilDue, markReviewed, resetItem } from "@/lib/storage";
 import { CourseLaps, loadLaps, saveLaps, todayKey, todayMarks, doneToday, suggestCourse, toggleMark } from "@/lib/courseLaps";
 import { useSessionState } from "@/lib/useSessionState";
@@ -45,6 +46,9 @@ export default function ReviewMap({ state, ready, onChange }: Props) {
   // 「체크하며 돌기」 = 칩을 누르면 오늘 체크(+1 회독), 「이어진 토픽 보기」 = 칩을 누르면 이어진 토픽이 도드라짐
   const [mode, setMode] = useSessionState<"check" | "link">("review-map-mode", "check");
   const [laps, setLaps] = useState<CourseLaps>({});
+  // 회독 카드로 읽고 있는 토픽(제목) — 비어 있으면 지도
+  const [reading, setReading] = useSessionState("review-map-reading", "");
+  const [cards, setCards] = useState<Record<string, Record<string, RCard>>>({});
   const [today, setToday] = useState("");
   useEffect(() => {
     setLaps(loadLaps());
@@ -118,6 +122,51 @@ export default function ReviewMap({ state, ready, onChange }: Props) {
   };
   const selPlace = sel ? places.get(sel) : undefined;
 
+  /** 과목의 읽을 차례 — 지도 차례, 같은 토픽은 한 번 */
+  const seqOf = (c: RMCourse) => {
+    const seen = new Set<string>();
+    const out: RMNode[] = [];
+    for (const a of c.areas) for (const g of a.groups) for (const n of g.nodes) if (!seen.has(n.id)) (seen.add(n.id), out.push(n));
+    return out;
+  };
+  const readPlace = reading ? places.get(reading) : undefined;
+  const readCourse = readPlace ? data?.find((c) => c.code === readPlace.code) : undefined;
+  // 읽는 과목의 카드를 받는다(과목마다 한 번)
+  useEffect(() => {
+    const c = readPlace?.code;
+    if (!c || cards[c]) return;
+    let alive = true;
+    fetch(`/api/review-card/${c}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d: Record<string, RCard>) => alive && setCards((m) => ({ ...m, [c]: d })))
+      .catch(() => alive && setCards((m) => ({ ...m, [c]: {} })));
+    return () => {
+      alive = false;
+    };
+  }, [readPlace?.code, cards]);
+  const isRead = (t: string) => {
+    const p = places.get(t);
+    return !!p && !!today && todayMarks(laps, p.code, today).has(p.node.id);
+  };
+  const setRead = (t: string, on: boolean) => {
+    const p = places.get(t);
+    const c = p && data?.find((x) => x.code === p.code);
+    if (!p || !c || isRead(t) === on) return;
+    toggle(c, p.node.id);
+  };
+  const openRead = (t: string) => {
+    const p = places.get(t);
+    if (!p) return;
+    if (p.code !== code) setCode(p.code);
+    setReading(t);
+  };
+  /** 오늘 아직 안 읽은 첫 토픽(다 읽었으면 첫 토픽) */
+  const firstUnread = (c: RMCourse) => {
+    const seq = seqOf(c);
+    const m = today ? todayMarks(laps, c.code, today) : new Set<string>();
+    return (seq.find((n) => !m.has(n.id)) ?? seq[0])?.t;
+  };
+
   /** 고른 토픽과 이어진 토픽 제목 — 지도에서 도드라지게 */
   const linked = useMemo(() => {
     const s = new Set<string>();
@@ -163,7 +212,7 @@ export default function ReviewMap({ state, ready, onChange }: Props) {
       <button
         key={n.t}
         data-rm={n.t}
-        onClick={() => (mode === "check" ? toggle(course!, n.id) : isSel ? setSel("") : pick(n.t))}
+        onClick={() => (mode === "check" ? openRead(n.t) : isSel ? setSel("") : pick(n.t))}
         title={`${n.t} · ${it.rounds}회독${checked ? " · 오늘 체크함" : ""}`}
         className={`inline-flex max-w-full items-center gap-1 rounded-lg border px-2 ${small ? "py-0.5 text-[11px]" : "py-1 text-xs"} font-medium leading-snug transition ${roundCls(it.rounds)} ${
           mode === "check" && checked ? "ring-2 ring-amber-400" : ""
@@ -247,7 +296,7 @@ export default function ReviewMap({ state, ready, onChange }: Props) {
       <div className="mb-3 flex gap-1 rounded-xl bg-slate-100 p-1 text-xs">
         {(
           [
-            ["check", "✅ 체크하며 돌기"],
+            ["check", "📖 회독하기"],
             ["link", "🔗 이어진 토픽 보기"],
           ] as const
         ).map(([v, l]) => (
@@ -271,9 +320,13 @@ export default function ReviewMap({ state, ready, onChange }: Props) {
           checked={idsOf(course).filter((id) => marks.has(id)).length}
           fin={doneToday(laps, course.code, today)}
           laps={laps[course.code]?.laps ?? 0}
+          onStart={() => {
+            const t = firstUnread(course);
+            if (t) openRead(t);
+          }}
           onRest={() => {
             const left = idsOf(course).filter((id) => !marks.has(id)).length;
-            if (window.confirm(`${course.label}의 남은 ${left}개 토픽을 한 번에 체크할까요? (각각 회독 +1)`)) markRest(course);
+            if (window.confirm(`${course.label}의 남은 ${left}개 토픽을 읽음으로 처리할까요? (종이로 이미 돈 날 — 각각 회독 +1)`)) markRest(course);
           }}
         />
       )}
@@ -289,7 +342,7 @@ export default function ReviewMap({ state, ready, onChange }: Props) {
         {mode === "check" && (
           <span className="inline-flex items-center gap-1">
             <span className="inline-block h-3 w-4 rounded border border-slate-200 bg-white ring-2 ring-amber-400" />
-            오늘 체크함
+            오늘 읽음
           </span>
         )}
         <span className="inline-flex items-center gap-1">
@@ -299,7 +352,7 @@ export default function ReviewMap({ state, ready, onChange }: Props) {
       </div>
       <p className="mb-4 text-xs text-slate-500">
         {mode === "check" ? (
-          <>토픽을 하나씩 보고 누르면 오늘 체크돼요(회독 +1, 다시 누르면 취소). 과목 토픽을 다 체크하면 그 과목이 한 바퀴 올라가요.</>
+          <>「회독 시작」을 누르면 지도 차례대로 토픽 카드(정의 · 특징 · 키워드 · 표 항목 · 이어진 토픽)가 한 장씩 열려요. 다 읽고 넘기면 회독 +1, 과목 토픽을 다 읽으면 그 과목이 한 바퀴 올라가요. 지도에서 토픽을 눌러 그 카드부터 읽어도 돼요.</>
         ) : (
           <>토픽을 누르면 <b className="text-sky-600">이어진 토픽</b>(상위·하위, 사실상 같은 토픽, 같은 문항에 함께 나온 토픽)이 파란 테두리로 보여요.</>
         )}
@@ -356,6 +409,44 @@ export default function ReviewMap({ state, ready, onChange }: Props) {
       </div>
 
       {/* 고른 토픽 — 회독하고 이어진 토픽으로 건너간다 */}
+      {readPlace && readCourse && (() => {
+        const seq = seqOf(readCourse);
+        const i = seq.findIndex((n) => n.id === readPlace.node.id);
+        const m = today ? todayMarks(laps, readCourse.code, today) : new Set<string>();
+        const n = readPlace.node;
+        const near: { t: string; why: string }[] = [];
+        if (n.up) near.push({ t: n.up, why: `상위 · ${n.rel ?? ""}` });
+        for (const k of kidsOf.get(n.t) ?? []) near.push({ t: k.t, why: `하위 · ${k.rel ?? ""}` });
+        for (const x of n.co) if (!near.some((y) => y.t === x.t)) near.push({ t: x.t, why: x.c !== readCourse.code ? `${x.why} · ${data.find((c) => c.code === x.c)?.label ?? ""}` : x.why });
+        const go = (j: number) => (seq[j] ? () => setReading(seq[j].t) : undefined);
+        return (
+          <LapReader
+            title={n.t}
+            node={n}
+            place={`${readPlace.label} › ${readPlace.area} › ${readPlace.group}`}
+            card={cards[readCourse.code] ? (cards[readCourse.code][n.t] ?? null) : undefined}
+            pos={i + 1}
+            total={seq.length}
+            done={seq.filter((x) => m.has(x.id)).length}
+            rounds={item(n.id).rounds}
+            read={m.has(n.id)}
+            linked={near
+              .filter((x) => places.has(x.t))
+              .map((x) => ({ ...x, rounds: item(places.get(x.t)!.node.id).rounds, read: isRead(x.t) }))}
+            onClose={() => {
+              const t = n.t;
+              setReading("");
+              setTimeout(() => document.querySelector(`[data-rm="${CSS.escape(t)}"]`)?.scrollIntoView({ block: "center" }), 60);
+            }}
+            onPrev={go(i - 1)}
+            onNext={go(i + 1)}
+            onRead={() => setRead(n.t, true)}
+            onUnread={() => setRead(n.t, false)}
+            onJump={openRead}
+          />
+        );
+      })()}
+
       {mode === "link" && selPlace && (
         <div className="rm-panel sticky bottom-2 z-30 mx-auto max-w-2xl">
           <SelPanel
@@ -530,6 +621,7 @@ function LapBar({
   checked,
   fin,
   laps,
+  onStart,
   onRest,
 }: {
   label: string;
@@ -537,6 +629,7 @@ function LapBar({
   checked: number;
   fin: boolean;
   laps: number;
+  onStart: () => void;
   onRest: () => void;
 }) {
   const pct = all ? Math.round((checked / all) * 100) : 0;
@@ -547,11 +640,14 @@ function LapBar({
           {fin ? `🎉 ${label} ${laps}바퀴째 끝!` : `${label} 오늘 ${checked} / ${all}`}
         </span>
         {!fin && checked < all && (
-          <button onClick={onRest} className="shrink-0 rounded-lg border border-slate-300 px-2 py-1 text-[11px] text-slate-600 hover:bg-slate-50">
-            남은 {all - checked}개 한 번에
+          <button onClick={onRest} className="shrink-0 rounded-lg px-1.5 py-1 text-[11px] text-slate-400 underline-offset-2 hover:underline">
+            남은 {all - checked}개 읽음 처리
           </button>
         )}
       </div>
+      <button onClick={onStart} className="mt-2 w-full rounded-lg bg-brand-600 px-3 py-2.5 text-sm font-bold text-white hover:bg-brand-700">
+        {fin ? "📖 한 번 더 훑어보기" : checked ? `📖 이어서 회독 (남은 ${all - checked}개)` : `📖 ${label} 회독 시작`}
+      </button>
       <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
         <div className={`h-full rounded-full ${fin ? "bg-emerald-500" : "bg-amber-400"} transition-all`} style={{ width: `${pct}%` }} />
       </div>

@@ -15,6 +15,8 @@ import { twinOf } from "@/data/twinTopics";
 import { coTopics } from "@/lib/topicCo";
 import { DOMAINS } from "@/lib/domains";
 import { bareKey } from "@/lib/titleNorm";
+import { topicWhy } from "@/data/topicWhy";
+import { innerOf } from "@/app/map/mapData";
 
 /** 이어진 토픽 — t 제목, c 과목 코드, why 까닭 */
 export type RMLink = { t: string; c: string; why: string };
@@ -99,5 +101,61 @@ export function reviewMap(): RMCourse[] {
     out.push({ code, label: dom.label, areas });
   }
   cache = out;
+  return out;
+}
+
+/**
+ * 회독 카드 — 토픽을 하나씩 다시 읽을 때 보이는 「외울 것」(2026-12-06 "회독관리 뭐지?... 체크만 해?...").
+ * 체크만 하던 회독을, 토픽마다 정의 · 특징 · 키워드 · 표 항목을 읽고 넘기는 것으로 바꿨다.
+ * 글자는 교재 서브노트 그대로다(지도 「✍️ 외울 것」과 같은 자료). 「왜 있나」는 학습 길잡이 한 줄.
+ */
+export type RCard = {
+  /** 왜 있나(학습 길잡이) */
+  why?: string;
+  /** 정의 — 두 개념이면 pair */
+  def?: string;
+  pair?: { n: string; d: string }[];
+  /** 하위 개념 정의 */
+  subs?: { n: string; d: string }[];
+  f?: string[];
+  k?: string[];
+  /** 교재 표 — 캡션과 이름 칸 */
+  tb?: { n: string; items: string[] }[];
+};
+
+const plain = (s: string) => (s || "").replace(/\*\*/g, "").replace(/\s*\n\s*/g, " ").trim();
+
+const cardCache = new Map<string, Record<string, RCard>>();
+/** 과목 하나의 회독 카드 — 토픽 제목 → 카드 */
+export function reviewCards(code: string): Record<string, RCard> {
+  const hit = cardCache.get(code);
+  if (hit) return hit;
+  const out: Record<string, RCard> = {};
+  const course = reviewMap().find((c) => c.code === code);
+  for (const a of course?.areas ?? [])
+    for (const g of a.groups)
+      for (const n of g.nodes) {
+        if (out[n.t]) continue;
+        const s = subnoteByTitle(n.t);
+        const c: RCard = {};
+        const why = topicWhy(n.t, s?.course ?? code);
+        if (why) c.why = why;
+        if (s) {
+          if (s.defPair?.length) c.pair = s.defPair.map((p) => ({ n: p.name, d: plain(p.def) }));
+          else c.def = plain(s.defShort || s.definition);
+          if (s.subDefs?.length) c.subs = s.subDefs.map((p) => ({ n: p.name, d: plain(p.def) }));
+          if (s.features?.length) c.f = s.features.map(plain);
+          const k = (s.keywords ?? []).map(plain).filter(Boolean);
+          if (k.length) c.k = k;
+          // 표 캡션 › 이름 칸 — 지도 갈래·「✍️ 외울 것」과 같은 자료. 키워드 가지는 위에 따로 있으므로 뺀다
+          const tb = innerOf(s.title)
+            .filter((b) => b.kids.length && b.name !== "키워드")
+            .slice(0, 6)
+            .map((b) => ({ n: b.name, items: b.kids.flatMap((x) => (x.kids.length ? x.kids.map((y) => `${x.name} › ${y.name}`) : [x.name])).slice(0, 16) }));
+          if (tb.length) c.tb = tb;
+        }
+        out[n.t] = c;
+      }
+  cardCache.set(code, out);
   return out;
 }
