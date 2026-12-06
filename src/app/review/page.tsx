@@ -23,6 +23,8 @@ import { domainOrder } from "@/lib/domains";
 import { LEVEL_STYLE, LEVEL_HINT, levelOrder } from "@/lib/studyPlan";
 import ClearButton from "@/components/ClearButton";
 import { IMP_ORDER } from "@/lib/badges";
+import { useSessionState } from "@/lib/useSessionState";
+import ReviewMap from "./ReviewMap";
 
 const STATUS_LABEL: Record<string, string> = {
   todo: "시작 전",
@@ -66,6 +68,8 @@ export default function ReviewPage() {
   const [bookOnly, setBookOnly] = useState(true);
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
+  // 2026-12-06 "회독관리를 토픽지도처럼" — 기본은 지도(과목 → 영역 → 분류 → 토픽), 예전 목록은 「목록」 탭
+  const [view, setView] = useSessionState<"map" | "list">("review-view", "map");
   const [session, setSession] = useState<Session | null>(null);
   const [syncState, setSyncState] = useState<
     "idle" | "syncing" | "done" | "error"
@@ -355,6 +359,34 @@ export default function ReviewPage() {
         </div>
       </div>
 
+      <div className="mb-4 flex gap-1 rounded-xl bg-slate-100 p-1">
+        {(
+          [
+            ["map", "🗺️ 지도로 보기"],
+            ["list", "📋 목록으로 보기"],
+          ] as const
+        ).map(([v, l]) => (
+          <button
+            key={v}
+            onClick={() => setView(v)}
+            className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition ${
+              view === v ? "bg-white text-brand-700 shadow-sm" : "text-slate-500 hover:text-slate-700"
+            }`}
+          >
+            {l}
+          </button>
+        ))}
+      </div>
+
+      {view === "map" ? (
+        <ReviewMap
+          state={state}
+          ready={ready}
+          onMark={(id) => update(markReviewed(state, id))}
+          onReset={(id) => update(resetItem(state, id))}
+        />
+      ) : (
+      <>
       <div className="mb-4 flex flex-wrap gap-2">
         {IMP_FILTERS.map((f) => {
           const count =
@@ -577,6 +609,8 @@ export default function ReviewPage() {
           </>
         );
       })()}
+      </>
+      )}
     </div>
   );
 }
