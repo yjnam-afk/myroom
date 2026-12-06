@@ -229,7 +229,7 @@ export default function ReviewPage() {
     <div>
       <PageHeader
         title="🔁 회독 관리"
-        desc="학습계획에서 토픽을 체크하면 여기에 회독 1회로 쌓입니다. 망각곡선(1·3·7·14·30일) 간격으로 복습할 토픽을 추천하고 3회독 시 완료. (로그인하면 계정에 저장되어 다른 기기에서도 이어집니다.)"
+        desc="지도로 보기: 하루에 과목 하나를 통째로 돌며 토픽마다 체크하고, 13과목을 계속 되풀이합니다. 목록으로 보기: 망각곡선(1·3·7·14·30일) 간격으로 복습할 토픽을 추천합니다."
       />
 
       <div
@@ -302,7 +302,27 @@ export default function ReviewPage() {
         <Stat label="오늘 복습" value={`${dueTopics.length}개`} />
       </div>
 
-      {ready && (
+      <div className="mb-4 flex gap-1 rounded-xl bg-slate-100 p-1">
+        {(
+          [
+            ["map", "🗺️ 지도로 보기"],
+            ["list", "📋 목록으로 보기"],
+          ] as const
+        ).map(([v, l]) => (
+          <button
+            key={v}
+            onClick={() => setView(v)}
+            className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition ${
+              view === v ? "bg-white text-brand-700 shadow-sm" : "text-slate-500 hover:text-slate-700"
+            }`}
+          >
+            {l}
+          </button>
+        ))}
+      </div>
+
+      {/* 지도 보기는 하루에 과목 하나를 통째로 도는 방식이라 토픽별 복습일 목록은 목록 보기에서만 */}
+      {ready && view === "list" && (
         <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm">
           <h2 className="text-sm font-bold text-amber-800">
             🔔 오늘 복습할 토픽 ({dueTopics.length})
@@ -359,31 +379,11 @@ export default function ReviewPage() {
         </div>
       </div>
 
-      <div className="mb-4 flex gap-1 rounded-xl bg-slate-100 p-1">
-        {(
-          [
-            ["map", "🗺️ 지도로 보기"],
-            ["list", "📋 목록으로 보기"],
-          ] as const
-        ).map(([v, l]) => (
-          <button
-            key={v}
-            onClick={() => setView(v)}
-            className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition ${
-              view === v ? "bg-white text-brand-700 shadow-sm" : "text-slate-500 hover:text-slate-700"
-            }`}
-          >
-            {l}
-          </button>
-        ))}
-      </div>
-
       {view === "map" ? (
         <ReviewMap
           state={state}
           ready={ready}
-          onMark={(id) => update(markReviewed(state, id))}
-          onReset={(id) => update(resetItem(state, id))}
+          onChange={update}
         />
       ) : (
       <>

@@ -12,7 +12,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { RMCourse, RMNode } from "@/lib/reviewMap";
-import { ReviewItem, getItem, isDue, daysUntilDue } from "@/lib/storage";
+import { ReviewItem, getItem, daysUntilDue, markReviewed, resetItem } from "@/lib/storage";
+import { CourseLaps, loadLaps, saveLaps, todayKey, todayMarks, doneToday, suggestCourse, toggleMark } from "@/lib/courseLaps";
 import { useSessionState } from "@/lib/useSessionState";
 import { explainHref, commuteHref } from "@/lib/links";
 import { REL_MARK, short } from "@/app/map/mapBits";
@@ -20,8 +21,8 @@ import { REL_MARK, short } from "@/app/map/mapBits";
 type Props = {
   state: Record<string, ReviewItem>;
   ready: boolean;
-  onMark: (id: string) => void;
-  onReset: (id: string) => void;
+  /** 회독 기록을 바꿔 저장한다 */
+  onChange: (next: Record<string, ReviewItem>) => void;
 };
 
 /** 회독 수에 따른 칩 색 */
@@ -36,12 +37,22 @@ const PRI_DOT: Record<string, string> = { 상: "bg-rose-500", 중: "bg-sky-500",
 
 type Place = { code: string; label: string; area: string; group: string; node: RMNode };
 
-export default function ReviewMap({ state, ready, onMark, onReset }: Props) {
+export default function ReviewMap({ state, ready, onChange }: Props) {
   const [data, setData] = useState<RMCourse[] | null>(null);
   const [err, setErr] = useState(false);
   const [code, setCode] = useSessionState("review-map-course", "CA");
   const [sel, setSel] = useSessionState("review-map-sel", "");
-  const [dueOnly, setDueOnly] = useSessionState("review-map-due", false);
+  // 「체크하며 돌기」 = 칩을 누르면 오늘 체크(+1 회독), 「이어진 토픽 보기」 = 칩을 누르면 이어진 토픽이 도드라짐
+  const [mode, setMode] = useSessionState<"check" | "link">("review-map-mode", "check");
+  const [laps, setLaps] = useState<CourseLaps>({});
+  const [today, setToday] = useState("");
+  useEffect(() => {
+    setLaps(loadLaps());
+    setToday(todayKey());
+    const re = () => setLaps(loadLaps());
+    window.addEventListener("storage", re);
+    return () => window.removeEventListener("storage", re);
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -74,6 +85,37 @@ export default function ReviewMap({ state, ready, onMark, onReset }: Props) {
 
   const item = (id: string) => (ready ? getItem(state, id) : getItem({}, id));
   const course = data?.find((c) => c.code === code) ?? data?.[0];
+  const idsOf = (c: RMCourse) => Array.from(new Set(c.areas.flatMap((a) => a.groups.flatMap((g) => g.nodes.map((n) => n.id)))));
+  const suggested = data && today ? suggestCourse(laps, data.map((c) => c.code), today) : "";
+  const marks = course && today ? todayMarks(laps, course.code, today) : new Set<string>();
+
+  /** 오늘 체크를 켜고 끈다 — 켜면 회독 +1, 끄면 체크 전 회독 기록으로 되돌린다 */
+  const toggle = (c: RMCourse, id: string) => {
+    const prev = state[id] ?? null;
+    const r = toggleMark(laps, c.code, id, prev, idsOf(c), today);
+    setLaps(r.laps);
+    saveLaps(r.laps);
+    if (r.on) onChange(markReviewed(state, id));
+    else {
+      const next = { ...state };
+      if (r.restore) next[id] = r.restore;
+      else delete next[id];
+      onChange(next);
+    }
+  };
+  /** 남은 토픽을 한 번에 체크(종이로 이미 돌았을 때) */
+  const markRest = (c: RMCourse) => {
+    let l = laps;
+    let st = state;
+    for (const id of idsOf(c)) {
+      if (todayMarks(l, c.code, today).has(id)) continue;
+      l = toggleMark(l, c.code, id, st[id] ?? null, idsOf(c), today).laps;
+      st = markReviewed(st, id);
+    }
+    setLaps(l);
+    saveLaps(l);
+    onChange(st);
+  };
   const selPlace = sel ? places.get(sel) : undefined;
 
   /** 고른 토픽과 이어진 토픽 제목 — 지도에서 도드라지게 */
@@ -109,23 +151,25 @@ export default function ReviewMap({ state, ready, onMark, onReset }: Props) {
     const done = [...ids.values()].filter((r) => r > 0).length;
     return { all, done };
   };
-  const courseNodes = (c: RMCourse) => c.areas.flatMap((a) => a.groups.flatMap((g) => g.nodes));
 
-  const Chip = ({ n, small }: { n: RMNode; small?: boolean }) => {
+  // 컴포넌트가 아니라 그리는 함수로 — 누를 때마다 칩이 새로 만들어지지 않게
+  const chip = (n: RMNode, small?: boolean) => {
     const it = item(n.id);
-    const due = isDue(it);
+    const checked = marks.has(n.id);
     const isSel = sel === n.t;
     const isLinked = linked.has(n.t);
-    const dim = (selPlace && !isSel && !isLinked) || (dueOnly && !due);
+    const dim = mode === "link" && selPlace && !isSel && !isLinked;
     return (
       <button
+        key={n.t}
         data-rm={n.t}
-        onClick={() => (isSel ? setSel("") : pick(n.t))}
-        title={`${n.t} · ${it.rounds}회독${due ? " · 복습일 지남" : ""}`}
+        onClick={() => (mode === "check" ? toggle(course!, n.id) : isSel ? setSel("") : pick(n.t))}
+        title={`${n.t} · ${it.rounds}회독${checked ? " · 오늘 체크함" : ""}`}
         className={`inline-flex max-w-full items-center gap-1 rounded-lg border px-2 ${small ? "py-0.5 text-[11px]" : "py-1 text-xs"} font-medium leading-snug transition ${roundCls(it.rounds)} ${
-          due ? "ring-2 ring-red-400" : ""
-        } ${isSel ? "!ring-2 !ring-amber-500 ring-offset-1" : isLinked ? "ring-2 ring-sky-400" : ""} ${dim ? "opacity-35" : ""}`}
+          mode === "check" && checked ? "ring-2 ring-amber-400" : ""
+        } ${mode === "link" ? (isSel ? "!ring-2 !ring-amber-500 ring-offset-1" : isLinked ? "ring-2 ring-sky-400" : "") : ""} ${dim ? "opacity-35" : ""}`}
       >
+        {mode === "check" && <span className={`shrink-0 text-[11px] ${checked ? "" : "opacity-30"}`}>{checked ? "✅" : "☐"}</span>}
         {n.p && <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${PRI_DOT[n.p] ?? "bg-slate-300"}`} />}
         <span className="truncate">{short(n.t)}</span>
         {it.rounds > 0 && <span className="shrink-0 text-[10px] opacity-80">{it.rounds}</span>}
@@ -151,7 +195,7 @@ export default function ReviewMap({ state, ready, onMark, onReset }: Props) {
       <li className="flex items-center gap-2">
         <button
           onClick={() => pick(t)}
-          className={`inline-flex min-w-0 items-center gap-1 rounded-lg border px-2 py-1 text-xs font-medium ${roundCls(it.rounds)} ${isDue(it) ? "ring-2 ring-red-400" : ""}`}
+          className={`inline-flex min-w-0 items-center gap-1 rounded-lg border px-2 py-1 text-xs font-medium ${roundCls(it.rounds)}`}
         >
           <span className="truncate">{short(t)}</span>
           <span className="shrink-0 text-[10px] opacity-80">{it.rounds}회</span>
@@ -166,24 +210,73 @@ export default function ReviewMap({ state, ready, onMark, onReset }: Props) {
 
   return (
     <div>
-      {/* 과목 고르기 */}
+      <TodayCard
+        data={data}
+        laps={laps}
+        today={today}
+        suggested={suggested}
+        current={course.code}
+        onOpen={(c) => {
+          setCode(c);
+          setMode("check");
+        }}
+      />
+
+      {/* 과목 고르기 — 몇 바퀴 돌았나 */}
       <div className="mb-3 flex flex-wrap gap-1.5">
         {data.map((c) => {
-          const { all, done } = countOf(courseNodes(c));
           const on = c.code === course.code;
+          const n = laps[c.code]?.laps ?? 0;
+          const fin = today && doneToday(laps, c.code, today);
           return (
             <button
               key={c.code}
               onClick={() => setCode(c.code)}
               className={`rounded-full px-3 py-1 text-xs font-medium transition ${
-                on ? "bg-brand-600 text-white" : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                on ? "bg-brand-600 text-white" : c.code === suggested ? "border-2 border-amber-400 bg-amber-50 text-amber-900" : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
               }`}
             >
-              {c.label} <span className={on ? "text-white/80" : "text-slate-400"}>{done}/{all}</span>
+              {fin ? "✅ " : c.code === suggested ? "▶ " : ""}
+              {c.label} <span className={on ? "text-white/80" : "text-slate-400"}>{n}바퀴</span>
             </button>
           );
         })}
       </div>
+
+      {/* 누르면 무엇을 하나 */}
+      <div className="mb-3 flex gap-1 rounded-xl bg-slate-100 p-1 text-xs">
+        {(
+          [
+            ["check", "✅ 체크하며 돌기"],
+            ["link", "🔗 이어진 토픽 보기"],
+          ] as const
+        ).map(([v, l]) => (
+          <button
+            key={v}
+            onClick={() => {
+              setMode(v);
+              setSel("");
+            }}
+            className={`flex-1 rounded-lg px-2 py-1.5 font-semibold ${mode === v ? "bg-white text-brand-700 shadow-sm" : "text-slate-500"}`}
+          >
+            {l}
+          </button>
+        ))}
+      </div>
+
+      {mode === "check" && today && (
+        <LapBar
+          label={course.label}
+          all={idsOf(course).length}
+          checked={idsOf(course).filter((id) => marks.has(id)).length}
+          fin={doneToday(laps, course.code, today)}
+          laps={laps[course.code]?.laps ?? 0}
+          onRest={() => {
+            const left = idsOf(course).filter((id) => !marks.has(id)).length;
+            if (window.confirm(`${course.label}의 남은 ${left}개 토픽을 한 번에 체크할까요? (각각 회독 +1)`)) markRest(course);
+          }}
+        />
+      )}
 
       {/* 색 안내 */}
       <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-slate-500">
@@ -193,37 +286,41 @@ export default function ReviewMap({ state, ready, onMark, onReset }: Props) {
             {l}
           </span>
         ))}
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-3 w-4 rounded border border-slate-200 bg-white ring-2 ring-red-400" />
-          복습일 지남
-        </span>
+        {mode === "check" && (
+          <span className="inline-flex items-center gap-1">
+            <span className="inline-block h-3 w-4 rounded border border-slate-200 bg-white ring-2 ring-amber-400" />
+            오늘 체크함
+          </span>
+        )}
         <span className="inline-flex items-center gap-1">
           <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />상
           <span className="ml-1 h-1.5 w-1.5 rounded-full bg-sky-500" />중
         </span>
-        <label className="ml-auto inline-flex items-center gap-1">
-          <input type="checkbox" checked={dueOnly} onChange={(e) => setDueOnly(e.target.checked)} className="h-3.5 w-3.5 accent-red-500" />
-          복습할 것만 진하게
-        </label>
       </div>
       <p className="mb-4 text-xs text-slate-500">
-        토픽을 누르면 <b className="text-sky-600">이어진 토픽</b>(상위·하위, 사실상 같은 토픽, 같은 문항에 함께 나온 토픽)이 파란 테두리로 보여요. 엮인 것끼리 이어서 돌려 보세요.
+        {mode === "check" ? (
+          <>토픽을 하나씩 보고 누르면 오늘 체크돼요(회독 +1, 다시 누르면 취소). 과목 토픽을 다 체크하면 그 과목이 한 바퀴 올라가요.</>
+        ) : (
+          <>토픽을 누르면 <b className="text-sky-600">이어진 토픽</b>(상위·하위, 사실상 같은 토픽, 같은 문항에 함께 나온 토픽)이 파란 테두리로 보여요.</>
+        )}
       </p>
 
       <div className="space-y-4 pb-4">
         {course.areas.map((a) => {
           const nodes = a.groups.flatMap((g) => g.nodes);
           const { all, done } = countOf(nodes);
-          const pct = all ? Math.round((done / all) * 100) : 0;
+          const areaIds = Array.from(new Set(nodes.map((n) => n.id)));
+          const got = mode === "check" ? areaIds.filter((id) => marks.has(id)).length : done;
+          const pct = all ? Math.round((got / all) * 100) : 0;
           return (
             <section key={a.name} data-jump={a.name} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
               <div className="mb-3 flex items-center gap-3">
                 <h3 className="min-w-0 flex-1 truncate text-sm font-bold text-slate-800">{a.name}</h3>
                 <span className="shrink-0 text-xs text-slate-500">
-                  {done}/{all} 회독
+                  {mode === "check" ? `오늘 ${got}/${all}` : `${got}/${all} 회독`}
                 </span>
                 <div className="h-1.5 w-16 shrink-0 overflow-hidden rounded-full bg-slate-100">
-                  <div className="h-full rounded-full bg-emerald-500" style={{ width: `${pct}%` }} />
+                  <div className={`h-full rounded-full ${mode === "check" ? "bg-amber-400" : "bg-emerald-500"}`} style={{ width: `${pct}%` }} />
                 </div>
               </div>
               <div className="space-y-3">
@@ -234,19 +331,19 @@ export default function ReviewMap({ state, ready, onMark, onReset }: Props) {
                       {families(g.nodes).map((f) =>
                         f.kids.length ? (
                           <div key={f.head.t} className="flex max-w-full flex-wrap items-center gap-1 rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-1">
-                            <Chip n={f.head} />
+                            {chip(f.head)}
                             {f.kids.map((k) => (
                               <span key={k.t} className="inline-flex max-w-full items-center gap-0.5">
                                 <span className="text-[10px] text-slate-400" title={k.rel}>
                                   {k.d > 1 ? "›" : ""}
                                   {REL_MARK[k.rel ?? ""] ?? "└"}
                                 </span>
-                                <Chip n={k} small />
+                                {chip(k, true)}
                               </span>
                             ))}
                           </div>
                         ) : (
-                          <Chip key={f.head.t} n={f.head} />
+                          chip(f.head)
                         ),
                       )}
                     </div>
@@ -259,7 +356,7 @@ export default function ReviewMap({ state, ready, onMark, onReset }: Props) {
       </div>
 
       {/* 고른 토픽 — 회독하고 이어진 토픽으로 건너간다 */}
-      {selPlace && (
+      {mode === "link" && selPlace && (
         <div className="rm-panel sticky bottom-2 z-30 mx-auto max-w-2xl">
           <SelPanel
             place={selPlace}
@@ -270,8 +367,8 @@ export default function ReviewMap({ state, ready, onMark, onReset }: Props) {
               return (g?.nodes ?? []).filter((x) => x.d === 0 && x.t !== selPlace.node.t && !linked.has(x.t)).slice(0, 8);
             })()}
             onClose={() => setSel("")}
-            onMark={() => onMark(selPlace.node.id)}
-            onReset={() => onReset(selPlace.node.id)}
+            onMark={() => onChange(markReviewed(state, selPlace.node.id))}
+            onReset={() => onChange(resetItem(state, selPlace.node.id))}
             LinkRow={LinkRow}
           />
         </div>
@@ -377,6 +474,87 @@ function SelPanel({
           </ul>
         </div>
       )}
+    </div>
+  );
+}
+
+/** 오늘 돌 과목 — 바퀴 수가 가장 적고 오래전에 돈 과목. 13과목을 다 돌면 전체가 한 바퀴 */
+function TodayCard({
+  data,
+  laps,
+  today,
+  suggested,
+  current,
+  onOpen,
+}: {
+  data: RMCourse[];
+  laps: CourseLaps;
+  today: string;
+  suggested: string;
+  current: string;
+  onOpen: (code: string) => void;
+}) {
+  if (!today || !suggested) return null;
+  const codes = data.map((c) => c.code);
+  const min = Math.min(...codes.map((c) => laps[c]?.laps ?? 0));
+  const left = codes.filter((c) => (laps[c]?.laps ?? 0) === min);
+  const sug = data.find((c) => c.code === suggested)!;
+  const doneNow = codes.filter((c) => doneToday(laps, c, today));
+  const going = (laps[suggested]?.today?.date === today && Object.keys(laps[suggested]!.today!.marks).length) || 0;
+  return (
+    <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 shadow-sm">
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 className="text-sm font-bold text-amber-900">
+          📅 오늘의 과목 — {sug.label}
+          <span className="ml-1 font-medium text-amber-700">({(laps[suggested]?.laps ?? 0) + 1}바퀴째{going ? " · 돌던 중" : ""})</span>
+        </h2>
+        {current !== suggested && (
+          <button onClick={() => onOpen(suggested)} className="ml-auto rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-600">
+            이 과목 펴기
+          </button>
+        )}
+      </div>
+      <p className="mt-1 text-xs text-amber-800">
+        {doneNow.length > 0 && <>오늘 끝낸 과목: {doneNow.map((c) => data.find((x) => x.code === c)!.label).join(", ")} · </>}
+        13과목을 다 돌면 전체 한 바퀴 — 지금 전체 <b>{min + 1}바퀴째</b>, 이번 바퀴에 남은 과목 {left.length}개
+        {left.length <= 4 ? ` (${left.map((c) => data.find((x) => x.code === c)!.label).join(", ")})` : ""}
+      </p>
+    </div>
+  );
+}
+
+/** 오늘 이 과목을 얼마나 돌았나 */
+function LapBar({
+  label,
+  all,
+  checked,
+  fin,
+  laps,
+  onRest,
+}: {
+  label: string;
+  all: number;
+  checked: number;
+  fin: boolean;
+  laps: number;
+  onRest: () => void;
+}) {
+  const pct = all ? Math.round((checked / all) * 100) : 0;
+  return (
+    <div className="under-gnb sticky top-[57px] z-20 mb-3 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-sm backdrop-blur">
+      <div className="flex items-center gap-2 text-xs">
+        <span className="min-w-0 flex-1 font-semibold text-slate-700">
+          {fin ? `🎉 ${label} ${laps}바퀴째 끝!` : `${label} 오늘 ${checked} / ${all}`}
+        </span>
+        {!fin && checked < all && (
+          <button onClick={onRest} className="shrink-0 rounded-lg border border-slate-300 px-2 py-1 text-[11px] text-slate-600 hover:bg-slate-50">
+            남은 {all - checked}개 한 번에
+          </button>
+        )}
+      </div>
+      <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+        <div className={`h-full rounded-full ${fin ? "bg-emerald-500" : "bg-amber-400"} transition-all`} style={{ width: `${pct}%` }} />
+      </div>
     </div>
   );
 }
