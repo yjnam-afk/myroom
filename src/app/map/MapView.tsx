@@ -11,6 +11,29 @@ import { explainHref as topicHref, commuteHref } from "@/lib/links";
 import { ALL_MAP_TOPICS, type InnerNode, type MapTopic, TOPICS_BY_CAT, type TopicStat, innerOf, linksOf } from "./mapData";
 import { TableCard } from "./TablesView";
 import MemoBox, { type ExamMemo } from "./MemoBox";
+import topicFlow from "@/data/topicFlow.json";
+import { TOPIC_TREE } from "@/data/topicTree";
+
+/**
+ * 공부 순서 플로우 — NS 「141회 대비 핵심토픽 플로우」(2026-12-06 "지도에 넣어").
+ * 영역 번호 · 단계(1단계 기반 이론 …) · 영역마다 개념도 그림과 두음 · 토픽마다 핵심 키워드. 지금은 인공지능 · 확률통계만 있다.
+ */
+type FlowArea = { no: number; title: string; diagram: string; dueum: string[]; core: string[] };
+type Flow = { stages: { name: string; areas: string[] }[]; areas: Record<string, FlowArea>; keys: Record<string, string> };
+const FLOW = topicFlow as unknown as Record<string, Flow>;
+/** 모든 과목의 플로우 키워드 — 전체 지도에서도 같은 글자를 쓴다 */
+const FLOW_KEYS: Record<string, string> = Object.assign({}, ...Object.values(FLOW).map((f) => f.keys));
+const circled = (n: number) => String.fromCharCode(0x2460 + n - 1);
+/** 칩 아래 핵심 키워드 — 플로우에 있으면 그것, 없으면 교재 키워드 앞 2개(두음 표시를 떼고 짧은 것만) */
+function kw2(t: MapTopic, examKeys: Record<string, string[]>): string {
+  const f = FLOW_KEYS[t.title];
+  if (f) return f;
+  const src = t.sub?.keywords ?? examKeys[t.title] ?? [];
+  const ks = src
+    .map((k) => k.replace(/\*\*/g, "").replace(/^\[[^\]]+\]\s*/, "").replace(/\s*\n\s*/g, " ").trim())
+    .filter((k) => k.length >= 2 && k.length <= 14 && !/전부$|명칭$/.test(k));
+  return ks.slice(0, 2).join(" · ");
+}
 import { EXAM_CHIP, PRI_CHIP, HEAT_STEPS, hits, heatCls, short, BRANCH, flatSubs, REL_MARK, areasOf, groupsIn, Twigs, type Area } from "./mapBits";
 
 /** 교재 표 속 이름(잎)에 딸린 하위 토픽 — 잎 이름 → 하위 토픽들 */
@@ -47,11 +70,23 @@ export function MapView({
   const [closed, setClosed] = useSessionState<Set<string>>("map:closed", new Set());
   // 과목 지도 아래 단계 — 레벨 맵(행 × 관점 매트릭스) 몇 번째 장을 보는지. null = 토픽 가지
   const [lv, setLv] = useSessionState<number | null>("map:lv", null);
+  // 칩 아래 핵심 키워드 2개 보이기 · 펼친 영역 개념도·두음
+  const [showKw, setShowKw] = useSessionState("map:kw", true);
+  const [flowOpen, setFlowOpen] = useSessionState<Set<string>>("map:flowOpen", new Set());
 
   const overview = cat === "전체";
   const code = DOMAINS.find((d) => d.label === cat)?.code ?? "";
   const lmaps = LEVEL_MAPS[code] ?? [];
   const lmap = lv != null ? lmaps[lv] : undefined;
+  const flow = overview ? undefined : FLOW[code];
+  /** 영역 이름 → 플로우 단계 이름(그 단계의 첫 영역에만) */
+  const stageStart = new Map<string, string>();
+  for (const st of flow?.stages ?? []) if (st.name && st.areas[0]) stageStart.set(st.areas[0], st.name);
+  /** 영역 안 분류가 플로우의 몇 단계인가(교재 밖 토픽만 있는 분류는 번호 없음) */
+  const stageNo = (area: string, group: string) => {
+    const i = TOPIC_TREE[code]?.find((x) => x.name === area)?.groups.findIndex((g) => g.name === group) ?? -1;
+    return i >= 0 ? i + 1 : 0;
+  };
   const byCat = (c: string) => (showExam ? TOPICS_BY_CAT[c] ?? [] : (TOPICS_BY_CAT[c] ?? []).filter((t) => !t.exam));
   const list = overview ? doms.flatMap(byCat) : byCat(cat);
   const selected = sel ? ALL_MAP_TOPICS.find((x) => x.t.title === sel)?.t : undefined;
@@ -105,11 +140,12 @@ export function MapView({
     const n = t.exam ? (mode === "heat" ? t.exam.past : t.exam.n) : mode === "heat" ? s?.past ?? 0 : hits(s);
     const color = mode === "heat" ? heatCls(n) : t.exam ? EXAM_CHIP : PRI_CHIP[t.priority ?? "하"] ?? PRI_CHIP.하;
     const isSel = sel === t.title;
+    const kw = showKw && !t.go ? kw2(t, examKeys) : "";
     return (
       <button
         onClick={() => pick(t)}
         title={`${t.title}${t.exam ? `\n교재 밖 토픽 — 기출 ${t.exam.past} · 전체 ${t.exam.n}문항${t.exam.legacy ? " · 예전 토픽 화면 있음" : ""}` : ""}${up ? `\n${up.rel} ← ${short(up.parent)}: ${up.why}` : ""}${t.summary ? `\n${t.summary}` : ""}`}
-        className={`rounded-full border text-left leading-tight transition hover:shadow ${t.exam ? "px-2 py-0.5 text-[11.5px]" : "px-2.5 py-1 text-[12.5px]"} ${color} ${
+        className={`${kw ? "rounded-xl" : "rounded-full"} border text-left leading-tight transition hover:shadow ${t.exam ? "px-2 py-0.5 text-[11.5px]" : "px-2.5 py-1 text-[12.5px]"} ${color} ${
           t.sub ? "" : "border-dashed"
         } ${t.priority === "상" ? "font-semibold" : ""} ${
           isSel
@@ -126,6 +162,7 @@ export function MapView({
         {n > 0 && <sup className="ml-0.5 text-[9px] opacity-70">{n}</sup>}
         {(t.sub || t.exam) && !s?.ans && !s?.com && <span className="ml-0.5 text-[9px] opacity-60">○</span>}
         {!!s?.mine && <span className="ml-0.5 text-[10px]" title="내가 정리한 토픽">📝</span>}
+        {kw && <span className="block text-[10px] font-normal leading-snug text-rose-600">{kw}</span>}
       </button>
     );
   };
@@ -262,14 +299,22 @@ export function MapView({
     const hit = query ? a.items.filter(match).length : 0;
     if (query && !hit) return null;
     const top = a.items.filter((t) => t.priority === "상").length;
+    const fa = flow?.areas[a.name];
+    const fOpen = flowOpen.has(key);
     return (
       <div className="flex min-w-0 flex-col" data-jump={overview ? undefined : a.name}>
+        {stageStart.has(a.name) && (
+          <span className="mb-1 mt-1 w-fit rounded-md bg-slate-900 px-2 py-0.5 text-[11px] font-bold text-white">{stageStart.get(a.name)}</span>
+        )}
         <button
           onClick={() => toggle(key, !overview)}
           className="flex w-full shrink-0 items-center justify-between gap-1 rounded-lg border-2 bg-white px-2.5 py-1 text-left text-[12.5px] font-bold sm:w-56"
           style={{ borderColor: color, color }}
         >
-          <span className="truncate">{a.name}</span>
+          <span className="truncate">
+            {fa ? `${circled(fa.no)} ` : ""}
+            {a.name}
+          </span>
           <span className="shrink-0 text-[10px] font-normal text-slate-400">
             {a.items.length}
             {top ? <span className="text-rose-500"> ·상{top}</span> : null} {o ? "▾" : "▸"}
@@ -282,6 +327,56 @@ export function MapView({
               className="ml-4 flex min-w-0 flex-1 flex-col gap-1.5 rounded-xl border border-dashed px-2 py-1.5"
               style={{ borderColor: color }}
             >
+              {fa && (
+                <div className="border-b border-dashed border-slate-100 pb-1.5">
+                  <button
+                    onClick={() => {
+                      const n = new Set(flowOpen);
+                      if (n.has(key)) n.delete(key);
+                      else n.add(key);
+                      setFlowOpen(n);
+                    }}
+                    className="rounded-md border px-2 py-0.5 text-[11px] font-semibold"
+                    style={{ borderColor: color, color }}
+                  >
+                    🖼 개념도{fa.dueum.length ? " · 두음" : ""}{fa.core.length ? " · 핵심 키워드" : ""} {fOpen ? "▾" : "▸"}
+                  </button>
+                  {fOpen && (
+                    <div className="mt-2 grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={fa.diagram} alt={`${a.name} 개념도`} loading="lazy" className="w-full rounded-lg border border-slate-200" />
+                      <div className="space-y-2 text-[12px] leading-relaxed">
+                        {fa.dueum.length > 0 && (
+                          <div>
+                            <p className="mb-0.5 text-[11px] font-bold text-slate-500">두음 암기</p>
+                            <ul className="space-y-0.5">
+                              {fa.dueum.map((d) => {
+                                const m = d.match(/^(\[[^\]]+\])\s*(.*)$/);
+                                return (
+                                  <li key={d}>
+                                    <b className="text-rose-600">{m?.[1] ?? d}</b> {m?.[2]}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                        )}
+                        {fa.core.length > 0 && (
+                          <div>
+                            <p className="mb-0.5 text-[11px] font-bold text-slate-500">핵심 키워드</p>
+                            <ul className="space-y-0.5 text-slate-700">
+                              {fa.core.map((c) => (
+                                <li key={c}>{c}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        <p className="text-[10px] text-slate-400">NS 141회 대비 핵심토픽 플로우에서 옮김</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
               {groupsIn(a.items).map((g) => (
                 <div
                   key={g.name || "-"}
@@ -293,6 +388,7 @@ export function MapView({
                       className="mt-0.5 w-fit shrink-0 rounded-md px-1.5 py-0.5 text-[11px] font-bold sm:w-28"
                       style={{ color, background: `${color}14` }}
                     >
+                      {fa && stageNo(a.name, g.name) ? `${stageNo(a.name, g.name)}단계 · ` : ""}
                       {g.name}
                     </span>
                   )}
@@ -347,6 +443,34 @@ export function MapView({
         })}
       </div>
 
+      {/* 공부 순서 — 플로우가 있는 과목만(인공지능 · 확률통계). 영역을 누르면 그 자리로 */}
+      {flow && lv == null && (
+        <div className="mb-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5">
+          <p className="mb-1.5 text-[11px] font-bold text-slate-500">📚 공부 순서 <span className="font-normal text-slate-400">· NS 141회 대비 핵심토픽 플로우</span></p>
+          <div className="space-y-1.5">
+            {flow.stages.map((st) => (
+              <div key={st.name || "-"} className="flex flex-col gap-1 sm:flex-row sm:items-center">
+                {st.name && <span className="w-fit shrink-0 rounded-md bg-slate-900 px-2 py-0.5 text-[11px] font-bold text-white sm:w-36">{st.name}</span>}
+                <div className="flex flex-wrap items-center gap-1">
+                  {st.areas.map((an, i) => (
+                    <span key={an} className="inline-flex items-center gap-1">
+                      {i > 0 && <span className="text-[11px] text-brand-600">➜</span>}
+                      <button
+                        onClick={() => document.querySelector(`[data-jump="${CSS.escape(an)}"]`)?.scrollIntoView({ block: "start", behavior: "smooth" })}
+                        className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[12px] font-semibold text-slate-800 hover:border-brand-400"
+                      >
+                        {circled(flow.areas[an]?.no ?? 0)} {an}
+                        <span className="ml-1 text-[10px] font-normal text-slate-400">{list.filter((t) => t.area === an && !t.exam).length}</span>
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* 요약 + 색 기준 + 펼치기 */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5">
         <p className="text-xs text-slate-600">
@@ -383,6 +507,15 @@ export function MapView({
               className={`rounded-md border px-2 py-1 text-[11px] ${showInner ? "border-slate-700 bg-slate-700 text-white" : "border-slate-200 text-slate-500"}`}
             >
               🌿 갈래 {showInner ? "접기" : "펴기"}
+            </button>
+          )}
+          {lv == null && (
+            <button
+              onClick={() => setShowKw(!showKw)}
+              title="토픽 칩 아래에 핵심 키워드 2개를 보인다(인공지능·확률통계는 NS 플로우, 나머지는 교재 키워드 앞 2개)"
+              className={`rounded-md border px-2 py-1 text-[11px] ${showKw ? "border-rose-600 bg-rose-600 text-white" : "border-slate-200 text-slate-500"}`}
+            >
+              🔑 키워드 {showKw ? "감추기" : "보이기"}
             </button>
           )}
           <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px]">

@@ -446,56 +446,83 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
     ] },
   ],
   AI: [
-    { name: "머신러닝·딥러닝", groups: [
-      { name: "학습 방법", items: [
+    // 2026-12-06 "지도에 넣어" — NS 「141회 대비 핵심토픽 플로우」(인공지능)의 13영역 · 단계 차례를 따른다(영역 = PDF 영역, 분류 = PDF 단계).
+    // 하위 토픽은 PDF 에서도 같은 영역이면 그대로 두었다. 유전 알고리즘은 사용자가 「진화 학습」 아래에 두라고 한 것이라 PDF(③)와 달리 ① 에 둔다.
+    { name: "학습 패러다임·데이터", groups: [
+      { name: "데이터 준비", items: [
+        "데이터라벨링과 어노테이션",
+        "클래스 불균형(Class Imbalance)",
+        "합성 데이터(Synthetic Data)",
+        "AI Ready Data",
+      ] },
+      { name: "학습 방식", items: [
         { t: "머신러닝 학습방법", kids: [
           { t: "자기지도학습(Self-supervised Learning)", rel: "종류", why: "스스로 레이블 만드는 학습" },
           { t: "유전 알고리즘(Genetic Algorithm)", rel: "구성·기법", why: "진화학습 대표 알고리즘", at: "진화 학습" },
         ] },
         "전이학습(Transfer Learning)",
+      ] },
+      { name: "분산·삭제", items: [
         "연합학습(Federated Learning)",
         "머신 언러닝(Machine Unlearning)",
       ] },
-      { name: "ML 알고리즘", items: [
-        "거리 공식(Distance Formula)",
-        "유사도(Similarity)",
+    ] },
+    { name: "신경망 학습 원리", groups: [
+      { name: "순전파·오차", items: [
+        "활성화함수(Activation Function)",
+        "손실함수(Loss Function)",
+      ] },
+      { name: "가중치 갱신", items: [
+        { t: "오류 역전파(Backpropagation)", kids: [
+          { t: "기울기 소실과 기울기 폭주", rel: "문제·해결", why: "역전파 기울기 소실·발산", kids: [
+            { t: "배치 정규화(Batch Normalization)", rel: "문제·해결", why: "분포 정규화로 소실 완화" },
+          ] },
+        ] },
+        "머신러닝 옵티마이저(Optimizer)",
+      ] },
+      { name: "일반화", items: [
+        { t: "정규화, 규제화, 표준화", kids: [
+          { t: "Dropout", rel: "종류", why: "노드 비활성화 규제 기법" },
+        ] },
+      ] },
+      { name: "경량화", items: [
+        "지식 증류(Knowledge Distillation)",
+      ] },
+    ] },
+    { name: "머신러닝 알고리즘", groups: [
+      { name: "분류·군집", items: [
         "서포트 벡터 머신 SVM(Support Vector Machine)",
         "K-NN(Nearest Neighbor) Classification",
-        "앙상블 학습(Ensemble Learning)",
         "K-평균 알고리즘",
         "밀도기반 클러스터링(DBSCAN)",
       ] },
-      { name: "차원 축소 기법", items: [
+      { name: "유사성 척도", items: [
+        "거리 공식(Distance Formula)",
+        "유사도(Similarity)",
+      ] },
+      { name: "결합·탐색", items: [
+        "앙상블 학습(Ensemble Learning)",
+      ] },
+      { name: "차원 축소", items: [
         { t: "차원 축소(Dimensionality Reduction)", kids: [
           { t: "PCA(Principal Component Analysis)", rel: "종류", why: "분산 최대 선형 축소" },
           { t: "LDA(Linear Discriminant Analysis)", rel: "종류", why: "클래스 분리 최대 축소" },
           { t: "SVD(Singular Value Decomposition)", rel: "종류", why: "행렬 분해 기반 축소" },
         ] },
       ] },
-      { name: "신경망 학습 원리", items: [
-        "활성화함수(Activation Function)",
-        "손실함수(Loss Function)",
-        "머신러닝 옵티마이저(Optimizer)",
-        { t: "오류 역전파(Backpropagation)", kids: [
-          { t: "기울기 소실과 기울기 폭주", rel: "문제·해결", why: "역전파 기울기 소실·발산", kids: [
-            { t: "배치 정규화(Batch Normalization)", rel: "문제·해결", why: "분포 정규화로 소실 완화" },
-          ] },
-        ] },
-      ] },
-      { name: "일반화·경량화", items: [
-        { t: "정규화, 규제화, 표준화", kids: [
-          { t: "Dropout", rel: "종류", why: "노드 비활성화 규제 기법" },
-        ] },
-        "지식 증류(Knowledge Distillation)",
-      ] },
     ] },
-    { name: "생성형 AI 모델", groups: [
+    { name: "생성 모델·파운데이션 모델", groups: [
       { name: "생성 모델", items: [
         "GAN(Generative Adversarial Network)",
         "VAE(Variational Autoencoder)",
         "Diffusion 모델",
       ] },
-      { name: "자연어·트랜스포머", items: [
+      { name: "기반 모델", items: [
+        "파운데이션 모델(Foundation Model)",
+      ] },
+    ] },
+    { name: "NLP·트랜스포머·LLM", groups: [
+      { name: "언어 처리", items: [
         "자연어처리(NLP, Natural Language Processing)",
         { t: "트랜스포머(Transformer)", kids: [
           { t: "어텐션 메커니즘(Attention Mechanism)", rel: "구성·기법", why: "트랜스포머 핵심 메커니즘", kids: [
@@ -503,42 +530,25 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
           ] },
         ] },
       ] },
-      { name: "파운데이션·LLM", items: [
-        { t: "파운데이션 모델(Foundation Model)", kids: [
-          { t: "초거대 언어 모델(Large Language Model)", rel: "종류", why: "언어 분야 대표 기초 모델", kids: [
-            { t: "MOE(Mixture of Experts)", rel: "구성·기법", why: "전문가 라우팅 구조" },
-            { t: "LAM(Large Action Model)", rel: "확장·발전", why: "LLM에 행동 능력 결합" },
-            { t: "대형개념모델(LCM, Large Concept Models)", rel: "확장·발전", why: "토큰 대신 개념 단위" },
-          ] },
-          { t: "월드 파운데이션 모델(World Foundation Model)", rel: "종류", why: "물리 세계 이해 기초 모델" },
-        ] },
-        { t: "버티컬 AI(Vertical AI)", kids: [
-          { t: "도메인 특화 언어 모델(Domain-Specific Language Model)", rel: "구성·기법", why: "버티컬 AI 구현 언어 모델" },
-        ] },
-        "오픈웨이트(Open-weight) 모델",
+      { name: "효율·모델", items: [
+        "초거대 언어 모델(Large Language Model)",
       ] },
-      { name: "멀티모달·피지컬", items: [
-        { t: "멀티모달(Multimodal) AI", kids: [
-          { t: "VLM(Vision Language Model)", rel: "종류", why: "비전+언어 멀티모달" },
-          { t: "옴니모달(Omni-modal) AI", rel: "확장·발전", why: "전 모달리티 단일 통합" },
+      { name: "한계·보완", items: [
+        { t: "할루시네이션(Hallucination)", kids: [
+          { t: "검색 증강 생성(RAG, Retrieval Augmented Generation)", rel: "문제·해결", why: "외부 검색으로 환각 완화", kids: [
+            { t: "검색 삽입 생성(RIG, Retrieval Interleaved Generation)", rel: "확장·발전", why: "생성 중 반복 검색" },
+          ] },
         ] },
-        "정서 인공지능(Affective AI)",
-        { t: "Physical AI", kids: [
-          { t: "VLA(Vision-Language-Action) 모델", rel: "구성·기법", why: "피지컬 AI 핵심 모델" },
-        ] },
-        "온디바이스 AI",
       ] },
     ] },
-    { name: "LLM 활용 기법", groups: [
-      { name: "프롬프트·컨텍스트", items: [
+    { name: "LLM 튜닝·활용", groups: [
+      { name: "입력 설계", items: [
         { t: "프롬프트 엔지니어링(Prompt Engineering)", kids: [
           { t: "COT(Chain of Thought)", rel: "구성·기법", why: "단계적 추론 유도 기법" },
-          { t: "컨텍스트 엔지니어링(Context Engineering)", rel: "확장·발전", why: "프롬프트→맥락 설계", kids: [
-            { t: "하네스 엔지니어링", rel: "확장·발전", why: "맥락→실행 환경 설계" },
-          ] },
+          { t: "컨텍스트 엔지니어링(Context Engineering)", rel: "확장·발전", why: "프롬프트→맥락 설계" },
         ] },
       ] },
-      { name: "미세조정", items: [
+      { name: "파라미터", items: [
         { t: "파인 튜닝(Fine-tuning)", kids: [
           { t: "PEFT(Parameter-Efficient Fine-Tuning)", rel: "종류", why: "일부 파라미터만 튜닝", kids: [
             { t: "LoRA(Low-rank adaptation)", rel: "종류", why: "저랭크 행렬 대표 기법" },
@@ -546,151 +556,190 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
           ] },
         ] },
       ] },
-      { name: "환각·성능 향상", items: [
-        { t: "할루시네이션(Hallucination)", kids: [
-          { t: "검색 증강 생성(RAG, Retrieval Augmented Generation)", rel: "문제·해결", why: "외부 검색으로 환각 완화", kids: [
-            { t: "검색 삽입 생성(RIG, Retrieval Interleaved Generation)", rel: "확장·발전", why: "생성 중 반복 검색" },
-          ] },
-        ] },
-        "대규모 언어 모델(LLM) 성능 향상 기술",
-      ] },
-      { name: "추론 시간 확장", items: [
+      { name: "구조·추론", items: [
+        "MOE(Mixture of Experts)",
         { t: "테스트 타임 컴퓨팅(Test-Time Compute)", kids: [
           { t: "테스트 타임 스케일링(Test-Time Scaling, TTS)", rel: "구성·기법", why: "추론 연산량 조절 기법" },
         ] },
       ] },
+      { name: "프레임워크", items: [
+        { t: "랭체인(LangChain)", kids: [
+          { t: "LangGraph", rel: "확장·발전", why: "LangChain 기반 멀티에이전트" },
+        ] },
+        "LAM(Large Action Model)",
+      ] },
+      { name: "확장·종합", items: [
+        "대형개념모델(LCM, Large Concept Models)",
+        "대규모 언어 모델(LLM) 성능 향상 기술",
+      ] },
     ] },
-    { name: "AI 에이전트", groups: [
-      { name: "에이전트 구조", items: [
+    { name: "멀티모달·Physical AI", groups: [
+      { name: "모달 확장", items: [
+        { t: "멀티모달(Multimodal) AI", kids: [
+          { t: "VLM(Vision Language Model)", rel: "종류", why: "비전+언어 멀티모달" },
+          { t: "옴니모달(Omni-modal) AI", rel: "확장·발전", why: "전 모달리티 단일 통합" },
+        ] },
+        "정서 인공지능(Affective AI)",
+      ] },
+      { name: "피지컬", items: [
+        "월드 파운데이션 모델(World Foundation Model)",
+        { t: "Physical AI", kids: [
+          { t: "VLA(Vision-Language-Action) 모델", rel: "구성·기법", why: "피지컬 AI 핵심 모델" },
+        ] },
+      ] },
+      { name: "배포·특화", items: [
+        "온디바이스 AI",
+        { t: "버티컬 AI(Vertical AI)", kids: [
+          { t: "도메인 특화 언어 모델(Domain-Specific Language Model)", rel: "구성·기법", why: "버티컬 AI 구현 언어 모델" },
+        ] },
+      ] },
+    ] },
+    { name: "에이전트·프로토콜", groups: [
+      { name: "에이전트", items: [
         { t: "AI Agent", kids: [
           { t: "에이전틱 AI(Agentic AI)", rel: "확장·발전", why: "메모리·계획·도구로 자율" },
           { t: "BrainBody LLM", rel: "종류", why: "계층형 LLM 에이전트" },
         ] },
         "MAS(Multi Agent System)",
       ] },
-      { name: "에이전트 프로토콜", items: [
+      { name: "연동 표준", items: [
         { t: "MCP(Model Context Protocol)", kids: [
           { t: "MCP 보안취약점 및 대응방안", rel: "문제·해결", why: "MCP 보안위협과 대응" },
         ] },
         "A2A(Agent2Agent) 프로토콜",
+      ] },
+      { name: "커머스", items: [
         "UCP와 ACP",
       ] },
-      { name: "개발 프레임워크", items: [
-        { t: "랭체인(LangChain)", kids: [
-          { t: "LangGraph", rel: "확장·발전", why: "LangChain 기반 멀티에이전트" },
-        ] },
+      { name: "개발", items: [
         "바이브코딩(Vibe Coding)",
+        "하네스 엔지니어링",
         "AI 네이티브 개발 플랫폼(AI-Native Development Platform)",
       ] },
     ] },
-    { name: "데이터·MLOps", groups: [
-      { name: "학습 데이터 구축", items: [
-        "데이터라벨링과 어노테이션",
-        "AI Ready Data",
-        "합성 데이터(Synthetic Data)",
-        "클래스 불균형(Class Imbalance)",
+    { name: "AI 인프라·MLOps·평가", groups: [
+      { name: "인프라", items: [
+        "AI 슈퍼컴퓨팅 플랫폼(Supercomputing Platform)",
+        "오픈웨이트(Open-weight) 모델",
       ] },
-      { name: "데이터 품질관리", items: [
-        { t: "인공지능 학습용 데이터 품질관리 가이드라인 v3.1", kids: [
-          { t: "생성형AI 데이터 품질관리 가이드 v2.0", rel: "확장·발전", why: "생성형AI 데이터로 확장" },
-        ] },
-        "멀티모달 데이터의 품질검증 방법",
-      ] },
-      { name: "모델 평가·벤치마크", items: [
-        "혼동행렬(Confusion Matrix)",
-        "MLPerf",
-      ] },
-      { name: "ML 운영·인프라", items: [
+      { name: "운영 자동화", items: [
+        "AutoML",
         { t: "MLOps", kids: [
           { t: "LLMOps", rel: "확장·발전", why: "MLOps를 LLM 운영에 확장" },
         ] },
-        "AutoML",
+      ] },
+      { name: "평가", items: [
+        "혼동행렬(Confusion Matrix)",
+        "멀티모달 데이터의 품질검증 방법",
+        "MLPerf",
+      ] },
+      { name: "감시", items: [
         "모델 드리프트(Model Drift) — 컨셉 드리프트 & 데이터 드리프트",
-        "AI 슈퍼컴퓨팅 플랫폼(Supercomputing Platform)",
       ] },
     ] },
-    { name: "AI 신뢰·보안", groups: [
-      { name: "윤리·설명가능성", items: [
+    { name: "AI 위협·신뢰", groups: [
+      { name: "신뢰 확보", items: [
         "편향",
         "XAI(eXplainable AI) 방법론",
-        "AI 신뢰성 인증",
       ] },
-      { name: "AI 보안 위협", items: [
+      { name: "공격·위협", items: [
         { t: "인공지능 적대적 공격", kids: [
           { t: "프롬프트 인젝션(Prompt Injection)", rel: "종류", why: "LLM 대상 입력 조작 공격" },
         ] },
-        { t: "딥페이크(Deepfake)", kids: [
-          { t: "인공지능 생성물 워터마크 적용 기술", rel: "문제·해결", why: "생성물 표시로 식별" },
-        ] },
+        "딥페이크(Deepfake)",
+      ] },
+      { name: "공급망", items: [
         "AI BOM(Artificial Intelligence Bill of Materials)",
       ] },
-      { name: "위험관리 체계", items: [
+    ] },
+    { name: "위험관리·AI 테스트", groups: [
+      { name: "위험관리", items: [
         "AI TRiSM(AI Trust, Risk and Security Management)",
         "범용 인공지능 위험관리 프레임워크",
         "ISO/IEC 23894",
         "AI RMF(AI Risk Management Framework)",
-        "인공지능 경영시스템(ISO 42001:2023)",
       ] },
-      { name: "AI 품질·테스트", items: [
+      { name: "테스트", items: [
         "튜링 테스트",
         { t: "AI 시스템 테스트", kids: [
           { t: "AI 레드팀(Red team) 테스트", rel: "종류", why: "적대적 탐색적 테스트" },
         ] },
+      ] },
+      { name: "테스트 표준", items: [
         "ISO/IEC 42119-2",
         "ISO 29119-11",
         "ISO/IEC 25059:2023(AI 품질모델)",
       ] },
     ] },
-    { name: "AI 정책·전략", groups: [
-      { name: "AI 법제·가이드", items: [
+    { name: "AX·표준·가이드라인", groups: [
+      { name: "전환 전략", items: [
+        { t: "AX(AI Transformation)", kids: [
+          { t: "공공 AX 전략", rel: "구성·기법", why: "공공부문 AX 추진 전략" },
+        ] },
+        "소버린 AI(Artificial Intelligence)",
+      ] },
+      { name: "표준·인증", items: [
+        "인공지능 경영시스템(ISO 42001:2023)",
+        "AI 신뢰성 인증",
+      ] },
+      { name: "도입 가이드", items: [
+        "공공부문 초거대AI 도입, 활용 가이드라인 2.0(2025.04)",
+        "생성형 인공지능 서비스 이용자 보호 가이드라인",
+        "생성형 AI 서비스 이용자 보호 가이드라인(2025.02.28)",
+        "인공지능(AI) 도입 사업비 산정 절차",
+      ] },
+      { name: "데이터 품질", items: [
+        { t: "인공지능 학습용 데이터 품질관리 가이드라인 v3.1", kids: [
+          { t: "생성형AI 데이터 품질관리 가이드 v2.0", rel: "확장·발전", why: "생성형AI 데이터로 확장" },
+        ] },
+      ] },
+    ] },
+    { name: "AI 기본법·규제", groups: [
+      { name: "법 체계", items: [
         { t: "AI 기본법", kids: [
           { t: "인공지능 투명성 확보 가이드라인", rel: "구성·기법", why: "제31조 고지·표시 지침" },
           { t: "고영향 인공지능(AI) 판단 가이드라인", rel: "구성·기법", why: "고영향 AI 판단 지침" },
           { t: "인공지능 영향평가 가이드라인", rel: "구성·기법", why: "기본권 영향평가 지침" },
         ] },
-        "공공부문 초거대AI 도입, 활용 가이드라인 2.0(2025.04)",
-        "생성형 인공지능 서비스 이용자 보호 가이드라인",
-        "생성형 AI 서비스 이용자 보호 가이드라인(2025.02.28)",
       ] },
-      { name: "AX·도입 전략", items: [
-        { t: "AX(AI Transformation)", kids: [
-          { t: "공공 AX 전략", rel: "구성·기법", why: "공공부문 AX 추진 전략" },
-        ] },
-        "소버린 AI(Artificial Intelligence)",
-        "인공지능(AI) 도입 사업비 산정 절차",
+      { name: "이행 수단", items: [
+        "인공지능 생성물 워터마크 적용 기술",
       ] },
     ] },
   ],
   ST: [
-    { name: "확률 이론", groups: [
-      { name: "확률 법칙", items: [
-        "베이즈 정리(Bayes's theorem)",
+    // 2026-12-06 NS 「141회 대비 핵심토픽 플로우」(확률통계)의 4영역 · 단계 차례.
+    { name: "데이터 이해·요약", groups: [
+      { name: "데이터 이해", items: [
+        "데이터 유형",
+        "표본 추출(Sampling)",
       ] },
+      { name: "정제", items: [
+        "이상치(Outlier)",
+        "결측치(Missing Value)",
+      ] },
+      { name: "요약", items: [
+        { t: "기술 통계(Descriptive statistics)", kids: [
+          { t: "왜도(Skewness) & 첨도(Kurtosis)", rel: "구성·기법", why: "분포 형태 요약 지표" },
+        ] },
+      ] },
+    ] },
+    { name: "확률·확률분포", groups: [
       { name: "확률분포", items: [
         { t: "확률분포", kids: [
           { t: "정규분포(Normal Distribution)", rel: "종류", why: "대표 연속확률분포" },
         ] },
         "확률분포와 확률 밀도 함수",
+      ] },
+      { name: "대표 분포", items: [
         "중심극한정리",
       ] },
-    ] },
-    { name: "데이터 분석 기초", groups: [
-      { name: "데이터·표본", items: [
-        "데이터 유형",
-        "표본 추출(Sampling)",
-      ] },
-      { name: "요약 통계", items: [
-        { t: "기술 통계(Descriptive statistics)", kids: [
-          { t: "왜도(Skewness) & 첨도(Kurtosis)", rel: "구성·기법", why: "분포 형태 요약 지표" },
-        ] },
-      ] },
-      { name: "데이터 전처리", items: [
-        "이상치(Outlier)",
-        "결측치(Missing Value)",
+      { name: "조건부 확률", items: [
+        "베이즈 정리(Bayes's theorem)",
       ] },
     ] },
-    { name: "통계적 추론", groups: [
-      { name: "추정·가설검정", items: [
+    { name: "추정·가설검정", groups: [
+      { name: "추론·추정·검정", items: [
         { t: "추론 통계(Inferential Statistics)", kids: [
           { t: "추정 이론(Estimation Theory)", rel: "구성·기법", why: "표본으로 모수 추정" },
           { t: "통계적 가설검정(Hypothesis Testing)", rel: "구성·기법", why: "모집단 가설 검정 방법", kids: [
@@ -699,14 +748,16 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         ] },
       ] },
     ] },
-    { name: "관계·예측 모델", groups: [
-      { name: "상관·회귀", items: [
+    { name: "관계 분석·예측 모델", groups: [
+      { name: "관계 분석", items: [
         "연관성 분석(association analysis) - 기초통계",
+      ] },
+      { name: "모델링", items: [
         { t: "회귀분석(Regression Analysis)", kids: [
           { t: "AIC(Akaike information Criterion) & BIC(Bayesian information Criterion)", rel: "구성·기법", why: "회귀 모델 선택 기준" },
         ] },
       ] },
-      { name: "시계열 예측", items: [
+      { name: "시간 예측", items: [
         "시계열분석",
       ] },
     ] },
