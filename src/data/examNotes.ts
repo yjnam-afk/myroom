@@ -7,6 +7,7 @@
  * 자료는 examNotes.json(키 = examTopics 의 name). 옮김은 스캔을 읽은 것이라 오탈자가 있을 수 있다 — 아래 해설집 원본이 기준이다.
  */
 import notes from "./examNotes.json";
+import genNotes from "./genNotes.json";
 
 export type ExamNote = {
   lead?: string;
@@ -23,8 +24,35 @@ export type ExamNote = {
   pros?: Record<string, string[]>;
   uses?: string[];
   /** 옮겨 온 해설 — 답안 id · 출처 · 그 해설의 문제. hand = 해설집이 아니라 채점받은 손글씨 모범답안에서 옮긴 것 */
-  source: { answerId: string; exam: string; question: string; hand?: boolean };
+  source: { answerId: string; exam: string; question: string; hand?: boolean; claude?: boolean };
+  /** 해설 정리에 정의·특징이 없어 Claude 가 일반 정의로 채운 칸 이름(genNotes.json) — 화면에 「Claude 작성」으로 표시 */
+  genFields?: string[];
 };
 
+/**
+ * Claude 가 쓴 일반 정의(genNotes.json, 2026-12-06 "여전히 교재에 없다고 페이지를 구성하지 않은 토픽이 있네 / 정의도 없고").
+ * 교재·기필반·해설집·모범답안 어디에도 정의가 없던 지도 토픽 — 해설·답안이 없어 옮길 원문이 없다. 화면은 「🤖 Claude 가 쓴 일반 정의 — 교재·해설 원문 아님」으로 보인다.
+ * 해설 정리(examNotes)가 있는데 정의·특징만 없던 토픽은 그 칸만 채운다(genFields).
+ */
+type GenNote = Pick<ExamNote, "lead" | "definition" | "defShort" | "features" | "keywords" | "tables">;
 const NOTES = notes as Record<string, ExamNote>;
-export const examNoteFor = (title?: string | null): ExamNote | undefined => (title ? NOTES[title.trim()] : undefined);
+const GEN = genNotes as Record<string, GenNote>;
+const CLAUDE_SOURCE = { answerId: "", exam: "Claude 작성 — 교재·해설집·모범답안에 정의가 없는 토픽이라 일반적으로 쓰이는 정의를 정리했다", question: "", claude: true };
+
+export const examNoteFor = (title?: string | null): ExamNote | undefined => {
+  if (!title) return undefined;
+  const k = title.trim();
+  const n = NOTES[k];
+  const g = GEN[k];
+  if (!g) return n;
+  if (!n) return { ...g, source: CLAUDE_SOURCE };
+  // 해설 정리에 없는 칸만 채운다 — 해설에서 옮긴 칸은 그대로
+  const fill: (keyof GenNote)[] = ["lead", "definition", "defShort", "features"];
+  const has = (v: unknown) => !!(v as string | string[] | undefined)?.length;
+  // 정의가 딴 개념 것(offTopic)이면 정의 두 칸은 바꿔 넣고, 나머지는 비어 있을 때만
+  const add = fill.filter((f) => has(g[f]) && (!has(n[f]) || (n.offTopic && (f === "definition" || f === "defShort"))));
+  if (!add.length) return n;
+  const out: ExamNote = { ...n, offTopic: undefined, genFields: add };
+  for (const f of add) (out as Record<string, unknown>)[f] = g[f];
+  return out;
+};

@@ -85,7 +85,7 @@ export function TableBlock({ tb, hint }: { tb: Tb; hint?: string }) {
  * 1단락 정의·특징 2열 표(지침 V37) — 헤더 없이 왼쪽 「정의」「특징」(두 개념이면 개념 이름), 오른쪽 내용.
  * 3열 표·글자 수 규칙의 예외라 「- 」도 붙이지 않는다.
  */
-export function DefTable({ rows }: { rows: [string, ReactNode][] }) {
+export function DefTable({ rows }: { rows: [ReactNode, ReactNode][] }) {
   return (
     <table className="my-0.5 w-full border-collapse text-[12.5px]">
       <tbody>
