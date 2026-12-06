@@ -13,6 +13,7 @@ import { TableCard } from "./TablesView";
 import MemoBox, { type ExamMemo } from "./MemoBox";
 import topicFlow from "@/data/topicFlow.json";
 import { TOPIC_TREE } from "@/data/topicTree";
+import topicDueum from "@/data/topicDueum.json";
 
 /**
  * 공부 순서 플로우 — NS 「141회 대비 핵심토픽 플로우」(2026-12-06 "지도에 넣어").
@@ -21,6 +22,27 @@ import { TOPIC_TREE } from "@/data/topicTree";
 type FlowArea = { no: number; title: string; diagram: string; dueum: string[]; core: string[] };
 type Flow = { stages: { name: string; areas: string[] }[]; areas: Record<string, FlowArea>; keys: Record<string, string> };
 const FLOW = topicFlow as unknown as Record<string, Flow>;
+/** 교재 두음(표 이름·키워드의 [두음]) — 토픽 제목 → 「[두음] 무엇의」. 플로우 PDF 가 없는 과목은 영역마다 이것을 모아 보인다 */
+const DUEUM = topicDueum as Record<string, string[]>;
+/** 플로우 PDF 가 없는 과목 — 지도 영역 차례를 그대로 공부 순서로, 두음은 교재에서 모은다(개념도 그림은 없다) */
+function autoFlow(code: string): Flow | undefined {
+  const tree = TOPIC_TREE[code];
+  if (!tree?.length) return undefined;
+  const areas: Record<string, FlowArea> = {};
+  tree.forEach((a, i) => {
+    const titles: string[] = [];
+    const walk = (it: string | { t: string; kids?: unknown[] }) => {
+      if (typeof it === "string") titles.push(it);
+      else {
+        titles.push(it.t);
+        for (const k of (it.kids ?? []) as { t: string; kids?: unknown[] }[]) walk(k);
+      }
+    };
+    for (const g of a.groups) for (const it of g.items) walk(it as string | { t: string; kids?: unknown[] });
+    areas[a.name] = { no: i + 1, title: a.name, diagram: "", dueum: titles.flatMap((t) => DUEUM[t] ?? []), core: [] };
+  });
+  return { stages: [{ name: "", areas: tree.map((a) => a.name) }], areas, keys: {} };
+}
 /** 모든 과목의 플로우 키워드 — 전체 지도에서도 같은 글자를 쓴다 */
 const FLOW_KEYS: Record<string, string> = Object.assign({}, ...Object.values(FLOW).map((f) => f.keys));
 const circled = (n: number) => String.fromCharCode(0x2460 + n - 1);
@@ -31,7 +53,8 @@ function kw2(t: MapTopic, examKeys: Record<string, string[]>): string {
   const src = t.sub?.keywords ?? examKeys[t.title] ?? [];
   const ks = src
     .map((k) => k.replace(/\*\*/g, "").replace(/^\[[^\]]+\]\s*/, "").replace(/\s*\n\s*/g, " ").trim())
-    .filter((k) => k.length >= 2 && k.length <= 14 && !/전부$|명칭$/.test(k));
+    // 차례 번호·교재 메모 꼴(「①생성【Job】」「…전부」)은 키워드가 아니다
+    .filter((k) => k.length >= 2 && k.length <= 14 && !/전부$|명칭$/.test(k) && !/^[①-⑳\d]|[【】→=:]/.test(k));
   return ks.slice(0, 2).join(" · ");
 }
 import { EXAM_CHIP, PRI_CHIP, HEAT_STEPS, hits, heatCls, short, BRANCH, flatSubs, REL_MARK, areasOf, groupsIn, Twigs, type Area } from "./mapBits";
@@ -78,7 +101,8 @@ export function MapView({
   const code = DOMAINS.find((d) => d.label === cat)?.code ?? "";
   const lmaps = LEVEL_MAPS[code] ?? [];
   const lmap = lv != null ? lmaps[lv] : undefined;
-  const flow = overview ? undefined : FLOW[code];
+  const flow = overview ? undefined : FLOW[code] ?? autoFlow(code);
+  const pdfFlow = !!FLOW[code];
   /** 영역 이름 → 플로우 단계 이름(그 단계의 첫 영역에만) */
   const stageStart = new Map<string, string>();
   for (const st of flow?.stages ?? []) if (st.name && st.areas[0]) stageStart.set(st.areas[0], st.name);
@@ -327,7 +351,7 @@ export function MapView({
               className="ml-4 flex min-w-0 flex-1 flex-col gap-1.5 rounded-xl border border-dashed px-2 py-1.5"
               style={{ borderColor: color }}
             >
-              {fa && (
+              {fa && (fa.diagram || fa.dueum.length > 0 || fa.core.length > 0) && (
                 <div className="border-b border-dashed border-slate-100 pb-1.5">
                   <button
                     onClick={() => {
@@ -339,12 +363,14 @@ export function MapView({
                     className="rounded-md border px-2 py-0.5 text-[11px] font-semibold"
                     style={{ borderColor: color, color }}
                   >
-                    🖼 개념도{fa.dueum.length ? " · 두음" : ""}{fa.core.length ? " · 핵심 키워드" : ""} {fOpen ? "▾" : "▸"}
+                    {fa.diagram ? `🖼 개념도${fa.dueum.length ? " · 두음" : ""}${fa.core.length ? " · 핵심 키워드" : ""}` : `🔤 두음 모음 ${fa.dueum.length}`} {fOpen ? "▾" : "▸"}
                   </button>
                   {fOpen && (
-                    <div className="mt-2 grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={fa.diagram} alt={`${a.name} 개념도`} loading="lazy" className="w-full rounded-lg border border-slate-200" />
+                    <div className={`mt-2 grid gap-3 ${fa.diagram ? "md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : ""}`}>
+                      {fa.diagram && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={fa.diagram} alt={`${a.name} 개념도`} loading="lazy" className="w-full rounded-lg border border-slate-200" />
+                      )}
                       <div className="space-y-2 text-[12px] leading-relaxed">
                         {fa.dueum.length > 0 && (
                           <div>
@@ -371,7 +397,7 @@ export function MapView({
                             </ul>
                           </div>
                         )}
-                        <p className="text-[10px] text-slate-400">NS 141회 대비 핵심토픽 플로우에서 옮김</p>
+                        <p className="text-[10px] text-slate-400">{pdfFlow ? "NS 141회 대비 핵심토픽 플로우에서 옮김" : "교재 표 이름·키워드에 적힌 두음을 모음"}</p>
                       </div>
                     </div>
                   )}
@@ -388,7 +414,7 @@ export function MapView({
                       className="mt-0.5 w-fit shrink-0 rounded-md px-1.5 py-0.5 text-[11px] font-bold sm:w-28"
                       style={{ color, background: `${color}14` }}
                     >
-                      {fa && stageNo(a.name, g.name) ? `${stageNo(a.name, g.name)}단계 · ` : ""}
+                      {pdfFlow && stageNo(a.name, g.name) ? `${stageNo(a.name, g.name)}단계 · ` : ""}
                       {g.name}
                     </span>
                   )}
@@ -446,7 +472,9 @@ export function MapView({
       {/* 공부 순서 — 플로우가 있는 과목만(인공지능 · 확률통계). 영역을 누르면 그 자리로 */}
       {flow && lv == null && (
         <div className="mb-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5">
-          <p className="mb-1.5 text-[11px] font-bold text-slate-500">📚 공부 순서 <span className="font-normal text-slate-400">· NS 141회 대비 핵심토픽 플로우</span></p>
+          <p className="mb-1.5 text-[11px] font-bold text-slate-500">
+            📚 공부 순서 <span className="font-normal text-slate-400">· {pdfFlow ? "NS 141회 대비 핵심토픽 플로우" : "토픽 지도 영역 차례"}</span>
+          </p>
           <div className="space-y-1.5">
             {flow.stages.map((st) => (
               <div key={st.name || "-"} className="flex flex-col gap-1 sm:flex-row sm:items-center">
@@ -482,7 +510,7 @@ export function MapView({
           기술사 기출 토픽 {asked} · 답안 없는 토픽 {noAns}
           {query && <b className="ml-1.5 text-amber-700">· 찾은 토픽 {matchCount}</b>}
         </p>
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5 [&_button]:whitespace-nowrap">
           {!overview && (
             <button
               onClick={() => setClosed(closed.size ? new Set() : new Set(areasOf(list).map((a) => `${cat}::${a.name}`)))}
