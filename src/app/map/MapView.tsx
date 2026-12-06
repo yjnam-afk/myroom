@@ -14,12 +14,16 @@ import MemoBox, { type ExamMemo } from "./MemoBox";
 import topicFlow from "@/data/topicFlow.json";
 import { TOPIC_TREE } from "@/data/topicTree";
 import topicDueum from "@/data/topicDueum.json";
+import dueumItems from "@/data/dueumItems.json";
 
 /**
  * 공부 순서 플로우 — NS 「141회 대비 핵심토픽 플로우」(2026-12-06 "지도에 넣어").
  * 영역 번호 · 단계(1단계 기반 이론 …) · 영역마다 개념도 그림과 두음 · 토픽마다 핵심 키워드. 지금은 인공지능 · 확률통계만 있다.
  */
-type FlowArea = { no: number; title: string; diagram: string; dueum: string[]; core: string[] };
+/** 개념도(그림이 없는 과목) — 줄마다 상자, 줄 사이 화살표 말. 상자 = 제목 + 교재 말 부제 + 담은 토픽 */
+type ChartBox = { t: string; s?: string; topics: string[] };
+type Chart = { title: string; rows: { arrow?: string; boxes: ChartBox[] }[] };
+type FlowArea = { no: number; title: string; diagram: string; chart?: Chart; dueum: string[]; core: string[] };
 type Flow = { stages: { name: string; areas: string[] }[]; areas: Record<string, FlowArea>; keys: Record<string, string> };
 const FLOW = topicFlow as unknown as Record<string, Flow>;
 /** 교재 두음(표 이름·키워드의 [두음]) — 토픽 제목 → 「[두음] 무엇의」. 플로우 PDF 가 없는 과목은 영역마다 이것을 모아 보인다 */
@@ -43,6 +47,113 @@ function autoFlow(code: string): Flow | undefined {
   });
   return { stages: [{ name: "", areas: tree.map((a) => a.name) }], areas, keys: {} };
 }
+/** 두음 → 그 두음이 줄인 교재 항목(두음이 달린 표의 이름 칸 · 앞뒤 키워드) */
+const DUEUM_ITEMS = dueumItems as Record<string, { items: string[]; from: string; where: string }>;
+const dueumKey = (d: string) => d.replace(/[\s[\]()]/g, "");
+const cleanKw = (k: string) => k.replace(/\*\*/g, "").replace(/\s*\n\s*/g, " ").trim();
+
+/** 영역 칸 맨 위 펼침 — 개념도 · 두음(+나열) · 핵심 키워드 · 이 영역 토픽 전부의 교재 키워드 */
+function AreaPanel({ fa, pdf, topics, onPick }: { fa: FlowArea; pdf: boolean; topics: MapTopic[]; onPick: (title: string) => void }) {
+  const hasPic = !!fa.diagram || !!fa.chart;
+  return (
+    <div className={`mt-2 grid gap-3 ${hasPic ? "md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : ""}`}>
+      {fa.diagram ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={fa.diagram} alt={`${fa.title} 개념도`} loading="lazy" className="w-full rounded-lg border border-slate-200" />
+      ) : fa.chart ? (
+        <FlowChart chart={fa.chart} onPick={onPick} />
+      ) : null}
+      <div className="min-w-0 space-y-2.5 text-[12px] leading-relaxed">
+        {fa.dueum.length > 0 && (
+          <div>
+            <p className="mb-0.5 text-[11px] font-bold text-slate-500">두음 암기</p>
+            <ul className="space-y-1">
+              {fa.dueum.map((d) => {
+                const m = d.match(/^(\[[^\]]+\])\s*(.*)$/);
+                const it = m ? DUEUM_ITEMS[dueumKey(m[1])] : undefined;
+                return (
+                  <li key={d}>
+                    <b className="text-rose-600">{m?.[1] ?? d}</b> {m?.[2]}
+                    {it && <span className="block pl-2 text-[11px] text-slate-500">= {it.items.join(" · ")}</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+        {fa.core.length > 0 && (
+          <div>
+            <p className="mb-0.5 text-[11px] font-bold text-slate-500">핵심 키워드</p>
+            <ul className="space-y-0.5 text-slate-700">
+              {fa.core.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {topics.length > 0 && (
+          <div>
+            <p className="mb-0.5 text-[11px] font-bold text-slate-500">토픽별 키워드 <span className="font-normal text-slate-400">· 이 영역 교재 토픽 {topics.length}개 전부</span></p>
+            <ul className="space-y-0.5">
+              {topics.map((t) => (
+                <li key={t.title}>
+                  <button onClick={() => onPick(t.title)} className="font-semibold text-slate-800 underline-offset-2 hover:underline">
+                    {short(t.title)}
+                  </button>
+                  <span className="text-slate-600"> — {(t.sub?.keywords ?? []).map(cleanKw).filter(Boolean).join(" · ") || t.sub?.defShort}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <p className="text-[10px] text-slate-400">
+          {pdf ? "개념도·두음·핵심 키워드: NS 141회 대비 핵심토픽 플로우 · " : fa.chart ? "개념도: 영역 토픽을 잇는 학습 길잡이(상자 부제는 교재 말) · " : ""}두음 나열·토픽별 키워드: 교재
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** 개념도 그리기 — PDF 개념도 꼴(줄마다 상자, 줄 사이 ⬇ 화살표 말). 상자를 누르면 그 토픽을 고른다 */
+function FlowChart({ chart, onPick }: { chart: Chart; onPick: (title: string) => void }) {
+  return (
+    <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-3">
+      <p className="mb-2 text-[11px] font-bold text-brand-700">{chart.title}</p>
+      <div className="space-y-1">
+        {chart.rows.map((r, i) => (
+          <div key={i}>
+            {r.arrow && <p className="py-0.5 text-center text-[11px] text-slate-500">⬇ {r.arrow}</p>}
+            <div className="flex flex-wrap gap-1.5">
+              {r.boxes.map((b, j) => (
+                <button
+                  key={j}
+                  onClick={() => b.topics[0] && onPick(b.topics[0])}
+                  title={b.topics.join("\n")}
+                  className="min-w-[7rem] flex-1 rounded-md border border-slate-700 bg-slate-50 px-2 py-1 text-center leading-tight hover:bg-brand-50"
+                >
+                  <span className="block text-[12px] font-bold text-slate-900">{b.t}</span>
+                  {b.s && <span className="block text-[11px] text-rose-600">{b.s}</span>}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** 교재 토픽 머리 이름(괄호 앞, 띄어쓰기 없이) → 토픽 — 표 속 이름이 따로 있는 토픽인지 볼 때 */
+const headKey = (s: string) => s.replace(/\s*[(（].*$/, "").toLowerCase().replace(/[^0-9a-z가-힣]/g, "");
+const TOPIC_BY_HEAD = (() => {
+  const m = new Map<string, MapTopic>();
+  for (const { t } of ALL_MAP_TOPICS) {
+    if (!t.sub) continue;
+    const k = headKey(t.title);
+    if (k.length >= 2 && !m.has(k)) m.set(k, t);
+  }
+  return m;
+})();
 /** 모든 과목의 플로우 키워드 — 전체 지도에서도 같은 글자를 쓴다 */
 const FLOW_KEYS: Record<string, string> = Object.assign({}, ...Object.values(FLOW).map((f) => f.keys));
 const circled = (n: number) => String.fromCharCode(0x2460 + n - 1);
@@ -102,7 +213,8 @@ export function MapView({
   const lmaps = LEVEL_MAPS[code] ?? [];
   const lmap = lv != null ? lmaps[lv] : undefined;
   const flow = overview ? undefined : FLOW[code] ?? autoFlow(code);
-  const pdfFlow = !!FLOW[code];
+  // NS PDF 플로우(개념도 그림이 있는 과목 — 인공지능·확률통계)인가. 나머지 과목의 플로우는 교재 말로 만든 학습 길잡이다
+  const pdfFlow = Object.values(FLOW[code]?.areas ?? {}).some((x) => !!x.diagram);
   /** 영역 이름 → 플로우 단계 이름(그 단계의 첫 영역에만) */
   const stageStart = new Map<string, string>();
   for (const st of flow?.stages ?? []) if (st.name && st.areas[0]) stageStart.set(st.areas[0], st.name);
@@ -260,6 +372,18 @@ export function MapView({
         </Link>
       );
     }
+    // 표 속 이름이 따로 있는 교재 토픽이면(Diffusion 기술요소의 VAE) 그 토픽으로 가는 단추 — 그 토픽이 이 아래에 딸린 것처럼 보이지 않게
+    const other = TOPIC_BY_HEAD.get(headKey(node.name));
+    if (other && other.title !== parent && !head)
+      return (
+        <button
+          onClick={() => pick(other)}
+          title={`${short(parent)} 표에 나오는 이름 — 따로 있는 토픽 「${short(other.title)}」(${other.area}). 누르면 그 토픽`}
+          className="max-w-full rounded-md border border-dashed border-indigo-300 bg-indigo-50 px-1.5 py-0.5 text-[11px] leading-tight text-indigo-800 [overflow-wrap:anywhere] hover:bg-indigo-100"
+        >
+          {node.name} <span className="text-[10px] text-indigo-500">↗ 토픽</span>
+        </button>
+      );
     return (
       <span
         title={`교재 표 속 갈래 — ${short(parent)}`}
@@ -351,7 +475,7 @@ export function MapView({
               className="ml-4 flex min-w-0 flex-1 flex-col gap-1.5 rounded-xl border border-dashed px-2 py-1.5"
               style={{ borderColor: color }}
             >
-              {fa && (fa.diagram || fa.dueum.length > 0 || fa.core.length > 0) && (
+              {fa && (
                 <div className="border-b border-dashed border-slate-100 pb-1.5">
                   <button
                     onClick={() => {
@@ -363,43 +487,18 @@ export function MapView({
                     className="rounded-md border px-2 py-0.5 text-[11px] font-semibold"
                     style={{ borderColor: color, color }}
                   >
-                    {fa.diagram ? `🖼 개념도${fa.dueum.length ? " · 두음" : ""}${fa.core.length ? " · 핵심 키워드" : ""}` : `🔤 두음 모음 ${fa.dueum.length}`} {fOpen ? "▾" : "▸"}
+                    🖼 개념도 · 두음 · 키워드 {fOpen ? "▾" : "▸"}
                   </button>
                   {fOpen && (
-                    <div className={`mt-2 grid gap-3 ${fa.diagram ? "md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : ""}`}>
-                      {fa.diagram && (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={fa.diagram} alt={`${a.name} 개념도`} loading="lazy" className="w-full rounded-lg border border-slate-200" />
-                      )}
-                      <div className="space-y-2 text-[12px] leading-relaxed">
-                        {fa.dueum.length > 0 && (
-                          <div>
-                            <p className="mb-0.5 text-[11px] font-bold text-slate-500">두음 암기</p>
-                            <ul className="space-y-0.5">
-                              {fa.dueum.map((d) => {
-                                const m = d.match(/^(\[[^\]]+\])\s*(.*)$/);
-                                return (
-                                  <li key={d}>
-                                    <b className="text-rose-600">{m?.[1] ?? d}</b> {m?.[2]}
-                                  </li>
-                                );
-                              })}
-                            </ul>
-                          </div>
-                        )}
-                        {fa.core.length > 0 && (
-                          <div>
-                            <p className="mb-0.5 text-[11px] font-bold text-slate-500">핵심 키워드</p>
-                            <ul className="space-y-0.5 text-slate-700">
-                              {fa.core.map((c) => (
-                                <li key={c}>{c}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                        <p className="text-[10px] text-slate-400">{pdfFlow ? "NS 141회 대비 핵심토픽 플로우에서 옮김" : "교재 표 이름·키워드에 적힌 두음을 모음"}</p>
-                      </div>
-                    </div>
+                    <AreaPanel
+                      fa={fa}
+                      pdf={pdfFlow}
+                      topics={a.items.filter((t) => t.sub)}
+                      onPick={(title) => {
+                        const t = ALL_MAP_TOPICS.find((x) => x.t.title === title)?.t;
+                        if (t) pick(t);
+                      }}
+                    />
                   )}
                 </div>
               )}
@@ -473,7 +572,7 @@ export function MapView({
       {flow && lv == null && (
         <div className="mb-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5">
           <p className="mb-1.5 text-[11px] font-bold text-slate-500">
-            📚 공부 순서 <span className="font-normal text-slate-400">· {pdfFlow ? "NS 141회 대비 핵심토픽 플로우" : "토픽 지도 영역 차례"}</span>
+            📚 공부 순서 <span className="font-normal text-slate-400">· {pdfFlow ? "NS 141회 대비 핵심토픽 플로우" : "토픽 지도 영역 차례 · 단계 묶음은 학습 길잡이"}</span>
           </p>
           <div className="space-y-1.5">
             {flow.stages.map((st) => (

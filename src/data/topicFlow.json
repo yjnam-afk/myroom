@@ -431,5 +431,8049 @@
    "AIC(Akaike information Criterion) & BIC(Bayesian information Criterion)": "적합도 · 복잡도",
    "시계열분석": "AR · MA · ARIMA"
   }
+ },
+ "CA": {
+  "stages": [
+   {
+    "name": "1단계 처리·기억 구조",
+    "areas": [
+     "CPU·명령어",
+     "메모리·캐시"
+    ]
+   },
+   {
+    "name": "2단계 입출력 연결",
+    "areas": [
+     "입출력·인터페이스"
+    ]
+   },
+   {
+    "name": "3단계 신뢰성·AI 칩",
+    "areas": [
+     "고가용성·결함허용",
+     "AI 반도체"
+    ]
+   }
+  ],
+  "areas": {
+   "CPU·명령어": {
+    "no": 1,
+    "title": "CPU·명령어",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 처리 흐름 → 병렬화",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "CPU 처리과정",
+         "s": "인출 사이클 · 실행 사이클",
+         "topics": [
+          "CPU 처리과정"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "명령어 구성",
+       "boxes": [
+        {
+         "t": "CISC vs RISC",
+         "s": "가변/고정 길이 명령어 · 컴파일러",
+         "topics": [
+          "CISC vs RISC"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "병렬 처리",
+       "boxes": [
+        {
+         "t": "파이프라인",
+         "s": "슈퍼 파이프라인 · 슈퍼스칼라 · VLIW",
+         "topics": [
+          "Pipeline(파이프라인)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "문제 발생 시",
+       "boxes": [
+        {
+         "t": "Pipeline Hazard",
+         "s": "구조적 해저드 · 데이터 해저드 · 제어 해저드",
+         "topics": [
+          "Pipeline Hazard"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "대응",
+       "boxes": [
+        {
+         "t": "해저드 해결 방법",
+         "s": "Stall · Predict Branch · 지연분기",
+         "topics": [
+          "Pipeline Hazard"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[구데제] 유형"
+    ],
+    "core": []
+   },
+   "메모리·캐시": {
+    "no": 2,
+    "title": "메모리·캐시",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 주기억 → 캐시 → 병목",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "MMU",
+         "s": "가상 주소 · 물리주소 · 주소변환",
+         "topics": [
+          "MMU(Memory Management Unit)"
+         ]
+        },
+        {
+         "t": "메모리 인터리빙",
+         "s": "상위 인터리빙 · 하위 인터리빙",
+         "topics": [
+          "메모리 인터리빙(Interleaving)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "낭비 발생 시",
+       "boxes": [
+        {
+         "t": "메모리 단편화",
+         "s": "내부단편화 · 외부단편화 · 압축",
+         "topics": [
+          "메모리 단편화(Fragmentation)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "고속 버퍼",
+       "boxes": [
+        {
+         "t": "캐시 사상 방식",
+         "s": "직접 사상 · 완전 연관 사상 · 집합 연관 사상",
+         "topics": [
+          "캐시(Cache) 메모리의 사상 방식(Mapping Scheme)"
+         ]
+        },
+        {
+         "t": "캐시 쓰기정책",
+         "s": "Write Through · Write Back",
+         "topics": [
+          "캐시메모리의 쓰기정책(Write Policy)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "비움·일관성",
+       "boxes": [
+        {
+         "t": "캐시 플러시",
+         "s": "invalidate · dirty bit",
+         "topics": [
+          "캐시 플러시(Cache Flush)"
+         ]
+        },
+        {
+         "t": "캐시 일관성",
+         "s": "SW 기법 · HW 기법",
+         "topics": [
+          "캐시 일관성(Cache Coherence)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "HW 프로토콜",
+       "boxes": [
+        {
+         "t": "MESI",
+         "s": "Flag 상태 · Cache Coherence",
+         "topics": [
+          "MESI"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "속도 격차",
+       "boxes": [
+        {
+         "t": "메모리 월",
+         "s": "Bottleneck · HBM · CXL",
+         "topics": [
+          "메모리 월(Memory Wall)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[디풀리차] 캐시 일관성 · 디렉토리",
+     "[버스갱무] 캐시 일관성 · 스누피"
+    ],
+    "core": []
+   },
+   "입출력·인터페이스": {
+    "no": 3,
+    "title": "입출력·인터페이스",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 데이터 전송 경로",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "DMA",
+         "s": "Burst Mode · Cycle Stealing",
+         "topics": [
+          "DMA(Direct Memory Access)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "주변장치 통신",
+       "boxes": [
+        {
+         "t": "I2C",
+         "s": "SCL · SDA",
+         "topics": [
+          "I2C(Inter Integrated Circuit)와 SPI(Serial Peripheral Interface)"
+         ]
+        },
+        {
+         "t": "SPI",
+         "s": "SCLK · MOSI · MISO",
+         "topics": [
+          "I2C(Inter Integrated Circuit)와 SPI(Serial Peripheral Interface)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "메모리 확장",
+       "boxes": [
+        {
+         "t": "CXL 3.0",
+         "s": "PCIe 6.0 기반 · Fabric 구조",
+         "topics": [
+          "CXL(Compute Express Link) 3.0"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "구성",
+       "boxes": [
+        {
+         "t": "CXL 서브 프로토콜",
+         "s": "CXL.io · CXL.cache · CXL.mem",
+         "topics": [
+          "CXL(Compute Express Link) 3.0"
+         ]
+        },
+        {
+         "t": "CXL 장치 유형",
+         "s": "Type 1 · Type 2 · Type 3",
+         "topics": [
+          "CXL(Compute Express Link) 3.0"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "고가용성·결함허용": {
+    "no": 4,
+    "title": "고가용성·결함허용",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 결함 허용 → 다중화",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "결함허용 컴퓨터",
+         "s": "Graceful Degradation",
+         "topics": [
+          "결함허용 컴퓨터(FTS)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "단계별 특성",
+       "boxes": [
+        {
+         "t": "① 감지",
+         "s": "결함감지",
+         "topics": [
+          "결함허용 컴퓨터(FTS)"
+         ]
+        },
+        {
+         "t": "② 진단",
+         "s": "결함진단",
+         "topics": [
+          "결함허용 컴퓨터(FTS)"
+         ]
+        },
+        {
+         "t": "③ 통제",
+         "s": "결함통제",
+         "topics": [
+          "결함허용 컴퓨터(FTS)"
+         ]
+        },
+        {
+         "t": "④ 복구",
+         "s": "결함복구",
+         "topics": [
+          "결함허용 컴퓨터(FTS)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "HW 감시",
+       "boxes": [
+        {
+         "t": "워치독 타이머",
+         "s": "Kick · Reset · Time out",
+         "topics": [
+          "워치독 타이머(WDT, Watchdog timer)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "시스템 이중화",
+       "boxes": [
+        {
+         "t": "HA",
+         "s": "Fail-Over · Hot Standby",
+         "topics": [
+          "HA(High Availability)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "디스크 다중화",
+       "boxes": [
+        {
+         "t": "RAID",
+         "s": "스트라이핑 · 미러링 · 패리티",
+         "topics": [
+          "RAID (Redundant Array of Independent Disks)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "확장·발전",
+       "boxes": [
+        {
+         "t": "이레이저 코딩",
+         "s": "분할 · 인코딩 · 디코딩",
+         "topics": [
+          "이레이저 코딩(erasure coding)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[감진통복] 단계별 특성"
+    ],
+    "core": []
+   },
+   "AI 반도체": {
+    "no": 5,
+    "title": "AI 반도체",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 분류 체계",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "지능형 반도체",
+         "s": "지능화 · 저전력화 · 안정화",
+         "topics": [
+          "지능형 반도체"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "핵심 기술",
+       "boxes": [
+        {
+         "t": "초고속 컴퓨팅 반도체",
+         "s": "뉴로모픽 고속 컴퓨팅 · 지능형메모리",
+         "topics": [
+          "지능형 반도체"
+         ]
+        },
+        {
+         "t": "스마트 통신 반도체",
+         "s": "초저전력 커넥티비티",
+         "topics": [
+          "지능형 반도체"
+         ]
+        },
+        {
+         "t": "스마트 인지 제어 반도체",
+         "s": "얼굴인식 · 음성비서",
+         "topics": [
+          "지능형 반도체"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "종류",
+       "boxes": [
+        {
+         "t": "TPU",
+         "s": "행렬처리 · MXU · HBM",
+         "topics": [
+          "TPU (Tensor Processing Unit)"
+         ]
+        },
+        {
+         "t": "PIM",
+         "s": "Logic DIE · Processor DIE",
+         "topics": [
+          "PIM(Processing in Memory)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "비교·구현",
+       "boxes": [
+        {
+         "t": "TPU와 GPU 비교",
+         "s": "범용성 · 전문성 · 효율성",
+         "topics": [
+          "TPU (Tensor Processing Unit)"
+         ]
+        },
+        {
+         "t": "PIM 구현 방법",
+         "s": "Processing near memory",
+         "topics": [
+          "PIM(Processing in Memory)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   }
+  },
+  "keys": {
+   "CPU 처리과정": "인출 사이클 · 실행 사이클",
+   "CISC vs RISC": "가변/고정 길이 명령어 · 레지스터",
+   "Pipeline(파이프라인)": "슈퍼스칼라 · VLIW",
+   "Pipeline Hazard": "구조적 해저드 · 데이터 해저드 · 제어 해저드",
+   "MMU(Memory Management Unit)": "가상 주소 · 주소변환",
+   "메모리 인터리빙(Interleaving)": "상위 인터리빙 · 하위 인터리빙",
+   "메모리 단편화(Fragmentation)": "내부단편화 · 외부단편화",
+   "캐시(Cache) 메모리의 사상 방식(Mapping Scheme)": "직접 사상 · 집합 연관 사상",
+   "캐시메모리의 쓰기정책(Write Policy)": "Write Through · Write Back",
+   "캐시 플러시(Cache Flush)": "invalidate · dirty bit",
+   "캐시 일관성(Cache Coherence)": "디렉토리 프로토콜 · 스누피 프로토콜",
+   "MESI": "Modify · Exclusive · Shared",
+   "메모리 월(Memory Wall)": "HBM · PIM · CXL",
+   "DMA(Direct Memory Access)": "Burst Mode · Cycle Stealing",
+   "I2C(Inter Integrated Circuit)와 SPI(Serial Peripheral Interface)": "SCL · SDA · MOSI",
+   "CXL(Compute Express Link) 3.0": "PCIe 6.0 기반 · Fabric 구조",
+   "결함허용 컴퓨터(FTS)": "결함 감지 · 결함 복구",
+   "워치독 타이머(WDT, Watchdog timer)": "Kick · Reset",
+   "HA(High Availability)": "Heart-beat · Hot Standby",
+   "RAID (Redundant Array of Independent Disks)": "스트라이핑 · 미러링",
+   "이레이저 코딩(erasure coding)": "인코딩 · 디코딩",
+   "지능형 반도체": "지능화 · 저전력화",
+   "TPU (Tensor Processing Unit)": "MXU · 행렬처리",
+   "PIM(Processing in Memory)": "Logic DIE · Processor DIE"
+  }
+ },
+ "OS": {
+  "stages": [
+   {
+    "name": "1단계 커널 구조",
+    "areas": [
+     "커널·시스템 구조"
+    ]
+   },
+   {
+    "name": "2단계 프로세스 실행",
+    "areas": [
+     "프로세스 관리",
+     "동기화·교착상태"
+    ]
+   },
+   {
+    "name": "3단계 기억·저장 관리",
+    "areas": [
+     "메모리 관리",
+     "저장장치·파일"
+    ]
+   }
+  ],
+  "areas": {
+   "커널·시스템 구조": {
+    "no": 1,
+    "title": "커널·시스템 구조",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 계층 구조 → 커널 진입",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "커널",
+         "s": "하드웨어 제어 · 프로세스 관리 · 메모리 관리",
+         "topics": [
+          "커널(Kernel)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "구조 유형",
+       "boxes": [
+        {
+         "t": "커널 종류",
+         "s": "모놀리틱 · 마이크로 · 하이브리드",
+         "topics": [
+          "커널(Kernel)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "권한 계층",
+       "boxes": [
+        {
+         "t": "CPU Ring Level",
+         "s": "Ring 0 · Ring 3 · 시스템 호출",
+         "topics": [
+          "CPU Ring Level"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "커널 진입",
+       "boxes": [
+        {
+         "t": "인터럽트",
+         "s": "인터럽트 벡터 · 인터럽트 서비스 루틴",
+         "topics": [
+          "인터럽트(Interrupt)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "발생 원인",
+       "boxes": [
+        {
+         "t": "H/W 인터럽트",
+         "s": "기계 착오 · 외부 · 입출력",
+         "topics": [
+          "인터럽트(Interrupt)"
+         ]
+        },
+        {
+         "t": "S/W 인터럽트",
+         "s": "프로그램 검사 · 슈퍼바이저 호출",
+         "topics": [
+          "인터럽트(Interrupt)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "프로세스 관리": {
+    "no": 2,
+    "title": "프로세스 관리",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 상태 전이 → 스케줄링 → 문제",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "프로세스 상태 전이도",
+         "s": "준비 · 실행 · 대기",
+         "topics": [
+          "프로세스 상태 전이도"
+         ]
+        },
+        {
+         "t": "PCB",
+         "s": "프로세스 상태 · 프로그램 카운터",
+         "topics": [
+          "PCB(Process Control Block)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "상태 전환 시",
+       "boxes": [
+        {
+         "t": "문맥교환",
+         "s": "save/reload PCB · 오버헤드",
+         "topics": [
+          "문맥교환(Context Switching)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "실행 단위",
+       "boxes": [
+        {
+         "t": "프로세스와 스레드",
+         "s": "자원 할당 기본 단위 · TCB",
+         "topics": [
+          "프로세스(Process)와 스레드(Thread) 비교"
+         ]
+        },
+        {
+         "t": "멀티 쓰레드",
+         "s": "IMT · BMT · SMT",
+         "topics": [
+          "멀티 쓰레드(Multi-Thread)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "CPU 할당",
+       "boxes": [
+        {
+         "t": "스케줄러",
+         "s": "장기 · 중기 · 단기",
+         "topics": [
+          "스케줄러(Scheduler)"
+         ]
+        },
+        {
+         "t": "CPU 스케줄링",
+         "s": "선점 · 비선점 · 호위효과",
+         "topics": [
+          "CPU 스케줄링(CPU Scheduling)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "실시간 확장",
+       "boxes": [
+        {
+         "t": "기한부 스케줄링",
+         "s": "RM · EDF · RTOS",
+         "topics": [
+          "기한부(Deadline) 스케줄링"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "문제 발생 시",
+       "boxes": [
+        {
+         "t": "기아",
+         "s": "무한대기 · Aging 기법 · HRN 스케줄링",
+         "topics": [
+          "기아(Starvation)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[식상카레스계입메] PCB 구성 정보"
+    ],
+    "core": []
+   },
+   "동기화·교착상태": {
+    "no": 3,
+    "title": "동기화·교착상태",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 통신 → 경쟁 → 교착 해결",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "IPC",
+         "s": "공유 메모리 방식 · 메시지 전달 방식",
+         "topics": [
+          "프로세스간 통신(IPC)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "공유 자원 경쟁",
+       "boxes": [
+        {
+         "t": "경쟁조건",
+         "s": "임계 영역 · 상호 배제 · 한계 대기",
+         "topics": [
+          "경쟁조건(Race Condition) 해결 방안"
+         ]
+        },
+        {
+         "t": "해결 방안",
+         "s": "피터슨 · Test & Set · Mutex",
+         "topics": [
+          "경쟁조건(Race Condition) 해결 방안"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "동기화 기법",
+       "boxes": [
+        {
+         "t": "세마포어",
+         "s": "P 연산 · V 연산 · 이진 세마포어",
+         "topics": [
+          "세마포어(Semaphore)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "문제 발생 시",
+       "boxes": [
+        {
+         "t": "우선순위 역전",
+         "s": "우선순위 상속 · 우선순위 올림",
+         "topics": [
+          "우선순위 역전(Priority Inversion) 현상"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "무한 대기",
+       "boxes": [
+        {
+         "t": "교착상태",
+         "s": "상점비환 · 예피발복",
+         "topics": [
+          "교착상태(Deadlock)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "탐지·회피",
+       "boxes": [
+        {
+         "t": "자원할당 그래프",
+         "s": "요청 간선 · 할당 간선 · 사이클",
+         "topics": [
+          "자원할당 그래프(Resource Allocation Graph)"
+         ]
+        },
+        {
+         "t": "은행가 알고리즘",
+         "s": "안정상태 · Need · Available",
+         "topics": [
+          "Banker's 알고리즘(은행가 알고리즘)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[상점비환] 교착상태 · 환형 대기",
+     "[예피발복] 교착상태 · 복구"
+    ],
+    "core": []
+   },
+   "메모리 관리": {
+    "no": 4,
+    "title": "메모리 관리",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 계층 → 가상메모리 → 문제 → 해결",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "기억장치 계층 구조",
+         "s": "접근 시간 · 비트당 비용",
+         "topics": [
+          "기억장치 계층 구조 (Memory Hierarchy)"
+         ]
+        },
+        {
+         "t": "지역성",
+         "s": "시간적 · 공간적 · 순차적",
+         "topics": [
+          "지역성(Locality)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "적재 관리",
+       "boxes": [
+        {
+         "t": "가상메모리 관리기법",
+         "s": "배치 · 호출 · 교체",
+         "topics": [
+          "가상메모리 관리기법"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "분할·주소 변환",
+       "boxes": [
+        {
+         "t": "페이징 · 세그멘테이션",
+         "s": "일정 크기 블록 · 가변 크기 블록",
+         "topics": [
+          "가상메모리의 페이징과 세그멘테이션"
+         ]
+        },
+        {
+         "t": "직접·연관 사상",
+         "s": "페이지 사상표 · TLB",
+         "topics": [
+          "직접 사상과 연관 사상 페이징 기법"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "페이지 부재 시",
+       "boxes": [
+        {
+         "t": "페이지 교체 알고리즘",
+         "s": "FIFO · LRU · OPT",
+         "topics": [
+          "페이지 교체 알고리즘(Paging Replacement Algorithm)"
+         ]
+        },
+        {
+         "t": "Belady's Anomaly",
+         "s": "FIFO · page fault 증가",
+         "topics": [
+          "Belady's Anomaly(FIFO 이상현상)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "낭비·과부하",
+       "boxes": [
+        {
+         "t": "단편화",
+         "s": "내부 단편화 · 외부 단편화 · 집약",
+         "topics": [
+          "단편화(Fragmentation)"
+         ]
+        },
+        {
+         "t": "스레싱",
+         "s": "페이지 부재율 증가 · Working Set · PFF",
+         "topics": [
+          "스레싱(Thrashing)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "저장장치·파일": {
+    "no": 5,
+    "title": "저장장치·파일",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 디스크 → 파일 구조",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "디스크 스케줄링",
+         "s": "디스크 헤드 · 최적 경로",
+         "topics": [
+          "디스크 스케줄링(Disk Scheduling)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "기법 유형",
+       "boxes": [
+        {
+         "t": "SCAN 계열",
+         "s": "SCAN · C-SCAN · LOOK",
+         "topics": [
+          "디스크 스케줄링(Disk Scheduling)"
+         ]
+        },
+        {
+         "t": "그 외 기법",
+         "s": "FCFS · SSTF · SLTF",
+         "topics": [
+          "디스크 스케줄링(Disk Scheduling)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "저장 구조",
+       "boxes": [
+        {
+         "t": "유닉스 파일시스템",
+         "s": "슈퍼 블록 · 아이노드 · 데이터 블록",
+         "topics": [
+          "파일 시스템(유닉스 파일시스템)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "메타데이터",
+       "boxes": [
+        {
+         "t": "inode",
+         "s": "i-node number · Direct Block",
+         "topics": [
+          "유닉스의 inode"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   }
+  },
+  "keys": {
+   "커널(Kernel)": "모놀리틱 · 마이크로",
+   "CPU Ring Level": "Ring 0 · Ring 3",
+   "인터럽트(Interrupt)": "인터럽트 벡터 · 인터럽트 서비스 루틴",
+   "프로세스 상태 전이도": "준비 · 실행 · 대기",
+   "PCB(Process Control Block)": "PID(프로세스 식별자) · 프로그램 카운터",
+   "문맥교환(Context Switching)": "디스패치 · 오버헤드",
+   "프로세스(Process)와 스레드(Thread) 비교": "자원 할당 기본 단위 · TCB",
+   "멀티 쓰레드(Multi-Thread)": "SMT · CMP",
+   "스케줄러(Scheduler)": "장기 · 중기 · 단기",
+   "CPU 스케줄링(CPU Scheduling)": "선점 · 비선점 · 호위효과",
+   "기한부(Deadline) 스케줄링": "RM · EDF",
+   "기아(Starvation)": "무한대기 · Aging 기법",
+   "프로세스간 통신(IPC)": "공유 메모리 방식 · 메시지 전달 방식",
+   "경쟁조건(Race Condition) 해결 방안": "임계 영역 · Test & Set",
+   "세마포어(Semaphore)": "P 연산 · V 연산",
+   "우선순위 역전(Priority Inversion) 현상": "우선순위 상속 · 우선순위 올림",
+   "교착상태(Deadlock)": "점유 대기 · 환형 대기",
+   "자원할당 그래프(Resource Allocation Graph)": "요청 간선 · 할당 간선",
+   "Banker's 알고리즘(은행가 알고리즘)": "안정상태 · Need",
+   "기억장치 계층 구조 (Memory Hierarchy)": "접근 시간 · 비트당 비용",
+   "지역성(Locality)": "시간적 · 공간적",
+   "가상메모리 관리기법": "배치 · 호출 · 교체",
+   "가상메모리의 페이징과 세그멘테이션": "일정 크기 블록 · 가변 크기 블록",
+   "직접 사상과 연관 사상 페이징 기법": "페이지 사상표 · TLB",
+   "페이지 교체 알고리즘(Paging Replacement Algorithm)": "페이지 부재 · LRU",
+   "Belady's Anomaly(FIFO 이상현상)": "FIFO · page fault 증가",
+   "단편화(Fragmentation)": "통합 · 집약",
+   "스레싱(Thrashing)": "Working Set · PFF",
+   "디스크 스케줄링(Disk Scheduling)": "SSTF · SCAN",
+   "파일 시스템(유닉스 파일시스템)": "슈퍼 블록 · 아이노드",
+   "유닉스의 inode": "i-node number · Direct Block"
+  }
+ },
+ "SE": {
+  "stages": [
+   {
+    "name": "1단계 개발 방식",
+    "areas": [
+     "방법론·DevOps",
+     "요구·설계"
+    ]
+   },
+   {
+    "name": "2단계 구조·검증",
+    "areas": [
+     "SW 아키텍처",
+     "테스트"
+    ]
+   },
+   {
+    "name": "3단계 품질·안전",
+    "areas": [
+     "유지보수·품질",
+     "SW 안전·보안"
+    ]
+   },
+   {
+    "name": "4단계 사업·감리",
+    "areas": [
+     "SW 사업·감리"
+    ]
+   }
+  ],
+  "areas": {
+   "방법론·DevOps": {
+    "no": 1,
+    "title": "방법론·DevOps",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 개발 생명주기 흐름",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "SW 개발 방법론",
+         "s": "절차 · 방법 · 산출물",
+         "topics": [
+          "소프트웨어 개발 방법론"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "맞춤·유형",
+       "boxes": [
+        {
+         "t": "테일러링",
+         "s": "프로젝트 특징 정의 · 문서화",
+         "topics": [
+          "테일러링 (Tailoring)"
+         ]
+        },
+        {
+         "t": "AI-DLC",
+         "s": "인텐트 · 유닛 · 볼트",
+         "topics": [
+          "AI-DLC(AI-Driven SDLC)"
+         ]
+        },
+        {
+         "t": "Product Line",
+         "s": "Core Asset · 재사용성",
+         "topics": [
+          "Product Line"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "도메인 설계",
+       "boxes": [
+        {
+         "t": "DDD",
+         "s": "유비쿼터스 언어 · 바운디드 컨텍스트",
+         "topics": [
+          "DDD (Domain Driven Design)"
+         ]
+        },
+        {
+         "t": "이벤트 스토밍·헥사고날",
+         "s": "도메인 이벤트 · Port",
+         "topics": [
+          "이벤트 스토밍(Event Storming)과 헥사고날(Hexagonal) 아키텍처"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "테스트·명세 주도",
+       "boxes": [
+        {
+         "t": "TDD",
+         "s": "RED · GREEN · REFACTOR",
+         "topics": [
+          "TDD (Test Driven Development)"
+         ]
+        },
+        {
+         "t": "SDD",
+         "s": "Spec First · SSoT",
+         "topics": [
+          "SDD(Spec-Driven Development)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "개발·운영 통합",
+       "boxes": [
+        {
+         "t": "데브옵스",
+         "s": "CI/CD · 프로비저닝",
+         "topics": [
+          "데브옵스 (DevOps)"
+         ]
+        },
+        {
+         "t": "SRE",
+         "s": "Error Budget · 자가치유",
+         "topics": [
+          "SRE (Site Reliability Engineering)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "배포",
+       "boxes": [
+        {
+         "t": "릴리즈 엔지니어링",
+         "s": "파이프라인 · 배포 자동화",
+         "topics": [
+          "릴리즈 엔지니어링"
+         ]
+        },
+        {
+         "t": "무중단 배포",
+         "s": "Rolling Update · Blue/Green",
+         "topics": [
+          "무중단 배포"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "안정성 검증",
+       "boxes": [
+        {
+         "t": "카오스 엔지니어링",
+         "s": "Hypothesis · Fault Injection",
+         "topics": [
+          "카오스 엔지니어링 (Chaos Engineering)"
+         ]
+        },
+        {
+         "t": "카오스 테스트",
+         "s": "정상 상태 · 가설 수립",
+         "topics": [
+          "카오스 테스트 (Chaos Test)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[특선상세문] 수행 절차",
+     "[요테구리] TDD · 요구사항",
+     "[정설분구] SDD 절차",
+     "[정가실결문] 상세 절차"
+    ],
+    "core": []
+   },
+   "요구·설계": {
+    "no": 2,
+    "title": "요구·설계",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 요구 → 설계 → 모델링",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "요구공학",
+         "s": "요구사항 추출 · 추적성",
+         "topics": [
+          "요구공학 (Requirements Engineering)"
+         ]
+        },
+        {
+         "t": "페르소나",
+         "s": "사용자 분석 · 프로파일 작성",
+         "topics": [
+          "페르소나 (Persona)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "설계 원리",
+       "boxes": [
+        {
+         "t": "SW 설계의 원리",
+         "s": "추상화 · 정보은닉 · 모듈화",
+         "topics": [
+          "소프트웨어 설계의 원리"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "객체지향",
+       "boxes": [
+        {
+         "t": "객체지향 특징",
+         "s": "캡슐화 · 상속성 · 다형성",
+         "topics": [
+          "객체지향 프로그래밍 특징"
+         ]
+        },
+        {
+         "t": "다형성",
+         "s": "오버로딩 · 오버라이딩",
+         "topics": [
+          "다형성 (Polymorphism)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "설계 원칙",
+       "boxes": [
+        {
+         "t": "객체지향 설계 원리",
+         "s": "SOLID · SRP · DIP",
+         "topics": [
+          "객체지향 설계 원리"
+         ]
+        },
+        {
+         "t": "데메테르의 법칙",
+         "s": "최소지식의 원칙 · loose coupling",
+         "topics": [
+          "데메테르의 법칙 (Law of Demeter)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "재사용 설계",
+       "boxes": [
+        {
+         "t": "디자인 패턴",
+         "s": "생성 패턴 · 구조 패턴 · 행위 패턴",
+         "topics": [
+          "디자인 패턴 (Design Pattern)"
+         ]
+        },
+        {
+         "t": "싱글턴 패턴",
+         "s": "Private 생성자 · Static 인스턴스",
+         "topics": [
+          "싱글턴 패턴 (Singleton pattern)"
+         ]
+        },
+        {
+         "t": "AOP",
+         "s": "핵심관심 · 횡단관심 · Weaving",
+         "topics": [
+          "AOP (Aspect Oriented Programming)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "모델링 표현",
+       "boxes": [
+        {
+         "t": "UML",
+         "s": "정적/동적 다이어그램 · 가시화",
+         "topics": [
+          "UML (정적, 동적 다이어그램)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "다이어그램 종류",
+       "boxes": [
+        {
+         "t": "클래스 다이어그램",
+         "s": "Attribute · Operation · 관계",
+         "topics": [
+          "클래스 다이어그램 (Class Diagram)"
+         ]
+        },
+        {
+         "t": "유즈케이스 다이어그램",
+         "s": "액터 · 포함 · 확장",
+         "topics": [
+          "유즈케이스 다이어그램"
+         ]
+        },
+        {
+         "t": "상태·시퀀스 다이어그램",
+         "s": "전이 · 생명선 · 메시지",
+         "topics": [
+          "상태 다이어그램 (State Diagram)",
+          "시퀀스 다이어그램 (Sequence Diagram)"
+         ]
+        },
+        {
+         "t": "Interaction",
+         "s": "Activity와 Sequence의 결합",
+         "topics": [
+          "Interaction overview diagram"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[캡추다정상] 객체지향 특징",
+     "[생구행] 디자인 패턴 분류"
+    ],
+    "core": []
+   },
+   "SW 아키텍처": {
+    "no": 3,
+    "title": "SW 아키텍처",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 구축 → 설계 → 평가",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "IEEE 42010",
+         "s": "Stakeholder · Concern",
+         "topics": [
+          "ISO/IEC/IEEE 42010:2022"
+         ]
+        },
+        {
+         "t": "4+1 View Model",
+         "s": "Logical View · Use Case View",
+         "topics": [
+          "UML의 4+1 View Model"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "구축",
+       "boxes": [
+        {
+         "t": "아키텍처 구축 절차",
+         "s": "품질속성 · 아키텍처 스타일 · 평가",
+         "topics": [
+          "SW Architecture 구축 절차"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "설계 근거",
+       "boxes": [
+        {
+         "t": "아키텍처 드라이버",
+         "s": "기능 요구 · 품질 요구 · 제약 사항",
+         "topics": [
+          "소프트웨어 아키텍처 드라이버 (SW Architecture Driver)"
+         ]
+        },
+        {
+         "t": "품질 속성 시나리오",
+         "s": "자극유발원 · 환경 · 응답측정",
+         "topics": [
+          "소프트웨어 품질 속성 시나리오"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "스타일 선택",
+       "boxes": [
+        {
+         "t": "아키텍처 스타일",
+         "s": "데이터 중심 · 데이터 흐름 · 중계",
+         "topics": [
+          "소프트웨어 아키텍처 스타일"
+         ]
+        },
+        {
+         "t": "클린 아키텍처",
+         "s": "관심사 분리 · Entity",
+         "topics": [
+          "Clean Architecture"
+         ]
+        },
+        {
+         "t": "MVVM",
+         "s": "View Model · Data Binding",
+         "topics": [
+          "MVVM (Model, View, View Model)"
+         ]
+        },
+        {
+         "t": "Event Driven",
+         "s": "이벤트 프로듀서 · 이벤트 채널",
+         "topics": [
+          "Event Driven Architecture"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "분산 구조",
+       "boxes": [
+        {
+         "t": "MSA",
+         "s": "API Gateway · Polyglot",
+         "topics": [
+          "MSA (Micro Service Architecture)"
+         ]
+        },
+        {
+         "t": "API Gateway",
+         "s": "라우팅 · 프로토콜 변환",
+         "topics": [
+          "API Gateway"
+         ]
+        },
+        {
+         "t": "SAGA 패턴",
+         "s": "Choreography · Orchestration",
+         "topics": [
+          "SAGA패턴"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "평가",
+       "boxes": [
+        {
+         "t": "아키텍처 평가",
+         "s": "SAAM · ATAM · CBAM",
+         "topics": [
+          "SW Architecture 평가"
+         ]
+        },
+        {
+         "t": "유틸리티 트리",
+         "s": "품질속성 · 시나리오 우선순위",
+         "topics": [
+          "유틸리티 트리 (Utility Tree)"
+         ]
+        },
+        {
+         "t": "CBAM",
+         "s": "효용-반응 곡선 · 비용 효율",
+         "topics": [
+          "CBAM(Cost Benefit Analysis Method)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "테스트": {
+    "no": 4,
+    "title": "테스트",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 원리 → 프로세스 → 기법 → 목적",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "테스트 원리",
+         "s": "결함 집중 · 살충제 패러독스",
+         "topics": [
+          "테스트 원리"
+         ]
+        },
+        {
+         "t": "테스트 오라클",
+         "s": "참 오라클 · 샘플링 오라클",
+         "topics": [
+          "테스트 오라클"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "절차·표준",
+       "boxes": [
+        {
+         "t": "Test Process",
+         "s": "테스트 계획 · 오류 추적 및 수정",
+         "topics": [
+          "Test Process"
+         ]
+        },
+        {
+         "t": "Exit Criteria",
+         "s": "테스트 커버리지 · 테스트 리스크",
+         "topics": [
+          "Test Exit Criteria"
+         ]
+        },
+        {
+         "t": "ISO 29119",
+         "s": "테스트 프로세스 · 키워드 주도 테스팅",
+         "topics": [
+          "ISO 29119"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "표준 확장",
+       "boxes": [
+        {
+         "t": "Keyword Driven",
+         "s": "해석기 · 데이터 시퀀서",
+         "topics": [
+          "Keyword Driven Testing"
+         ]
+        },
+        {
+         "t": "ISO 29119-11",
+         "s": "AI 기반 시스템 · 블랙박스 테스트기법",
+         "topics": [
+          "ISO 29119-11"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "설계 기법",
+       "boxes": [
+        {
+         "t": "리뷰",
+         "s": "워크쓰루 · 인스펙션",
+         "topics": [
+          "리뷰(Review)"
+         ]
+        },
+        {
+         "t": "블랙박스 테스트",
+         "s": "동등분할 · 경계값분석",
+         "topics": [
+          "블랙박스 테스트"
+         ]
+        },
+        {
+         "t": "화이트박스 테스트",
+         "s": "구문 커버리지 · 결정 커버리지",
+         "topics": [
+          "화이트박스 테스트"
+         ]
+        },
+        {
+         "t": "코드 커버리지",
+         "s": "MC/DC · MCC",
+         "topics": [
+          "코드 커버리지(Code Coverage)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "경험·위험·결함",
+       "boxes": [
+        {
+         "t": "경험 기반 테스트",
+         "s": "오류추정 · 체크리스트",
+         "topics": [
+          "경험 기반 테스트"
+         ]
+        },
+        {
+         "t": "탐색적 테스트",
+         "s": "Time-boxing · 테스트 차터",
+         "topics": [
+          "탐색적 테스트"
+         ]
+        },
+        {
+         "t": "위험 기반 테스트",
+         "s": "위험 식별 · 위험 분석",
+         "topics": [
+          "위험 기반 테스트"
+         ]
+        },
+        {
+         "t": "뮤테이션 테스트",
+         "s": "뮤턴트 연산자 · 뮤턴트 스코어",
+         "topics": [
+          "뮤테이션 테스트 (Mutation Test)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "목적별 적용",
+       "boxes": [
+        {
+         "t": "성능 테스트",
+         "s": "TPS · 응답시간",
+         "topics": [
+          "성능 테스트"
+         ]
+        },
+        {
+         "t": "퍼징 테스트",
+         "s": "보안취약점 · Smart Fuzzing",
+         "topics": [
+          "퍼징 테스트 (Fuzzing Test)"
+         ]
+        },
+        {
+         "t": "회귀 테스트",
+         "s": "Ripple Effect · Side Effect",
+         "topics": [
+          "리그레이션(회귀, Regression) 테스트"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "비교·평가",
+       "boxes": [
+        {
+         "t": "Back to Back",
+         "s": "결과값 비교 · 원인 분석",
+         "topics": [
+          "Back to Back 테스트"
+         ]
+        },
+        {
+         "t": "사용성 평가",
+         "s": "SUS설문 · 만족도",
+         "topics": [
+          "사용성 평가"
+         ]
+        },
+        {
+         "t": "튜링 테스트",
+         "s": "기계의 사고 능력 판별",
+         "topics": [
+          "튜링 테스트"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[참샘휴일] 테스트 오라클 · 참 오라클",
+     "[계케실결오] 5단계 프로세스",
+     "[완목기커리스] 완료 조건",
+     "[개프도테키] 프레임워크 구성요소",
+     "[경탐오체분] 경험 기반 테스트 · 탐색적 테스팅",
+     "[세차노요] 탐색적 테스트 · Heuristic 기반"
+    ],
+    "core": []
+   },
+   "유지보수·품질": {
+    "no": 5,
+    "title": "유지보수·품질",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 진화 → 유지보수 → 품질",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "Lehman 변화의 원리",
+         "s": "S-Type · P-Type · E-Type",
+         "topics": [
+          "Lehman의 Software 변화의 원리"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "변경 대응",
+       "boxes": [
+        {
+         "t": "유지보수",
+         "s": "수정적 유지보수 · 예방적 유지보수",
+         "topics": [
+          "유지보수"
+         ]
+        },
+        {
+         "t": "IEEE 14764",
+         "s": "공정구현 · SW 폐기",
+         "topics": [
+          "ISO/IEC/IEEE 14764"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "재공학",
+       "boxes": [
+        {
+         "t": "3R",
+         "s": "역공학 · 재공학 · 재사용",
+         "topics": [
+          "3R"
+         ]
+        },
+        {
+         "t": "리팩토링",
+         "s": "코드 스멜 · Extract",
+         "topics": [
+          "소프트웨어 리팩토링"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "품질 기준·측정",
+       "boxes": [
+        {
+         "t": "ISO/IEC 25010",
+         "s": "기능적합성 · 신뢰성 · 안전성",
+         "topics": [
+          "ISO/IEC 25010:2023"
+         ]
+        },
+        {
+         "t": "McCabe 회전 복잡도",
+         "s": "제어 흐름 그래프 · 의사결정 수",
+         "topics": [
+          "McCabe 회전 복잡도"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "품질 인증",
+       "boxes": [
+        {
+         "t": "CMMI 3.0",
+         "s": "성숙도 레벨 · Practices",
+         "topics": [
+          "CMMI 3.0"
+         ]
+        },
+        {
+         "t": "GS 인증",
+         "s": "ISO/IEC 25023 · 품질 시험 및 평가",
+         "topics": [
+          "GS 인증"
+         ]
+        },
+        {
+         "t": "SP 인증",
+         "s": "프로세스 · 소프트웨어 진흥법",
+         "topics": [
+          "SP 인증"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[계복진조 친지감피] Lehman의 Software 변화의 원리",
+     "[변복진조친성품피] Lehman의 Software 변화의 원리",
+     "[계예응지 / 데프문시 / 수완예적] 유지보수 유형",
+     "[중긴큰긴산] 리팩토링 대상",
+     "[23측정 51요구 41평가] GS 인증 SW 품질 평가 모델"
+    ],
+    "core": []
+   },
+   "SW 안전·보안": {
+    "no": 6,
+    "title": "SW 안전·보안",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 위험 분석 → 관리 → 보호",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "FTA",
+         "s": "Top-down · 연역적 기법",
+         "topics": [
+          "FTA (Fault Tree Analysis)"
+         ]
+        },
+        {
+         "t": "ETA",
+         "s": "초기 이벤트 정의 · Event Tree",
+         "topics": [
+          "ETA (Event Tree Analysis)"
+         ]
+        },
+        {
+         "t": "FMEA",
+         "s": "Bottom-up · RPN",
+         "topics": [
+          "FMEA (Failure Mode and Effects Analysis)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "상호작용 분석",
+       "boxes": [
+        {
+         "t": "HAZOP",
+         "s": "공정변수 · 가이드워드",
+         "topics": [
+          "HAZOP (Hazard and Operability Study)"
+         ]
+        },
+        {
+         "t": "STPA",
+         "s": "STAMP · 요소간 상호작용",
+         "topics": [
+          "STPA (System-Theoretic Process Analysis)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "제도화",
+       "boxes": [
+        {
+         "t": "SW 안전 확보 지침",
+         "s": "총괄 담당자 지정 · 위험원",
+         "topics": [
+          "소프트웨어 안전 확보를 위한 지침"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "OSS 위협",
+       "boxes": [
+        {
+         "t": "오픈소스 SW 보안위협",
+         "s": "Zero day Attack · Log4j",
+         "topics": [
+          "오픈소스 SW 보안위협"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "대응",
+       "boxes": [
+        {
+         "t": "오픈소스 거버넌스",
+         "s": "정책수립 · 획득 · 적용",
+         "topics": [
+          "오픈소스 거버넌스"
+         ]
+        },
+        {
+         "t": "SBOM",
+         "s": "SPDX · CycloneDX · SWID",
+         "topics": [
+          "SBOM"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "코드 보호",
+       "boxes": [
+        {
+         "t": "난독화",
+         "s": "데이터 난독화 · 제어 난독화",
+         "topics": [
+          "난독화"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[범위초 트결경] 분석 절차",
+     "[정획적운관] 프레임워크",
+     "[구데집제예] 난독화 기술 분류"
+    ],
+    "core": []
+   },
+   "SW 사업·감리": {
+    "no": 7,
+    "title": "SW 사업·감리",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 사업 생명주기",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "예비타당성",
+         "s": "국가재정법 · 사업비 규모",
+         "topics": [
+          "공공기관 정보화사업 예비타당성"
+         ]
+        },
+        {
+         "t": "SW사업 영향평가",
+         "s": "민간 시장 위축 방지",
+         "topics": [
+          "소프트웨어사업 영향평가"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "발주",
+       "boxes": [
+        {
+         "t": "상용SW 직접구매",
+         "s": "별도 발주 · 소프트웨어 진흥법 제54조",
+         "topics": [
+          "상용 소프트웨어 직접구매 제도"
+         ]
+        },
+        {
+         "t": "품질성능 평가 시험",
+         "s": "BMT · 평가시험 설계",
+         "topics": [
+          "상용소프트웨어 품질성능 평가 시험"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "대가 산정",
+       "boxes": [
+        {
+         "t": "SW 규모산정",
+         "s": "하향식 산정 · 상향식 산정 · 수학적 산정",
+         "topics": [
+          "SW 규모산정"
+         ]
+        },
+        {
+         "t": "Function Point",
+         "s": "미조정 기능점수 · 조정인자",
+         "topics": [
+          "Function Point"
+         ]
+        },
+        {
+         "t": "SW 사업대가",
+         "s": "기획단계 · 컨설팅 업무량 방식",
+         "topics": [
+          "SW 사업대가 ('25년 개정판)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "감리",
+       "boxes": [
+        {
+         "t": "정보시스템 감리",
+         "s": "성과 · 산출물 · 절차",
+         "topics": [
+          "정보시스템 감리 의무 대상과 관점별 점검 기준"
+         ]
+        },
+        {
+         "t": "공통감리 절차",
+         "s": "예비조사 · 현장감리 · 조치 확인",
+         "topics": [
+          "공통감리 절차"
+         ]
+        },
+        {
+         "t": "감리결과보고서",
+         "s": "종합의견 · 필수 · 권고",
+         "topics": [
+          "정보시스템 감리결과보고서 (구성, 보고사항)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "유형별 감리",
+       "boxes": [
+        {
+         "t": "운영/유지보수 감리",
+         "s": "장애관리 · 패치",
+         "topics": [
+          "정보시스템 운영/유지보수 감리"
+         ]
+        },
+        {
+         "t": "클라우드 감리",
+         "s": "클라우드 전환사업",
+         "topics": [
+          "지능정보기술 감리 실무 가이드 - 클라우드 감리"
+         ]
+        },
+        {
+         "t": "빅데이터 감리",
+         "s": "분석 단계 · 운영 단계",
+         "topics": [
+          "지능정보기술 감리 실무 가이드 - 빅데이터 감리"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "운영 성과",
+       "boxes": [
+        {
+         "t": "운영 성과관리",
+         "s": "운영의 적정성 · 기능 활용도",
+         "topics": [
+          "정보시스템 운영 성과관리"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[사5지 3신] 예비타당성 조사 제도 기준",
+     "[사기전후직소] 기능점수 방식에 의한 소프트웨어 개발비 대가산정 절차",
+     "[성산절] 정보시스템 관점별 점검 기준",
+     "[예현조] 절차"
+    ],
+    "core": []
+   }
+  },
+  "keys": {
+   "소프트웨어 개발 방법론": "절차 · 산출물 · 도구",
+   "테일러링 (Tailoring)": "프로젝트 특징 정의 · 문서화",
+   "AI-DLC(AI-Driven SDLC)": "인텐트 · 유닛 · 볼트",
+   "Product Line": "Core Asset · 재사용성",
+   "DDD (Domain Driven Design)": "유비쿼터스 언어 · 바운디드 컨텍스트",
+   "이벤트 스토밍(Event Storming)과 헥사고날(Hexagonal) 아키텍처": "도메인 이벤트 · Port",
+   "TDD (Test Driven Development)": "RED · GREEN · REFACTOR",
+   "SDD(Spec-Driven Development)": "Spec First · 실행 가능한 명세",
+   "데브옵스 (DevOps)": "CI/CD · 프로비저닝",
+   "SRE (Site Reliability Engineering)": "Error Budget · Toil 관리",
+   "카오스 엔지니어링 (Chaos Engineering)": "Hypothesis · Measuring",
+   "카오스 테스트 (Chaos Test)": "정상 상태 · 실험 디자인",
+   "릴리즈 엔지니어링": "파이프라인 · 배포 자동화",
+   "무중단 배포": "Rolling Update · Canary Release",
+   "요구공학 (Requirements Engineering)": "요구사항 추출 · 요구사항 기준선",
+   "페르소나 (Persona)": "사용자 분석 · 프로파일 작성",
+   "소프트웨어 설계의 원리": "추상화 · 정보은닉 · 모듈화",
+   "객체지향 프로그래밍 특징": "캡슐화 · 다형성 · 상속성",
+   "다형성 (Polymorphism)": "오버로딩 · 오버라이딩",
+   "객체지향 설계 원리": "SOLID · SRP · DIP",
+   "데메테르의 법칙 (Law of Demeter)": "최소지식의 원칙 · loose coupling",
+   "디자인 패턴 (Design Pattern)": "생성 패턴 · 구조 패턴 · 행위 패턴",
+   "싱글턴 패턴 (Singleton pattern)": "Private 생성자 · Static 인스턴스",
+   "AOP (Aspect Oriented Programming)": "횡단관심 · Weaving",
+   "UML (정적, 동적 다이어그램)": "정적/동적 다이어그램 · 가시화",
+   "클래스 다이어그램 (Class Diagram)": "Attribute · Operation",
+   "유즈케이스 다이어그램": "액터 · 포함 · 확장",
+   "상태 다이어그램 (State Diagram)": "상태 · 전이 · 이벤트",
+   "시퀀스 다이어그램 (Sequence Diagram)": "생명선 · 메시지",
+   "Interaction overview diagram": "Activity · Sequence",
+   "ISO/IEC/IEEE 42010:2022": "Stakeholder · Concern · Viewpoint",
+   "UML의 4+1 View Model": "Logical View · Use Case View",
+   "SW Architecture 구축 절차": "품질속성 · 아키텍처 스타일",
+   "소프트웨어 아키텍처 드라이버 (SW Architecture Driver)": "품질 요구 · 제약 사항",
+   "소프트웨어 품질 속성 시나리오": "자극유발원 · 응답측정",
+   "소프트웨어 아키텍처 스타일": "데이터 중심 · 데이터 흐름",
+   "Clean Architecture": "관심사 분리 · Use Case",
+   "MVVM (Model, View, View Model)": "View Model · Data Binding",
+   "Event Driven Architecture": "이벤트 프로듀서 · 이벤트 채널",
+   "MSA (Micro Service Architecture)": "API Gateway · Polyglot",
+   "API Gateway": "라우팅 · 프로토콜 변환",
+   "SAGA패턴": "Choreography · Orchestration",
+   "SW Architecture 평가": "ATAM · CBAM",
+   "유틸리티 트리 (Utility Tree)": "품질속성 · 시나리오 우선순위",
+   "CBAM(Cost Benefit Analysis Method)": "효용-반응 곡선 · 비용 효율",
+   "테스트 원리": "결함 집중 · 살충제 패러독스",
+   "테스트 오라클": "참 오라클 · 휴리스틱 오라클",
+   "Test Process": "테스트 계획 · 테스트 케이스 설계",
+   "Test Exit Criteria": "테스트 커버리지 · 테스트 리스크",
+   "ISO 29119": "테스트 프로세스 · 키워드 주도 테스팅",
+   "Keyword Driven Testing": "해석기 · 데이터 시퀀서",
+   "ISO 29119-11": "AI 기반 시스템 · 블랙박스 테스트기법",
+   "리뷰(Review)": "워크쓰루 · 인스펙션",
+   "블랙박스 테스트": "동등분할 · 경계값분석",
+   "화이트박스 테스트": "제어구조 · 코드 커버리지",
+   "코드 커버리지(Code Coverage)": "MC/DC · 결정(DC)",
+   "경험 기반 테스트": "오류추정 · 체크리스트",
+   "탐색적 테스트": "Time-boxing · 테스트 차터",
+   "위험 기반 테스트": "위험 분석 · STA",
+   "뮤테이션 테스트 (Mutation Test)": "뮤턴트 연산자 · 뮤턴트 스코어",
+   "성능 테스트": "TPS · 응답시간",
+   "퍼징 테스트 (Fuzzing Test)": "Smart Fuzzing · 보안취약점",
+   "리그레이션(회귀, Regression) 테스트": "Ripple Effect · Side Effect",
+   "Back to Back 테스트": "결과값 비교 · 원인 분석",
+   "사용성 평가": "SUS설문 · 만족도",
+   "튜링 테스트": "기계의 사고 능력 판별 · CAPTCHA",
+   "Lehman의 Software 변화의 원리": "S-Type · E-Type · 계속적 변경",
+   "유지보수": "수정적 유지보수 · 적응적 유지보수",
+   "ISO/IEC/IEEE 14764": "수정 구현 · SW 폐기",
+   "3R": "역공학 · 재공학 · 재사용",
+   "소프트웨어 리팩토링": "코드 스멜 · Extract",
+   "ISO/IEC 25010:2023": "기능 적합성 · 상호작용 능력",
+   "McCabe 회전 복잡도": "제어 흐름 그래프 · 의사결정 수",
+   "CMMI 3.0": "Practices · 성숙도 레벨",
+   "GS 인증": "ISO/IEC 25023 · 일반적 요구사항",
+   "SP 인증": "프로젝트 관리 · 프로세스 개선영역",
+   "FTA (Fault Tree Analysis)": "Top-down · 연역적 기법",
+   "ETA (Event Tree Analysis)": "초기 이벤트 정의 · Event Tree",
+   "FMEA (Failure Mode and Effects Analysis)": "Bottom-up · 검출도",
+   "HAZOP (Hazard and Operability Study)": "공정변수 · 가이드워드",
+   "STPA (System-Theoretic Process Analysis)": "STAMP · 요소간 상호작용",
+   "소프트웨어 안전 확보를 위한 지침": "총괄 담당자 지정 · 위험원",
+   "오픈소스 SW 보안위협": "Log4j · 소스 코드 공개",
+   "오픈소스 거버넌스": "정책수립 · 운영 및 유지",
+   "SBOM": "SPDX · CycloneDX",
+   "난독화": "데이터 난독화 · 제어 난독화",
+   "공공기관 정보화사업 예비타당성": "국가재정법 · 사업비 규모",
+   "소프트웨어사업 영향평가": "민간 시장 위축 방지 · 재평가 요청권",
+   "상용 소프트웨어 직접구매 제도": "별도 발주 · 제외기준 SW",
+   "상용소프트웨어 품질성능 평가 시험": "BMT · 직접구매",
+   "SW 규모산정": "하향식 산정 · 상향식 산정",
+   "Function Point": "ILF · EIF · 조정인자",
+   "SW 사업대가 ('25년 개정판)": "투입 공수 방식 · 컨설팅 업무량 방식",
+   "정보시스템 감리 의무 대상과 관점별 점검 기준": "3자적 관점 · 성과 · 산출물",
+   "공통감리 절차": "예비조사 · 현장감리 · 조치 확인",
+   "정보시스템 감리결과보고서 (구성, 보고사항)": "종합의견 · 개선권고 유형",
+   "정보시스템 운영/유지보수 감리": "장애관리 · 배포관리",
+   "지능정보기술 감리 실무 가이드 - 클라우드 감리": "클라우드 전환사업 · 점검단계",
+   "지능정보기술 감리 실무 가이드 - 빅데이터 감리": "설계 단계 · 운영 단계",
+   "정보시스템 운영 성과관리": "운영의 적정성 · 기능 활용도"
+  }
+ },
+ "PM": {
+  "stages": [
+   {
+    "name": "1단계 관리 기반",
+    "areas": [
+     "관리 체계·통합"
+    ]
+   },
+   {
+    "name": "2단계 핵심 지식영역",
+    "areas": [
+     "범위 관리",
+     "일정·원가 관리",
+     "품질·형상 관리"
+    ]
+   },
+   {
+    "name": "3단계 사람·위험 관리",
+    "areas": [
+     "자원·팀 관리",
+     "위험 관리"
+    ]
+   },
+   {
+    "name": "4단계 애자일 방법론",
+    "areas": [
+     "애자일 방법론"
+    ]
+   }
+  ],
+  "areas": {
+   "관리 체계·통합": {
+    "no": 1,
+    "title": "관리 체계·통합",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 착수 → 계획 → 감독",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "PMBOK 7판",
+         "s": "8개 성과 영역 · 프로젝트 관리 12원칙",
+         "topics": [
+          "PMBOK 8개 성과 영역 및 프로젝트 관리 12원칙(PMBOK 7판)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "착수 판단",
+       "boxes": [
+        {
+         "t": "경제성 분석",
+         "s": "순현재가치(NPV) · 내부수익률(IRR)",
+         "topics": [
+          "경제성 분석 기법"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "계획 통합",
+       "boxes": [
+        {
+         "t": "관리 계획서",
+         "s": "보조 관리 계획서 · 일정계획 · 품질활동 계획",
+         "topics": [
+          "프로젝트 관리 계획서"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "관리·감독",
+       "boxes": [
+        {
+         "t": "감리",
+         "s": "기술적 평가",
+         "topics": [
+          "감리/PMO 비교표"
+         ]
+        },
+        {
+         "t": "PMO",
+         "s": "관리적 성격 · 전 과정에 개입",
+         "topics": [
+          "감리/PMO 비교표"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "비교",
+       "boxes": [
+        {
+         "t": "감리/PMO 비교",
+         "s": "관점 차이 · 법령 차이 · 산출물 차이",
+         "topics": [
+          "감리/PMO 비교표"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[개업일인교통품인측] 목차"
+    ],
+    "core": []
+   },
+   "범위 관리": {
+    "no": 2,
+    "title": "범위 관리",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 처리 흐름",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "범위관리",
+         "s": "계획 프로세스 · 감시 및 통제",
+         "topics": [
+          "범위관리"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "수집·명세",
+       "boxes": [
+        {
+         "t": "① 요구사항 수집",
+         "s": "인터뷰 · 포커스 그룹 · 브레인스토밍",
+         "topics": [
+          "요구사항 수집기법"
+         ]
+        },
+        {
+         "t": "② SRS",
+         "s": "명확성 · 완전성 · 일관성",
+         "topics": [
+          "요구사항 명세서 SRS"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "작업 분해",
+       "boxes": [
+        {
+         "t": "③ WBS 작성",
+         "s": "Work Package · 100% rule",
+         "topics": [
+          "WBS (Work Breakdown Structure)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "감시 및 통제",
+       "boxes": [
+        {
+         "t": "④ 범위 확인·통제",
+         "s": "범위 확인 · 범위 통제",
+         "topics": [
+          "범위관리"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "문제 발생 시",
+       "boxes": [
+        {
+         "t": "Scope Creep",
+         "s": "통제되지 않은 범위 확장",
+         "topics": [
+          "Scope Creep vs Gold-Plating"
+         ]
+        },
+        {
+         "t": "Gold Plating",
+         "s": "요구 이상 기능 추가",
+         "topics": [
+          "Scope Creep vs Gold-Plating"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "대응",
+       "boxes": [
+        {
+         "t": "Scope Creep 방지",
+         "s": "서비스 범위 확정 · 고객 요구 확정",
+         "topics": [
+          "Scope Creep vs Gold-Plating"
+         ]
+        },
+        {
+         "t": "Gold Plating 방지",
+         "s": "과잉구현 방지 · 인스펙션·코드리뷰",
+         "topics": [
+          "Scope Creep vs Gold-Plating"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[명완검일수추개] 명세 원리",
+     "[이상기제테품] 작성시 유의사항"
+    ],
+    "core": []
+   },
+   "일정·원가 관리": {
+    "no": 3,
+    "title": "일정·원가 관리",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 산정 → 개발 → 통제",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "① 활동기간 산정",
+         "s": "유사 산정 · 모수 산정 · 상향식 산정",
+         "topics": [
+          "활동기간 산정기법"
+         ]
+        },
+        {
+         "t": "3점 산정",
+         "s": "낙관치 · 평균치 · 비관치",
+         "topics": [
+          "3점 산정"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "일정 개발",
+       "boxes": [
+        {
+         "t": "② CPM",
+         "s": "임계경로 · Total float",
+         "topics": [
+          "CPM (Critical Path Management)"
+         ]
+        },
+        {
+         "t": "CCM",
+         "s": "프로젝트 버퍼 · 피딩 버퍼 · 자원 버퍼",
+         "topics": [
+          "CCM (Critical Chain Management)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "단축 필요 시",
+       "boxes": [
+        {
+         "t": "③ 일정단축",
+         "s": "Crashing · Fast Tracking",
+         "topics": [
+          "일정단축 기법"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "성과 측정",
+       "boxes": [
+        {
+         "t": "④ EVM",
+         "s": "PV · EV · AC",
+         "topics": [
+          "EVM(Earned Value Management, 획득 가치 관리)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "분석",
+       "boxes": [
+        {
+         "t": "차이 분석",
+         "s": "SPI · CPI",
+         "topics": [
+          "EVM(Earned Value Management, 획득 가치 관리)"
+         ]
+        },
+        {
+         "t": "추세 분석",
+         "s": "ETC · EAC · VAC",
+         "topics": [
+          "EVM(Earned Value Management, 획득 가치 관리)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "통제 방안",
+       "boxes": [
+        {
+         "t": "일정지연",
+         "s": "Crashing · Fast Tracking",
+         "topics": [
+          "EVM(Earned Value Management, 획득 가치 관리)"
+         ]
+        },
+        {
+         "t": "비용초과",
+         "s": "Cost Control · Cost Management",
+         "topics": [
+          "EVM(Earned Value Management, 획득 가치 관리)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "품질·형상 관리": {
+    "no": 4,
+    "title": "품질·형상 관리",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 품질 → 형상 통제",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "SW 품질비용",
+         "s": "적합 품질비용 · 부적합 품질비용",
+         "topics": [
+          "SW 품질비용"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "구성",
+       "boxes": [
+        {
+         "t": "적합 품질비용",
+         "s": "예방비용 · 평가비용",
+         "topics": [
+          "SW 품질비용"
+         ]
+        },
+        {
+         "t": "부적합 품질비용",
+         "s": "내부실패비용 · 외부실패비용",
+         "topics": [
+          "SW 품질비용"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "통제 도구",
+       "boxes": [
+        {
+         "t": "품질통제도구 QC 7",
+         "s": "현상파악 · 자료관리 · 원인분석",
+         "topics": [
+          "품질통제도구, QC 7"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "산출물 통제",
+       "boxes": [
+        {
+         "t": "형상관리 절차",
+         "s": "형상 식별 · 형상 통제 · 형상 감사",
+         "topics": [
+          "형상 관리"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "기준선",
+       "boxes": [
+        {
+         "t": "형상관리 기준선",
+         "s": "기능적 기준선 · 설계 기준선 · 운용 기준선",
+         "topics": [
+          "형상 관리"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "자원·팀 관리": {
+    "no": 5,
+    "title": "자원·팀 관리",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 배분 → 팀 개발 → 갈등 해결",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "RACI 매트릭스",
+         "s": "책임·승인·고려 대상·통보",
+         "topics": [
+          "RACI 매트릭스"
+         ]
+        },
+        {
+         "t": "자원 최적화",
+         "s": "자원 평준화 · 자원 평활화",
+         "topics": [
+          "자원 최적화"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "팀 개발",
+       "boxes": [
+        {
+         "t": "터크만 5단계",
+         "s": "형성·스토밍·표준화·수행·해산",
+         "topics": [
+          "터크만 팀 개발 5단계"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "동기 부여",
+       "boxes": [
+        {
+         "t": "동기부여 이론",
+         "s": "내용 이론 · 과정 이론 · 강화 이론",
+         "topics": [
+          "동기부여 이론"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "갈등 발생 시",
+       "boxes": [
+        {
+         "t": "갈등 요인",
+         "s": "일정 · 자원 · 원가",
+         "topics": [
+          "갈등관리"
+         ]
+        },
+        {
+         "t": "갈등 해결방안",
+         "s": "강요 · 철회 · 문제 해결",
+         "topics": [
+          "갈등관리"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[내과강] 동기부여 이론 유형",
+     "[형스표수해] 단계별 설명"
+    ],
+    "core": []
+   },
+   "위험 관리": {
+    "no": 6,
+    "title": "위험 관리",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 처리 흐름",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "① 위험식별",
+         "s": "위험관리계획수립 · 위험식별",
+         "topics": [
+          "프로젝트 위험관리"
+         ]
+        },
+        {
+         "t": "보헴 10대 위험",
+         "s": "인력부족 · 비현실적 일정 및 예산",
+         "topics": [
+          "프로젝트 위험관리"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "우선 순위",
+       "boxes": [
+        {
+         "t": "② 정성적 분석",
+         "s": "위험 확률 및 영향력 매트릭스",
+         "topics": [
+          "정성적 위험 분석"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "수치 분석",
+       "boxes": [
+        {
+         "t": "③ 정량적 분석",
+         "s": "민감도 분석 · 의사결정 분석",
+         "topics": [
+          "정량적 위험 분석"
+         ]
+        },
+        {
+         "t": "몬테카를로",
+         "s": "무작위 샘플링 · 시뮬레이션 실행",
+         "topics": [
+          "몬테카를로 시뮬레이션"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "대응 계획",
+       "boxes": [
+        {
+         "t": "④ 부정적 위험 대응",
+         "s": "회피 · 전가 · 완화",
+         "topics": [
+          "위험 대응"
+         ]
+        },
+        {
+         "t": "긍정적 위험 대응",
+         "s": "활용 · 공유 · 증대",
+         "topics": [
+          "위험 대응"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "실행·감시",
+       "boxes": [
+        {
+         "t": "⑤ 감시 및 통제",
+         "s": "위험 대응 실행 · 위험 감시 및 통제",
+         "topics": [
+          "프로젝트 위험관리"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "애자일 방법론": {
+    "no": 7,
+    "title": "애자일 방법론",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 가치 → 방법론",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "Agile 4대 가치",
+         "s": "개인과 상호작용 · 변화에 대응 · 고객과의 협력",
+         "topics": [
+          "Agile 선언문과 12개 원칙"
+         ]
+        },
+        {
+         "t": "Agile 12가지 원칙",
+         "s": "요구사항 변경 수용 · 짧은 배포 간격",
+         "topics": [
+          "Agile 선언문과 12개 원칙"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "실천 방법론",
+       "boxes": [
+        {
+         "t": "스크럼",
+         "s": "Sprint backlog · Scrum Master",
+         "topics": [
+          "스크럼 (SCRUM)"
+         ]
+        },
+        {
+         "t": "XP",
+         "s": "페어 프로그래밍 · 리팩토링 · 지속적 통합",
+         "topics": [
+          "XP (eXtreme Programming)"
+         ]
+        },
+        {
+         "t": "린 (Lean)",
+         "s": "낭비 제거 · 늦은 결정 · 빠른 인도",
+         "topics": [
+          "린 (Lean) 방법론"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "진척 관리",
+       "boxes": [
+        {
+         "t": "번다운차트",
+         "s": "스토리 포인트 · Sprint 진척율 가시화",
+         "topics": [
+          "번다운차트 (Burn Down Chart)"
+         ]
+        },
+        {
+         "t": "번다운·EVM 비교",
+         "s": "Burn Down Chart · EVM",
+         "topics": [
+          "번다운차트 (Burn Down Chart)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "낭비 제거",
+       "boxes": [
+        {
+         "t": "린 낭비 요소",
+         "s": "미완성 작업 · 가외기능 · 재학습",
+         "topics": [
+          "린 (Lean) 방법론"
+         ]
+        },
+        {
+         "t": "린 유형",
+         "s": "린 스타트업 · 린 UX",
+         "topics": [
+          "린 (Lean) 방법론"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[용단커피존] 핵심 가치",
+     "[나배결빠 위통씨] 원칙과 낭비요소",
+     "[미가재작 이지결] 원칙과 낭비요소"
+    ],
+    "core": []
+   }
+  },
+  "keys": {
+   "PMBOK 8개 성과 영역 및 프로젝트 관리 12원칙(PMBOK 7판)": "8개 성과 영역 · 프로젝트 관리 12원칙",
+   "경제성 분석 기법": "순현재가치(NPV) · 내부수익률(IRR)",
+   "프로젝트 관리 계획서": "보조 관리 계획서 · 프로젝트 통제",
+   "감리/PMO 비교표": "기술적 평가 · 관리적 성격",
+   "범위관리": "WBS 작성 · 범위 확인 · 범위 통제",
+   "WBS (Work Breakdown Structure)": "Work Package · 100% rule",
+   "Scope Creep vs Gold-Plating": "통제되지 않은 범위 확장 · 요구 이상 기능 추가",
+   "요구사항 수집기법": "인터뷰 · 포커스 그룹 · 브레인스토밍",
+   "요구사항 명세서 SRS": "명세원리 · 작성시 유의사항",
+   "활동기간 산정기법": "유사 산정 · 모수 산정 · 상향식 산정",
+   "3점 산정": "낙관치 · 평균치 · 비관치",
+   "CPM (Critical Path Management)": "임계경로 · Total float · Free float",
+   "CCM (Critical Chain Management)": "프로젝트 버퍼 · 피딩 버퍼 · 자원 버퍼",
+   "일정단축 기법": "Crashing · Fast Tracking",
+   "EVM(Earned Value Management, 획득 가치 관리)": "EV · SPI · CPI",
+   "SW 품질비용": "적합 품질비용 · 부적합 품질비용",
+   "품질통제도구, QC 7": "체크시트 · 파레토 차트 · 특성요인도",
+   "형상 관리": "형상 식별 · 형상 통제 · 형상 감사",
+   "RACI 매트릭스": "책임 · 승인 · 통보",
+   "자원 최적화": "자원 평준화 · 자원 평활화",
+   "동기부여 이론": "내용 이론 · 과정 이론 · 강화 이론",
+   "터크만 팀 개발 5단계": "형성 · 스토밍 · 표준화",
+   "갈등관리": "강요 · 철회 · 문제 해결",
+   "프로젝트 위험관리": "위험식별 · 위험대응 계획수립",
+   "정성적 위험 분석": "확률 및 영향력 매트릭스 · 우선 순위",
+   "정량적 위험 분석": "민감도 분석 · 의사결정 분석 · 모의실험",
+   "몬테카를로 시뮬레이션": "무작위 샘플링 · 시뮬레이션 실행",
+   "위험 대응": "회피 · 완화 · 활용",
+   "Agile 선언문과 12개 원칙": "개인과 상호작용 · 변화에 대응 · 고객과의 협력",
+   "스크럼 (SCRUM)": "Sprint backlog · Scrum Master · Product Owner",
+   "번다운차트 (Burn Down Chart)": "스토리 포인트 · Sprint 진척율 가시화",
+   "XP (eXtreme Programming)": "페어 프로그래밍 · 리팩토링 · 지속적 통합",
+   "린 (Lean) 방법론": "낭비 제거 · 늦은 결정 · 빠른 인도"
+  }
+ },
+ "NW": {
+  "stages": [
+   {
+    "name": "1단계 통신 기반",
+    "areas": [
+     "통신 기초",
+     "데이터링크 계층"
+    ]
+   },
+   {
+    "name": "2단계 핵심 프로토콜",
+    "areas": [
+     "IP·라우팅",
+     "전송·응용 서비스"
+    ]
+   },
+   {
+    "name": "3단계 지능형 망",
+    "areas": [
+     "SDN·지능형 망"
+    ]
+   },
+   {
+    "name": "4단계 무선·이동통신",
+    "areas": [
+     "5G·6G 이동통신",
+     "무선 LAN·IoT"
+    ]
+   }
+  ],
+  "areas": {
+   "통신 기초": {
+    "no": 1,
+    "title": "통신 기초",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 계층 구조 → 신호 전송",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "OSI 7 Layer",
+         "s": "계층별 역할과 프로토콜 · 캡슐화/역캡슐화",
+         "topics": [
+          "OSI 7 Layer (ISO 7498)"
+         ]
+        },
+        {
+         "t": "서비스 프리미티브",
+         "s": "요청 측 · 응답 측",
+         "topics": [
+          "서비스 프리미티브(Service Primitive)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "물리 계층 전송",
+       "boxes": [
+        {
+         "t": "전송부호화",
+         "s": "소스코딩 · 채널코딩 · 라인코딩",
+         "topics": [
+          "전송부호화(소스 코딩, 채널 코딩, 라인 코딩)"
+         ]
+        },
+        {
+         "t": "PCM",
+         "s": "표본화 · 양자화 · 부호화",
+         "topics": [
+          "PCM(Pulse-Code Modulation)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "변조·다중화",
+       "boxes": [
+        {
+         "t": "QAM",
+         "s": "진폭 변조 · 위상 변조",
+         "topics": [
+          "QAM(Quadrature Amplitude Modulation)"
+         ]
+        },
+        {
+         "t": "다중화",
+         "s": "FDM · TDM · WDM",
+         "topics": [
+          "다중화(Multiplexing)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[아파서티내다] 계층별 역할과 프로토콜"
+    ],
+    "core": []
+   },
+   "데이터링크 계층": {
+    "no": 2,
+    "title": "데이터링크 계층",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 문제 → 해결",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "FEC 전진 오류 정정",
+         "s": "블록 코드 · 논블록 코드",
+         "topics": [
+          "FEC(Forward Error Correction) / BEC(Backward Error Correction)"
+         ]
+        },
+        {
+         "t": "BEC 후진 오류 정정",
+         "s": "오류 검출 · 재전송",
+         "topics": [
+          "FEC(Forward Error Correction) / BEC(Backward Error Correction)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "구현 기법",
+       "boxes": [
+        {
+         "t": "해밍코드",
+         "s": "Parity bit · 오류 정정",
+         "topics": [
+          "해밍코드(Hamming code)"
+         ]
+        },
+        {
+         "t": "CRC",
+         "s": "Divisor · 다항식 · 나머지 연산",
+         "topics": [
+          "CRC(Cyclic Redundancy Check)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "매체 접근 제어",
+       "boxes": [
+        {
+         "t": "CSMA/CD",
+         "s": "1-Persistent · 충돌 · Back-off",
+         "topics": [
+          "CSMA/CD"
+         ]
+        },
+        {
+         "t": "CSMA/CA",
+         "s": "DIFS · RTS · CTS",
+         "topics": [
+          "CSMA/CA"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "IP·라우팅": {
+    "no": 3,
+    "title": "IP·라우팅",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 주소 → 해석 → 경로",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "IPv6",
+         "s": "128비트 · 주소고갈 · 보안성",
+         "topics": [
+          "IPv6"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "IPv4와 공존",
+       "boxes": [
+        {
+         "t": "IPv4·IPv6 터널링",
+         "s": "듀얼 스택 · 터널링 · 주소 변환",
+         "topics": [
+          "IPv4와 IPv6 터널링"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "주소 변환",
+       "boxes": [
+        {
+         "t": "ARP",
+         "s": "IP를 MAC으로 변환",
+         "topics": [
+          "ARP(Address Resolution Protocol)"
+         ]
+        },
+        {
+         "t": "RARP",
+         "s": "MAC을 IP로 변환",
+         "topics": [
+          "RARP(Reverse Address Resolution Protocol)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "할당·이름 해석",
+       "boxes": [
+        {
+         "t": "DHCP",
+         "s": "DISCOVER · OFFER · ACK",
+         "topics": [
+          "DHCP(Dynamic Host Configuration Protocol)"
+         ]
+        },
+        {
+         "t": "DNS",
+         "s": "Recursive · Iterative",
+         "topics": [
+          "DNS(Domain Name System)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "경로 결정",
+       "boxes": [
+        {
+         "t": "라우팅 알고리즘",
+         "s": "거리벡터 라우팅 · 링크상태 라우팅",
+         "topics": [
+          "라우팅 알고리즘(Routing Protocol, 거리벡터, 링크상태)"
+         ]
+        },
+        {
+         "t": "BGP",
+         "s": "iBGP · eBGP · Path Vector",
+         "topics": [
+          "BGP(Border Gateway Protocol)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[버터플파네호] 구성도"
+    ],
+    "core": []
+   },
+   "전송·응용 서비스": {
+    "no": 4,
+    "title": "전송·응용 서비스",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 연결 → 제어 → 품질",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "TCP·UDP",
+         "s": "연결지향 · 흐름제어 · 혼잡제어",
+         "topics": [
+          "TCP 와 UDP 비교"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "연결 수립·해제",
+       "boxes": [
+        {
+         "t": "TCP Handshaking",
+         "s": "3-way handshake · 연결종료 요청",
+         "topics": [
+          "TCP 연결의 설정 및 해제(Handshaking)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "전송량 제어",
+       "boxes": [
+        {
+         "t": "흐름제어·네이글",
+         "s": "Sliding Window · 데이터 축적 후 전송",
+         "topics": [
+          "Sliding Window & 네이글(Nagle's) 알고리즘"
+         ]
+        },
+        {
+         "t": "TCP 혼잡제어",
+         "s": "Slow Start · Fast Recovery",
+         "topics": [
+          "TCP 혼잡제어"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "차세대 전송",
+       "boxes": [
+        {
+         "t": "SCTP",
+         "s": "Multi Homing · Multi Streaming",
+         "topics": [
+          "SCTP(Stream Control Transmission Protocol)"
+         ]
+        },
+        {
+         "t": "HTTP/3",
+         "s": "QUIC · TLS 1.3 · 0-RTT",
+         "topics": [
+          "HTTP/3"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "서비스 품질",
+       "boxes": [
+        {
+         "t": "QoS",
+         "s": "대역폭 · 지연 · 지터",
+         "topics": [
+          "QoS(Quality of Service)"
+         ]
+        },
+        {
+         "t": "CDN",
+         "s": "Caching · Request Routing",
+         "topics": [
+          "CDN(Contents Delivery Network)"
+         ]
+        },
+        {
+         "t": "망 중립성",
+         "s": "투명성 · 차단금지",
+         "topics": [
+          "망 중립성(Network Neutrality)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[대지터패] 주요 지표"
+    ],
+    "core": []
+   },
+   "SDN·지능형 망": {
+    "no": 5,
+    "title": "SDN·지능형 망",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 계층 구조 → 지능화",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "SDN",
+         "s": "Control Plane · Data Plane",
+         "topics": [
+          "SDN(Software Defined Network)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "인터페이스",
+       "boxes": [
+        {
+         "t": "오픈플로우",
+         "s": "Flow Table · Group Table",
+         "topics": [
+          "오픈플로우(OpenFlow)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "WAN 확장",
+       "boxes": [
+        {
+         "t": "SD-WAN",
+         "s": "SD-WAN Controller · 경로 제어",
+         "topics": [
+          "SD-WAN(Software Defined-Wide Area Network)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "AI 자동화",
+       "boxes": [
+        {
+         "t": "네트워크 지능",
+         "s": "폐쇄형 반복 제어 · OAM / MANO",
+         "topics": [
+          "네트워크 지능"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "구성 기술",
+       "boxes": [
+        {
+         "t": "NWDAF",
+         "s": "AnLF · MTLF",
+         "topics": [
+          "NWDAF(Network Data Analytics Function)"
+         ]
+        },
+        {
+         "t": "인텐트 기반 네트워킹",
+         "s": "의도 번역 · 의도 적용",
+         "topics": [
+          "인텐트 기반 네트워킹(Intent-Based Networking)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "가상 복제",
+       "boxes": [
+        {
+         "t": "디지털 트윈 네트워크",
+         "s": "물리적 네트워크 · 가상 네트워크",
+         "topics": [
+          "디지털 트윈 네트워크(Digital Twin Network)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "5G·6G 이동통신": {
+    "no": 6,
+    "title": "5G·6G 이동통신",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 진화 흐름",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "C-RAN",
+         "s": "DU와 RF 분리 · CPRI",
+         "topics": [
+          "C-RAN(Centralized / Cloud RAN)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "개방·공유",
+       "boxes": [
+        {
+         "t": "O-RAN",
+         "s": "O-RU · O-DU · O-CU",
+         "topics": [
+          "O-RAN"
+         ]
+        },
+        {
+         "t": "RAN Sharing",
+         "s": "MOCN · MORAN · GWCN",
+         "topics": [
+          "RAN(Radio Access Network) Sharing"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "5G 핵심",
+       "boxes": [
+        {
+         "t": "네트워크 슬라이싱",
+         "s": "SDN · NFV · RAN",
+         "topics": [
+          "네트워크 슬라이싱"
+         ]
+        },
+        {
+         "t": "5G 특화망",
+         "s": "전용 주파수 · MEC",
+         "topics": [
+          "5G 특화망"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "공간 확장",
+       "boxes": [
+        {
+         "t": "NTN",
+         "s": "LEO · GEO · 위성 간 링크",
+         "topics": [
+          "비지상네트워크(NTN, Non-Terrestrial Networks)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "6G 진화",
+       "boxes": [
+        {
+         "t": "6G",
+         "s": "초성능 · 초지능 · 초공간",
+         "topics": [
+          "6G"
+         ]
+        },
+        {
+         "t": "ISAC",
+         "s": "RIS · 초정밀 SLAM",
+         "topics": [
+          "ISAC(Integrated Sensing and Communication)"
+         ]
+        },
+        {
+         "t": "Hyper-AI 네트워크",
+         "s": "6G 표준 · AI기지국",
+         "topics": [
+          "Hyper-AI 네트워크"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "무선 LAN·IoT": {
+    "no": 7,
+    "title": "무선 LAN·IoT",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 진화 → 분류",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "Wi-Fi 7",
+         "s": "IEEE 802.11be · 4096-QAM",
+         "topics": [
+          "Wi-Fi 7(IEEE 802.11be)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "차세대",
+       "boxes": [
+        {
+         "t": "Wi-Fi 8",
+         "s": "IEEE 802.11bn · UHR",
+         "topics": [
+          "Wi-Fi 8(IEEE 802.11bn)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "저전력 변형",
+       "boxes": [
+        {
+         "t": "Passive WiFi",
+         "s": "후방산란 · RF Calibration",
+         "topics": [
+          "Passive WiFi"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "IoT·무선 기술",
+       "boxes": [
+        {
+         "t": "SDR",
+         "s": "RF Front-end · SW 다운로드",
+         "topics": [
+          "SDR(Software Defined Radio)"
+         ]
+        },
+        {
+         "t": "IoT Matter",
+         "s": "Thread · IP 기반 IoT 프로토콜",
+         "topics": [
+          "IoT Matter"
+         ]
+        },
+        {
+         "t": "무선 충전 기술",
+         "s": "자기유도 · 자기공명 · 전자기파",
+         "topics": [
+          "무선 충전 기술"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   }
+  },
+  "keys": {
+   "OSI 7 Layer (ISO 7498)": "Application · 캡슐화/역캡슐화",
+   "서비스 프리미티브(Service Primitive)": "요구(Request) · 응답(Response)",
+   "전송부호화(소스 코딩, 채널 코딩, 라인 코딩)": "소스코딩(압축) · 채널코딩(오류제어)",
+   "PCM(Pulse-Code Modulation)": "표본화 · 양자화 · 부호화",
+   "QAM(Quadrature Amplitude Modulation)": "진폭 변조 · 위상 변조",
+   "다중화(Multiplexing)": "FDM · TDM · WDM",
+   "FEC(Forward Error Correction) / BEC(Backward Error Correction)": "블록 코드 · 재전송",
+   "해밍코드(Hamming code)": "2^p ≥ d+p+1 · 오류 정정",
+   "CRC(Cyclic Redundancy Check)": "Divisor · 나머지 연산",
+   "CSMA/CD": "1-Persistent · Back-off",
+   "CSMA/CA": "RTS · CTS · DIFS",
+   "IPv6": "128비트 · 주소고갈",
+   "IPv4와 IPv6 터널링": "듀얼 스택 · 주소 변환",
+   "ARP(Address Resolution Protocol)": "IP를 MAC으로 변환 · Broadcast",
+   "RARP(Reverse Address Resolution Protocol)": "MAC을 IP로 변환 · RARP Request",
+   "DHCP(Dynamic Host Configuration Protocol)": "DISCOVER · OFFER",
+   "DNS(Domain Name System)": "Recursive · Iterative",
+   "라우팅 알고리즘(Routing Protocol, 거리벡터, 링크상태)": "거리벡터 라우팅 · 링크상태 라우팅",
+   "BGP(Border Gateway Protocol)": "Path Vector · iBGP · eBGP",
+   "TCP 와 UDP 비교": "연결지향 · 제어 플래그",
+   "TCP 연결의 설정 및 해제(Handshaking)": "SYN · ACK · FIN",
+   "Sliding Window & 네이글(Nagle's) 알고리즘": "Window 열림 · 데이터 축적 후 전송",
+   "TCP 혼잡제어": "Slow Start · Fast Recovery",
+   "SCTP(Stream Control Transmission Protocol)": "Multi-homing · Heartbeat",
+   "HTTP/3": "QUIC · 0-RTT",
+   "QoS(Quality of Service)": "대역폭 · 지연 · 지터",
+   "CDN(Contents Delivery Network)": "Caching · Load Balancing",
+   "망 중립성(Network Neutrality)": "차단금지 · 불합리한 차별금지",
+   "SDN(Software Defined Network)": "Control Plane · Data Plane",
+   "오픈플로우(OpenFlow)": "Flow Table · Group Table",
+   "SD-WAN(Software Defined-Wide Area Network)": "SD-WAN Edge · 경로 제어",
+   "네트워크 지능": "폐쇄형 반복 제어 · MANO",
+   "NWDAF(Network Data Analytics Function)": "AnLF · MTLF",
+   "인텐트 기반 네트워킹(Intent-Based Networking)": "의도 번역 · 자율 네트워크",
+   "디지털 트윈 네트워크(Digital Twin Network)": "물리적 네트워크 · 가상 네트워크",
+   "C-RAN(Centralized / Cloud RAN)": "DU와 RF 분리 · CPRI",
+   "O-RAN": "O-RU · O-DU · O-CU",
+   "RAN(Radio Access Network) Sharing": "MOCN · GWCN",
+   "네트워크 슬라이싱": "논리적 분리 · NFV",
+   "5G 특화망": "전용 주파수 · 자가구축",
+   "비지상네트워크(NTN, Non-Terrestrial Networks)": "LEO · 서비스 링크",
+   "6G": "초대역 · 테라 헤르츠 대역",
+   "ISAC(Integrated Sensing and Communication)": "RIS · 초정밀 SLAM",
+   "Hyper-AI 네트워크": "AI기지국 · 6G 표준",
+   "Wi-Fi 7(IEEE 802.11be)": "4096-QAM · HARQ",
+   "Wi-Fi 8(IEEE 802.11bn)": "UHR · 멀티 AP 협력",
+   "Passive WiFi": "후방산란 · RF Calibration",
+   "SDR(Software Defined Radio)": "SW 다운로드 · RF Front-end",
+   "IoT Matter": "Thread · IP 기반 IoT 프로토콜",
+   "무선 충전 기술": "자기유도 · 자기공명"
+  }
+ },
+ "AL": {
+  "stages": [
+   {
+    "name": "1단계 분석 기초",
+    "areas": [
+     "알고리즘 분석"
+    ]
+   },
+   {
+    "name": "2단계 기본 알고리즘",
+    "areas": [
+     "정렬",
+     "해싱"
+    ]
+   },
+   {
+    "name": "3단계 설계·응용",
+    "areas": [
+     "설계 기법",
+     "트리·그래프",
+     "압축·텍스트"
+    ]
+   }
+  ],
+  "areas": {
+   "알고리즘 분석": {
+    "no": 1,
+    "title": "알고리즘 분석",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 분석 흐름",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "알고리즘 성능평가",
+         "s": "시간복잡도 · 공간복잡도",
+         "topics": [
+          "알고리즘 성능평가"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "평가 유형",
+       "boxes": [
+        {
+         "t": "성능분석",
+         "s": "알고리즘 복잡도 분석",
+         "topics": [
+          "알고리즘 성능평가"
+         ]
+        },
+        {
+         "t": "성능측정",
+         "s": "수행시간 측정",
+         "topics": [
+          "알고리즘 성능평가"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "표기",
+       "boxes": [
+        {
+         "t": "점근적 성능표기법",
+         "s": "빅오 표기법 · 오메가 표기법 · 세타 표기법",
+         "topics": [
+          "알고리즘 성능평가"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "상한 표기",
+       "boxes": [
+        {
+         "t": "빅오 표기법",
+         "s": "O(1) · O(log N) · O(N²)",
+         "topics": [
+          "빅오 표기법(O-Notation)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "정렬": {
+    "no": 2,
+    "title": "정렬",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 단순 → 분할 정복",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "버블 정렬",
+         "s": "인접 원소 비교 · 위치 교환 방식",
+         "topics": [
+          "버블 정렬(Bubble Sort)"
+         ]
+        },
+        {
+         "t": "삽입 정렬",
+         "s": "이미 정렬 · 자신 위치 찾아 삽입",
+         "topics": [
+          "삽입 정렬(Insertion Sort)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "분할 정복",
+       "boxes": [
+        {
+         "t": "퀵 정렬",
+         "s": "Pivot · 분할 정복",
+         "topics": [
+          "퀵 정렬(Quick Sort)"
+         ]
+        },
+        {
+         "t": "병합 정렬",
+         "s": "분할 · 병합",
+         "topics": [
+          "병합 정렬(Merge Sort)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "복잡도 비교",
+       "boxes": [
+        {
+         "t": "버블 정렬",
+         "s": "O(n²)",
+         "topics": [
+          "버블 정렬(Bubble Sort)"
+         ]
+        },
+        {
+         "t": "퀵 정렬",
+         "s": "O(n logn) · O(n²)",
+         "topics": [
+          "퀵 정렬(Quick Sort)"
+         ]
+        },
+        {
+         "t": "병합 정렬",
+         "s": "O(n log n)",
+         "topics": [
+          "병합 정렬(Merge Sort)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "해싱": {
+    "no": 3,
+    "title": "해싱",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 문제 → 해결",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "해시 테이블",
+         "s": "해시 키 · 해시함수 · 버킷",
+         "topics": [
+          "해시 테이블"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "주소 계산",
+       "boxes": [
+        {
+         "t": "해싱 기법",
+         "s": "나눗셈법 · 폴딩법 · 중간 제곱법",
+         "topics": [
+          "해싱과 충돌해결방법"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "문제 발생 시",
+       "boxes": [
+        {
+         "t": "충돌",
+         "s": "동거자 · 충돌 · 오버 플로우",
+         "topics": [
+          "해시 테이블"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "해결",
+       "boxes": [
+        {
+         "t": "개방 주소법",
+         "s": "선형 조사법 · 이차 조사법 · 이중 해싱법",
+         "topics": [
+          "해싱과 충돌해결방법"
+         ]
+        },
+        {
+         "t": "폐쇄 주소법",
+         "s": "해시 체이닝 · 병합 체이닝",
+         "topics": [
+          "해싱과 충돌해결방법"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[나폴리는 중세기다] 해싱 기법",
+     "[선이중무 체코] 충돌 해결방법"
+    ],
+    "core": []
+   },
+   "설계 기법": {
+    "no": 4,
+    "title": "설계 기법",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 비교 → 확장",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "동적 계획법",
+         "s": "점화/재귀식 · Memoization",
+         "topics": [
+          "동적 계획법(Dynamic Programming)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "접근방법",
+       "boxes": [
+        {
+         "t": "하향식",
+         "s": "Top-down · 메모이제이션",
+         "topics": [
+          "동적 계획법(Dynamic Programming)"
+         ]
+        },
+        {
+         "t": "상향식",
+         "s": "Bottom-Up · 타뷸레이션",
+         "topics": [
+          "동적 계획법(Dynamic Programming)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "비교",
+       "boxes": [
+        {
+         "t": "그리디 알고리즘",
+         "s": "해 선택 · 적합성 검증 · 해 검증",
+         "topics": [
+          "그리디(탐욕) 알고리즘"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "단점 보완",
+       "boxes": [
+        {
+         "t": "빔 탐색",
+         "s": "Beam size · 최적해 미보장 단점 보완",
+         "topics": [
+          "빔 탐색(Beam Search)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[해적검] 수행 절차"
+    ],
+    "core": []
+   },
+   "트리·그래프": {
+    "no": 5,
+    "title": "트리·그래프",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 순회 → 최적 경로",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "트리 순회",
+         "s": "전위 순회 · 중위 순회 · 후위 순회",
+         "topics": [
+          "트리 순회(Tree Traversal)"
+         ]
+        },
+        {
+         "t": "그래프 순회",
+         "s": "DFS · BFS",
+         "topics": [
+          "그래프 순회(Graph Traversal)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "가중치 그래프",
+       "boxes": [
+        {
+         "t": "최소 신장 트리",
+         "s": "프림(Prim) · 크루스칼(Kruscal)",
+         "topics": [
+          "최소 신장 트리(MST, Minimum Spanning Tree)"
+         ]
+        },
+        {
+         "t": "다익스트라",
+         "s": "음수가 아닌 가중치 · 최단 경로",
+         "topics": [
+          "다익스트라(Dijkstra) 알고리즘"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "동작",
+       "boxes": [
+        {
+         "t": "MST 조건",
+         "s": "간선 가중치 최소 · 비순환",
+         "topics": [
+          "최소 신장 트리(MST, Minimum Spanning Tree)"
+         ]
+        },
+        {
+         "t": "다익스트라 절차",
+         "s": "무한대(∞) 설정 · 인접 정점 탐색",
+         "topics": [
+          "다익스트라(Dijkstra) 알고리즘"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "압축·텍스트": {
+    "no": 6,
+    "title": "압축·텍스트",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 분류 체계",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "런랭스 코딩",
+         "s": "무손실 압축 · RUN · LENGTH",
+         "topics": [
+          "런랭스(Run Length) 코딩"
+         ]
+        },
+        {
+         "t": "허프만 코딩",
+         "s": "빈도 · 통계적 기법 · 엔트로피",
+         "topics": [
+          "허프만(Huffman) 코딩"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "활용",
+       "boxes": [
+        {
+         "t": "허프만 활용",
+         "s": "데이터 압축 · 멀티미디어 코덱",
+         "topics": [
+          "허프만(Huffman) 코딩"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "텍스트 가중치",
+       "boxes": [
+        {
+         "t": "TF-IDF",
+         "s": "TF · IDF · 코사인 거리",
+         "topics": [
+          "TF-IDF(Term Frequency - Inverse Document Frequency)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "산출",
+       "boxes": [
+        {
+         "t": "산출 절차",
+         "s": "DTM 작성 · 불용어 처리 · TF-IDF 계산",
+         "topics": [
+          "TF-IDF(Term Frequency - Inverse Document Frequency)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   }
+  },
+  "keys": {
+   "알고리즘 성능평가": "시간복잡도 · 공간복잡도 · 점근적 성능표기법",
+   "빅오 표기법(O-Notation)": "상한 점근 표기법 · 매개변수 N",
+   "버블 정렬(Bubble Sort)": "인접 원소 비교 · 위치 교환 방식",
+   "삽입 정렬(Insertion Sort)": "이미 정렬 · 자신 위치 찾아 삽입",
+   "퀵 정렬(Quick Sort)": "Pivot · 분할 정복",
+   "병합 정렬(Merge Sort)": "분할과 정복 · O(n log n)",
+   "해시 테이블": "해시 키 · 버킷 · 충돌",
+   "해싱과 충돌해결방법": "개방 주소법 · 폐쇄 주소법",
+   "동적 계획법(Dynamic Programming)": "점화/재귀식 · Memoization",
+   "그리디(탐욕) 알고리즘": "해 선택 · 적합성 검증 · 해 검증",
+   "빔 탐색(Beam Search)": "Beam size · 최적해 미보장 단점 보완",
+   "트리 순회(Tree Traversal)": "전위 순회 · 중위 순회 · 후위 순회",
+   "그래프 순회(Graph Traversal)": "깊이 우선 방식(DFS) · 너비 우선 방식(BFS)",
+   "최소 신장 트리(MST, Minimum Spanning Tree)": "간선 가중치 최소 · 프림(Prim) · 크루스칼(Kruscal)",
+   "다익스트라(Dijkstra) 알고리즘": "음수가 아닌 가중치 · 최단 경로",
+   "런랭스(Run Length) 코딩": "무손실 압축 · RUN · LENGTH",
+   "허프만(Huffman) 코딩": "빈도 · 엔트로피 · 통계적 기법",
+   "TF-IDF(Term Frequency - Inverse Document Frequency)": "TF · IDF · 코사인 거리"
+  }
+ },
+ "DS": {
+  "stages": [
+   {
+    "name": "1단계 분류 기준",
+    "areas": [
+     "자료구조 분류"
+    ]
+   },
+   {
+    "name": "2단계 선형 구조",
+    "areas": [
+     "선형 자료구조"
+    ]
+   },
+   {
+    "name": "3단계 비선형 구조",
+    "areas": [
+     "비선형 자료구조"
+    ]
+   }
+  ],
+  "areas": {
+   "자료구조 분류": {
+    "no": 1,
+    "title": "자료구조 분류",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 분류 체계",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "자료구조 분류",
+         "s": "데이터 대응 구조",
+         "topics": [
+          "선형 자료구조와 비선형 자료구조"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "1:1 / 1:N",
+       "boxes": [
+        {
+         "t": "선형 자료구조",
+         "s": "순차 저장 · 연결 저장 · 제한 접근",
+         "topics": [
+          "선형 자료구조와 비선형 자료구조"
+         ]
+        },
+        {
+         "t": "비선형 자료구조",
+         "s": "계층(Tree) · 망(Graph)",
+         "topics": [
+          "선형 자료구조와 비선형 자료구조"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "대표 예",
+       "boxes": [
+        {
+         "t": "순차·연결 저장",
+         "s": "Array · Linked List",
+         "topics": [
+          "선형 자료구조와 비선형 자료구조"
+         ]
+        },
+        {
+         "t": "제한 접근",
+         "s": "Stack (LIFO) · Queue (FIFO)",
+         "topics": [
+          "선형 자료구조와 비선형 자료구조"
+         ]
+        },
+        {
+         "t": "계층·망",
+         "s": "트리 · 그래프",
+         "topics": [
+          "선형 자료구조와 비선형 자료구조"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "선형 자료구조": {
+    "no": 2,
+    "title": "선형 자료구조",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 분류 체계",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "링크드 리스트",
+         "s": "노드 = 데이터 + 포인터 · Head · Tail",
+         "topics": [
+          "링크드 리스트(Linked List)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "유형",
+       "boxes": [
+        {
+         "t": "단방향",
+         "s": "Singly Linked List",
+         "topics": [
+          "링크드 리스트(Linked List)"
+         ]
+        },
+        {
+         "t": "양방향",
+         "s": "Double Linked List",
+         "topics": [
+          "링크드 리스트(Linked List)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "접근 제한",
+       "boxes": [
+        {
+         "t": "Stack",
+         "s": "LIFO · PUSH · POP",
+         "topics": [
+          "Stack"
+         ]
+        },
+        {
+         "t": "Queue",
+         "s": "FIFO · Enqueue · Dequeue",
+         "topics": [
+          "Queue"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "연산·유형",
+       "boxes": [
+        {
+         "t": "Stack 예외",
+         "s": "Overflow · Underflow",
+         "topics": [
+          "Stack"
+         ]
+        },
+        {
+         "t": "Queue 유형",
+         "s": "선형큐 · 순환큐(원형큐) · 덱",
+         "topics": [
+          "Queue"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[선순링덱] 유형"
+    ],
+    "core": []
+   },
+   "비선형 자료구조": {
+    "no": 3,
+    "title": "비선형 자료구조",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 계층 구조",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "이진 탐색 트리",
+         "s": "이진 탐색 · 재귀",
+         "topics": [
+          "이진 탐색 트리(Binary Search Tree)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "균형 유지",
+       "boxes": [
+        {
+         "t": "AVL 트리",
+         "s": "Balance factor · LL · RR",
+         "topics": [
+          "AVL 트리"
+         ]
+        },
+        {
+         "t": "B-Tree",
+         "s": "m/2 · 분할 · 균형 유지",
+         "topics": [
+          "B-Tree(Balanced Tree)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "최댓값·최솟값",
+       "boxes": [
+        {
+         "t": "힙(Heap)",
+         "s": "완전 이진 트리 · 최대 힙 · 최소 힙",
+         "topics": [
+          "힙(Heap)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "망 — 그래프",
+       "boxes": [
+        {
+         "t": "방향성 비순환 그래프",
+         "s": "위상 정렬 · 유향 비순환 · 진입차수",
+         "topics": [
+          "방향성 비순환 그래프(DAG, Directed Acyclic Graph)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   }
+  },
+  "keys": {
+   "선형 자료구조와 비선형 자료구조": "데이터 대응 구조 · 계층(Tree) · 망(Graph)",
+   "링크드 리스트(Linked List)": "Node · 포인터",
+   "Stack": "LIFO · PUSH · POP",
+   "Queue": "FIFO · Enqueue · Dequeue",
+   "이진 탐색 트리(Binary Search Tree)": "이진 탐색 · 재귀",
+   "AVL 트리": "Balance factor · 균형 이진 트리",
+   "B-Tree(Balanced Tree)": "m/2 · 분할 · 균형 유지",
+   "힙(Heap)": "완전 이진 트리 · 최대 힙 · 최소 힙",
+   "방향성 비순환 그래프(DAG, Directed Acyclic Graph)": "위상 정렬 · 진입차수"
+  }
+ },
+ "DB": {
+  "stages": [
+   {
+    "name": "1단계 구조·설계 기반",
+    "areas": [
+     "DB 구조·설계"
+    ]
+   },
+   {
+    "name": "2단계 핵심 운영",
+    "areas": [
+     "트랜잭션 관리",
+     "SQL·성능"
+    ]
+   },
+   {
+    "name": "3단계 분산·아키텍처",
+    "areas": [
+     "분산·NoSQL",
+     "데이터 아키텍처"
+    ]
+   },
+   {
+    "name": "4단계 관리·활용",
+    "areas": [
+     "데이터 거버넌스",
+     "데이터 분석"
+    ]
+   }
+  ],
+  "areas": {
+   "DB 구조·설계": {
+    "no": 1,
+    "title": "DB 구조·설계",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 설계 흐름",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "ANSI/SPARC 3단계",
+         "s": "외부 스키마 · 개념 스키마 · 내부 스키마",
+         "topics": [
+          "ANSI/SPARC 모델(3-단계 데이터베이스 구조) / 데이터 독립성"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "모델링",
+       "boxes": [
+        {
+         "t": "데이터베이스 모델링",
+         "s": "개념모델링 · 논리모델링 · 물리모델링",
+         "topics": [
+          "데이터베이스 모델링"
+         ]
+        },
+        {
+         "t": "엔티티",
+         "s": "식별성 · 집합성 · 관계성",
+         "topics": [
+          "엔티티(Entity)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "문제 발생 시",
+       "boxes": [
+        {
+         "t": "연결함정",
+         "s": "부채꼴 함정 · 균열 함정",
+         "topics": [
+          "연결함정(Connection Trap)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "식별·제약",
+       "boxes": [
+        {
+         "t": "릴레이션 키",
+         "s": "후보키 · 기본키 · 외래키",
+         "topics": [
+          "릴레이션 키(key)"
+         ]
+        },
+        {
+         "t": "데이터베이스 무결성",
+         "s": "개체 무결성 · 참조 무결성",
+         "topics": [
+          "데이터베이스 무결성"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "이상현상 제거",
+       "boxes": [
+        {
+         "t": "정규화",
+         "s": "삽입 이상 · 무손실 · BCNF",
+         "topics": [
+          "데이터베이스 정규화(Normalization)"
+         ]
+        },
+        {
+         "t": "함수 종속·암스트롱 공리",
+         "s": "부분함수 종속 · 이행함수 종속 · 폐포(F+)",
+         "topics": [
+          "함수적 종속성(Functional Dependency)",
+          "암스트롱 공리(Armstrong's Axioms)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "성능 보완",
+       "boxes": [
+        {
+         "t": "반정규화",
+         "s": "테이블 병합 · 테이블 분할",
+         "topics": [
+          "데이터베이스 반정규화(De-Normalization)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "질의 언어",
+       "boxes": [
+        {
+         "t": "관계대수",
+         "s": "절차적 언어 · 순수관계 연산자",
+         "topics": [
+          "관계대수(Relational Algebra)"
+         ]
+        },
+        {
+         "t": "관계해석",
+         "s": "비절차적 언어 · 프레디킷 해석",
+         "topics": [
+          "관계해석(Relational Calculus)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[커상논] 원칙",
+     "[개논물 주후핵관 속엔이 물논반] 모델링 단계",
+     "[업식집프속관] 요건",
+     "[유개사기중행] 엔티티 유형",
+     "[부모] 부채꼴 함정(Fan Trap)",
+     "[균미] 균열 함정(Chasm Trap)",
+     "[유최대] 키 도출 절차",
+     "[슈후기대외] 키 유형 및 제약유형",
+     "[개참속사키도] 데이터 무결성",
+     "[상과집튜즉지] 릴레이션 무결성",
+     "[삽삭갱] 이상현상",
+     "[무중분] 정규화 원칙",
+     "[완부이결다조] 함수적 종속성 유형",
+     "[정완] 특징",
+     "[기재부이] 기본규칙",
+     "[부분합의] 부가규칙",
+     "[대다반] 반정규화 절차",
+     "[테칼관 병분추 중계이 중] 반정규화 기법",
+     "[합교차카] 일반 집합 연산자",
+     "[셀프조디] 순수 관계 연산자",
+     "[튜도] 관계해석 유형"
+    ],
+    "core": []
+   },
+   "트랜잭션 관리": {
+    "no": 2,
+    "title": "트랜잭션 관리",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 문제 → 해결",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "트랜잭션",
+         "s": "ACID · 상태전이도",
+         "topics": [
+          "트랜잭션"
+         ]
+        },
+        {
+         "t": "Isolation Level",
+         "s": "Read Committed · Serializable",
+         "topics": [
+          "Isolation Level(격리 레벨)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "동시 실행 시",
+       "boxes": [
+        {
+         "t": "DB 동시성제어",
+         "s": "갱신손실 · 직렬성 · Locking",
+         "topics": [
+          "DB 동시성제어"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "제어 기법",
+       "boxes": [
+        {
+         "t": "낙관적 검증",
+         "s": "판독 단계 · 확인 단계 · 기록 단계",
+         "topics": [
+          "낙관적 검증(Validation) 기법"
+         ]
+        },
+        {
+         "t": "MVCC",
+         "s": "SCN · CR Copy · Undo",
+         "topics": [
+          "MVCC(다중 버전 동시성 제어) 2가지 유형"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "교착 회피",
+       "boxes": [
+        {
+         "t": "DeadLock 회피",
+         "s": "Wait-Die · Wound-Wait · 타임스템프",
+         "topics": [
+          "Wait-Die와 Wound-Wait"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "장애 발생 시",
+       "boxes": [
+        {
+         "t": "DB 회복기법",
+         "s": "REDO · UNDO · 체크포인트",
+         "topics": [
+          "DB 회복기법"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[활부완실천] 상태전이도",
+     "[언커리씨] Isolation Level",
+     "[DNP 부비가] 낮은 단계 격리성 수준 발생 내용",
+     "[하소사 미하 신인 팻파] 트랜잭션 유형별 사용률",
+     "[회로(즉지)체그아] 회복기법 유형",
+     "[갱현모연] 동시성제어를 하지 않을 경우 문제점",
+     "[2PL낙타다] 동시성 제어기법 유형",
+     "[판확기] 처리단계"
+    ],
+    "core": []
+   },
+   "SQL·성능": {
+    "no": 3,
+    "title": "SQL·성능",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 질의 → 성능 → 분할",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "SQL",
+         "s": "DDL · DML · DCL",
+         "topics": [
+          "SQL(Structured Query Language)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "검색 최적화",
+       "boxes": [
+        {
+         "t": "조인",
+         "s": "Nested Loop Join · Hash Join",
+         "topics": [
+          "조인(Join)"
+         ]
+        },
+        {
+         "t": "RDBMS 인덱스",
+         "s": "트리 기반 · 해시 기반 · 비트맵",
+         "topics": [
+          "RDBMS 인덱스(index)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "부하 분산",
+       "boxes": [
+        {
+         "t": "쿼리오프로딩",
+         "s": "Master DB · Slave DB · CDC",
+         "topics": [
+          "쿼리오프로딩(Query offloading)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "데이터 분할",
+       "boxes": [
+        {
+         "t": "파티셔닝",
+         "s": "수직분할 · 수평분할 · 레인지",
+         "topics": [
+          "데이터베이스 파티셔닝(Partitioning)"
+         ]
+        },
+        {
+         "t": "샤딩",
+         "s": "샤드 · Hash Sharding",
+         "topics": [
+          "데이터베이스 샤딩(Sharding)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[트해비 함조도 정동 논물] 인덱스 유형",
+     "[마스슬C로] 구성요소",
+     "[해레디] 샤딩 분할방법"
+    ],
+    "core": []
+   },
+   "분산·NoSQL": {
+    "no": 4,
+    "title": "분산·NoSQL",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 이론 → 기술",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "분산 DB",
+         "s": "위치 투명성 · 복제 투명성",
+         "topics": [
+          "분산 DB"
+         ]
+        },
+        {
+         "t": "2PC",
+         "s": "Prepare/Commit · 지역 노드",
+         "topics": [
+          "2PC"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "분산 한계",
+       "boxes": [
+        {
+         "t": "CAP·BASE",
+         "s": "일관성 · 가용성 · 파티션 허용성",
+         "topics": [
+          "CAP 이론과 BASE 이론"
+         ]
+        },
+        {
+         "t": "PACELC",
+         "s": "Latency · 정상 상황",
+         "topics": [
+          "PACELC"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "비관계형",
+       "boxes": [
+        {
+         "t": "NoSQL",
+         "s": "Key-Value · Document · Graph",
+         "topics": [
+          "NoSQL"
+         ]
+        },
+        {
+         "t": "NoSQL 모델링 패턴",
+         "s": "Denormalization · Aggregation",
+         "topics": [
+          "NoSQL 데이터모델링 패턴"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "ACID 결합",
+       "boxes": [
+        {
+         "t": "NewSQL",
+         "s": "ACID 지원 · 비잠금 동시성제어",
+         "topics": [
+          "NewSQL"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "벡터 검색",
+       "boxes": [
+        {
+         "t": "벡터 데이터베이스",
+         "s": "임베딩 · 유사도 측정",
+         "topics": [
+          "벡터 데이터베이스(Vector Database)"
+         ]
+        },
+        {
+         "t": "ANN 알고리즘",
+         "s": "HNSW · IVF · 차원의 저주",
+         "topics": [
+          "ANN(Approximate Nearest Neighbor) 알고리즘"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[탑버하] 분산 DB 설계 전략",
+     "[위복병분장] 분산 데이터베이스 투명성",
+     "[위분복요] 분산방법",
+     "[일가파] CAP 이론",
+     "[가분데비일] BASE 이론",
+     "[키컬도그] NoSQL의 유형",
+     "[트아 SA비 노병] NewSQL 기능",
+     "[R노 인M샤 스인D] NewSQL 기술요소",
+     "[랜양LHI] 알고리즘 및 유사도 측정 방법"
+    ],
+    "core": []
+   },
+   "데이터 아키텍처": {
+    "no": 5,
+    "title": "데이터 아키텍처",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 진화 과정",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "웨어하우스·레이크",
+         "s": "공통의 형식 · 원시데이터",
+         "topics": [
+          "데이터(웨어하우스, 레이크, 패브릭, 메시)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "결합",
+       "boxes": [
+        {
+         "t": "데이터 레이크하우스",
+         "s": "배치 · 스트리밍 · 스키마 관리",
+         "topics": [
+          "데이터 레이크하우스(Data Lakehouse)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "통합 접근",
+       "boxes": [
+        {
+         "t": "데이터패브릭",
+         "s": "데이터 카탈로그 · 메타데이터 · 추천 엔진",
+         "topics": [
+          "데이터패브릭(Data Fabric)"
+         ]
+        },
+        {
+         "t": "데이터 가상화",
+         "s": "가상 View · 단일 데이터 엑세스",
+         "topics": [
+          "데이터 가상화(Data Virtualization)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "분산 소유",
+       "boxes": [
+        {
+         "t": "데이터 메시",
+         "s": "Data Product · Analytical Data",
+         "topics": [
+          "데이터 메시(Data Mesh)"
+         ]
+        },
+        {
+         "t": "DaaP",
+         "s": "데이터 제품 · 재사용성 · 접근성",
+         "topics": [
+          "DaaP(Data as a product)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "데이터 공급",
+       "boxes": [
+        {
+         "t": "아파치 카프카",
+         "s": "topic · producer · broker",
+         "topics": [
+          "아파치 카프카(Apache Kafka)"
+         ]
+        },
+        {
+         "t": "데이터 파운드리",
+         "s": "라벨링 · 멀티모달 · 데이터 증강",
+         "topics": [
+          "데이터 파운드리(Data Foundry)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "데이터 거버넌스": {
+    "no": 6,
+    "title": "데이터 거버넌스",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 계층 구조",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "데이터 거버넌스",
+         "s": "데이터 관리 조직 · 성숙도 단계",
+         "topics": [
+          "데이터 거버넌스(Data Governance)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "관리 영역",
+       "boxes": [
+        {
+         "t": "데이터 표준화",
+         "s": "데이터 명칭 · 데이터 형식",
+         "topics": [
+          "데이터 표준화"
+         ]
+        },
+        {
+         "t": "품질관리 ISO 8000",
+         "s": "품질진단 · 품질개선 · 마스터 데이터",
+         "topics": [
+          "데이터 품질관리(ISO 8000)"
+         ]
+        },
+        {
+         "t": "메타데이터·카탈로그",
+         "s": "기술 메타데이터 · 운영 카탈로그",
+         "topics": [
+          "메타 데이터와 데이터 카탈로그"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "세부 기법",
+       "boxes": [
+        {
+         "t": "데이터 프로파일링",
+         "s": "컬럼 분석 · 테이블 구조 분석",
+         "topics": [
+          "데이터 프로파일링(Data Profiling)"
+         ]
+        },
+        {
+         "t": "ISO/IEC 11179",
+         "s": "메타데이터 레지스트리(MDR)",
+         "topics": [
+          "ISO/IEC 11179"
+         ]
+        },
+        {
+         "t": "데이터 리니지",
+         "s": "계보 · ETL/ELT 프로세스 추적",
+         "topics": [
+          "데이터 리니지"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "공공 기준",
+       "boxes": [
+        {
+         "t": "예방적 품질관리 진단",
+         "s": "데이터 표준 · 데이터 구조 · 데이터 값",
+         "topics": [
+          "공공데이터 예방적 품질관리 진단 가이드"
+         ]
+        },
+        {
+         "t": "DB 표준화지침",
+         "s": "표준 용어 · 표준 단어 · 표준 도메인",
+         "topics": [
+          "공공기관 데이터베이스 표준화지침(2023년 4월 개정 고시)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "인증·평가",
+       "boxes": [
+        {
+         "t": "공공데이터 품질인증",
+         "s": "품질인증 · 최우수 · 우수",
+         "topics": [
+          "공공데이터 품질인증 매뉴얼(2025.07.)"
+         ]
+        },
+        {
+         "t": "DQ인증",
+         "s": "데이터 내용 · 데이터 관리체계",
+         "topics": [
+          "데이터 품질인증 가이드라인 - DQ인증 (2025.02.26)"
+         ]
+        },
+        {
+         "t": "데이터 가치 평가",
+         "s": "시장 접근법 · 수익 접근법 · 원가 접근법",
+         "topics": [
+          "데이터 가치 평가"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "공유·이동",
+       "boxes": [
+        {
+         "t": "상호운용성·이동권",
+         "s": "의미적 상호운용성 · MyData",
+         "topics": [
+          "데이터 상호운용성과 데이터 이동권"
+         ]
+        },
+        {
+         "t": "K-Data Space",
+         "s": "데이터 주권 · 연합형 구조",
+         "topics": [
+          "한국형 데이터 스페이스(K-Data Space)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[품메주보] 프레임워크 주요기능",
+     "[수대수리종] 프로파일링 절차",
+     "[기컬패유구] 정형 데이터 프로파일링의 분석기술",
+     "[탐도이매] 비정형 데이터 프로파일링의 분석기술",
+     "[표구값관] 예방적 품질관리 진단항목",
+     "[계발설개완] 구축 단계별 데이터 품질관리 절차",
+     "[사계인품작심품보보] 인증 절차"
+    ],
+    "core": []
+   },
+   "데이터 분석": {
+    "no": 7,
+    "title": "데이터 분석",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 분석 프로세스",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "데이터 분석 거버넌스",
+         "s": "분석조직 · 분석전문인력 · 분석교육",
+         "topics": [
+          "데이터 분석 거버넌스(Data Analytics Governance)"
+         ]
+        },
+        {
+         "t": "준비도·성숙도",
+         "s": "도입 · 활용 · 확산",
+         "topics": [
+          "데이터 분석 준비도와 데이터 분석 성숙도"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "데이터 준비",
+       "boxes": [
+        {
+         "t": "데이터 전처리",
+         "s": "정제 · 통합 · 변환",
+         "topics": [
+          "데이터 전처리"
+         ]
+        },
+        {
+         "t": "데이터 클렌징",
+         "s": "데이터 파싱 · 데이터 보강",
+         "topics": [
+          "데이터 클렌징(Cleansing)"
+         ]
+        },
+        {
+         "t": "데이터 랭글링",
+         "s": "데이터 구조화 · 데이터 강화",
+         "topics": [
+          "데이터 랭글링(Data Wrangling)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "분석 방법론",
+       "boxes": [
+        {
+         "t": "데이터 마이닝 방법론",
+         "s": "KDD · SEMMA · CRISP-DM",
+         "topics": [
+          "데이터 마이닝 방법론"
+         ]
+        },
+        {
+         "t": "EDA·CDA",
+         "s": "인사이트 도출 · 가설 검증",
+         "topics": [
+          "탐색적 데이터 분석과 확증적 데이터 분석"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "마이닝 기법",
+       "boxes": [
+        {
+         "t": "정형/비정형 마이닝",
+         "s": "분류 · 군집 · 연관",
+         "topics": [
+          "정형/비정형 데이터 마이닝"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "연관 규칙",
+       "boxes": [
+        {
+         "t": "연관성 분석",
+         "s": "지지도 · 신뢰도 · 향상도",
+         "topics": [
+          "연관성 분석(association analysis) - 데이터마이닝"
+         ]
+        },
+        {
+         "t": "Apriori·DHP",
+         "s": "최소 지지도 비교 · 해시 테이블",
+         "topics": [
+          "Apriori 알고리즘",
+          "DHP(Direct Hashing & Pruning) 알고리즘"
+         ]
+        },
+        {
+         "t": "FP-Growth",
+         "s": "FP-Tree · 조건부 FP-Tree",
+         "topics": [
+          "FP(Frequent Pattern)-Growth 알고리즘"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "결과 전달",
+       "boxes": [
+        {
+         "t": "데이터 시각화",
+         "s": "정보 구조화 · 정보 시각 표현",
+         "topics": [
+          "데이터 시각화"
+         ]
+        },
+        {
+         "t": "빅데이터 시각화",
+         "s": "시간 시각화 · 관계 시각화",
+         "topics": [
+          "빅데이터 시각화(Visualization)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[조프시데인] 구성요소",
+     "[조프인수교] 데이터 분석 거버넌스 체계",
+     "[업조기데문인] 데이터 분석 준비도(Readiness)",
+     "[도활확최] 데이터 분석 성숙도(Maturity) — CMMI 기반",
+     "[정통변정] 전처리 절차",
+     "[대원우유제] 데이터 클렌징 절차",
+     "[변파보 코형수] 데이터 클렌징 기법",
+     "[구시표] 시각화 프로세스",
+     "[탐분활] 인사이트 프로세스"
+    ],
+    "core": []
+   }
+  },
+  "keys": {
+   "ANSI/SPARC 모델(3-단계 데이터베이스 구조) / 데이터 독립성": "개념 스키마 · 논리적 독립성",
+   "데이터베이스 모델링": "개념모델링 · 물리모델링",
+   "엔티티(Entity)": "데이터 집합 · 업무의 필요성",
+   "연결함정(Connection Trap)": "부채꼴 함정 · 균열 함정",
+   "릴레이션 키(key)": "유일성 검증 · 최소성 검증",
+   "데이터베이스 무결성": "개체 무결성 · 참조 무결성",
+   "데이터베이스 정규화(Normalization)": "이상현상 · 무손실",
+   "함수적 종속성(Functional Dependency)": "부분함수 종속 · 이행함수 종속",
+   "암스트롱 공리(Armstrong's Axioms)": "폐포(F+) · 이행성 규칙",
+   "데이터베이스 반정규화(De-Normalization)": "테이블 병합 · 중복 컬럼 추가",
+   "관계대수(Relational Algebra)": "절차적 언어 · 순수관계 연산자",
+   "관계해석(Relational Calculus)": "비절차적 언어 · 튜플 관계해석",
+   "트랜잭션": "ACID · 부분 완료 상태",
+   "Isolation Level(격리 레벨)": "Dirty Read · Phantom Read",
+   "DB 회복기법": "REDO · UNDO",
+   "DB 동시성제어": "직렬성 · 갱신손실",
+   "낙관적 검증(Validation) 기법": "확인 단계 · 유효성 검사",
+   "MVCC(다중 버전 동시성 제어) 2가지 유형": "SCN · CR Copy",
+   "Wait-Die와 Wound-Wait": "Old · Young · 선점",
+   "SQL(Structured Query Language)": "DDL · DML · DCL",
+   "조인(Join)": "Equi Join · Hash Join",
+   "RDBMS 인덱스(index)": "트리 기반 · 비트맵",
+   "쿼리오프로딩(Query offloading)": "Master DB · Slave DB",
+   "데이터베이스 파티셔닝(Partitioning)": "레인지 · 로컬 파티션",
+   "데이터베이스 샤딩(Sharding)": "샤드 · shard key",
+   "분산 DB": "위치 투명성 · 복제 투명성",
+   "2PC": "Prepare/Commit · 지역 노드",
+   "CAP 이론과 BASE 이론": "파티션 허용성 · Soft State",
+   "PACELC": "Latency · 정상 상황",
+   "NoSQL": "스키마 리스 · Key-Value",
+   "NoSQL 데이터모델링 패턴": "Aggregation · Index Table",
+   "NewSQL": "ACID 지원 · 비잠금 동시성제어",
+   "벡터 데이터베이스(Vector Database)": "임베딩 · 유사성 검색",
+   "ANN(Approximate Nearest Neighbor) 알고리즘": "HNSW · 차원의 저주",
+   "데이터(웨어하우스, 레이크, 패브릭, 메시)": "공통의 형식 · 원시데이터",
+   "데이터 레이크하우스(Data Lakehouse)": "스키마 관리 · 스트리밍",
+   "데이터패브릭(Data Fabric)": "데이터 카탈로그 · 추천 엔진",
+   "데이터 가상화(Data Virtualization)": "가상 View · 데이터 이동(복제) 없이",
+   "데이터 메시(Data Mesh)": "Data Product · Domain",
+   "DaaP(Data as a product)": "데이터 제품 · 재사용성",
+   "아파치 카프카(Apache Kafka)": "producer · consumer",
+   "데이터 파운드리(Data Foundry)": "라벨링 · 데이터 증강",
+   "데이터 거버넌스(Data Governance)": "메타 데이터 관리 · 데이터 주기 관리",
+   "데이터 표준화": "데이터 표준 · 표준화 프로세스",
+   "데이터 품질관리(ISO 8000)": "마스터 데이터 · 품질진단",
+   "데이터 프로파일링(Data Profiling)": "컬럼 분석 · 통계적 기법",
+   "메타 데이터와 데이터 카탈로그": "기술 메타데이터 · 운영 카탈로그",
+   "ISO/IEC 11179": "MDR · Classification",
+   "데이터 리니지": "계보 · 데이터 출처(Source)",
+   "공공데이터 예방적 품질관리 진단 가이드": "데이터 표준 · 데이터 값",
+   "공공기관 데이터베이스 표준화지침(2023년 4월 개정 고시)": "표준 용어 · 컬럼정의서",
+   "공공데이터 품질인증 매뉴얼(2025.07.)": "품질인증 · 공공데이터 값 관리",
+   "데이터 품질인증 가이드라인 - DQ인증 (2025.02.26)": "데이터 내용 · 사후관리",
+   "데이터 가치 평가": "시장 접근법 · 원가 접근법",
+   "데이터 상호운용성과 데이터 이동권": "MyData · 의미적 상호운용성",
+   "한국형 데이터 스페이스(K-Data Space)": "데이터 주권 · 연합형 구조",
+   "데이터 분석 거버넌스(Data Analytics Governance)": "분석조직 · 분석전문인력",
+   "데이터 분석 준비도와 데이터 분석 성숙도": "분석 문화 · 최적화",
+   "데이터 전처리": "데이터 통합 · 데이터 정리",
+   "데이터 클렌징(Cleansing)": "데이터 파싱 · 데이터 보강",
+   "데이터 랭글링(Data Wrangling)": "데이터 구조화 · 데이터 강화",
+   "데이터 마이닝 방법론": "KDD · CRISP-DM",
+   "탐색적 데이터 분석과 확증적 데이터 분석": "인사이트 도출 · 가설 검증",
+   "정형/비정형 데이터 마이닝": "의사결정나무 모형 · 텍스트 마이닝",
+   "연관성 분석(association analysis) - 데이터마이닝": "지지도 · 향상도",
+   "Apriori 알고리즘": "최소 지지도 비교 · 가지치기",
+   "DHP(Direct Hashing & Pruning) 알고리즘": "해시 테이블 · 가지치기(Pruning)",
+   "FP(Frequent Pattern)-Growth 알고리즘": "FP-Tree · 조건부 FP-Tree",
+   "데이터 시각화": "정보 구조화 · 정보 시각 표현",
+   "빅데이터 시각화(Visualization)": "분포 시각화 · 공간 시각화"
+  }
+ },
+ "MG": {
+  "stages": [
+   {
+    "name": "1단계 분석·거버넌스",
+    "areas": [
+     "경영전략 분석",
+     "IT 거버넌스"
+    ]
+   },
+   {
+    "name": "2단계 계획·운영",
+    "areas": [
+     "정보화 전략·투자",
+     "IT 서비스 관리",
+     "업무 연속성"
+    ]
+   },
+   {
+    "name": "3단계 평가·혁신",
+    "areas": [
+     "기술·성과 평가",
+     "혁신·신경제 모델"
+    ]
+   }
+  ],
+  "areas": {
+   "경영전략 분석": {
+    "no": 1,
+    "title": "경영전략 분석",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 분석 → 전략 수립",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "① 환경분석",
+         "s": "강점/약점 · 기회/위협",
+         "topics": [
+          "환경분석"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "외부·내부 분석",
+       "boxes": [
+        {
+         "t": "외부환경분석",
+         "s": "PEST 분석 · 5 Force 모델 분석",
+         "topics": [
+          "환경분석"
+         ]
+        },
+        {
+         "t": "가치사슬",
+         "s": "주 활동 · 지원 활동",
+         "topics": [
+          "가치사슬(Value Chain)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "사업 전략 수립",
+       "boxes": [
+        {
+         "t": "② BCG Matrix",
+         "s": "포트폴리오 분석 · Cash Cow",
+         "topics": [
+          "BCG Matrix"
+         ]
+        },
+        {
+         "t": "② Ansoff Matrix",
+         "s": "시장 침투 · 성장 전략 설정",
+         "topics": [
+          "Ansoff Matrix"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "사고 도구",
+       "boxes": [
+        {
+         "t": "③ MECE와 LISS",
+         "s": "상호 배제 · 핵심 산출",
+         "topics": [
+          "MECE와 LISS"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[내생외마서 기인기조] 구성요소",
+     "[별들에게 물어봐 소인지 개인지] 개념도",
+     "[시제 침개개다] 개념도"
+    ],
+    "core": []
+   },
+   "IT 거버넌스": {
+    "no": 2,
+    "title": "IT 거버넌스",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 체계 → 표준 → 규제 준수",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "IT 거버넌스",
+         "s": "전략적 연계 · 가치 전달 · 위험관리",
+         "topics": [
+          "IT 거버넌스(IT-Governance)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "참조모델",
+       "boxes": [
+        {
+         "t": "참조모델",
+         "s": "COBIT · ITIL · IT BSC",
+         "topics": [
+          "IT 거버넌스(IT-Governance)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "국제표준",
+       "boxes": [
+        {
+         "t": "ISO 38500:2024",
+         "s": "평가 · 지휘 · 감독",
+         "topics": [
+          "ISO 38500:2024"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "규제 대응",
+       "boxes": [
+        {
+         "t": "IT-Compliance",
+         "s": "외부 규제 · 내부 통제",
+         "topics": [
+          "IT-Compliance"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[전가위자성] 도메인 프레임워크 개념도",
+     "[평지모이] 개념도 구성요소",
+     "[목가전감책 이리의위사지] 원칙"
+    ],
+    "core": []
+   },
+   "정보화 전략·투자": {
+    "no": 3,
+    "title": "정보화 전략·투자",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 계획 → 규모 산정 → 투자 평가",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "① ISP",
+         "s": "환경분석 · 현황분석 · 목표모델설계",
+         "topics": [
+          "ISP (Information Strategy Planning)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "상세화",
+       "boxes": [
+        {
+         "t": "② ISMP",
+         "s": "RFP · 기능점수",
+         "topics": [
+          "ISMP (Information System Master Plan)"
+         ]
+        },
+        {
+         "t": "공통가이드 9판",
+         "s": "클라우드 우선 적용 · 규모 적정성",
+         "topics": [
+          "ISP 및 ISMP 수립 공통가이드 9판(2025.05)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "규모 산정",
+       "boxes": [
+        {
+         "t": "③ HW 규모산정",
+         "s": "수식계산법 · 참조법 · 시뮬레이션법",
+         "topics": [
+          "정보시스템 하드웨어 규모산정 지침"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "투자 관리·평가",
+       "boxes": [
+        {
+         "t": "④ 정보화 투자관리",
+         "s": "대규모 · 중규모 · 소규모",
+         "topics": [
+          "정보화 투자관리 가이드"
+         ]
+        },
+        {
+         "t": "⑤ IT 투자성과 평가",
+         "s": "NPV · ROI · IRR",
+         "topics": [
+          "IT 투자성과 평가"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[환현정목통] 절차 상세",
+     "[착방업구이] 절차",
+     "[필시중 사기 클 규] 검토 주요 내용",
+     "[수참시] 규모산정 방법",
+     "[투품이효] 투자성과평가 지표"
+    ],
+    "core": []
+   },
+   "IT 서비스 관리": {
+    "no": 4,
+    "title": "IT 서비스 관리",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 관리 체계 → 품질 위험",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "ITSM",
+         "s": "SLA · ITIL · eSCM",
+         "topics": [
+          "ITSM(Information Technology Service Management)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "구성·기법",
+       "boxes": [
+        {
+         "t": "ITIL 4.0",
+         "s": "서비스 가치 시스템 · 4차원 모델",
+         "topics": [
+          "ITIL(IT Infrastructure Library) 4.0"
+         ]
+        },
+        {
+         "t": "SLM",
+         "s": "Service Catalog · OLA · SLM 엔진",
+         "topics": [
+          "서비스 수준 관리 (SLM, Service Level Management)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "서비스 수준 측정",
+       "boxes": [
+        {
+         "t": "SLA 주요지표",
+         "s": "서비스 가동률 · SR 적기 처리율",
+         "topics": [
+          "ITSM(Information Technology Service Management)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "품질 위험",
+       "boxes": [
+        {
+         "t": "기술 부채",
+         "s": "임시방편 · 리팩토링과 테스팅",
+         "topics": [
+          "기술 부채(Technical Debt)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[지거서지실 조정파가] 구성요소",
+     "[계참설획제개] 서비스 가치사슬(Service Value Chain)",
+     "[카스(에)오 플로(리)엔] 구성요소"
+    ],
+    "core": []
+   },
+   "업무 연속성": {
+    "no": 5,
+    "title": "업무 연속성",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 계획 → 분석 → 복구 → 제도",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "① BCP",
+         "s": "무중단 · BIA · DRS",
+         "topics": [
+          "BCP (Business Continuity Planning)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "영향 분석",
+       "boxes": [
+        {
+         "t": "② BIA",
+         "s": "우선순위 산정 · 손실평가",
+         "topics": [
+          "BIA (Business Impact Analysis)"
+         ]
+        },
+        {
+         "t": "BCP 지표",
+         "s": "MBCO · MTPD · MAO",
+         "topics": [
+          "BCP 지표 중 MBCO, MTPD, MAO"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "복구 체계",
+       "boxes": [
+        {
+         "t": "③ DRS",
+         "s": "Mirror Site · Hot Site",
+         "topics": [
+          "DRS (Disaster Recovery System)"
+         ]
+        },
+        {
+         "t": "DRaaS",
+         "s": "Failover · Failback",
+         "topics": [
+          "DRaaS(Disaster Recovery as a Service)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "표준·제도",
+       "boxes": [
+        {
+         "t": "ISO 22301",
+         "s": "PDCA · BCMS",
+         "topics": [
+          "ISO 22301"
+         ]
+        },
+        {
+         "t": "정보시스템 등급제",
+         "s": "A1 ~ A4 · 국민 영향도",
+         "topics": [
+          "정보시스템 등급제"
+         ]
+        },
+        {
+         "t": "디지털 안전 3법",
+         "s": "방송통신발전법 · 정보통신망법 · 전기통신사업법",
+         "topics": [
+          "디지털 안전 3법"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[미핫웜콜] DR센터 유형 — 구축유형별",
+     "[상공외독] DR센터 유형 — 운영형태별",
+     "[관지D] 모델",
+     "[조리계지운성개] 주요내용",
+     "[방정전] 디지털 안전 3법 주요 개정 내용"
+    ],
+    "core": []
+   },
+   "기술·성과 평가": {
+    "no": 6,
+    "title": "기술·성과 평가",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 기술 평가 → 성과 관리",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "TRL",
+         "s": "기초연구 단계 · 양산 단계 · 1~9",
+         "topics": [
+          "TRL(Technology Readiness Level)"
+         ]
+        },
+        {
+         "t": "기술수용 주기",
+         "s": "혁신 수용자 · 캐즘",
+         "topics": [
+          "기술수용 주기(Technology Adoption Life Cycle)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "가치·권리",
+       "boxes": [
+        {
+         "t": "기술 가치 평가",
+         "s": "수익접근법 · 원가접근법 · 시장접근법",
+         "topics": [
+          "기술 가치 평가"
+         ]
+        },
+        {
+         "t": "지식재산권",
+         "s": "산업재산권 · 저작권 · 신지식재산권",
+         "topics": [
+          "지식재산권"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "성과 관리",
+       "boxes": [
+        {
+         "t": "PDCA",
+         "s": "계획·실행·평가·개선",
+         "topics": [
+          "PDCA(Plan-Do-Check-Act, Deming Cycle)"
+         ]
+        },
+        {
+         "t": "BSC·IT-BSC",
+         "s": "재무 관점 · 고객 관점 · 미래지향",
+         "topics": [
+          "BSC (Balanced Scorecard), IT-BSC (IT-Balanced Scorecard)"
+         ]
+        },
+        {
+         "t": "OKR",
+         "s": "Objectives · Key Results",
+         "topics": [
+          "OKR"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[혁선전후지] 개념도",
+     "[기권시사] 평가요인 분석",
+     "[수원시] 평가방법",
+     "[산저신 특실디상 재인인 영데식반] 분류",
+     "[재고내학 기사운미] BSC & IT-BSC"
+    ],
+    "core": []
+   },
+   "혁신·신경제 모델": {
+    "no": 7,
+    "title": "혁신·신경제 모델",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 분류 체계",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "ESG 경영",
+         "s": "환경 · 사회 · 지배구조",
+         "topics": [
+          "ESG 경영"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "혁신 방법",
+       "boxes": [
+        {
+         "t": "디자인 씽킹",
+         "s": "공감 · 프로토타이핑",
+         "topics": [
+          "디자인 씽킹(Design Thinking)"
+         ]
+        },
+        {
+         "t": "그로스 해킹",
+         "s": "AARRR 기법 · A/B 테스트",
+         "topics": [
+          "그로스 해킹(Growth hacking)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "신경제 모델",
+       "boxes": [
+        {
+         "t": "서비타이제이션",
+         "s": "제품의 서비스화 · PSS",
+         "topics": [
+          "서비타이제이션(Servitization)"
+         ]
+        },
+        {
+         "t": "프로토콜 경제",
+         "s": "블록체인 · 탈중앙 · 탈독점",
+         "topics": [
+          "프로토콜 경제(Protocol Economy)"
+         ]
+        },
+        {
+         "t": "의도 경제",
+         "s": "주목경제 · 의도 인식/분류 모델",
+         "topics": [
+          "의도 경제(Intention Economy)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "시민 참여",
+       "boxes": [
+        {
+         "t": "시빅 해킹",
+         "s": "공공 데이터 · 공공 API",
+         "topics": [
+          "시빅 해킹(Civic Hacking)"
+         ]
+        },
+        {
+         "t": "리빙랩·S.O.S랩",
+         "s": "운영 기획 · 대안 실험 · 사업화",
+         "topics": [
+          "리빙랩(Living Lab), S.O.S랩"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[환사지] ESG 구성요소",
+     "[공정아프테] 절차",
+     "[A코퍼] 기법",
+     "[서제시] 유형",
+     "[서제시] 프로토콜 경제 유형",
+     "[기탐실평공] 리빙랩 프로세스",
+     "[조개구실공사] S.O.S랩 프로세스 — Problem에서 Value로, 바탕은 공감"
+    ],
+    "core": []
+   }
+  },
+  "keys": {
+   "환경분석": "내부환경분석 · 외부환경분석",
+   "가치사슬(Value Chain)": "주 활동 · 지원 활동",
+   "BCG Matrix": "포트폴리오 분석 · Cash Cow",
+   "Ansoff Matrix": "시장 침투 · 성장 전략 설정",
+   "MECE와 LISS": "상호 배제 · 핵심 산출",
+   "IT 거버넌스(IT-Governance)": "전략적 연계 · 가치 전달",
+   "ISO 38500:2024": "평가 · 지휘 · 감독",
+   "IT-Compliance": "Sarbanes-Oxley · 내부 통제",
+   "ISP (Information Strategy Planning)": "현황분석 · 목표모델설계",
+   "ISMP (Information System Master Plan)": "RFP · 기능점수",
+   "ISP 및 ISMP 수립 공통가이드 9판(2025.05)": "소규모 · 클라우드 우선 적용",
+   "정보시스템 하드웨어 규모산정 지침": "수식계산법 · 참조법",
+   "정보화 투자관리 가이드": "대규모 · AI 사업 PoC",
+   "IT 투자성과 평가": "NPV · ROI",
+   "ITSM(Information Technology Service Management)": "SLA · ITIL",
+   "ITIL(IT Infrastructure Library) 4.0": "서비스 가치 시스템 · 4차원 모델",
+   "서비스 수준 관리 (SLM, Service Level Management)": "OLA · SLM 엔진",
+   "기술 부채(Technical Debt)": "임시방편 · 추가적 위험 비용",
+   "BCP (Business Continuity Planning)": "RTO · RPO",
+   "BIA (Business Impact Analysis)": "우선순위 산정 · 손실평가",
+   "BCP 지표 중 MBCO, MTPD, MAO": "MBCO · MTPD · MAO",
+   "DRS (Disaster Recovery System)": "Hot Site · Cold Site",
+   "DRaaS(Disaster Recovery as a Service)": "Failover · Replication",
+   "ISO 22301": "PDCA · BCMS",
+   "정보시스템 등급제": "A1 ~ A4 · 국민 영향도",
+   "디지털 안전 3법": "방송통신발전법 · 전기통신사업법",
+   "TRL(Technology Readiness Level)": "기초연구 단계 · 양산 단계",
+   "기술수용 주기(Technology Adoption Life Cycle)": "캐즘 · 혁신 수용자",
+   "기술 가치 평가": "수익접근법 · 원가접근법",
+   "지식재산권": "산업재산권 · 저작권",
+   "PDCA(Plan-Do-Check-Act, Deming Cycle)": "Plan(계획) · Act(개선)",
+   "BSC (Balanced Scorecard), IT-BSC (IT-Balanced Scorecard)": "재무 관점 · 학습과 성장",
+   "OKR": "Objectives · Key Results",
+   "ESG 경영": "지속 가능 · 지배구조",
+   "디자인 씽킹(Design Thinking)": "공감 · 문제 정의",
+   "그로스 해킹(Growth hacking)": "AARRR 기법 · Cohort 분석",
+   "서비타이제이션(Servitization)": "제품의 서비스화 · 서비스의 제품화",
+   "프로토콜 경제(Protocol Economy)": "탈중앙 · 탈독점",
+   "의도 경제(Intention Economy)": "주목경제 · 의도 인식/분류 모델",
+   "시빅 해킹(Civic Hacking)": "시민 협업 · 공공 데이터",
+   "리빙랩(Living Lab), S.O.S랩": "운영 기획 · 사업화"
+  }
+ },
+ "SC": {
+  "stages": [
+   {
+    "name": "1단계 암호·인증 기초",
+    "areas": [
+     "암호 기술",
+     "인증·접근 통제"
+    ]
+   },
+   {
+    "name": "2단계 공격과 방어",
+    "areas": [
+     "공격 기법",
+     "애플리케이션 보안",
+     "인프라·융합 보안"
+    ]
+   },
+   {
+    "name": "3단계 관제·관리",
+    "areas": [
+     "관제·침해 대응",
+     "보안 관리·개인정보"
+    ]
+   }
+  ],
+  "areas": {
+   "암호 기술": {
+    "no": 1,
+    "title": "암호 기술",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 기초 → 해시·키 교환 → 공격 → 양자 대응",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "① 암호화",
+         "s": "대칭키 암호화 · 비대칭키 암호화",
+         "topics": [
+          "암호화(Encryption)"
+         ]
+        },
+        {
+         "t": "블록 암호화",
+         "s": "ECB · CBC · CTR",
+         "topics": [
+          "블록 암호화(Block Cipher)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "설계 원칙",
+       "boxes": [
+        {
+         "t": "Shannon 설계 원칙",
+         "s": "혼돈 · 확산",
+         "topics": [
+          "Shannon의 암호 설계 원칙"
+         ]
+        },
+        {
+         "t": "보안 강도",
+         "s": "2^n · 암호 키 길이",
+         "topics": [
+          "암호학적 보안 강도(Security Strength)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "해시·키 교환",
+       "boxes": [
+        {
+         "t": "② 해시 함수 안전성",
+         "s": "역상 저항성 · 충돌 저항성",
+         "topics": [
+          "해시 함수의 안전성"
+         ]
+        },
+        {
+         "t": "솔트·키 스트레칭",
+         "s": "Salt · Iteration Count",
+         "topics": [
+          "해시 솔트(Salt)와 키 스트레칭(Key Stretching)"
+         ]
+        },
+        {
+         "t": "디피-헬만",
+         "s": "공개망 · 이산대수의 어려움",
+         "topics": [
+          "디피-헬만 알고리즘(Diffie-Hellman Algorithm)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "공격",
+       "boxes": [
+        {
+         "t": "③ 암호 분석 공격",
+         "s": "COA · KPA · CPA",
+         "topics": [
+          "암호 분석 공격(Cryptanalysis Attacks) 기법"
+         ]
+        },
+        {
+         "t": "부채널 공격",
+         "s": "전력소모 · 마스킹 기법",
+         "topics": [
+          "부채널 공격(Side Channel Attack)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "양자 시대 대응",
+       "boxes": [
+        {
+         "t": "④ 양자 암호",
+         "s": "양자 키 분배(QKD) · BB84",
+         "topics": [
+          "양자 암호(Quantum Cryptography)"
+         ]
+        },
+        {
+         "t": "포스트 양자 암호",
+         "s": "격자 · 해시기반 전자서명",
+         "topics": [
+          "포스트 양자 암호(Post-Quantum Cryptography)"
+         ]
+        },
+        {
+         "t": "HNDL 공격",
+         "s": "선수집 후해독 · Mosca 정리",
+         "topics": [
+          "HNDL(Harvest Now Decrypt Later) 공격"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[대전압불확] 암호화 기법"
+    ],
+    "core": []
+   },
+   "인증·접근 통제": {
+    "no": 2,
+    "title": "인증·접근 통제",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 서명 → 인증 → 인가 → 경계 보안",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "① 전자봉투",
+         "s": "비밀키 · 공개키 · 기밀성",
+         "topics": [
+          "전자봉투(Digital Envelope)"
+         ]
+        },
+        {
+         "t": "이중 서명",
+         "s": "구매 정보 · 지불 정보",
+         "topics": [
+          "이중 서명(Dual Signature)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "블록체인 응용",
+       "boxes": [
+        {
+         "t": "다중 서명",
+         "s": "N of M 서명 · P2SH",
+         "topics": [
+          "다중 서명(Multi Signature)"
+         ]
+        },
+        {
+         "t": "블록체인 암호기술",
+         "s": "영지식 증명 · 임계 서명",
+         "topics": [
+          "블록체인 암호기술 가이드라인"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "사용자 인증",
+       "boxes": [
+        {
+         "t": "② 생체 인증",
+         "s": "FRR · FAR · 유일성",
+         "topics": [
+          "생체 인증(텔레바이오 인증)"
+         ]
+        },
+        {
+         "t": "패스키",
+         "s": "Passwordless · FIDO",
+         "topics": [
+          "패스키(Passkey)"
+         ]
+        },
+        {
+         "t": "간편인증 가이드라인",
+         "s": "클라이언트 시크릿 · 마스터 시크릿",
+         "topics": [
+          "간편인증 인터페이스 가이드라인"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "권한 부여",
+       "boxes": [
+        {
+         "t": "③ OAuth 2.0",
+         "s": "권한 서버 · 액세스 토큰",
+         "topics": [
+          "OAuth(Open Authorize) 2.0"
+         ]
+        },
+        {
+         "t": "접근 통제",
+         "s": "MAC · DAC · RBAC",
+         "topics": [
+          "접근 제어/접근 통제(Access Control)"
+         ]
+        },
+        {
+         "t": "접근 통제 모델",
+         "s": "Bell-LaPadula · BIBA",
+         "topics": [
+          "접근 통제 모델"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "경계 보안",
+       "boxes": [
+        {
+         "t": "④ 제로트러스트 2.0",
+         "s": "지속적 검증 · 최소 권한",
+         "topics": [
+          "제로트러스트 가이드라인 2.0"
+         ]
+        },
+        {
+         "t": "SDP",
+         "s": "선 인증·후 연결 · SDP Controller",
+         "topics": [
+          "SDP(Software Defined Perimeter)"
+         ]
+        },
+        {
+         "t": "N2SF",
+         "s": "C/S/O 등급분류 · 기밀 정보(C)",
+         "topics": [
+          "국가 망 보안체계(N2SF)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[지열홍정 음걸행서] 생체 유형"
+    ],
+    "core": []
+   },
+   "공격 기법": {
+    "no": 3,
+    "title": "공격 기법",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 공격 경로 → 악성코드 → 지능형 공격",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "네트워크 공격",
+         "s": "MITM · ARP 스푸핑",
+         "topics": [
+          "스니핑(Sniffing) & 스푸핑(Spoofing)"
+         ]
+        },
+        {
+         "t": "DoS",
+         "s": "가용성 공격 · SYN Flooding",
+         "topics": [
+          "DoS(Denial of Service)"
+         ]
+        },
+        {
+         "t": "DRDoS",
+         "s": "반사 · 증폭 · Source IP Spoofing",
+         "topics": [
+          "DRDoS(Distributed Reflection DoS)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "유포·침투",
+       "boxes": [
+        {
+         "t": "드라이브 바이 다운로드",
+         "s": "Landing Site · Dropper",
+         "topics": [
+          "드라이브 바이 다운로드(Drive By Download)"
+         ]
+        },
+        {
+         "t": "공급망 공격",
+         "s": "개발환경 침투 · SBOM",
+         "topics": [
+          "공급망 공격(Supply Chain Attack)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "악성코드 설치",
+       "boxes": [
+        {
+         "t": "루트킷",
+         "s": "은닉·후킹 · 백도어",
+         "topics": [
+          "루트킷(Rootkit)"
+         ]
+        },
+        {
+         "t": "BPF Door",
+         "s": "매직 패킷 · BPF Filter",
+         "topics": [
+          "BPF(Berkeley Packet Filter) Door"
+         ]
+        },
+        {
+         "t": "RaaS",
+         "s": "랜섬웨어 · 화이트리스트 기반관리",
+         "topics": [
+          "RaaS(Ransomware as a Service)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "지능화",
+       "boxes": [
+        {
+         "t": "APT 공격",
+         "s": "침투 · 탐색 · 수집",
+         "topics": [
+          "APT(Advanced Persistent Threat) 공격"
+         ]
+        },
+        {
+         "t": "딥보이스 피싱",
+         "s": "음성 클로닝 · Neural TTS",
+         "topics": [
+          "딥보이스(Deep Voice) 피싱"
+         ]
+        },
+        {
+         "t": "사이버전",
+         "s": "비대칭 전력 · 사이버전 방어 기술",
+         "topics": [
+          "사이버전(Cyber Warfare)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "애플리케이션 보안": {
+    "no": 4,
+    "title": "애플리케이션 보안",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 취약점 → 보안 개발 → 보호 → AI 보안",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "① OWASP 2021",
+         "s": "인젝션 · 취약한 접근 통제",
+         "topics": [
+          "OWASP Top 10:2021"
+         ]
+        },
+        {
+         "t": "OWASP 2025 개정",
+         "s": "소프트웨어 공급망 실패 · 예외적 조건의 오처리",
+         "topics": [
+          "OWASP Top 10:2025"
+         ]
+        },
+        {
+         "t": "SSRF",
+         "s": "Blind SSRF · 내부 네트워크 스캔",
+         "topics": [
+          "SSRF(Server-Side Request Forgery)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "방어",
+       "boxes": [
+        {
+         "t": "WAAP",
+         "s": "WAF · API 보호 · Bot 보호",
+         "topics": [
+          "WAAP(Web Application and API Protection)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "설계·구현",
+       "boxes": [
+        {
+         "t": "② 위협 모델링",
+         "s": "STRIDE · DREAD · DFD",
+         "topics": [
+          "위협 모델링(Threat Modeling)"
+         ]
+        },
+        {
+         "t": "시큐어 코딩",
+         "s": "입력값 검증 · 보안 기능",
+         "topics": [
+          "시큐어 코딩(Secure Coding)"
+         ]
+        },
+        {
+         "t": "오픈소스 보안위협",
+         "s": "Log4j · Zero day Attack",
+         "topics": [
+          "오픈소스 SW 보안위협"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "개발 주기 통합",
+       "boxes": [
+        {
+         "t": "DevSecOps",
+         "s": "CI/CD · 자동화",
+         "topics": [
+          "DevSecOps"
+         ]
+        },
+        {
+         "t": "SSDF",
+         "s": "조직 준비(PO) · 취약점 대응(RV)",
+         "topics": [
+          "Secure Software Development Framework(SSDF)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "SW·콘텐츠 보호",
+       "boxes": [
+        {
+         "t": "③ SW난독화",
+         "s": "제어 난독화 · 데이터 난독화",
+         "topics": [
+          "SW난독화"
+         ]
+        },
+        {
+         "t": "DRM",
+         "s": "클리어링 하우스 · Packager",
+         "topics": [
+          "DRM(Digital Right Management)"
+         ]
+        },
+        {
+         "t": "워터마킹·핑거프린팅",
+         "s": "비가시성 · 공모공격",
+         "topics": [
+          "디지털 워터마킹(Digital Watermarking)",
+          "핑거프린팅(Fingerprinting)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "AI 보안",
+       "boxes": [
+        {
+         "t": "④ OWASP LLM 2025",
+         "s": "프롬프트 인젝션 · 과도한 대행",
+         "topics": [
+          "OWASP Top 10 for LLM Application 2025"
+         ]
+        },
+        {
+         "t": "오펜시브 AI",
+         "s": "공격 자동화 · CTEM",
+         "topics": [
+          "오펜시브 AI(Offensive AI)"
+         ]
+        },
+        {
+         "t": "AI Agent 위협",
+         "s": "메모리 오염 · 도구오용",
+         "topics": [
+          "AI Agent 보안위협"
+         ]
+        },
+        {
+         "t": "Agentic AI 위협",
+         "s": "Memory Poisoning · Tool Misuse",
+         "topics": [
+          "OWASP Agentic AI 위협 및 대응방안(Agentic AI Threats and Mitigations)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[입보시에코캡A] 시큐어 코딩 보안약점 제거 7대 항목",
+     "[프민공데부 과시벡잘무] 보안취약점"
+    ],
+    "core": []
+   },
+   "인프라·융합 보안": {
+    "no": 5,
+    "title": "인프라·융합 보안",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 계층별 보안 분류",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "IPSec",
+         "s": "AH · ESP · IKE",
+         "topics": [
+          "IPSec"
+         ]
+        },
+        {
+         "t": "TLS/SSL",
+         "s": "Handshake · Record",
+         "topics": [
+          "TLS/SSL(Secure Socket Layer)"
+         ]
+        },
+        {
+         "t": "VPN",
+         "s": "터널링 · SSL VPN · IPSec VPN",
+         "topics": [
+          "VPN(Virtual Private Network)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "DNS·메일",
+       "boxes": [
+        {
+         "t": "DNSSEC",
+         "s": "전자서명 · DNS 캐시 포이즈닝",
+         "topics": [
+          "DNSSEC(Domain Name System Security Extension)"
+         ]
+        },
+        {
+         "t": "DNS 싱크홀",
+         "s": "C&C서버 · 좀비 PC",
+         "topics": [
+          "DNS 싱크홀(Sinkhole)"
+         ]
+        },
+        {
+         "t": "DMARC",
+         "s": "SPF · DKIM",
+         "topics": [
+          "DMARC(Domain-based Message Authentication, Reporting and Conformance)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "클라우드 위협",
+       "boxes": [
+        {
+         "t": "클라우드 취약점·대응",
+         "s": "하이퍼바이저 감염 · VMI",
+         "topics": [
+          "클라우드 컴퓨팅 취약점, 대응기술"
+         ]
+        },
+        {
+         "t": "ISO 27017·27018",
+         "s": "클라우드 서비스 정보보호 통제 · 개인식별정보",
+         "topics": [
+          "ISO 27017",
+          "ISO 27018"
+         ]
+        },
+        {
+         "t": "CSAP",
+         "s": "보안인증기준 · 상·중·하 등급",
+         "topics": [
+          "클라우드 보안인증 등급제(CSAP)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "보안 서비스",
+       "boxes": [
+        {
+         "t": "SECaaS",
+         "s": "CSP · SSP",
+         "topics": [
+          "SECaaS(Security as a Service)"
+         ]
+        },
+        {
+         "t": "CWPP & CSPM",
+         "s": "워크로드 · 규정 준수 위반",
+         "topics": [
+          "CWPP(Cloud Workload Protection Platform) & CSPM(Cloud Security Posture Management)"
+         ]
+        },
+        {
+         "t": "SASE",
+         "s": "SD-WAN · ZTNA",
+         "topics": [
+          "SASE(Secure Access Service Edge)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "차량 보안",
+       "boxes": [
+        {
+         "t": "자율주행 자동차 보안",
+         "s": "펌웨어 변조 · Secure Boot",
+         "topics": [
+          "자율주행 자동차 보안취약점 및 대응방안"
+         ]
+        },
+        {
+         "t": "ISO 21434",
+         "s": "사이버 보안 활동 프로세스",
+         "topics": [
+          "차량 사이버 보안 국제 표준(ISO 21434)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "산업제어",
+       "boxes": [
+        {
+         "t": "스마트팩토리 보안",
+         "s": "PLC · HMI · MES",
+         "topics": [
+          "스마트팩토리 보안취약점 및 대응방안"
+         ]
+        },
+        {
+         "t": "IEC 62443",
+         "s": "7대 기본 요구사항 · Component",
+         "topics": [
+          "IEC 62443"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "스마트 인프라",
+       "boxes": [
+        {
+         "t": "스마트시티 보안",
+         "s": "경량 암호화 · DTLS/TLS",
+         "topics": [
+          "스마트시티 보안취약점 및 대응방안"
+         ]
+        },
+        {
+         "t": "디지털 트윈 보안",
+         "s": "생성 · 전달 · 종합과 분석",
+         "topics": [
+          "디지털 트윈(Digital Twin)의 보안 취약점 및 대응방안"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "관제·침해 대응": {
+    "no": 6,
+    "title": "관제·침해 대응",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 탐지 → 선제 대응 → 사후 조사 → 회복",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "① 차세대 SIEM",
+         "s": "UEBA · SOAR",
+         "topics": [
+          "차세대 SIEM(Security Information and Event Management)"
+         ]
+        },
+        {
+         "t": "EDR",
+         "s": "Predict · Detect · Response",
+         "topics": [
+          "EDR(Endpoint Detection and Response)"
+         ]
+        },
+        {
+         "t": "XDR",
+         "s": "보안 데이터 통합 분석",
+         "topics": [
+          "XDR(eXtended Detection Response)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "선제 대응",
+       "boxes": [
+        {
+         "t": "② 공격 표면 관리",
+         "s": "EASM · Outside-In 방식",
+         "topics": [
+          "공격 표면 관리(Attack Surface Management)"
+         ]
+        },
+        {
+         "t": "CTEM",
+         "s": "범위지정 · 우선순위 · 동원",
+         "topics": [
+          "지속적인 위협 노출 관리(CTEM)"
+         ]
+        },
+        {
+         "t": "위협 헌팅",
+         "s": "가설 수립 · Cyber Kill Chain",
+         "topics": [
+          "위협 헌팅(Threat Hunting)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "유인·추론",
+       "boxes": [
+        {
+         "t": "사이버 디셉션",
+         "s": "미끼(Decoy) · 허니팟(HoneyPot)",
+         "topics": [
+          "사이버 디셉션(Cyber Deception)"
+         ]
+        },
+        {
+         "t": "사이버 게놈",
+         "s": "아티팩트 센트릭 · 유사도 분석",
+         "topics": [
+          "사이버 게놈(Cyber genome)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "사고 발생 시",
+       "boxes": [
+        {
+         "t": "③ 디지털 포렌식",
+         "s": "무결성의 원칙 · 증거물 획득",
+         "topics": [
+          "디지털 포렌식(Digital Forensic)"
+         ]
+        },
+        {
+         "t": "클라우드 포렌식",
+         "s": "사법관할권 · 국제 공조",
+         "topics": [
+          "클라우드 포렌식(Cloud Forensic)"
+         ]
+        },
+        {
+         "t": "안티 포렌식",
+         "s": "와이핑(Wiping) · 데이터 은닉",
+         "topics": [
+          "안티 포렌식(Anti-forensic)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "소송 대응",
+       "boxes": [
+        {
+         "t": "e-Discovery",
+         "s": "EDRM · ESI",
+         "topics": [
+          "전자증거개시제도(e-Discovery)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "회복력",
+       "boxes": [
+        {
+         "t": "④ 디지털 면역 시스템",
+         "s": "관찰성 · 카오스 엔지니어링",
+         "topics": [
+          "디지털 면역 시스템(DIS, Digital Immune System)"
+         ]
+        },
+        {
+         "t": "사이버 레질리언스",
+         "s": "사이버 복구 계획 · 비즈니스 영향 분석",
+         "topics": [
+          "사이버 레질리언스(Cyber Resilience)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[정재신연무] 포렌식의 5대 원칙",
+     "[수증보분보] 포렌식 절차"
+    ],
+    "core": []
+   },
+   "보안 관리·개인정보": {
+    "no": 7,
+    "title": "보안 관리·개인정보",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 관리 체계 → 개인정보 원칙 → 처리 → 강화 기술",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "① 위험분석",
+         "s": "베이스라인 접근법 · 상세 위험 분석",
+         "topics": [
+          "위험분석 방법론 (ISO/IEC 1335-1, 위험분석 전략/평가)"
+         ]
+        },
+        {
+         "t": "ISMS-P",
+         "s": "관리체계 수립 및 운영 · 보호대책 요구사항",
+         "topics": [
+          "정보보호 및 개인정보보호 관리체계 인증(ISMS-P)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "인증·공시",
+       "boxes": [
+        {
+         "t": "CC 평가·인증",
+         "s": "ISO 15408 · 보호 프로파일",
+         "topics": [
+          "정보보호제품 평가·인증(CC 평가·인증) 제도"
+         ]
+        },
+        {
+         "t": "정보보호 공시제도",
+         "s": "투자 현황 · 인력 현황",
+         "topics": [
+          "정보보호 공시제도"
+         ]
+        },
+        {
+         "t": "CMMC",
+         "s": "FOUNDATIONAL · EXPERT",
+         "topics": [
+          "사이버 보안 성숙도 모델 인증(CMMC, Cybersecurity Maturity Model Certification)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "개인정보 원칙",
+       "boxes": [
+        {
+         "t": "② 프라이버시 8원칙",
+         "s": "수집 제한 · 목적 명확화",
+         "topics": [
+          "개인정보 프라이버시 8원칙"
+         ]
+        },
+        {
+         "t": "개인정보 중심 설계",
+         "s": "사전대비 · 기본값 설정",
+         "topics": [
+          "개인정보보호 중심 설계(Privacy by Design)"
+         ]
+        },
+        {
+         "t": "PbD 인증제도",
+         "s": "조직적 보호조치 · ISO 31700",
+         "topics": [
+          "PbD(Privacy by Design) 인증제도"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "영향 평가·표준",
+       "boxes": [
+        {
+         "t": "개인정보 영향평가",
+         "s": "사전준비단계 · 영향평가 수행단계",
+         "topics": [
+          "개인정보 영향평가(Privacy Impact Assessment)"
+         ]
+        },
+        {
+         "t": "ISO 27701",
+         "s": "PIMS · Gap Analysis",
+         "topics": [
+          "ISO 27701"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "처리 지침",
+       "boxes": [
+        {
+         "t": "③ 가명정보 처리",
+         "s": "가명처리 · 적정성 검토",
+         "topics": [
+          "가명정보 처리 가이드라인"
+         ]
+        },
+        {
+         "t": "가명처리 기법",
+         "s": "삭제기술 · 일반화 · 무작위화 기술",
+         "topics": [
+          "가명처리(Pseudonymization) 기법"
+         ]
+        },
+        {
+         "t": "ISO/IEC 20889",
+         "s": "K-익명성 · L-다양성",
+         "topics": [
+          "ISO/IEC 20889"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "민감 영역",
+       "boxes": [
+        {
+         "t": "생체정보 보호 안내서",
+         "s": "원본정보 · 특징정보",
+         "topics": [
+          "생체정보 보호 안내서(24.12)"
+         ]
+        },
+        {
+         "t": "AI 프라이버시 리스크",
+         "s": "리스크 식별 · 리스크 경감",
+         "topics": [
+          "AI 프라이버시 리스크 관리"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "강화 기술",
+       "boxes": [
+        {
+         "t": "④ 개인정보 보호기술",
+         "s": "정책협상 · 익명화",
+         "topics": [
+          "개인정보 보호기술"
+         ]
+        },
+        {
+         "t": "PEC",
+         "s": "재현 데이터 · 차분 프라이버시",
+         "topics": [
+          "PEC(Privacy-Enhancing Computation)"
+         ]
+        },
+        {
+         "t": "PEC 기술 종류",
+         "s": "부트스트래핑 · 영지식성 · 신뢰 실행 환경",
+         "topics": [
+          "동형 암호(Homomorphic Encryption)",
+          "영지식증명(Zero Knowledge Proof)",
+          "기밀컴퓨팅(Confidential Computing)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   }
+  },
+  "keys": {
+   "암호화(Encryption)": "대칭키 암호화 · 비대칭키 암호화",
+   "블록 암호화(Block Cipher)": "ECB · CBC · CTR",
+   "Shannon의 암호 설계 원칙": "혼돈(대치) · 확산(전치)",
+   "암호학적 보안 강도(Security Strength)": "2^n · 암호 키 길이",
+   "해시 함수의 안전성": "역상 저항성 · 충돌 저항성",
+   "해시 솔트(Salt)와 키 스트레칭(Key Stretching)": "Salt · 해시 함수 반복 실행",
+   "디피-헬만 알고리즘(Diffie-Hellman Algorithm)": "이산대수의 어려움 · g^xy mod p",
+   "암호 분석 공격(Cryptanalysis Attacks) 기법": "COA · CPA · 커크호프의 원칙",
+   "부채널 공격(Side Channel Attack)": "전력소모 · 차분 부채널 공격",
+   "양자 암호(Quantum Cryptography)": "양자 키 분배(QKD) · BB84",
+   "포스트 양자 암호(Post-Quantum Cryptography)": "격자기반 · 해시기반 전자서명",
+   "HNDL(Harvest Now Decrypt Later) 공격": "선수집 후해독 · PQC 마이그레이션",
+   "전자봉투(Digital Envelope)": "비밀키 · 공개키 · 기밀성",
+   "이중 서명(Dual Signature)": "구매 정보 · 지불 정보",
+   "다중 서명(Multi Signature)": "N of M 서명 · P2SH",
+   "블록체인 암호기술 가이드라인": "암호 사용 기준 · 합의 프로토콜",
+   "생체 인증(텔레바이오 인증)": "FRR · FAR · 유일성",
+   "패스키(Passkey)": "Passwordless · Authenticator",
+   "간편인증 인터페이스 가이드라인": "클라이언트 시크릿 · 마스터 시크릿",
+   "OAuth(Open Authorize) 2.0": "권한 서버 · 액세스 토큰",
+   "접근 제어/접근 통제(Access Control)": "MAC · DAC · RBAC",
+   "접근 통제 모델": "Bell-LaPadula · BIBA",
+   "제로트러스트 가이드라인 2.0": "지속적 검증 · 최소 권한",
+   "SDP(Software Defined Perimeter)": "선 인증·후 연결 · SDP Controller",
+   "국가 망 보안체계(N2SF)": "C/S/O 등급분류 · 위협식별",
+   "스니핑(Sniffing) & 스푸핑(Spoofing)": "MITM · ARP 캐시변조",
+   "DoS(Denial of Service)": "서비스 거부 · SYN Flooding",
+   "DRDoS(Distributed Reflection DoS)": "반사 · 증폭 · NTP",
+   "루트킷(Rootkit)": "은닉·후킹 · 백도어",
+   "BPF(Berkeley Packet Filter) Door": "매직 패킷 · BPF Filter",
+   "RaaS(Ransomware as a Service)": "랜섬웨어 · 익명 네트워크",
+   "드라이브 바이 다운로드(Drive By Download)": "Landing Site · Exploit Server",
+   "공급망 공격(Supply Chain Attack)": "개발환경 침투 · SBOM",
+   "사이버전(Cyber Warfare)": "비대칭 전력 · 전선의 부재",
+   "APT(Advanced Persistent Threat) 공격": "지능화/지속적 · 침투 · 제어(유출)",
+   "딥보이스(Deep Voice) 피싱": "음성 클로닝 · Neural TTS",
+   "OWASP Top 10:2021": "인젝션 · 취약한 접근 통제",
+   "OWASP Top 10:2025": "소프트웨어 공급망 실패 · 예외적 조건의 오처리",
+   "SSRF(Server-Side Request Forgery)": "서버측 요청 조작 · Blind SSRF",
+   "WAAP(Web Application and API Protection)": "WAF · API 보호 · Bot 보호",
+   "위협 모델링(Threat Modeling)": "STRIDE · DREAD · DFD",
+   "시큐어 코딩(Secure Coding)": "입력값 검증 · API 오용",
+   "DevSecOps": "개발과 운영에 보안 통합 · CI/CD",
+   "오픈소스 SW 보안위협": "Log4j · 소스 코드 공개",
+   "Secure Software Development Framework(SSDF)": "조직 준비(PO) · 취약점 대응(RV)",
+   "SW난독화": "구획 난독화 · 제어 난독화",
+   "DRM(Digital Right Management)": "클리어링 하우스 · Packager",
+   "디지털 워터마킹(Digital Watermarking)": "비가시성 · 견조성",
+   "핑거프린팅(Fingerprinting)": "구매자 정보 삽입 · 공모공격",
+   "OWASP Top 10 for LLM Application 2025": "프롬프트 인젝션 · 과도한 대행",
+   "오펜시브 AI(Offensive AI)": "공격 자동화 · CTEM",
+   "AI Agent 보안위협": "자율적 의사결정 · 인간 개입",
+   "OWASP Agentic AI 위협 및 대응방안(Agentic AI Threats and Mitigations)": "메모리 오염 · Rogue Agents",
+   "IPSec": "AH · ESP · IKE",
+   "TLS/SSL(Secure Socket Layer)": "Handshake · Record",
+   "VPN(Virtual Private Network)": "터널링 · SSL VPN",
+   "DNSSEC(Domain Name System Security Extension)": "DNSKEY · RRSIG",
+   "DNS 싱크홀(Sinkhole)": "C&C서버 · 좀비 PC",
+   "DMARC(Domain-based Message Authentication, Reporting and Conformance)": "SPF · DKIM",
+   "클라우드 컴퓨팅 취약점, 대응기술": "하이퍼바이저 감염 · VMI",
+   "ISO 27017": "ISO 27002 · 통제 항목",
+   "ISO 27018": "개인식별정보(PII) · 동의와 선택",
+   "클라우드 보안인증 등급제(CSAP)": "보안인증기준 · 상·중·하 등급",
+   "SECaaS(Security as a Service)": "CSP · SSP",
+   "CWPP(Cloud Workload Protection Platform) & CSPM(Cloud Security Posture Management)": "워크로드 · 규정 준수 위반",
+   "SASE(Secure Access Service Edge)": "SD-WAN · CASB",
+   "자율주행 자동차 보안취약점 및 대응방안": "펌웨어 변조 · Secure Boot",
+   "차량 사이버 보안 국제 표준(ISO 21434)": "조직 사이버 보안 관리 · 사이버 보안 검증",
+   "스마트팩토리 보안취약점 및 대응방안": "PLC · HMI · MES",
+   "IEC 62443": "시스템 무결성 · 사용제어",
+   "스마트시티 보안취약점 및 대응방안": "경량 암호화 · DTLS/TLS",
+   "디지털 트윈(Digital Twin)의 보안 취약점 및 대응방안": "생성 · 전달 · 종합과 분석",
+   "차세대 SIEM(Security Information and Event Management)": "UEBA · SOAR",
+   "EDR(Endpoint Detection and Response)": "Detect · Response · 침해지표",
+   "XDR(eXtended Detection Response)": "보안 데이터 통합 분석 · End Point",
+   "공격 표면 관리(Attack Surface Management)": "EASM · Outside-In 방식",
+   "지속적인 위협 노출 관리(CTEM)": "범위지정 · 동원 · MTTD",
+   "위협 헌팅(Threat Hunting)": "가설 수립 · 탐지자 개발",
+   "사이버 디셉션(Cyber Deception)": "미끼(Decoy) · 함정(Traps)",
+   "사이버 게놈(Cyber genome)": "아티팩트-센트릭 분석 · 서열 정렬",
+   "디지털 포렌식(Digital Forensic)": "연계보관의 원칙 · 무결성의 원칙",
+   "클라우드 포렌식(Cloud Forensic)": "사법관할권 · 국제 공조",
+   "안티 포렌식(Anti-forensic)": "와이핑(Wiping) · 슬랙공간 은닉",
+   "전자증거개시제도(e-Discovery)": "EDRM · ESI",
+   "디지털 면역 시스템(DIS, Digital Immune System)": "관찰성 · 카오스 엔지니어링",
+   "사이버 레질리언스(Cyber Resilience)": "기업 능력(Ability) · 사이버 복구 계획",
+   "위험분석 방법론 (ISO/IEC 1335-1, 위험분석 전략/평가)": "베이스라인 접근법 · 상세 위험 분석",
+   "정보보호 및 개인정보보호 관리체계 인증(ISMS-P)": "관리체계 수립 및 운영 · 보호대책 요구 사항",
+   "정보보호제품 평가·인증(CC 평가·인증) 제도": "보호 프로파일 · 보안 목표 명세서",
+   "정보보호 공시제도": "투자 현황 · 인력 현황",
+   "사이버 보안 성숙도 모델 인증(CMMC, Cybersecurity Maturity Model Certification)": "FOUNDATIONAL · ADVANCED · EXPERT",
+   "개인정보 프라이버시 8원칙": "수집 제한 · 목적 명확화",
+   "개인정보보호 중심 설계(Privacy by Design)": "사전대비 · 기본값 설정",
+   "PbD(Privacy by Design) 인증제도": "개인정보 처리의 적법성 · ISO 31700",
+   "개인정보 영향평가(Privacy Impact Assessment)": "사전준비단계 · 영향평가 수행단계",
+   "ISO 27701": "PIMS 관련 요구 사항 · Gap Analysis",
+   "가명정보 처리 가이드라인": "가명처리 · 적정성 검토",
+   "가명처리(Pseudonymization) 기법": "삭제기술 · 일반화 · 무작위화 기술",
+   "ISO/IEC 20889": "해부화 · 재현데이터",
+   "생체정보 보호 안내서(24.12)": "원본정보 · 특징정보",
+   "AI 프라이버시 리스크 관리": "리스크의 식별 · 리스크의 경감",
+   "개인정보 보호기술": "정책협상 · 익명화",
+   "PEC(Privacy-Enhancing Computation)": "재현 데이터 · 차분 프라이버시",
+   "동형 암호(Homomorphic Encryption)": "완전 동형 · 부트스트래핑",
+   "영지식증명(Zero Knowledge Proof)": "완전성 · 건전성 · 영지식성",
+   "기밀컴퓨팅(Confidential Computing)": "신뢰 실행 환경(TEE) · 실행증명"
+  }
+ },
+ "DX": {
+  "stages": [
+   {
+    "name": "1단계 클라우드 기반",
+    "areas": [
+     "클라우드 인프라",
+     "클라우드 네이티브·플랫폼"
+    ]
+   },
+   {
+    "name": "2단계 산업 융합",
+    "areas": [
+     "모빌리티",
+     "블록체인·디지털 자산"
+    ]
+   },
+   {
+    "name": "3단계 현장 지능화",
+    "areas": [
+     "제조·IoT·로봇",
+     "스마트 시티·공간·양자"
+    ]
+   },
+   {
+    "name": "4단계 디지털 사회·제도",
+    "areas": [
+     "데이터·디지털 사회·제도"
+    ]
+   }
+  ],
+  "areas": {
+   "클라우드 인프라": {
+    "no": 1,
+    "title": "클라우드 인프라",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 가상화 → 배치 → 운영",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "하이퍼바이저",
+         "s": "Bare-metal · Hosted · 전가상화",
+         "topics": [
+          "하이퍼바이저(Hypervisor)"
+         ]
+        },
+        {
+         "t": "리눅스 컨테이너",
+         "s": "Cgroup · Namespace",
+         "topics": [
+          "리눅스 컨테이너(Linux Container, LXC)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "컨테이너 확장",
+       "boxes": [
+        {
+         "t": "도커",
+         "s": "도커 엔진 · 도커 허브",
+         "topics": [
+          "도커(Docker)"
+         ]
+        },
+        {
+         "t": "쿠버네티스",
+         "s": "Control Plane · Pod · Kubelet",
+         "topics": [
+          "쿠버네티스(Kubernetes)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "배치 전략",
+       "boxes": [
+        {
+         "t": "멀티 클라우드",
+         "s": "중복형 · 분산형 · 벤더 분산형",
+         "topics": [
+          "멀티 클라우드(Multi-Cloud)"
+         ]
+        },
+        {
+         "t": "분산 클라우드",
+         "s": "EC · RC · CC",
+         "topics": [
+          "분산 클라우드(Distributed Cloud)"
+         ]
+        },
+        {
+         "t": "소버린 클라우드",
+         "s": "현지 법률 · 데이터 주권",
+         "topics": [
+          "소버린 클라우드(Sovereign Cloud)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "말단 처리",
+       "boxes": [
+        {
+         "t": "엣지·포그 컴퓨팅",
+         "s": "저지연 · 낮은 대역폭",
+         "topics": [
+          "엣지컴퓨팅(Edge Computing)과 포그컴퓨팅(Fog Computing)"
+         ]
+        },
+        {
+         "t": "서비스형 엣지 ML",
+         "s": "AutoML · 엣지 MLOps",
+         "topics": [
+          "서비스형 엣지 머신러닝(Edge Machine Learning as-a-Service)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "운영 최적화",
+       "boxes": [
+        {
+         "t": "오토 스케일링",
+         "s": "Scale Out · Scale In",
+         "topics": [
+          "오토 스케일링(Auto-Scaling)"
+         ]
+        },
+        {
+         "t": "FinOps",
+         "s": "Inform · Optimize · Operate",
+         "topics": [
+          "FinOps(Financial Operations)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "전환·도입",
+       "boxes": [
+        {
+         "t": "클라우드 마이그레이션",
+         "s": "Rehost · Replatform · Retire",
+         "topics": [
+          "클라우드 마이그레이션(Cloud Migration)"
+         ]
+        },
+        {
+         "t": "공공부문 SaaS 이용",
+         "s": "SaaS 이용 기획 · 클라우드 보안 인증",
+         "topics": [
+          "공공부문 SaaS 이용가이드 라인"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "클라우드 네이티브·플랫폼": {
+    "no": 2,
+    "title": "클라우드 네이티브·플랫폼",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 원칙 → 구성 → 운영 자동화",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "클라우드 네이티브",
+         "s": "Microservice · CI/CD · DevOps",
+         "topics": [
+          "클라우드 네이티브(Cloud Native)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "구성·지침",
+       "boxes": [
+        {
+         "t": "참조 아키텍처",
+         "s": "API Gateway · Service Proxy",
+         "topics": [
+          "클라우드 네이티브(Cloud Native) 참조 아키텍처"
+         ]
+        },
+        {
+         "t": "12·15-Factor App",
+         "s": "무상태 프로세스 · API 우선",
+         "topics": [
+          "Cloud Native 12-Factor App & 15-Factor"
+         ]
+        },
+        {
+         "t": "구축운영 상세가이드",
+         "s": "기획 → 구축 → 운영",
+         "topics": [
+          "클라우드 네이티브 구축운영 상세가이드('26.01)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "실행·보호",
+       "boxes": [
+        {
+         "t": "서버리스 아키텍처",
+         "s": "FaaS · BaaS · Pay per Use",
+         "topics": [
+          "서버리스 아키텍처(Serverless Architecture)"
+         ]
+        },
+        {
+         "t": "CNAPP",
+         "s": "CSPM · CWPP · CIEM",
+         "topics": [
+          "CNAPP(Cloud Native Application Protection Platform)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "개발·운영 자동화",
+       "boxes": [
+        {
+         "t": "깃옵스",
+         "s": "SSOT · Push 방식 · Pull 방식",
+         "topics": [
+          "깃옵스(GitOps)"
+         ]
+        },
+        {
+         "t": "플랫폼 엔지니어링",
+         "s": "인프라 자동화 · 분산 시스템 설계",
+         "topics": [
+          "플랫폼 엔지니어링(Platform Engineering)"
+         ]
+        },
+        {
+         "t": "로우 코드",
+         "s": "Drag & Drop UI · 적은 코드 구현",
+         "topics": [
+          "로우 코드(Low Code)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "AI 중심 확장",
+       "boxes": [
+        {
+         "t": "AI OS",
+         "s": "LLMCore · Memory Manager",
+         "topics": [
+          "AI OS(Artificial Intelligence Operating System)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "모빌리티": {
+    "no": 3,
+    "title": "모빌리티",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 차량 → 기능 안전 → 교통 서비스",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "자율주행 단계·핵심기술",
+         "s": "6단계 · 인지 · 판단",
+         "topics": [
+          "자율주행자동차의 자율주행기술 단계 및 핵심기술"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "인지 센서·지도",
+       "boxes": [
+        {
+         "t": "레이더 & 라이다",
+         "s": "전파 · 레이저파 · TOF/PS 방식",
+         "topics": [
+          "레이더(RADAR) & 라이다(LiDAR)"
+         ]
+        },
+        {
+         "t": "LDM",
+         "s": "정적지도 · 준동적지도 · 동적지도",
+         "topics": [
+          "LDM(Local Dynamic Map)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "SW로 정의",
+       "boxes": [
+        {
+         "t": "소프트웨어 정의 차량",
+         "s": "전장(E/E) 아키텍처 · 소프트웨어 플랫폼",
+         "topics": [
+          "소프트웨어 정의 차량(Software-Defined Vehicle)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "기능 안전",
+       "boxes": [
+        {
+         "t": "IEC 61508",
+         "s": "안전생명주기 · 안전무결성(SIL)",
+         "topics": [
+          "IEC 61508"
+         ]
+        },
+        {
+         "t": "ASIL",
+         "s": "잠재적 심각도 · 노출 가능성 · 통제 가능성",
+         "topics": [
+          "ASIL(Automotive Software Integrity Levels)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "교통 서비스",
+       "boxes": [
+        {
+         "t": "C-ITS",
+         "s": "양방향 통신 · V2V · V2I",
+         "topics": [
+          "C-ITS(Cooperative-Intelligent Transport Systems)"
+         ]
+        },
+        {
+         "t": "MaaS",
+         "s": "Seamless 교통 수단 · 통합 결제 시스템",
+         "topics": [
+          "MaaS(Mobility as a service)"
+         ]
+        },
+        {
+         "t": "UAM",
+         "s": "eVTOL · Vertiport · K-UAM",
+         "topics": [
+          "UAM(Urban Air Mobility)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[비운부조고완] 자율주행기술 단계",
+     "[인판제터] 자율주행 핵심기술",
+     "[개범위안할명] 안전기능 요구사항 도출과정"
+    ],
+    "core": []
+   },
+   "블록체인·디지털 자산": {
+    "no": 4,
+    "title": "블록체인·디지털 자산",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 문제 → 해결 → 활용",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "블록체인 트릴레마",
+         "s": "확장성 · 보안성 · 탈중앙화",
+         "topics": [
+          "블록체인 트릴레마(Trilemma)"
+         ]
+        },
+        {
+         "t": "블록체인 오라클 문제",
+         "s": "하드웨어 오라클 문제 · 소프트웨어 오라클 문제",
+         "topics": [
+          "블록체인 오라클 문제(Oracle Problem)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "해소 방안",
+       "boxes": [
+        {
+         "t": "라이트닝 네트워크",
+         "s": "Off-Chain · Payment Channel",
+         "topics": [
+          "라이트닝 네트워크(Lightning Network)"
+         ]
+        },
+        {
+         "t": "오라클 해결 방안",
+         "s": "투표 · 중앙값 · 중간자",
+         "topics": [
+          "블록체인 오라클 문제(Oracle Problem)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "탈중앙 웹",
+       "boxes": [
+        {
+         "t": "웹3.0",
+         "s": "데이터 소유권 · 탈중앙화 · 개인 맞춤형",
+         "topics": [
+          "웹3.0(Web 3.0)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "디지털 화폐·자산",
+       "boxes": [
+        {
+         "t": "CBDC",
+         "s": "단일 원장 방식 · 분산 원장 방식",
+         "topics": [
+          "중앙은행 디지털화폐(CBDC: Central Bank Digital Currency)"
+         ]
+        },
+        {
+         "t": "스테이블 코인",
+         "s": "법정화폐 담보형 · 발행(Mint) · 소각(Burn)",
+         "topics": [
+          "스테이블 코인(Stable coin)"
+         ]
+        },
+        {
+         "t": "RWA 토큰화",
+         "s": "RWA 토큰 · RWA 토큰 담보 대출",
+         "topics": [
+          "RWA(Real World Asset) 토큰화 프로토콜"
+         ]
+        },
+        {
+         "t": "증권형 토큰",
+         "s": "토큰 증권 · 자본시장법",
+         "topics": [
+          "증권형 토큰(STO, Security Token Offering)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "보관·결제",
+       "boxes": [
+        {
+         "t": "디지털 지갑",
+         "s": "신원 인증 · 전자서명 생성",
+         "topics": [
+          "디지털 지갑(Digital Wallet)"
+         ]
+        },
+        {
+         "t": "암호화폐 지갑",
+         "s": "핫월렛 · 콜드월렛 · Private Key",
+         "topics": [
+          "암호화폐 지갑(Cryptocurrency Wallet)"
+         ]
+        },
+        {
+         "t": "AP2",
+         "s": "위임장(Mandate) · x402 · MCP",
+         "topics": [
+          "AP2(Agent Payment Protocol)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "에이전틱 커머스",
+       "boxes": [
+        {
+         "t": "UCP",
+         "s": "Checkout · Order · A2A",
+         "topics": [
+          "UCP(Universal Commerce Protocol)"
+         ]
+        },
+        {
+         "t": "ACP",
+         "s": "Delegated Payment · 보안 요구사항",
+         "topics": [
+          "ACP(Agentic Commerce Protocol)"
+         ]
+        },
+        {
+         "t": "헤드리스 커머스",
+         "s": "프론트엔드 & 백엔드 분리 · 옴니 채널",
+         "topics": [
+          "헤드리스 커머스(Headless Commerce)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[하소] 오라클문제 유형"
+    ],
+    "core": []
+   },
+   "제조·IoT·로봇": {
+    "no": 5,
+    "title": "제조·IoT·로봇",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 스마트 제조 → 감지·저전력 → 로봇 자동화",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "스마트 팩토리",
+         "s": "4M+1E · 공장자동화 · 공장운영",
+         "topics": [
+          "스마트 팩토리 시스템(Smart Factory System)"
+         ]
+        },
+        {
+         "t": "소프트웨어 정의 제조",
+         "s": "SDF · SDSC · SDS",
+         "topics": [
+          "소프트웨어 정의 제조(SDM, Software Defined Manufacturing)"
+         ]
+        },
+        {
+         "t": "AI 예지 보전",
+         "s": "이상 탐지(오토인코더) · 잔여 수명(RUL) 예측",
+         "topics": [
+          "AI 예지 보전(Predictive Maintenance, PdM)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "가상 모사·연결",
+       "boxes": [
+        {
+         "t": "디지털 트윈",
+         "s": "가상 모델 · 동기화 · 시뮬레이션",
+         "topics": [
+          "디지털 트윈(Digital Twin)"
+         ]
+        },
+        {
+         "t": "디지털 스레드",
+         "s": "데이터 통합 · 데이터 연속성",
+         "topics": [
+          "디지털 스레드(Digital Thread)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "전환 확장",
+       "boxes": [
+        {
+         "t": "트윈 트랜스포메이션",
+         "s": "ESG · Digital Transformation",
+         "topics": [
+          "트윈 트랜스포메이션(Twin Transformation)"
+         ]
+        },
+        {
+         "t": "DXaaS/DTaaS",
+         "s": "빅데이터 · IoT · Cloud",
+         "topics": [
+          "DXaaS/DTaaS(Digital Transformation as a Service)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "현장 감지",
+       "boxes": [
+        {
+         "t": "지능형·자율형 IoT",
+         "s": "TinyML · 상황인지 기술 · 연합학습",
+         "topics": [
+          "지능형 IoT와 자율형 IoT"
+         ]
+        },
+        {
+         "t": "엠비언트 IoT",
+         "s": "에너지 하베스팅 · 페이징 전송",
+         "topics": [
+          "엠비언트 IoT(Ambient Internet of Things)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "저전력 동작",
+       "boxes": [
+        {
+         "t": "인터미턴트 컴퓨팅",
+         "s": "체크포인팅 기법 · 비휘발성 메모리",
+         "topics": [
+          "인터미턴트 컴퓨팅(Intermittent Computing)"
+         ]
+        },
+        {
+         "t": "앰비언트 인비저블 인텔리전스",
+         "s": "무형적 상호작용 · 상황인식",
+         "topics": [
+          "앰비언트 인비저블 인텔리전스(Ambient Invisible Intelligence)"
+         ]
+        },
+        {
+         "t": "에너지 효율적 컴퓨팅",
+         "s": "고효율 프로세서 · 저전력 설계",
+         "topics": [
+          "에너지 효율적 컴퓨팅(Energy-Efficient Computing)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "로봇 이동",
+       "boxes": [
+        {
+         "t": "AMR",
+         "s": "AGV · 동작 계획 알고리즘 · 환경 모델링",
+         "topics": [
+          "AMR(Autonomous Mobile Robot)"
+         ]
+        },
+        {
+         "t": "SLAM",
+         "s": "Visual SLAM · LiDAR SLAM",
+         "topics": [
+          "SLAM(Simultaneous Localization and Mapping)"
+         ]
+        },
+        {
+         "t": "위치 측위",
+         "s": "ToA · TDoA · Fingerprint",
+         "topics": [
+          "위치 측위(Positioning)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "서비스·업무 자동화",
+       "boxes": [
+        {
+         "t": "클라우드 로봇 지능",
+         "s": "전이학습 · 지식 증류",
+         "topics": [
+          "클라우드 로봇 지능(Cloud Robot Intelligence)"
+         ]
+        },
+        {
+         "t": "RaaS",
+         "s": "구독 · Pay-per-Use",
+         "topics": [
+          "Robot-as-a-Service(RaaS)"
+         ]
+        },
+        {
+         "t": "RPA",
+         "s": "워크플로우 · 룰엔진 · OCR",
+         "topics": [
+          "RPA(Robotic Process Automation)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "스마트 시티·공간·양자": {
+    "no": 6,
+    "title": "스마트 시티·공간·양자",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 분류 체계",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "스마트 시티",
+         "s": "스마트도시법 · 모빌리티 · 안전",
+         "topics": [
+          "스마트 시티(Smart City)"
+         ]
+        },
+        {
+         "t": "스마트시티 데이터 거버넌스",
+         "s": "정보 보호 · 데이터 생명주기 · 데이터 품질",
+         "topics": [
+          "스마트시티 데이터 거버넌스(Smart City Data Governance)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "농업 적용",
+       "boxes": [
+        {
+         "t": "스마트 팜",
+         "s": "상황인지 센서 · 생체인식 센서 · 세대별 단계",
+         "topics": [
+          "스마트 팜(Smart Farm)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "에너지",
+       "boxes": [
+        {
+         "t": "AMI 2.0",
+         "s": "IoT-PLC · LWM2M · Secure DCU",
+         "topics": [
+          "AMI(Advanced Metering Infrastructure) 2.0"
+         ]
+        },
+        {
+         "t": "VPP",
+         "s": "신재생에너지 · ESS · 계통 운영자(TSO)",
+         "topics": [
+          "VPP(Virtual Power Plant)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "공간·몰입·웹",
+       "boxes": [
+        {
+         "t": "공간 컴퓨팅",
+         "s": "XR · 6DoF · 공간 오디오",
+         "topics": [
+          "공간 컴퓨팅(Spatial Computing)"
+         ]
+        },
+        {
+         "t": "디지털 휴먼",
+         "s": "3D 모델링 · 모션캡처",
+         "topics": [
+          "디지털 휴먼(Digital Human)"
+         ]
+        },
+        {
+         "t": "웹 어셈블리",
+         "s": "바이트 코드 기반 · WASI",
+         "topics": [
+          "웹 어셈블리(Web Assembly; WASM)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "양자 기술",
+       "boxes": [
+        {
+         "t": "양자컴퓨터",
+         "s": "양자비트 · 양자 오류수정",
+         "topics": [
+          "양자컴퓨터(Quantum Computer)"
+         ]
+        },
+        {
+         "t": "양자인터넷",
+         "s": "양자 중계기 · 양자 텔레포테이션",
+         "topics": [
+          "양자인터넷(Quantum Internet)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "서비스화",
+       "boxes": [
+        {
+         "t": "QKDaaS",
+         "s": "QKD · QMS · BB84",
+         "topics": [
+          "QKDaaS(Quantum Key Distribution as a Service)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [],
+    "core": []
+   },
+   "데이터·디지털 사회·제도": {
+    "no": 7,
+    "title": "데이터·디지털 사회·제도",
+    "diagram": "",
+    "chart": {
+     "title": "개념도 · 권리 → 포용 → 산업 → 제도",
+     "rows": [
+      {
+       "boxes": [
+        {
+         "t": "마이 데이터",
+         "s": "통제권 · 이식성 · 통합 인증",
+         "topics": [
+          "마이 데이터(MyData)"
+         ]
+        },
+        {
+         "t": "개인정보 전송요구권",
+         "s": "개인정보보호법 35조의2 · 수신기관",
+         "topics": [
+          "개인정보 전송요구권"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "기반 확장",
+       "boxes": [
+        {
+         "t": "데이터 상호운용성·이동권",
+         "s": "구문적 표준화 · 의미적 일관성 · 데이터 이동권",
+         "topics": [
+          "데이터 상호 운용성 & 데이터 이동권"
+         ]
+        },
+        {
+         "t": "데이터 스페이스",
+         "s": "데이터 주권 · 연합형 네트워크",
+         "topics": [
+          "데이터 스페이스(Data Space)"
+         ]
+        },
+        {
+         "t": "국가 데이터 인프라",
+         "s": "연합형 거버넌스 · 기계활용 지향",
+         "topics": [
+          "국가 데이터 인프라(Data Infra)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "역량·권리",
+       "boxes": [
+        {
+         "t": "디지털 리터러시",
+         "s": "디지털 이해 · 활용 능력",
+         "topics": [
+          "디지털 리터러시(Digital Literacy)"
+         ]
+        },
+        {
+         "t": "디지털 성숙도",
+         "s": "Nascent(초기) · Connected(연결)",
+         "topics": [
+          "디지털 성숙도(Digital Maturity)"
+         ]
+        },
+        {
+         "t": "디지털 권리장전",
+         "s": "자유와 권리 보장 · 디지털 혁신의 촉진",
+         "topics": [
+          "디지털 권리장전(The Digital Bill of Rights)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "포용 제도",
+       "boxes": [
+        {
+         "t": "디지털포용법",
+         "s": "디지털포용 영향평가 · 접근성 품질인증",
+         "topics": [
+          "디지털포용법"
+         ]
+        },
+        {
+         "t": "유니버설디자인·웹접근성",
+         "s": "공평한 사용 · 인식 용이성 · KWCAG",
+         "topics": [
+          "유니버설디자인(universal design)과 웹접근성"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "산업별 서비스",
+       "boxes": [
+        {
+         "t": "디지털 치료제",
+         "s": "SaMD · 독립형 · 증강형",
+         "topics": [
+          "디지털 치료제(Digital Therapeutics)"
+         ]
+        },
+        {
+         "t": "에듀테크",
+         "s": "디지털 교과서 · 이러닝 · MOOC",
+         "topics": [
+          "에듀테크(EduTech)"
+         ]
+        },
+        {
+         "t": "프롭테크",
+         "s": "중개 및 임대 · 부동산 관리",
+         "topics": [
+          "프롭테크(Proptech)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "사회 문제 해결",
+       "boxes": [
+        {
+         "t": "기후테크",
+         "s": "클린테크 · 카본테크 · 에코테크",
+         "topics": [
+          "기후테크"
+         ]
+        },
+        {
+         "t": "에이지테크",
+         "s": "AI 돌봄 로봇 · 안전 모니터링",
+         "topics": [
+          "에이지테크(AgeTech)"
+         ]
+        },
+        {
+         "t": "GovTech",
+         "s": "공공 문제 해결 · 플랫폼 활용형",
+         "topics": [
+          "GovTech"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "법·제도·동향",
+       "boxes": [
+        {
+         "t": "가상융합산업 진흥법",
+         "s": "자율규제 · '임시기준' 제도 신설",
+         "topics": [
+          "가상융합산업 진흥법"
+         ]
+        },
+        {
+         "t": "공공 SW 사업·계약",
+         "s": "소프트웨어 진흥법 제40조 · 수의계약",
+         "topics": [
+          "민간투자형 SW 사업",
+          "디지털서비스 전문 계약제도"
+         ]
+        },
+        {
+         "t": "유럽 디지털 3법",
+         "s": "디지털 시장법 · 게이트 키퍼",
+         "topics": [
+          "유럽 디지털 3법"
+         ]
+        },
+        {
+         "t": "가트너 2026",
+         "s": "피지컬 AI · 다중 에이전트 시스템",
+         "topics": [
+          "가트너(Gartner) 2026"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dueum": [
+     "[공유직인실적적] 유니버설디자인(universal design) 7원칙"
+    ],
+    "core": []
+   }
+  },
+  "keys": {
+   "하이퍼바이저(Hypervisor)": "Bare-metal · Hosted · 전가상화",
+   "리눅스 컨테이너(Linux Container, LXC)": "Cgroup · Namespace",
+   "도커(Docker)": "도커 엔진 · 도커 허브",
+   "쿠버네티스(Kubernetes)": "Control Plane · Pod · Kubelet",
+   "멀티 클라우드(Multi-Cloud)": "중복형 · 분산형 · 벤더 분산형",
+   "분산 클라우드(Distributed Cloud)": "상황정보 인지 · 자율 서비스 배치",
+   "소버린 클라우드(Sovereign Cloud)": "현지 법률 · 데이터 주권",
+   "엣지컴퓨팅(Edge Computing)과 포그컴퓨팅(Fog Computing)": "저지연 · 낮은 대역폭",
+   "서비스형 엣지 머신러닝(Edge Machine Learning as-a-Service)": "AutoML · 엣지 MLOps",
+   "오토 스케일링(Auto-Scaling)": "Scale Up · Scale Out",
+   "FinOps(Financial Operations)": "Inform · Optimize · Operate",
+   "클라우드 마이그레이션(Cloud Migration)": "Rehost · Replatform · Refactoring",
+   "공공부문 SaaS 이용가이드 라인": "SaaS 이용 기획 · 클라우드 보안 인증",
+   "클라우드 네이티브(Cloud Native)": "Microservice · Container · CI/CD",
+   "클라우드 네이티브(Cloud Native) 참조 아키텍처": "API Gateway · Service Proxy",
+   "Cloud Native 12-Factor App & 15-Factor": "무상태 프로세스 · API 우선",
+   "클라우드 네이티브 구축운영 상세가이드('26.01)": "마이크로서비스 분리 설계 · 기획 → 구축 → 운영",
+   "서버리스 아키텍처(Serverless Architecture)": "FaaS · BaaS · 이벤트 트리거",
+   "CNAPP(Cloud Native Application Protection Platform)": "CSPM · CWPP · CIEM",
+   "깃옵스(GitOps)": "SSOT · Pull 방식 · 선언형 모델",
+   "플랫폼 엔지니어링(Platform Engineering)": "인프라 자동화 · 분산 시스템 설계",
+   "로우 코드(Low Code)": "Drag & Drop UI · 적은 코드 구현",
+   "AI OS(Artificial Intelligence Operating System)": "LLMCore · LLMScheduler · Tool Manager",
+   "자율주행자동차의 자율주행기술 단계 및 핵심기술": "6단계 · 인지 · 판단",
+   "레이더(RADAR) & 라이다(LiDAR)": "전파 · 레이저파 · TOF/PS 방식",
+   "LDM(Local Dynamic Map)": "정적지도 · 동적지도 · Data Store",
+   "소프트웨어 정의 차량(Software-Defined Vehicle)": "전장(E/E) 아키텍처 · 소프트웨어 플랫폼",
+   "IEC 61508": "안전생명주기 · 안전무결성(SIL)",
+   "ASIL(Automotive Software Integrity Levels)": "잠재적 심각도 · 노출 가능성 · 통제 가능성",
+   "C-ITS(Cooperative-Intelligent Transport Systems)": "양방향 통신 · V2V · V2I",
+   "MaaS(Mobility as a service)": "Seamless 교통 수단 · 통합 결제 시스템",
+   "UAM(Urban Air Mobility)": "eVTOL · Vertiport",
+   "블록체인 트릴레마(Trilemma)": "확장성 · 보안성 · 탈중앙화",
+   "라이트닝 네트워크(Lightning Network)": "Off-Chain · 빠른 처리 속도",
+   "블록체인 오라클 문제(Oracle Problem)": "하드웨어 오라클 문제 · 중앙값",
+   "웹3.0(Web 3.0)": "데이터 소유권 · 탈중앙화",
+   "중앙은행 디지털화폐(CBDC: Central Bank Digital Currency)": "단일 원장 방식 · 분산 원장 방식",
+   "스테이블 코인(Stable coin)": "법정화폐 담보형 · 발행(Mint) · 소각(Burn)",
+   "RWA(Real World Asset) 토큰화 프로토콜": "RWA 토큰 · RWA 토큰 담보 대출",
+   "증권형 토큰(STO, Security Token Offering)": "토큰 증권 · 자본시장법",
+   "디지털 지갑(Digital Wallet)": "신원 인증 · 전자서명 생성",
+   "암호화폐 지갑(Cryptocurrency Wallet)": "핫월렛 · 콜드월렛 · Private Key",
+   "AP2(Agent Payment Protocol)": "위임장(Mandate) · x402",
+   "UCP(Universal Commerce Protocol)": "Checkout · Order",
+   "ACP(Agentic Commerce Protocol)": "SPT · 보안 요구사항",
+   "헤드리스 커머스(Headless Commerce)": "프론트엔드 & 백엔드 분리 · 옴니 채널",
+   "스마트 팩토리 시스템(Smart Factory System)": "4M+1E · 공장자동화",
+   "소프트웨어 정의 제조(SDM, Software Defined Manufacturing)": "SDF · SDSC · SDS",
+   "AI 예지 보전(Predictive Maintenance, PdM)": "이상 탐지(오토인코더) · 잔여 수명(RUL) 예측",
+   "디지털 트윈(Digital Twin)": "동기화 · 시뮬레이션 · 가상 모델",
+   "디지털 스레드(Digital Thread)": "데이터 통합 · 데이터 연속성",
+   "트윈 트랜스포메이션(Twin Transformation)": "ESG · 지속 가능성 전환",
+   "DXaaS/DTaaS(Digital Transformation as a Service)": "빅데이터 · IoT · Blockchain",
+   "지능형 IoT와 자율형 IoT": "TinyML · 상황인지 기술",
+   "엠비언트 IoT(Ambient Internet of Things)": "에너지 하베스팅 · 페이징 전송",
+   "인터미턴트 컴퓨팅(Intermittent Computing)": "체크포인팅 기법 · 비휘발성 메모리",
+   "앰비언트 인비저블 인텔리전스(Ambient Invisible Intelligence)": "무형적 상호작용 · 상황인식",
+   "에너지 효율적 컴퓨팅(Energy-Efficient Computing)": "고효율 프로세서 · 저전력 설계",
+   "AMR(Autonomous Mobile Robot)": "AGV · 동작 계획 알고리즘 · 환경 모델링",
+   "SLAM(Simultaneous Localization and Mapping)": "Visual SLAM · LiDAR SLAM",
+   "위치 측위(Positioning)": "ToA · TDoA · Fingerprint",
+   "클라우드 로봇 지능(Cloud Robot Intelligence)": "전이학습 · 지식 증류",
+   "Robot-as-a-Service(RaaS)": "구독 · Pay-per-Use",
+   "RPA(Robotic Process Automation)": "워크플로우 · 룰엔진 · OCR",
+   "스마트 시티(Smart City)": "스마트도시법 · 스마트 에너지",
+   "스마트시티 데이터 거버넌스(Smart City Data Governance)": "데이터 생명주기 · 데이터 품질",
+   "스마트 팜(Smart Farm)": "상황인지 센서 · 생체인식 센서",
+   "AMI(Advanced Metering Infrastructure) 2.0": "IoT-PLC · LWM2M · Secure DCU",
+   "VPP(Virtual Power Plant)": "신재생에너지 · ESS · 계통 운영자(TSO)",
+   "공간 컴퓨팅(Spatial Computing)": "6DoF · 공간 오디오 · XR",
+   "디지털 휴먼(Digital Human)": "3D 모델링 · 모션캡처",
+   "웹 어셈블리(Web Assembly; WASM)": "바이트 코드 기반 · WASI",
+   "양자컴퓨터(Quantum Computer)": "양자비트 · 양자 오류수정",
+   "양자인터넷(Quantum Internet)": "양자 중계기 · 양자 텔레포테이션",
+   "QKDaaS(Quantum Key Distribution as a Service)": "QKD · QMS · BB84",
+   "마이 데이터(MyData)": "통제권 · 이식성 · 통합 인증",
+   "개인정보 전송요구권": "개인정보보호법 35조의2 · 수신기관",
+   "데이터 상호 운용성 & 데이터 이동권": "구문적 표준화 · 의미적 일관성",
+   "데이터 스페이스(Data Space)": "연합형 네트워크 · 데이터 커넥터",
+   "국가 데이터 인프라(Data Infra)": "연합형 거버넌스 · 기계활용 지향",
+   "디지털 리터러시(Digital Literacy)": "디지털 이해 · 활용 능력",
+   "디지털 성숙도(Digital Maturity)": "Nascent(초기) · Connected(연결)",
+   "디지털 권리장전(The Digital Bill of Rights)": "자유와 권리 보장 · 디지털 혁신의 촉진",
+   "디지털포용법": "디지털포용 영향평가 · 접근성 품질인증",
+   "유니버설디자인(universal design)과 웹접근성": "공평한 사용 · 인식 용이성",
+   "디지털 치료제(Digital Therapeutics)": "SaMD · 독립형 · 증강형",
+   "에듀테크(EduTech)": "디지털 교과서 · MOOC",
+   "프롭테크(Proptech)": "중개 및 임대 · 부동산 관리",
+   "기후테크": "클린테크 · 카본테크",
+   "에이지테크(AgeTech)": "AI 돌봄 로봇 · 안전 모니터링",
+   "GovTech": "GovTech 운영자 · 플랫폼 활용형",
+   "가상융합산업 진흥법": "자율규제 · '임시기준' 제도 신설",
+   "민간투자형 SW 사업": "구매형 · 개발형 · 수익형",
+   "디지털서비스 전문 계약제도": "수의계약 · 카탈로그 계약",
+   "유럽 디지털 3법": "게이트 키퍼 · 디지털 시장법",
+   "가트너(Gartner) 2026": "피지컬 AI · 다중 에이전트 시스템"
+  }
  }
 }
