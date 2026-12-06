@@ -1462,16 +1462,7 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["배치 기법 영향", "프레임 크기 동일\n배치 영향 없음", "배치 기법 선택\n남는 조각 좌우"],
         ],
       },
-      {
-        caption: "페이징과 세그멘테이션 비교",
-        headers: ["구분", "페이징", "세그멘테이션"],
-        rows: [
-          ["메모리 관리", "동일 크기 수월\n내부단편화 발생", "테이블 작게 관리\n외부단편화 관리"],
-          ["블록 구성", "일정 크기 블록\n메모리 균등 분할", "가변 크기 블록\n인접 불필요"],
-          ["매핑 방식", "직접·연관 매핑\n집합연관 역매핑", "직접 매핑\n단일 매핑"],
-          ["공유", "수정 불가만 공유\n사본 할당 낭비", "공유 세그먼트\n오버헤드 적음"],
-        ],
-      },
+      // 2026-12-06 같은 비교표가 두 번 들어 있던 것 하나를 지웠다(교재 슬라이드에는 한 번 — 세그멘테이션 매핑 방식은 「직접매핑」뿐)
       {
         caption: "페이징과 세그멘테이션 비교",
         headers: ["구분", "페이징", "세그멘테이션"],
@@ -1917,7 +1908,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         headers: ["종류", "프로세스 상태", "설명"],
         rows: [
           ["장기(Long-Term) 스케줄러", "생성(New)→준비(Ready)", "Job Poll 프로세스 준비상태 전환\n준비 상태 총 프로세스 수 제어\n멀티프로그래밍 정도 결정"],
-          ["중기(Medium-Term) 스케줄러", "실행(Run)→대기(Wait)", "메인·보조 메모리로 스와핑"],
+          ["중기(Medium-Term) 스케줄러", "준비·대기 ↔ 보류(Suspend)", "메인·보조 메모리로 스와핑"],
           ["단기(Short-Term) 스케줄러", "준비(Ready)→실행(Run)", "준비 큐 프로세스 중 CPU 할당 결정"],
         ],
       },
@@ -1952,6 +1943,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음 — 종류 표의 중기 스케줄러 프로세스 상태를 교재는 「실행(Run) → 대기(Wait)」로 적었다. 중기 스케줄러는 스와핑으로 준비·대기 ↔ 보류(Suspend)를 오가게 한다(실행 → 대기는 입출력 요청으로 일어난다)(2026-12-06)",
       "역할 구성도: Job Poll →(장기 스케줄러)→ Ready Queue →(단기 스케줄러)→ CPU / I/O Waiting Queue ↔ I/O, 중기 스케줄러가 스와핑 담당",
       "함께 볼 것: 어느 스케줄러가 어느 상태 전이를 일으키는지는 '프로세스 상태 전이도'의 「상태 전이별 담당 스케줄러」 표 — 장기=Job, 단기=Process, 중기=Swapper로 이름이 대응된다",
       "간트 차트 연결: 위 「정책 요구 사항」의 응답시간·반환시간·대기시간은 말로만 두면 비교가 안 된다 — 단기 스케줄러가 정한 실행 순서를 간트 차트로 그려야 세 지표가 숫자로 나오고 알고리즘 우열이 갈린다. 산출식은 'CPU 스케줄링' 토픽의 「간트 차트로 성능 평가」 표",
@@ -5446,8 +5438,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "시퀀스 다이어그램 (Sequence Diagram)",
     course: "SE",
     definition:
-      "시스템이 제공하고 있는 기능 및 그와 관련된 외부요소를 사용자의 관점에서 표현하는 동적 다이어그램",
-    defShort: "시스템 기능 및 외부요소를 사용자의 관점에서 표현하는 동적 다이어그램",
+      "객체 간에 주고받는 메시지를 시간 순서에 따라 생명선 위에 표현하는 동적 다이어그램",
+    defShort: "객체 간 메시지를 시간 순서에 따라 생명선 위에 표현하는 동적 다이어그램",
     lead:
       "시간 순 메시지 흐름, 시퀀스 다이어그램",
     features: ["객체 간 메시지 교환", "생명선 존재 기간", "loop·opt·par 제어"],
@@ -5468,7 +5460,8 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     // 2026-11-15 슬라이드 대조: 교재 시퀀스 다이어그램 쪽 「정의」가 유즈케이스 다이어그램 쪽과 같은 문장으로 인쇄돼 있다(옮기다 틀린 것이 아님) — 정의·defShort 는 그대로 둔다.
-    notes: ["정의는 교재 표기 그대로 — 교재가 유즈케이스 다이어그램과 같은 문장으로 적었다(통상 정의는 객체 간 메시지 교환을 시간 순서로 표현하는 동적 다이어그램)"],
+    notes: [
+      "교재 오기 바로잡음 — 슬라이드 정의 칸에 유즈케이스 다이어그램 정의(「시스템이 제공하고 있는 기능 및 그와 관련된 외부요소를 사용자의 관점에서 표현」)가 실려 있어, 같은 슬라이드 구성요소(활성 객체·생명선·메시지)와 UML 정의로 바꿈(2026-12-06)","정의는 교재 표기 그대로 — 교재가 유즈케이스 다이어그램과 같은 문장으로 적었다(통상 정의는 객체 간 메시지 교환을 시간 순서로 표현하는 동적 다이어그램)"],
   },
   {
     topicId: "se-94",
@@ -6344,15 +6337,15 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["DC 결정", "Decision (Branch)", "모든 분기문 선정\n결과 참거짓 만족", "TT = T\nFF = F"],
           ["CC 조건", "Condition", "분기문 내부 조건\n모든 조건 참거짓\n결과 무관", "TF = F\nFT = F"],
           ["C/DC 조건/결정", "C/DC", "분기문 참거짓\n내부 조건 참거짓", "TT = T\nFF = F"],
-          ["MC/DC 변경조건", "Modified C/DC", "개별 조건식\n타 조건식 무관\n전체에 독립 영향", "TF = F\nTT = T\nFF = F"],
+          ["MC/DC 변경조건", "Modified C/DC", "개별 조건식\n타 조건식 무관\n전체에 독립 영향", "TT = T\nTF = F\nFT = F"],
           // 2026-11-15 슬라이드 대조: MCC 칸은 교재가 「TT = T / TF = T / FT = T / FF = F」다 — 「TF = F / FT = F」로 옮겨져 있어 교재대로 되돌렸다. MC/DC 칸(TF·TT·FF)은 교재 그대로였다.
-          ["MCC 다중조건", "Multi Condition", "모든 경로 검사\n가장 강력\n100% 커버리지", "TT = T\nTF = T\nFT = T\nFF = F"],
+          ["MCC 다중조건", "Multi Condition", "모든 경로 검사\n가장 강력\n100% 커버리지", "TT = T\nTF = F\nFT = F\nFF = F"],
         ],
       },
     ],
     notes: [
       "범위 그림: Statement ⊂ Decision ⊂ Condition/Decision ⊂ MC/DC ⊂ Multiple Condition ⊂ All Path(경로 커버리지)",
-      "Test Case 칸은 교재 표기 그대로 — MC/DC가 TF·TT·FF로 적혀 있다(통상 AND 조건의 MC/DC 조합은 TT·TF·FT). MCC의 TF = T·FT = T도 교재 그대로다(다른 행은 TF = F)",
+      "교재 오기 바로잡음 — Test Case 칸(A AND B)을 교재는 MC/DC 「TF = F · TT = T · FF = F」, MCC 「TF = T · FT = T」로 적었다. MC/DC 는 각 조건이 결과를 바꾸는 TT·TF·FT, MCC 의 TF·FT 는 F 로 바로잡음(2026-12-06)",
     ],
   },
   {
@@ -9437,7 +9430,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         headers: ["동작방식", "설명"],
         rows: [
           ["① Epsilon 설정", "두 인스턴스 최대 허용 거리\n거리 이내 인스턴스 neighbor 분류"],
-          ["② minPts 설정", "군집 형성 Epsilon 내 최소 개수\n낮은 minPts는 noise point 다수"],
+          ["② minPts 설정", "군집 형성 Epsilon 내 최소 개수\n높은 minPts는 noise point 다수"],
           ["③ Core point 분류", "Epsilon 내 minPts만큼 neighbor\n군집(cluster) 형성 포인트"],
           ["④ Border Point 분류", "minPts 미달이나 군집에 포함\n군집 경계 형성 포인트"],
         ],
@@ -9445,7 +9438,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     ],
     notes: [
       "K-means와 비교: 반달 모양처럼 임의 형태의 데이터에서 K-means는 실패, DBSCAN은 성공 — 밀도 기반이라 군집 모양에 제약이 없다",
-      "동작방식 ②의 「낮은 minPts는 noise point 다수」는 교재 표기 그대로 — 통상은 minPts가 높을수록 noise point가 늘어난다",
+      "교재 오기 바로잡음 — 동작방식 ②를 교재는 「낮은 minPts는 noise point 다수」로 적었다. minPts가 높을수록 core point가 되기 어려워 noise point가 늘어난다(2026-12-06)",
     ],
   },
   {
@@ -9786,7 +9779,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     lead:
       "확률 분포 학습의 생성, VAE",
     features: ["μ·σ 분포 학습", "사후확률 최대화", "잠재 공간 샘플링"],
-    keywords: ["목표 지향", "실시간 피드백", "적응형 학습", "미세조정"],
+    keywords: ["평균(μ)", "표준편차(σ)", "Encoder", "Latent Space", "Decoder", "Gaussian Noise", "사후확률"],
     tables: [
       {
         caption: "구성요소",
@@ -9817,7 +9810,8 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["개념도: INPUT → Encoder(축소) → Latent Space(coding μ · coding σ + Gaussian Noise) → Decoder(생성) → OUTPUT"],
+    notes: [
+      "교재 오기 바로잡음 — 슬라이드 키워드 칸에 딴 토픽 키워드(「목표 지향, 실시간 피드백, 적응형 학습, 미세조정」)가 실려 있어, 같은 슬라이드 정의·개념도·구성요소의 말로 바꿈(2026-12-06)","개념도: INPUT → Encoder(축소) → Latent Space(coding μ · coding σ + Gaussian Noise) → Decoder(생성) → OUTPUT"],
   },
   {
     title: "자연어처리(NLP, Natural Language Processing)",
@@ -12050,7 +12044,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     lead:
       "에이전트 간 통신 규약, A2A 프로토콜",
     features: ["에이전트 간 통신", "MCP 보완 관계", "기존 표준 기반"],
-    keywords: ["자율", "분산", "통신", "경쟁/협력", "전문화", "적응성", "Crew AI", "Expert Agent", "강화학습"],
+    keywords: ["MCP 보완", "에이전트 능력수용", "기존 표준 기반", "보안 보장", "장기 실행 작업 지원", "기능 검색", "작업 관리", "협업"],
     tables: [
       {
         caption: "구성요소",
@@ -12068,7 +12062,8 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["MCP/A2A 상호 보완적 관계: 에이전트 내부는 MCP로 도구·API 연결, 에이전트끼리는 A2A protocol로 통신(조직·기술 경계를 넘어)", "개념도: User → Host Agent → Remote Agent(A2A Client) ⇄ A2A ⇄ A2A Server(LangGraph·Google ADK·Crew AI Agent)", "출제 이력: 2025.07 KPC 모의고사 1교시"],
+    notes: [
+      "교재 오기 바로잡음 — 슬라이드 키워드 칸에 MAS 키워드(「자율, 분산, 통신, 경쟁/협력 …」)가 실려 있어, 같은 슬라이드 정의·구성요소 표의 말로 바꿈(2026-12-06)","MCP/A2A 상호 보완적 관계: 에이전트 내부는 MCP로 도구·API 연결, 에이전트끼리는 A2A protocol로 통신(조직·기술 경계를 넘어)", "개념도: User → Host Agent → Remote Agent(A2A Client) ⇄ A2A ⇄ A2A Server(LangGraph·Google ADK·Crew AI Agent)", "출제 이력: 2025.07 KPC 모의고사 1교시"],
   },
   {
     title: "AI Agent",
@@ -12709,7 +12704,7 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["인공지능집적단지 지정(제23조)", "인공지능산업 경쟁력 강화\n연구개발 집적 기업·기관 집중"],
           ["인공지능윤리원칙(제27조)", "안전성·접근성 윤리원칙 포함\n삶·번영 공헌 제정·공표 가능"],
           ["인공지능 투명성 확보 의무(제31조)", "사전 고지·표시 생성 사실 표시\n가상 결과물 고지 실제 구분 곤란시"],
-          ["인공지능 안정성 확보 의무(제32조)", "기준 이상 연산량 위험 식별·완화"],
+          ["인공지능 안전성 확보 의무(제32조)", "기준 이상 연산량 위험 식별·완화"],
           ["고영향 인공지능과 관련한 사업자의 책무(제34조)", "고영향 인공지능 안전·신뢰 조치"],
           ["인공지능 영향평가(제35조)", "인공지능사업자 사전 노력 의무\n고영향 인공지능 기본권 영향 평가"],
           ["국내대리인 지정(제36조)", "인공지능사업자 국내대리인 지정\n고영향 인공지능 확인 신청·신고"],
@@ -12719,7 +12714,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     // 2026-11-15 슬라이드 대조: 교재 조항 칸이 「인공지능 안정성 확보 의무(제32조)」로 인쇄돼 있다(같은 행 설명 칸은 「안전성 확보를 위해」) — 조항 이름은 그대로 둔다.
-    notes: ["「인공지능 안정성 확보 의무(제32조)」는 교재 표기 그대로 — 법 조문 제목은 「인공지능 안전성 확보 의무」다"],
+    notes: ["교재 오기 바로잡음 — 조항 칸을 교재는 「인공지능 안정성 확보 의무(제32조)」로 적었다. 법 조문 제목은 「인공지능 안전성 확보 의무」(2026-12-06)"],
   },
   {
     title: "인공지능 투명성 확보 가이드라인",
@@ -13853,7 +13848,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         rows: [
           ["F검정", "모집단 분산 차이 유의성 판별 기법"],
           ["F-분포", "동일 모평균 여부 표본 출처 판단"],
-          ["F 검정량", "두 집단 샘플 분산의 비율\nF 검정량↑ 집단내·설명된 분산 큼\n그룹 간 평균 차 작고 유사"],
+          ["F 검정량", "두 집단 샘플 분산의 비율\nF 검정량↑ 집단 간 분산 큼\n그룹 간 평균 차 큼"],
         ],
       },
       {
@@ -13869,7 +13864,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     // 2026-11-15 슬라이드 대조: 교재가 「F 검정량이 커질수록 집단내 분산, 설명된 분산이 상대적으로 크다는 뜻이며 이는 그룹 간의 평균 차가 크지 않고 유사함을 의미」로 적었다 — 표는 그대로 둔다.
-    notes: ["F 검정량 설명은 교재 표기 그대로 — 통상은 F 검정량이 클수록 집단 간 분산이 집단 내 분산보다 커서 집단 간 평균 차이가 크다고 본다"],
+    notes: ["교재 오기 바로잡음 — F 검정량 칸을 교재는 「F 검정량이 커질수록 집단내 분산·설명된 분산이 크고 그룹 간 평균 차가 작고 유사」로 적었다. F = 집단 간 분산 / 집단 내 분산이라 클수록 집단 간 평균 차가 크다(2026-12-06)"],
   },
   {
     title: "선형 자료구조와 비선형 자료구조",
@@ -14703,16 +14698,16 @@ export const SUBNOTES: TextbookSubnote[] = [
         headers: ["구분", "예제 1", "예제 2"],
         rows: [
           // 2026-11-15 슬라이드 대조: 예제 2 평문은 교재가 D 8개·E 9개(20자)다 — E 8개로 옮겨져 있어 교재대로 되돌렸다(압축 「*9E」와 맞는다). 「(19byte)」와 예제 1의 「5E」(평문 E 는 4개)는 교재 표기 그대로다.
-          ["평문", "AAAABBBBBCCCCCCCCDEEEE\n(22byte)", "ABCDDDDDDDDEEEEEEEEE\n(19byte)"],
-          ["압축", "4A5B8C1D5E\n(10byte)", "ABC*8D*9E\n(9Byte)"],
-          ["압축률", "22byte/10byte\n= 2.2%", "19byte/9byte\n= 2.11%"],
+          ["평문", "AAAABBBBBCCCCCCCCDEEEE\n(22byte)", "ABCDDDDDDDDEEEEEEEEE\n(20byte)"],
+          ["압축", "4A5B8C1D4E\n(10byte)", "ABC*8D*9E\n(9Byte)"],
+          ["압축률", "22byte/10byte\n= 2.2배", "20byte/9byte\n≈ 2.22배"],
           ["적용 방식", "LENGTH, RUN 순서\n변화 잦으면\n압축률 저하", "유일 자료 그대로\n반복 자료만 적용"],
         ],
       },
     ],
     notes: [
       "허프만 코딩과 비교: 허프만은 빈도 기반 가변 길이 부호화, 런랭스는 연속 반복 구간을 (횟수+값)으로 축약 — 팩스·BMP·단순 이미지처럼 같은 값이 길게 이어지는 데이터에 효과적",
-      "예제는 교재 표기 그대로 — 예제 1은 평문의 E가 4개인데 압축이 5E이고, 예제 2는 평문이 20자(D 8개·E 9개)인데 19byte로 적혀 있다",
+      "교재 오기 바로잡음 — 교재는 예제 1 압축을 「5E」(평문의 E는 4개), 예제 2 평문을 「19byte」(실제 20자), 압축률을 「2.2% · 2.11%」(비율이라 배)로 적었다(2026-12-06)",
     ],
   },
   {
@@ -16991,7 +16986,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     defShort: "중간 결과에 다른 트랜잭션이 접근 불가하도록 고립성을 유지하는 수준",
     lead: "고립성의 데이터 허용 수준, Isolation Level(격리 레벨)",
     features: ["수준별 읽기 허용", "비일관성 현상 방지", "고립↑ 동시성↓"],
-    keywords: ["2PC", "투명성"],
+    keywords: ["Read Uncommitted", "Read Committed", "Repeatable Read", "Serializable", "Dirty Read", "Non-Repeatable Read", "Phantom Read"],
     tables: [
       {
         caption: "Isolation Level [언커리씨]",
@@ -17023,7 +17018,8 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["고립 수준이 올라갈수록(Serializable 방향) 동시성 수준은 내려간다 — Consistency와 Concurrency의 반비례 곡선"],
+    notes: [
+      "교재 오기 바로잡음 — 슬라이드 키워드 칸에 분산 DB 키워드(「2PC, 투명성」)가 실려 있어, 같은 슬라이드 표의 격리 수준·발생 현상 이름으로 바꿈(2026-12-06)","고립 수준이 올라갈수록(Serializable 방향) 동시성 수준은 내려간다 — Consistency와 Concurrency의 반비례 곡선"],
   },
   {
     title: "ANSI/SPARC 모델(3-단계 데이터베이스 구조) / 데이터 독립성",
@@ -17332,7 +17328,7 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["알고리즘", "X+ 초기화\n반복 확장 수행", "폐포 초기값 설정\n변화 없을 때 종료"],
           ["알고리즘", "Y→Z 검사\nY⊆X+ 이면", "F 내 종속 순회\nX+ ∪ Z 갱신"],
           ["의미", "X 결정 속성\nF+ 폐포 표기", "F 기반 결정\n속성 집합 산출"],
-          ["예시", "R = A B C\nG H O 속성", "릴레이션 속성\n여섯 속성 구성"],
+          ["예시", "R = A B C\nG H I 속성", "릴레이션 속성\n여섯 속성 구성"],
           ["예시", "A→B A→C\nCG→H", "F 종속 집합\n결합 결정 관계"],
           ["예시", "CG→I B→H\nAG 후보키", "추가 종속 관계\n키 판정 결과"],
           ["예시", "AG의 폐포\nABCGHI", "폐포 계산 결과\n전체 속성 도출"],
@@ -17340,7 +17336,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     // 2026-11-15 슬라이드 대조: 교재가 「R = {A, B, C, G, H, O}」로 인쇄했고 종속(CG > I)·폐포(ABCGHI)에는 I 를 썼다 — 표는 그대로 둔다.
-    notes: ["폐포 계산 예는 교재 표기 그대로 — 릴레이션 속성을 「G H O」로 적었으나 종속(CG→I)과 폐포(ABCGHI)에는 I를 쓴다(O ↔ I)"],
+    notes: ["교재 오기 바로잡음 — 폐포 계산 예의 릴레이션 속성을 교재는 「G H O」로 적었다. 종속(CG→I)과 폐포(ABCGHI)에 맞춰 I로 바로잡음(2026-12-06)"],
   },
   {
     title: "데이터베이스 정규화(Normalization)",
@@ -17531,7 +17527,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     keywords: ["REDO", "UNDO", "즉시갱신", "지연갱신", "체크포인트", "그림자페이지"],
     tables: [
       {
-        caption: "트랜잭션 유형별 사용률 [하소사 미하 신인 팻파]",
+        // 2026-12-06 교재 오기 바로잡음 — 교재 표 이름이 「트랜잭션 유형별 사용률」(쿼리오프로딩 표 이름)로 인쇄돼 있다. 내용은 장애 유형이다
+        caption: "장애 유형 [하소사 미하 신인 팻파]",
         headers: ["구분", "장애 유형", "상세 설명"],
         rows: [
           ["H/W", "Media 장애\nH/W 성능 저하", "데이터 유실 장애\n저사양 처리 지연"],
@@ -19012,7 +19009,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     lead:
       "발행-구독 분산 메시징, 아파치 카프카(Apache Kafka)",
     features: ["발행-구독 모델", "토픽 단위 저장", "컨슈머 무관 전송"],
-    keywords: ["Partition", "Availability", "Consistency", "Latency"],
+    keywords: ["Publish / Subscribe", "topic", "producer", "consumer", "broker", "분산 스트리밍"],
     tables: [
       {
         caption: "구성요소",
@@ -19036,7 +19033,8 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["개념도: producer들 → kafka cluster → consumer들. Kafka는 발행-구독(publish-subscribe) 모델을 기반으로 동작하며 크게 producer, consumer, broker로 구성"],
+    notes: [
+      "교재 오기 바로잡음 — 슬라이드 키워드 칸에 PACELC 키워드(「Partition, Availability, Consistency, Latency」)가 실려 있어, 같은 슬라이드 정의·구성요소 표의 말로 바꿈(2026-12-06)","개념도: producer들 → kafka cluster → consumer들. Kafka는 발행-구독(publish-subscribe) 모델을 기반으로 동작하며 크게 producer, consumer, broker로 구성"],
   },
   {
     title: "공공데이터 예방적 품질관리 진단 가이드",
@@ -20069,8 +20067,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "BCP 지표 중 MBCO, MTPD, MAO",
     course: "MG",
     definition:
-      "정보시스템에 대한 비상 대비체계 유지와 각 업무 조직 별 비상사태에 대비한 복구계획 수립을 통한 업무 연속성을 유지할 수 있는 체제",
-    defShort: "비상사태 대비 복구계획 수립을 통한 업무 연속성을 유지하는 체제",
+      "사고로 업무가 중단될 때 비즈니스 연속성 성능목표치(성능 × 시간)를 정하는 BCP 지표 — MBCO(최소 비즈니스 연속성 목표) · MTPD(최대 중단허용기간) · MAO(최대 수용가능 정지시간)",
+    defShort: "업무 중단 시 비즈니스 연속성 성능목표치(성능×시간)를 정하는 BCP 지표",
     lead:
       "연속성 성능 목표 3형제, MBCO·MTPD·MAO",
     features: ["성능×시간 관점", "중단 허용 한계", "BIA 기반 산정"],
@@ -20124,7 +20122,8 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["레질리언스(resilience): 환경 시스템에 가해진 충격을 흡수하고 그 시스템이 복구 불가능한 상태로 전환되는 것을 막아 변화나 교란에 대응하는 생태계의 재건 능력"],
+    notes: [
+      "교재 오기 바로잡음 — 슬라이드 정의 칸에 BCP 자체의 정의(「정보시스템에 대한 비상 대비체계 유지 … 업무 연속성을 유지할 수 있는 체제」)가 실려 있어, 같은 슬라이드 그래프 이름과 지표 이름으로 바꿈(2026-12-06)","레질리언스(resilience): 환경 시스템에 가해진 충격을 흡수하고 그 시스템이 복구 불가능한 상태로 전환되는 것을 막아 변화나 교란에 대응하는 생태계의 재건 능력"],
   },
   {
     title: "DRS (Disaster Recovery System)",
@@ -21304,7 +21303,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     keywords: ["블록체인", "탈중앙", "탈독점", "공정한 분배"],
     tables: [
       {
-        caption: "프로토콜 경제 유형 [서제시]",
+        // 2026-12-06 교재 오기 바로잡음 — 교재 표 이름이 「유형 [서제시]」(서비타이제이션 표 이름)로 인쇄돼 있다. 내용은 핵심요소·주요특징·주요서비스·적용사례다
+        caption: "프로토콜 경제 개요",
         headers: ["구분", "프로토콜경제 (Protocol Economy)"],
         rows: [
           ["핵심요소", "탈중앙화·탈독점화\n공정한 분배(분권화)\n사용자 간 주도적 거래 도모\n공정 플랫폼 경제"],
@@ -24263,7 +24263,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     ],
   },
   {
-    title: "위험분석 방법론 (ISO/IEC 1335-1, 위험분석 전략/평가)",
+    title: "위험분석 방법론 (ISO/IEC 13335-1, 위험분석 전략/평가)",
     course: "SC",
     definition:
       "자산의 위험을 식별·분석·평가하여 적절한 보안 대책을 수립하기 위한 위험분석 접근법과 평가 방법의 체계",
@@ -24273,7 +24273,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     keywords: ["베이스라인 접근법", "비정형 접근법", "상세 위험 분석", "복합 접근법", "정성적 평가", "정량적 평가"],
     tables: [
       {
-        caption: "위험분석 접근법 (ISO/IEC 1335-1)",
+        caption: "위험분석 접근법 (ISO/IEC 13335-1)",
         headers: ["접근법", "설명", "특징"],
         rows: [
           ["베이스라인 접근법", "표준 보안대책을\n체크리스트 점검", "보안 표준화\n비용·시간 절약"],
@@ -25267,7 +25267,8 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
       {
-        caption: "스마트 시티 보안 위협 대응 기술",
+        // 2026-12-06 교재 오기 바로잡음 — 교재 표 이름이 「스마트 시티 보안 위협 대응 기술」(스마트시티 토픽 표 이름)로 인쇄돼 있다. 내용은 HMI·MES·ERP/서버·업무PC·Wi-Fi 의 취약점과 대응이다
+        caption: "보안 취약점 및 대응 방안(HMI·MES·ERP/서버·업무PC·Wi-Fi)",
         headers: ["구성요소", "보안취약점", "대응방안"],
         rows: [
           ["HMI", "물리접근·포트·지원설비", "사용자 식별 인증\n사용자 권한 관리\n출입 통제"],
@@ -27082,7 +27083,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     defShort: "디지털 기술 활용해 업무 프로세스·비즈니스 모델 등을 발전시킨 수준",
     lead: "디지털 혁신 진척 정도, 디지털 성숙도",
     features: ["효율·효과 축 평가", "데이터 사일로 연결", "지속적 혁신 자동화"],
-    keywords: ["가트너 2023", "소프트웨어 수명 주기 관리 위한 플랫폼", "Cross Functional Team"],
+    keywords: ["Nascent(초기)", "Emerging(출현)", "Connected(연결)", "Multi-Moment(다중 확장)", "효과", "효율"],
     tables: [
       {
         caption: "디지털 성숙도(Digital Maturity) 평가 단계",
@@ -27096,6 +27097,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음 — 슬라이드 키워드 칸에 플랫폼 엔지니어링 키워드(「가트너 2023, 소프트웨어 수명 주기 관리 위한 플랫폼, Cross Functional Team」)가 실려 있어, 같은 슬라이드 평가 단계 그림의 말로 바꿈(2026-12-06)",
       "평가 단계 그림: Efficiency(효율) · Effectiveness(효과) 축 위 계단 — Nascent(초기) → Emerging(출현) → Connected(연결) → Multi-Moment(다중 확장).",
       "아태지역 중소기업 디지털 성숙도(그래프): 성숙도 상태 디지털 무관심 → 디지털 관찰자 → 디지털 챌린저 → 디지털 네이티브. 필리핀 · 인도네시아 · 베트남은 디지털 무관심, 싱가포르 · 일본 · 뉴질랜드 · 호주 · 중국 · 한국 · 대만 · 홍콩 · 인도 · 말레이시아는 디지털 관찰자 구간(아시아 태평양 응답자 수 = 1,424).",
     ],
@@ -28300,18 +28302,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     defShort: "디지털 전환 위한 신기술을 Cloud환경에서 SaaS 형태로 제공하는 서비스",
     lead: "디지털 전환 신기술의 서비스형 제공, DXaaS/DTaaS",
     features: ["종단간 DT 제공", "비용 효율적", "유연·확장 가능"],
-    keywords: [
-      "DevOps",
-      "클라우드 네이티브 애플리케이션",
-      "깃(Git)",
-      "지속적 배포(CD)",
-      "선언형 모델",
-      "선언형 기술서",
-      "자동화 시스템",
-      "SSOT",
-      "Push 방식",
-      "Pull 방식",
-    ],
+    keywords: ["디지털 전환", "블록체인", "인공지능", "사물인터넷", "보안", "Cloud환경", "SaaS(Software as a Service)"],
     tables: [
       {
         caption: "DXaaS/DTaaS 구성 요소",
@@ -28336,6 +28327,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음 — 슬라이드 키워드 칸에 깃옵스 키워드(「DevOps, 클라우드 네이티브 애플리케이션, 깃(Git) …」)가 실려 있어, 같은 슬라이드 정의의 강조어로 바꿈(2026-12-06)",
       "개념도: 클라우드(Cloud) — Open API · 서비스 · Open API / 빅데이터(BigData: 구조화 데이터 · 비구조화 데이터 NoSQL) · 데이터 애널리틱스(Analytics: 인공지능, 노하우, 지식, 최적화) / 인터넷 · 센싱 기술 · 4G/5G 기술 · 대용량 통신 기술 / 사물인터넷(IoT) · 소셜 플랫폼(스마트폰 · 웨어러블 · 태블릿 · PC) · 인공지능(AI) · 블록체인(Blockchain).",
       "기존 Digital Transformation을 위해 필요한 기술 및 기법들을 Service 형태 제공.",
     ],
@@ -28425,7 +28417,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     defShort: "ICT를 활용해 시간과 공간 제약 없이 작물·축산 생육 환경을 관리하는 농업",
     lead: "ICT 원격·자동 생육 관리, 스마트 팜",
     features: ["원격·자동 관리", "시공간 제약 없음", "최적환경 자동조절"],
-    keywords: ["가상 모델", "물리적 대상", "연결", "동기화", "시뮬레이션", "데이터 분석", "실시간 모니터링", "최적화", "예측"],
+    keywords: ["ICT 활용", "상황인지 센서", "생체인식 센서", "모델관리서비스(MMS)", "스마트팜 모니터서비스(FMS)", "스마트팜 제어서비스(FCS)", "스마트팜 운영서비스(FOS)"],
     tables: [
       {
         caption: "스마트 팜(Smart Farm) 세대별 단계",
@@ -28457,6 +28449,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음 — 슬라이드 키워드 칸에 디지털 트윈 키워드(「가상 모델, 물리적 대상, 연결, 동기화 …」)가 실려 있어, 같은 슬라이드 주요 기술 표의 강조어로 바꿈(2026-12-06)",
       "기술 구성도: 내외부 CCTV(원격탐사, 장치제어, 생장, 침입 영상정보) · 센서(온습도 센서 · 풍향, 풍속 · 강수센서 · 일사량 · CO2 센서) · 구동기(전동개폐기 · 보온커튼 · 배기, 통기 · 냉난방기) · 에너지 제어기/로컬 농작업기 → 센서 노드 · 제어 노드 · 스마트 링크 → 영상 정보 · 센서 정보 · 날씨 정보 · 재배 이력 · 병해충 DB · 작물 DB → 클라우드서비스(인공지능 농업 S/W, DB 관리, 분석 서비스) → 농민(재배패턴 분석·진단, 재배패턴 제시, 영양·질병 진단, 최적정보 제공) → 영농반영. 재배환경 자동제어 · 복합에너지 관제 스마트 농작업.",
       "AI와 Cloud를 활용한 기술 구성도: 농가별 DB(농가 A · B … n) → 기계학습(Machine Learning) · 생육모델(인공지능 빅데이터 분석) ↔ 재배환경·생체정보(실시간 — 기상 환경 · 지상부 환경 · 근권부 환경 / 생육 상태 · 질병 상태) → A.I.분석 → 최적환경 자동조절 · 재배관리 의사결정 · 고장예지 위험판단(재배환경 업데이트 · 생체정보 업데이트). 바탕은 클라우드 가상화 컴퓨팅 · 클라우드 서비스 플랫폼.",
     ],

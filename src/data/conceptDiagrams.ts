@@ -1111,10 +1111,10 @@ export const CONCEPT_DIAGRAMS: Record<string, ConceptSpec | ConceptSpec[]> = {
         name: "평문",
         items: ["AAAABBBBBCCCCCCCCDEEEE", "ABCDDDDDDDDEEEEEEEEE"],
       },
-      { name: "압축", items: ["4A5B8C1D5E", "ABC*8D*9E"] },
+      { name: "압축", items: ["4A5B8C1D4E", "ABC*8D*9E"] },
       {
         name: "압축률",
-        items: ["22byte/10byte = 2.2%", "19byte/9byte = 2.11%"],
+        items: ["22byte/10byte = 2.2배", "20byte/9byte ≈ 2.22배"],
       },
       { name: "적용 방식", items: ["LENGTH→RUN", "반복 자료 적용"] },
     ],

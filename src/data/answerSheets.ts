@@ -4536,13 +4536,13 @@ export const ANSWER_SHEETS: Record<string, AnswerSheet> = {
           ],
           [
             "압축",
-            "4A5B8C1D5E\n10byte",
+            "4A5B8C1D4E\n10byte",
             "ABC*8D*9E\n9Byte"
           ],
           [
             "압축률",
-            "22byte/10byte = 2.2%",
-            "19byte/9byte = 2.11%"
+            "22byte/10byte = 2.2배",
+            "20byte/9byte ≈ 2.22배"
           ],
           [
             "적용 방식",

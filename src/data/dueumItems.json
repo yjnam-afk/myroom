@@ -132,7 +132,7 @@
 "활부완실천": {"items":["시작 · 활동 상태(Active)","성공: 부분 완료 상태(Partial Committed) · 완료 상태(Committed)","실패: 실패 상태(Failed) · 철회 상태(Aborted)"],"from":"트랜잭션","where":"상태전이도 [활부완실천]"},
 "언커리씨": {"items":["Read Uncommitted (Level 0)","Read Committed (Level 1)","Repeatable Read (Level 2)","Serializable (Level 3)"],"from":"Isolation Level(격리 레벨)","where":"Isolation Level [언커리씨]"},
 "DNP부비가": {"items":["갱신 판독: Dirty Read (부정판독) · Non-Repeatable Read (비반복판독)","삽입 판독 · Phantom Read (가상판독)"],"from":"Isolation Level(격리 레벨)","where":"낮은 단계 격리성 수준 발생 내용 [DNP 부비가]"},
-"하소사미하신인팻파": {"items":["H/W: Media 장애 · H/W 성능 저하","S/W: Syntax 장애 · Instance 장애","사용자: Fat-finger Error · Parameter Error"],"from":"DB 회복기법","where":"트랜잭션 유형별 사용률 [하소사 미하 신인 팻파]"},
+"하소사미하신인팻파": {"items":["H/W: Media 장애 · H/W 성능 저하","S/W: Syntax 장애 · Instance 장애","사용자: Fat-finger Error · Parameter Error"],"from":"DB 회복기법","where":"장애 유형 [하소사 미하 신인 팻파]"},
 "회로즉지체그아": {"items":["즉시 갱신 기법 · 갱신마다 Log와 DB에 즉시 반영","지연 갱신 기법: Log에만 기록 · 종료 후 DB 반영","체크포인트: 검사점 기준 · 로그 파일 기록","그림자 페이지: 시작 전 페이지 · 테이블 복제","ARIES: WAL 로그 선행 · LSN 기록"],"from":"DB 회복기법","where":"회복기법 유형 [회로(즉지)체그아]"},
 "갱현모연": {"items":["갱신 · 갱신손실 (Lost Update)","판독 · 현황파악오류 (Dirty Read)","일관성 · 모순성 (Inconsistency)","복구 · 연쇄복귀 (Cascading Rollback)"],"from":"DB 동시성제어","where":"동시성제어를 하지 않을 경우 문제점 [갱현모연]"},
 "2PL낙타다": {"items":["잠금 기반 · 2PL (Phase Locking)","검증 기반 · 낙관적검증 기법 (Validation)","시간 기반 · Timestamp ordering","버전 기반 · 다중버전 동시성제어 (MVCC)"],"from":"DB 동시성제어","where":"동시성 제어기법 유형 [2PL낙타다]"},

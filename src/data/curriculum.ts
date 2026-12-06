@@ -819,7 +819,7 @@ const SC_ALL: CurriculumTopic[] = [
   { title: "ISO 27017", priority: "하" },
   { title: "개인정보 프라이버시 8원칙", priority: "상" },
   { title: "개인정보 보호기술", priority: "상" },
-  { title: "위험분석 방법론 (ISO/IEC 1335-1, 위험분석 전략/평가)", priority: "중" },
+  { title: "위험분석 방법론 (ISO/IEC 13335-1, 위험분석 전략/평가)", priority: "중" },
   { title: "IEC 62443", priority: "중" },
   { title: "ISO 27018", priority: "하" },
   { title: "차량 사이버 보안 국제 표준(ISO 21434)", priority: "상" },

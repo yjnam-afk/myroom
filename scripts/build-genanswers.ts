@@ -119,7 +119,7 @@ function mdTable(tb: any): string {
 
 const GA = "가나다라마바사아".split("");
 // 서브노트 notes 중 「교재 표기 그대로 — 통상 정의와 다름」 꼴은 교재 대조 메모다(2026-11-15) — 답안의 결론·플러스 알파 줄로 쓰지 않는다.
-const EDITORIAL_NOTE = /교재 표기 그대로/;
+const EDITORIAL_NOTE = /교재 표기 그대로|교재 오기 바로잡음/;
 
 /** 절차형 표에서 흐름 한 줄(A → B → C) 뽑기 — 발전단계 서론용 */
 function flowLine(tables: any[]): string {

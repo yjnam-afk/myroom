@@ -1376,7 +1376,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
     ] },
     { name: "보안 관리·개인정보", groups: [
       { name: "관리체계·인증제도", items: [
-        "위험분석 방법론 (ISO/IEC 1335-1, 위험분석 전략/평가)",
+        "위험분석 방법론 (ISO/IEC 13335-1, 위험분석 전략/평가)",
         "정보보호 및 개인정보보호 관리체계 인증(ISMS-P)",
         "정보보호제품 평가·인증(CC 평가·인증) 제도",
         "정보보호 공시제도",

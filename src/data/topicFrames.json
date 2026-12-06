@@ -4949,7 +4949,7 @@
   "family": "위험관리 기법 계열",
   "course": "PM"
  },
- "위험분석 방법론 (ISO/IEC 1335-1, 위험분석 전략/평가)": {
+ "위험분석 방법론 (ISO/IEC 13335-1, 위험분석 전략/평가)": {
   "group": "C10",
   "type": "성공 전략",
   "slot": "베이스라인·비정형·상세·복합 접근법 분기, 정성·정량 평가 결합 라벨",
@@ -4963,7 +4963,7 @@
   "type": "활용 사례",
   "slot": "STRIDE·DREAD·PASTA 기법 분기 + DFD 요소·신뢰 경계 미니 도식",
   "target": "Microsoft SDL STRIDE·OWASP Threat Dragon",
-  "pair": "위험분석 방법론 (ISO/IEC 1335-1, 위험분석 전략/평가)",
+  "pair": "위험분석 방법론 (ISO/IEC 13335-1, 위험분석 전략/평가)",
   "family": "위험 분석 기법 계열",
   "course": "SC"
  },

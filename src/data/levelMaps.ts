@@ -6705,9 +6705,9 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             [
               {
                 k: "위험분석 방법론",
-                t: "위험분석 방법론 (ISO/IEC 1335-1, 위험분석 전략/평가)",
+                t: "위험분석 방법론 (ISO/IEC 13335-1, 위험분석 전략/평가)",
               },
-              "ISO/IEC 1335-1",
+              "ISO/IEC 13335-1",
             ],
             [
               "베이스라인 접근법",
@@ -6801,7 +6801,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
         },
       ],
       basis:
-        "ISMS-P 법적 근거·인증 기준 세부 항목, 위험분석 접근법(ISO/IEC 1335-1)·위험 평가 방법, CC Part 구성·국내외 평가·인증 비교, 개인정보 영향평가 대상·PIA 수행 절차, 정보보호 공시 대상·항목, ISO 27017·27018·27701 구성, IEC 62443 7 FR, ISO/SAE 21434 구성, CMMC 2.0 단계, N2SF 적용 절차 표",
+        "ISMS-P 법적 근거·인증 기준 세부 항목, 위험분석 접근법(ISO/IEC 13335-1)·위험 평가 방법, CC Part 구성·국내외 평가·인증 비교, 개인정보 영향평가 대상·PIA 수행 절차, 정보보호 공시 대상·항목, ISO 27017·27018·27701 구성, IEC 62443 7 FR, ISO/SAE 21434 구성, CMMC 2.0 단계, N2SF 적용 절차 표",
     },
     {
       no: 7,
