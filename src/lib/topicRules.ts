@@ -48,6 +48,10 @@ export const KEYS_FIXED: Record<string, Keys> = {
  */
 export const TRAP: Record<string, RegExp> = {
   암호화: /암호화폐|암호화페/,
+  // 「데이터베이스 트랜잭션 격리 수준」은 Isolation Level 토픽 문항이다 — 「트랜잭션」 토픽·템플릿과 트랜잭션 일반 답안이 먼저 붙었다(2026-12-12 NS 13주차 1교시 10번)
+  트랜잭션: /트랜잭션격리수준|트랜잭션격리레벨|transaction(al)?isolationlevel/,
+  // 분산 DB 의 수평·수직 단편화 — 메모리 「단편화(Fragmentation)」 토픽과 가상 메모리 답안이 붙었다(같은 날 13주차 2교시 3번)
+  단편화: /수평적단편화|수직적단편화|수평단편화|수직단편화|혼합단편화|단편화투명성/,
   // 2026-11-15 전수 검수 — 괄호 속 영문 열쇠가 딴 뜻의 낱말에 걸린 것들.
   // SOLID 원칙 ← SSD(Solid State Drive) 14문항, Stack ← 오픈스택·AI 풀스택·스택 오버플로우, RDBMS 인덱스 ← 지니 지수·전자정부 발전지수,
   // 엔티티 ← NER·개체 무결성·ERD, DB 정규화 ← 배치 정규화·머신러닝 정규화, ML 옵티마이저 ← DB 옵티마이저, 메모리 단편화 ← 패킷·분산DB 단편화,
