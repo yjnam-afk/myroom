@@ -9,7 +9,7 @@ import questions from "@/data/questions.json";
 import PeerAnswers from "@/components/PeerAnswers";
 import { isSameQuestion, answersForQuestion, topicChips } from "@/lib/questionAnswers";
 import { matchSubnoteTitle } from "@/lib/matchSubnote";
-import { TIERS, type Tier, PRIOS, type Prio, freqTier, prioOf, FREQ_DESC, PRIO_STARS } from "@/lib/questionMeta";
+import { TIERS, type Tier, PRIOS, type Prio, freqTier, prioOf, FREQ_DESC, PRIO_STARS, ODDS, ODDS_TIERS, type OddsTier, oddsTier } from "@/lib/questionMeta";
 import { QuestionBadges, QuestionMyNotes } from "@/components/QuestionMeta";
 import { kindOf, roundOf } from "@/lib/questionText";
 import { DOMAINS } from "@/lib/domains";
@@ -68,6 +68,14 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
+const ODDS_DEFAULT: OddsTier[] = ["상", "중"];
+const ODDS_DESC: Record<OddsTier, string> = {
+  상: `위 ${ODDS.top.상}개 토픽`,
+  중: `${ODDS.top.상 + 1}~${ODDS.top.중}위`,
+  하: "그 밖의 토픽",
+  "토픽 밖": "토픽에 안 걸림",
+};
+
 /** 거르기 묶음마다 붙는 「전체 켜기 · 전체 끄기」(2026-12-13 "필터 각각 전체 끄기가 있어야") — 다 끄고 볼 것만 하나씩 켠다 */
 function AllToggle({ size, total, onAll, onNone }: { size: number; total: number; onAll: () => void; onNone: () => void }) {
   const cls = (dim: boolean) =>
@@ -93,6 +101,8 @@ export default function BankPage() {
   const [tiers, setTiers] = useState<Set<Tier>>(new Set(TIERS));
   const [prios, setPrios] = useState<Set<Prio>>(new Set(PRIOS));
   const [doms, setDoms] = useState<Set<string>>(new Set(DOMAIN_KEYS));
+  // 다음 본시험 출제 가능성 — 처음엔 상·중만 켠다(2026-12-13 "이 기준으로 문제은행 운영해")
+  const [odds, setOdds] = useState<Set<OddsTier>>(new Set(ODDS_DEFAULT));
   const [drawn, setDrawn] = useState<Q[]>([]);
   const [drew, setDrew] = useState(false);
 
@@ -105,9 +115,10 @@ export default function BankPage() {
           srcs.has(kindOf(q)) &&
           tiers.has(freqTier(q.id)) &&
           prios.has(prioOf(q.id)) &&
-          doms.has(domKey(q)),
+          doms.has(domKey(q)) &&
+          odds.has(oddsTier(q.id)),
       ),
-    [mode, srcs, tiers, prios, doms],
+    [mode, srcs, tiers, prios, doms, odds],
   );
 
   function draw() {
@@ -119,6 +130,12 @@ export default function BankPage() {
     const next = new Set(srcs);
     next.has(k) ? next.delete(k) : next.add(k);
     setSrcs(next);
+  }
+
+  function toggleOdds(t: OddsTier) {
+    const next = new Set(odds);
+    next.has(t) ? next.delete(t) : next.add(t);
+    setOdds(next);
   }
 
   function toggleTier(t: Tier) {
@@ -209,6 +226,42 @@ export default function BankPage() {
           </div>
         </div>
 
+        {/* 다음 본시험 출제 가능성 — 재 본 규칙(최근 1년 모의·파이널 반복 · 기출 단골 · 직전 회차 · 교재 중요도)으로 매긴 토픽 순위 */}
+        <div className="mb-4 rounded-xl border border-amber-300 bg-amber-50/60 p-3">
+          <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-600">
+            <span>
+              🎯 {ODDS.round}회 출제 가능성{" "}
+              <span className="font-normal text-slate-500">· 토픽마다 최근 1년 모의·파이널 · 기출 누적 · 직전 회차 · 교재 중요도로 매긴 순위</span>
+            </span>
+            <AllToggle size={odds.size} total={ODDS_TIERS.length} onAll={() => setOdds(new Set(ODDS_TIERS))} onNone={() => setOdds(new Set())} />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {ODDS_TIERS.map((t) => {
+              const on = odds.has(t);
+              const n = POOL.filter(
+                (q) => inScope(q) && tiers.has(freqTier(q.id)) && prios.has(prioOf(q.id)) && oddsTier(q.id) === t,
+              ).length;
+              return (
+                <button
+                  key={t}
+                  onClick={() => toggleOdds(t)}
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                    on ? "border-amber-500 bg-amber-100 text-amber-900" : "border-slate-200 bg-white text-slate-400 hover:bg-slate-50"
+                  }`}
+                >
+                  {on ? "✓ " : ""}
+                  {t} <span className="font-normal opacity-70">{ODDS_DESC[t]}</span> <span className="opacity-60">({n})</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+            되짚어 보기({ODDS.bt.from}~{ODDS.bt.to}회, 그 시험 전 자료만으로 매긴 순위): 31문항 가운데 「상」 토픽에서 평균 {ODDS.bt.상}문항, 「상+중」 토픽에서{" "}
+            {ODDS.bt.중}문항이 나왔다. 본시험은 같은 문장을 다시 내지 않는다 — 문항이 아니라 <b>토픽</b>이 나올 가능성이다. 31문항 중 9~10문항은 어느
+            토픽에도 안 걸리는 새 주제라 이 순위로 못 짚는다.
+          </p>
+        </div>
+
         {/* 과목 — 클릭은 켜고 끄기, 더블클릭은 그 과목만 */}
         <div className="mb-4">
           <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-500">
@@ -221,7 +274,7 @@ export default function BankPage() {
             {DOMAIN_KEYS.map((d) => {
               const on = doms.has(d);
               const n = POOL.filter(
-                (q) => (mode.periods as readonly string[]).includes(q.period) && srcs.has(kindOf(q)) && tiers.has(freqTier(q.id)) && prios.has(prioOf(q.id)) && domKey(q) === d,
+                (q) => (mode.periods as readonly string[]).includes(q.period) && srcs.has(kindOf(q)) && tiers.has(freqTier(q.id)) && prios.has(prioOf(q.id)) && odds.has(oddsTier(q.id)) && domKey(q) === d,
               ).length;
               if (!n && (d === "신기술" || d === "미분류")) return null;
               return (
@@ -254,7 +307,7 @@ export default function BankPage() {
           <div className="flex flex-wrap gap-2">
             {PRIOS.map((t) => {
               const on = prios.has(t);
-              const n = POOL.filter((q) => inScope(q) && tiers.has(freqTier(q.id)) && prioOf(q.id) === t).length;
+              const n = POOL.filter((q) => inScope(q) && tiers.has(freqTier(q.id)) && odds.has(oddsTier(q.id)) && prioOf(q.id) === t).length;
               return (
                 <button
                   key={t}
@@ -282,7 +335,7 @@ export default function BankPage() {
           <div className="flex flex-wrap gap-2">
             {TIERS.map((t) => {
               const on = tiers.has(t);
-              const n = POOL.filter((q) => inScope(q) && prios.has(prioOf(q.id)) && freqTier(q.id) === t).length;
+              const n = POOL.filter((q) => inScope(q) && prios.has(prioOf(q.id)) && odds.has(oddsTier(q.id)) && freqTier(q.id) === t).length;
               return (
                 <button
                   key={t}
@@ -342,6 +395,7 @@ export default function BankPage() {
                 doms.size === 0 && "과목",
                 prios.size === 0 && "토픽 중요도",
                 tiers.size === 0 && "빈출",
+                odds.size === 0 && "출제 가능성",
               ].filter(Boolean);
               return off.length
                 ? `${off.join(" · ")}이(가) 모두 꺼져 있어요. 뽑을 것을 하나 이상 켜 주세요.`

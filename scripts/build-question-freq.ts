@@ -4,6 +4,8 @@
  *  p: 토픽 중요도 — 교재 CONTENTS Priority(★★★ 상·★★ 중·★ 하). 빈출과 다른 축이다
  *     (2026-11-01 "문제은행은 빈출과 토픽 중요도가 분리되어야지", "기출문제도 토픽 상중하 표시해줘")
  *  n: 내 정리·내 답안지(myNotes.ts) 중 이 문항 토픽에 걸린 것의 id (2026-11-01 "내가 정리한 토픽이나 답안지가 있으면 매핑해줘")
+ *  o: 다음 본시험 출제 가능성 — 이 문항(문제 머리)의 토픽이 가능성 순위 위 200개 안이면 그 순위(0부터). 순위표는 odds.topics
+ *     (2026-12-13 "이 기준으로 문제은행 운영해" — 기준과 되짚어 본 숫자는 scripts/lib/exam-odds.ts · exam-odds.ts)
  *
  * - 토픽 = 교재 서브노트 제목 + 서브 토픽 이름(서브 토픽은 상위 토픽의 Priority). 열쇠(examHistory keysOf)로 찾는다.
  * - f 는 지문 전체로(가·나·다 안의 토픽도 출제로 센다), p·n 은 지문 첫 줄(문제 머리)로 — 가·나·다 속 낱말로 딴 토픽이 붙지 않게.
@@ -17,6 +19,7 @@ import { SUB_TOPICS } from "../src/data/subTopics";
 import { COURSE_TOPICS } from "../src/data/curriculum";
 import { MY_NOTES } from "../src/data/myNotes";
 import { questionIdsForTitle, titlesMatching } from "../src/lib/examHistory";
+import { nextOdds, backtest } from "./lib/exam-odds";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const questions: { id: string; text: string; source?: string; kind?: string }[] = JSON.parse(
@@ -48,10 +51,32 @@ const noteTitles = [...new Set(MY_NOTES.flatMap((n) => n.topicTitles))];
 const notesBy = new Map<string, string[]>();
 for (const n of MY_NOTES) for (const t of n.topicTitles) notesBy.set(t, [...(notesBy.get(t) ?? []), n.id]);
 
+// ── 다음 본시험 출제 가능성 ──
+const ODDS_TOP = { 상: 50, 중: 200 };
+const nx = nextOdds();
+const top = nx.topics.slice(0, ODDS_TOP.중);
+const topTitles = top.map((t) => t.title);
+const rankOf = new Map(topTitles.map((t, i) => [t, i]));
+const bt = backtest(132, [ODDS_TOP.상, ODDS_TOP.중]);
+const mean = (xs: number[]) => Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10;
+const odds = {
+  round: nx.round,
+  top: ODDS_TOP,
+  base: Math.round(nx.base * 1000),
+  // 되짚어 보기 — 회차마다 앞 회차로만 학습한 순위의 위 50 · 200개 토픽에 그 회차 문항이 몇 개 걸렸나(회차 평균)
+  bt: { from: bt.out[0].R, to: bt.out[bt.out.length - 1].R, q: mean(bt.out.map((o) => o.q)), 상: mean(bt.out.map((o) => o.rows["모형"][0].q)), 중: mean(bt.out.map((o) => o.rows["모형"][1].q)) },
+  // [제목, 확률(‰), 최근 12개월 모의·파이널 문항 수, 기출 누적 문항 수, 직전 회차, 최근 1년 기출]
+  topics: top.map((t) => [t.title, Math.round(t.p * 1000), t.s.m12, t.s.past, +t.s.last, +t.s.y1]),
+};
+const o: Record<string, number> = {};
+
 const p: Record<string, P> = {};
 const n: Record<string, string[]> = {};
 for (const q of examQs) {
   const head = q.text.split("\n")[0];
+  let rank = -1;
+  for (const t of titlesMatching(head, topTitles)) { const r = rankOf.get(t)!; if (rank < 0 || r < rank) rank = r; }
+  if (rank >= 0) o[q.id] = rank;
   let best: P | undefined;
   for (const t of titlesMatching(head, prioTitles)) {
     const v = prio.get(t)!;
@@ -62,7 +87,7 @@ for (const q of examQs) {
   if (ids.length) n[q.id] = ids;
 }
 
-fs.writeFileSync(path.join(root, "src/data/questionFreq.json"), JSON.stringify({ cut, f, p, n }));
+fs.writeFileSync(path.join(root, "src/data/questionFreq.json"), JSON.stringify({ cut, f, p, n, odds, o }));
 const tier = (v: number) => (v >= cut.상 ? "상" : v >= cut.중 ? "중" : "하");
 const cnt: Record<string, number> = { 상: 0, 중: 0, 하: 0 };
 for (const id of exam) cnt[tier(f[id] ?? 0)]++;
@@ -71,4 +96,9 @@ for (const v of Object.values(p)) pc[v]++;
 console.log(
   `questionFreq.json: 문항 ${exam.size} · 빈출 상 ≥${cut.상}회 ${cnt.상} · 중 ≥${cut.중}회 ${cnt.중} · 하 ${cnt.하}` +
     ` · 중요도 상 ${pc.상} 중 ${pc.중} 하 ${pc.하} 교재 밖 ${exam.size - Object.keys(p).length} · 내 정리 걸린 문항 ${Object.keys(n).length}`,
+);
+const oc = Object.values(o);
+console.log(
+  `  ${odds.round}회 출제 가능성: 상(위 ${ODDS_TOP.상} 토픽) 문항 ${oc.filter((r) => r < ODDS_TOP.상).length} · 중(~${ODDS_TOP.중}위) ${oc.filter((r) => r >= ODDS_TOP.상).length}` +
+    ` · 되짚어 보기 ${odds.bt.from}~${odds.bt.to}회 평균 ${odds.bt.q}문항 중 위 ${ODDS_TOP.상}개 ${odds.bt.상} · 위 ${ODDS_TOP.중}개 ${odds.bt.중}`,
 );

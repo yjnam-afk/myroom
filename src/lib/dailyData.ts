@@ -4,7 +4,7 @@ import { PEER_ANSWERS, type PeerAnswer } from "@/data/peerAnswers";
 import type { MyNote } from "@/data/myNotes";
 import { answersForQuestion, isSameQuestion, topicChips } from "@/lib/questionAnswers";
 import { matchSubnoteTitle } from "@/lib/matchSubnote";
-import { freqOf, freqTier, prioOf, myNotesForQuestion, type Tier, type Prio } from "@/lib/questionMeta";
+import { freqOf, freqTier, prioOf, myNotesForQuestion, oddsTier, oddsInfo, ODDS, type Tier, type Prio } from "@/lib/questionMeta";
 import { kindOf, roundOf, questionCore, type ExamKind } from "@/lib/questionText";
 import { DOMAINS } from "@/lib/domains";
 
@@ -42,6 +42,8 @@ export type DailyQuestion = {
   prio: Prio;
   tier: Tier;
   freq: number;
+  /** 다음 본시험 출제 가능성 — 걸린 토픽과 순위 */
+  odds: { round: number; tier: "상" | "중"; topic: string; rank: number } | null;
   /** 답안지 템플릿이 있는 교재 토픽 */
   template: string | null;
   chips: string[];
@@ -86,7 +88,8 @@ const POOLS = (() => {
       (q.source || q.kind) &&
       LINKED.has(q.id) &&
       DOMAIN_SET.has(q.category) &&
-      (prioOf(q.id) === "상" || prioOf(q.id) === "중" || freqTier(q.id) !== "하"),
+      // 다음 본시험에 나올 가능성이 높은 토픽(위 200개)의 문항만 — 2026-12-13 "이 기준으로 문제은행 운영해"
+      (oddsTier(q.id) === "상" || oddsTier(q.id) === "중"),
   );
   // 같은 문장은 한 번만 — 뒤에 실린(대개 더 최근) 문항을 남긴다
   const byCore = new Map<string, Q>();
@@ -129,6 +132,10 @@ function pack(q: Q): DailyQuestion {
     prio: prioOf(q.id),
     tier: freqTier(q.id),
     freq: freqOf(q.id),
+    odds: (() => {
+      const o = oddsInfo(q.id);
+      return o ? { round: ODDS.round, tier: o.rank <= ODDS.top.상 ? "상" : "중", topic: o.topic, rank: o.rank } : null;
+    })(),
     template: matchSubnoteTitle(q.text) ?? null,
     chips: topicChips(q.text),
     answers: [...same, ...rest],

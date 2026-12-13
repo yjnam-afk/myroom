@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import MyNotes from "@/components/MyNotes";
-import { freqOf, freqTier, prioOf, PRIO_STARS, myNotesForQuestion } from "@/lib/questionMeta";
+import { freqOf, freqTier, prioOf, PRIO_STARS, myNotesForQuestion, ODDS, oddsInfo, oddsWhy } from "@/lib/questionMeta";
 
 const FREQ_BADGE = {
   상: "bg-red-100 text-red-700",
@@ -21,8 +21,19 @@ export function QuestionBadges({ id }: { id: string }) {
   const p = prioOf(id);
   const t = freqTier(id);
   const n = freqOf(id);
+  const o = oddsInfo(id);
   return (
     <>
+      {o && (
+        <span
+          className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+            o.rank <= ODDS.top.상 ? "bg-amber-400 text-amber-950" : "bg-amber-100 text-amber-800"
+          }`}
+          title={`${ODDS.round}회 출제 가능성 — ${oddsWhy(o)}`}
+        >
+          🎯 {ODDS.round}회 {o.rank <= ODDS.top.상 ? "상" : "중"} · {o.topic.replace(/\s*\(.*$/, "").slice(0, 14)} {o.rank}위
+        </span>
+      )}
       <span
         className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${PRIO_BADGE[p]}`}
         title="토픽 중요도 — 교재 CONTENTS Priority(★★★ 상·★★ 중·★ 하)"

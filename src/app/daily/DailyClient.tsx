@@ -279,7 +279,8 @@ export default function DailyClient() {
 
       {set && (
         <p className="mt-6 text-xs leading-relaxed text-slate-400">
-          문제는 문제은행에서 해설집·모범답안이 직접 걸려 있고 토픽 중요도나 빈출이 상·중인 것만 낸다(1교시형 {set.pool.one}문제 ·
+          문제는 문제은행에서 해설집·모범답안이 직접 걸려 있고, 다음 본시험 출제 가능성이 높은 토픽(위 200개 — 최근 1년 모의·파이널 · 기출 누적 ·
+          직전 회차 · 교재 중요도로 매긴 순위)의 것만 낸다(1교시형 {set.pool.one}문제 ·
           2교시형 {set.pool.two}문제 가운데). 같은 날짜에는 어느 기기에서 열어도 같은 문제다. 기록은 이 브라우저에만 남는다.
         </p>
       )}
@@ -377,6 +378,14 @@ function QuestionCard({
           <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${q.type === "2" ? "bg-white/15 text-white" : "bg-white text-slate-600"}`}>
             {q.category}
           </span>
+          {q.odds && (
+            <span
+              className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${q.odds.tier === "상" ? "bg-amber-400 text-amber-950" : "bg-amber-100 text-amber-800"}`}
+              title={`${q.odds.round}회 출제 가능성 — ${q.odds.topic} ${q.odds.rank}위`}
+            >
+              🎯 {q.odds.round}회 {q.odds.tier} · {q.odds.rank}위
+            </span>
+          )}
           <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${PRIO_BADGE[q.prio]}`}>
             {q.prio === "교재 밖" ? "교재 밖 토픽" : `중요도 ${q.prio}`}
           </span>
