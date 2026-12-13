@@ -53,7 +53,7 @@ export default function RootLayout({
               <Link href="/sheet" prefetch={false} className="shrink-0 hover:text-brand-600">📋 정리표</Link>
               <Link href="/basics" prefetch={false} className="shrink-0 hover:text-brand-600">🧱 용어사전</Link>
               <Link href="/commute" className="shrink-0 hover:text-brand-600">🚇 지하철</Link>
-              <Link href="/drill" className="shrink-0 hover:text-brand-600">✏️ 암기 연습</Link>
+              <Link href="/daily" className="shrink-0 font-bold text-brand-700 hover:text-brand-600">🔥 매일 5문제</Link>
               <Link href="/exam" prefetch={false} className="shrink-0 hover:text-brand-600">📝 기출문제</Link>
               <Link href="/bank" prefetch={false} className="shrink-0 hover:text-brand-600">🏦 문제은행</Link>
               <Link href="/map" prefetch={false} className="shrink-0 hover:text-brand-600">🗺️ 토픽지도</Link>

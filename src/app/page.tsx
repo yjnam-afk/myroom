@@ -35,6 +35,13 @@ const menuGroups = [
     group: "✍️ 2단계 · 문제 풀기",
     items: [
       {
+        href: "/daily",
+        emoji: "🔥",
+        title: "매일 5문제",
+        desc: "하루 1교시형 4 + 2교시형 1 — 쓰고 나서 해설·모범답안으로 풀이",
+        color: "from-slate-800 to-slate-950",
+      },
+      {
         href: "/exam",
         emoji: "📜",
         title: "기출문제",
