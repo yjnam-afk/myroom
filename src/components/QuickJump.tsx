@@ -179,7 +179,7 @@ export default function QuickJump() {
         }}
         aria-label="이 화면 영역 바로가기"
         aria-expanded={open}
-        className="grid h-11 w-11 place-items-center rounded-full border-2 border-amber-300 bg-red-600 text-lg text-white shadow-lg transition hover:bg-red-700"
+        className="grid h-11 w-11 place-items-center rounded-full border-2 border-amber-300 bg-brand-700 text-lg text-white shadow-lg transition hover:bg-brand-800"
       >
         {open ? "✕" : "☰"}
       </button>
