@@ -134,59 +134,49 @@ export default function Home() {
 
   return (
     <div>
-      {/* 나의 공간 — 개인 아지트 선언 배너 */}
-      <section className="ny-banner mb-6 overflow-hidden rounded-[2rem] p-5 text-white shadow-lg ring-1 ring-brand-900/40 sm:p-9">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-slate-100 ring-1 ring-white/20">
-          🌅 나만의 학습 아지트
-        </span>
-        <NewYearDday />
-        <h1 className="mt-3 text-2xl font-extrabold leading-tight text-white sm:text-4xl">
-          {userName ? (
-            <>
-              어서 와요,{" "}
-              <span className="underline decoration-amber-200 decoration-4 underline-offset-4">
-                {userName}
-              </span>{" "}
-              님 👋
-            </>
-          ) : (
-            <>나의 공간에 어서 와요 👋</>
-          )}
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-blue-100 sm:mt-3 sm:text-base">
-          기술사 답안은 <b className="font-bold text-white">&lsquo;소설&rsquo;</b>이다 ✍️
-          <br className="hidden sm:block" />
-          <span className="hidden sm:inline">
-            내 페이스대로, 꾸준히. 오늘도 한 걸음 나아가요.
+      {/* 메인 히어로 — 2027 합격의 해(2026-12-13 "2027년 합격의 해임을 강조 / 메인 히어로도 다 바꿔 / 목숨걸어라 식의 자극적인 말로") */}
+      <section className="ny-hero relative mb-6 overflow-hidden rounded-[2rem] p-5 text-white shadow-xl ring-1 ring-black/40 sm:p-9">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-amber-400 px-3 py-1 text-[11px] font-black tracking-wide text-slate-950">
+            정보관리기술사 · 2027 합격의 해
           </span>
-        </p>
-        {/* 단계 안내 칩 — 모바일에서는 접어 '오늘의 토픽'이 첫 화면에 들어오게 한다 */}
-        <div className="mt-4 hidden flex-wrap gap-2 sm:flex">
-          <span className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-medium text-white ring-1 ring-white/15">
-            🥷 1단계 · 키워드 암기(인출 훈련)
+          <YearCount />
+        </div>
+
+        <div className="mt-3 flex items-end gap-3 sm:mt-4">
+          <span className="ny-year" aria-hidden>
+            2027
           </span>
-          <span className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-medium text-white ring-1 ring-white/15">
-            ✍️ 2단계 · 키워드로 답안 쓰기
+          <span className="ny-seal mb-2 sm:mb-5" aria-hidden>
+            합격
           </span>
         </div>
 
-        {/* 개인화 코치 — 소개 아래에 자연스럽게 */}
-        <div className="mt-5 rounded-xl bg-white/95 p-4 shadow-sm">
-          <p className="text-sm font-semibold text-slate-800">
-            {userName ? `${userName} 님 — ` : ""}
-            {plan ? plan.headline : "오늘부터 시작해 볼까요? 🚀"}
+        <h1 className="mt-1 text-[26px] font-black leading-[1.15] tracking-tight text-white sm:text-5xl">
+          {userName ? <>{userName}, </> : null}
+          이번이 아니면 <span className="ny-strike">없다.</span>
+        </h1>
+        <Shout />
+
+        <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
+          <span className="rounded-md border border-amber-300/40 bg-black/30 px-2.5 py-1.5 text-amber-200">변명 금지</span>
+          <span className="rounded-md border border-amber-300/40 bg-black/30 px-2.5 py-1.5 text-amber-200">오늘 분량 미루기 금지</span>
+          <span className="rounded-md border border-amber-300/40 bg-black/30 px-2.5 py-1.5 text-amber-200">안 써 본 건 모르는 것</span>
+        </div>
+
+        {/* 개인화 코치 — 오늘 할 일 */}
+        <div className="mt-5 rounded-2xl border border-white/15 bg-black/45 p-4 backdrop-blur-sm">
+          <p className="text-[11px] font-black tracking-widest text-amber-300">오늘 안 하면 내일도 안 한다</p>
+          <p className="mt-1 text-sm font-bold text-white sm:text-base">
+            {plan ? plan.headline : "오늘 할 일부터 끝내라."}
           </p>
-          {plan?.subline && (
-            <p className="mt-1 text-xs leading-relaxed text-slate-500">
-              {plan.subline}
-            </p>
-          )}
+          {plan?.subline && <p className="mt-1 text-xs leading-relaxed text-slate-300">{plan.subline}</p>}
           {plan?.primary && (
             <Link
               href={plan.primary.href}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-700"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-black text-slate-950 shadow-lg transition hover:bg-amber-300"
             >
-              지금 시작하기 →
+              지금 당장 시작한다 →
             </Link>
           )}
         </div>
@@ -383,18 +373,46 @@ export default function Home() {
 }
 
 
-/** 2027년 새해까지 며칠 — 꾸밈(2026-12-13). 날짜는 보는 사람 기기 기준이라 화면에 붙은 뒤에 센다. 새해가 되면 인사말로 바뀐다 */
-function NewYearDday() {
-  const [d, setD] = useState<number | null>(null);
+/** 히어로의 날짜 줄 — 2027년 전에는 남은 날, 2027년에는 며칠째·남은 날(보는 사람 기기 날짜라 화면에 붙은 뒤에 센다) */
+function YearCount() {
+  const [txt, setTxt] = useState<string | null>(null);
   useEffect(() => {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    setD(Math.round((new Date(2027, 0, 1).getTime() - today) / 86400000));
+    const start = new Date(2027, 0, 1).getTime();
+    const end = new Date(2028, 0, 1).getTime();
+    const day = 86400000;
+    if (today < start) setTxt(`2027년까지 D-${Math.round((start - today) / day)} · 준비 운동은 끝났다`);
+    else if (today < end) setTxt(`2027년 ${Math.round((today - start) / day) + 1}일째 · 남은 날 ${Math.round((end - today) / day) - 1}일`);
+    else setTxt(null);
   }, []);
-  if (d == null) return null;
+  if (!txt) return null;
   return (
-    <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-slate-900 ring-1 ring-white/40">
-      {d > 0 ? `🌅 2027년까지 D-${d}` : "🐑 2027 정미년 · 합격의 해"}
+    <span className="rounded-full border border-amber-300/50 bg-black/40 px-3 py-1 text-[11px] font-bold text-amber-200">
+      ⏳ {txt}
     </span>
+  );
+}
+
+/** 오늘의 독설 — 날마다 한 줄씩 돌아간다(사용자가 자극적인 말을 원했다). 날짜로 고르므로 화면에 붙은 뒤에 정한다 */
+const SHOUTS = [
+  "이거 아니면 너는 안 된다. 목숨 걸어라.",
+  "2027년에 못 붙으면, 넌 평생 ‘준비 중’이다.",
+  "오늘 안 쓴 답안은 시험장에서도 절대 안 써진다.",
+  "핑계는 불합격자의 언어다. 입 닫고 써라.",
+  "아는 것 같다는 건 모른다는 뜻이다. 백지에 써 봐라.",
+  "남들은 지금 이 순간에도 한 토픽 더 쓴다.",
+  "떨어지고 나서 울지 마라. 울 시간에 지금 써라.",
+] as const;
+function Shout() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const now = new Date();
+    setI(Math.floor(new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() / 86400000) % SHOUTS.length);
+  }, []);
+  return (
+    <p className="ny-shout mt-3 max-w-2xl text-base font-extrabold leading-snug sm:text-2xl">
+      {SHOUTS[i]}
+    </p>
   );
 }

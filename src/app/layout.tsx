@@ -43,7 +43,7 @@ export default function RootLayout({
                 🌅
               </span>
               나의 공간
-              <span className="rounded-full bg-amber-100 px-2 py-[1px] text-xs font-semibold text-amber-800">2027 합격의 해</span>
+              <span className="rounded-full bg-slate-900 px-2 py-[2px] text-xs font-black text-amber-300">2027 합격의 해</span>
             </Link>
             {/* 무거운 쪽(홈·모범답안·정리표·용어사전·기출문제·문제은행·토픽지도)은 미리 받지 않는다 — lib/links.ts 의 prefetchFor 설명 참고 */}
             <nav className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-1 text-sm font-medium text-slate-600 xl:gap-4 xl:overflow-visible xl:pb-0">
@@ -69,7 +69,7 @@ export default function RootLayout({
           {children}
         </main>
         <footer className="mx-auto max-w-5xl px-4 py-10 text-center text-xs text-slate-400">
-          <div className="mb-1 text-sm">🌅 2027 정미년 · 붉은 양의 해 🐑</div>
+          <div className="mb-1 text-sm font-bold text-slate-600">2027 = 합격의 해. 이번이 아니면 없다.</div>
           나의 공간 · 정보관리기술사 학습 · AI 응답은 참고용이며 실제 채점 기준과 다를 수 있습니다.
         </footer>
         <QuickJump />

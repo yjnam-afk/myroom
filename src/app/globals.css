@@ -191,12 +191,48 @@ body {
   border-radius: 9999px;
   background: linear-gradient(90deg, #4f46e5, #fb923c 70%, #fbbf24);
 }
-/* 메인 배너 — 새벽 하늘(남색 → 보라)에 오른쪽 아래에서 해가 떠오른다. 해는 글자 뒤 바탕 그림이다 */
-.ny-banner {
-  background-color: #3730a3;
+/* 메인 히어로 — 「2027 합격의 해」. 칠흑 바탕에 아래에서 치솟는 불빛(해돋이를 불로), 금색 큰 숫자와 합격 도장 */
+.ny-hero {
+  background-color: #0b0a14;
   background-image:
-    radial-gradient(240px circle at calc(100% - 50px) calc(100% + 70px), rgba(253, 224, 71, 0.95) 0 24%, rgba(251, 146, 60, 0.75) 42%, rgba(251, 113, 133, 0.3) 62%, rgba(251, 113, 133, 0) 78%),
-    linear-gradient(135deg, #1e1b4b 0%, #3730a3 45%, #6d28d9 100%);
+    radial-gradient(120% 70% at 85% 118%, rgba(251, 146, 60, 0.85) 0%, rgba(220, 38, 38, 0.55) 28%, rgba(127, 29, 29, 0.25) 52%, rgba(11, 10, 20, 0) 72%),
+    radial-gradient(60% 45% at 8% -10%, rgba(79, 70, 229, 0.45) 0%, rgba(11, 10, 20, 0) 70%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 2px, rgba(255, 255, 255, 0) 2px 14px);
+}
+.ny-year {
+  font-size: clamp(84px, 24vw, 190px);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  background: linear-gradient(180deg, #fff7d6 0%, #fde047 38%, #f59e0b 70%, #ea580c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 22px rgba(245, 158, 11, 0.35));
+}
+/* 합격 도장 — 비스듬히 찍은 붉은 인주 */
+.ny-seal {
+  display: inline-block;
+  transform: rotate(-9deg);
+  padding: 6px 12px 5px;
+  border: 3px solid #f87171;
+  border-radius: 10px;
+  font-size: clamp(18px, 5vw, 34px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.35);
+  box-shadow: inset 0 0 0 2px rgba(248, 113, 113, 0.35);
+}
+/* 「없다.」에 금색 밑줄을 굵게 */
+.ny-strike {
+  background: linear-gradient(transparent 62%, rgba(245, 158, 11, 0.85) 62%);
+  padding: 0 0.12em;
+}
+.ny-shout {
+  color: #fde68a;
+  border-left: 4px solid #f59e0b;
+  padding-left: 12px;
 }
 @media print {
   .ny-dawn { display: none; }

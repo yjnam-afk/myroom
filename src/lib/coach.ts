@@ -160,17 +160,17 @@ export function buildPlan(
   let headline: string;
   let subline: string;
   if (due.length + reviewDue.length === 0 && stats.total === 0) {
-    headline = "오늘부터 시작해 볼까요? 🚀";
-    subline = "중요도 '상' 토픽부터 토픽 설명에서 키워드를 익혀보세요.";
+    headline = "아직 한 토픽도 안 썼다. 오늘 당장 시작해라.";
+    subline = "중요도 '상' 토픽부터다. 토픽 설명에서 키워드를 외우고 백지에 써라.";
   } else if (due.length > 0) {
-    headline = `잊기 전에 오답 ${due.length}개부터 잡아요 📕`;
-    subline = "복습은 타이밍이 전부예요. 가장 급한 것부터 코치가 정리했어요.";
+    headline = `틀린 것 ${due.length}개가 그대로다. 그것부터 잡아라.`;
+    subline = "틀린 걸 또 틀리면 시험장에서도 틀린다. 급한 것부터 줄 세워 놨다.";
   } else if (reviewDue.length > 0) {
-    headline = `오늘 복습할 토픽 ${reviewDue.length}개가 기다려요 🔁`;
-    subline = "지금 복습하면 다음 간격이 늘어나 더 오래 기억돼요.";
+    headline = `복습 밀린 토픽 ${reviewDue.length}개. 미루면 전부 잊는다.`;
+    subline = "지금 하면 다음 간격이 늘어난다. 안 하면 처음부터 다시다.";
   } else {
-    headline = "복습은 끝! 새 토픽으로 전진해요 ✨";
-    subline = "오늘 분량의 복습을 모두 마쳤어요. 새 키워드를 외울 시간!";
+    headline = "복습 끝났다고 쉬지 마라. 새 토픽으로 간다.";
+    subline = "오늘 복습은 다 했다. 남는 시간에 새 키워드를 한 토픽 더 외워라.";
   }
 
   const primary = tasks.length
