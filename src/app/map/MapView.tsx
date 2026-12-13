@@ -18,7 +18,7 @@ import dueumItems from "@/data/dueumItems.json";
 
 /**
  * 공부 순서 플로우 — NS 「141회 대비 핵심토픽 플로우」(2026-12-06 "지도에 넣어").
- * 영역 번호 · 단계(1단계 기반 이론 …) · 영역마다 개념도 그림과 두음 · 토픽마다 핵심 키워드. 지금은 인공지능 · 확률통계만 있다.
+ * 영역 번호 · 단계(1단계 기반 이론 …) · 영역마다 개념도 그림과 두음 · 토픽마다 핵심 키워드. PDF 를 받은 과목: 인공지능 · 확률통계(2026-12-06) · 데이터베이스 · 경영전략(2026-12-13).
  */
 /** 개념도(그림이 없는 과목) — 줄마다 상자, 줄 사이 화살표 말. 상자 = 제목 + 교재 말 부제 + 담은 토픽 */
 type ChartBox = { t: string; s?: string; topics: string[] };
@@ -213,7 +213,7 @@ export function MapView({
   const lmaps = LEVEL_MAPS[code] ?? [];
   const lmap = lv != null ? lmaps[lv] : undefined;
   const flow = overview ? undefined : FLOW[code] ?? autoFlow(code);
-  // NS PDF 플로우(개념도 그림이 있는 과목 — 인공지능·확률통계)인가. 나머지 과목의 플로우는 교재 말로 만든 학습 길잡이다
+  // NS PDF 플로우(개념도 그림이 있는 과목 — 인공지능·확률통계·데이터베이스·경영전략)인가. 나머지 과목의 플로우는 교재 말로 만든 학습 길잡이다
   const pdfFlow = Object.values(FLOW[code]?.areas ?? {}).some((x) => !!x.diagram);
   /** 영역 이름 → 플로우 단계 이름(그 단계의 첫 영역에만) */
   const stageStart = new Map<string, string>();

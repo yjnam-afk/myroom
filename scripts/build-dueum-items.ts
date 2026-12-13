@@ -81,7 +81,7 @@ for (const s of SUBNOTES) {
     }
   });
 }
-// 필요한 두음 — 플로우(AI·ST) + 교재 두음 모음
+// 필요한 두음 — 플로우(PDF 과목 AI·ST·DB·MG 포함) + 교재 두음 모음
 const need = new Set<string>();
 for (const c of Object.values(flow) as any[]) for (const a of Object.values(c.areas) as any[]) for (const x of a.dueum) need.add(sq(x.match(/^\[([^\]]+)\]/)![1]));
 for (const v of Object.values(td)) for (const x of v) need.add(sq(x.match(/^\[([^\]]+)\]/)![1]));
@@ -89,6 +89,15 @@ for (const v of Object.values(td)) for (const x of v) need.add(sq(x.match(/^\[([
 const ALIAS: Record<string, string> = { "양탄리피": "양탄리프", "입포인인피디마인피출리소": "입포인언피디마인피출리소" };
 for (const [a, b] of Object.entries(ALIAS)) if (found.has(b)) found.set(a, found.get(b)!);
 found.set("실엘", { items: ["실루엣 계수", "Elbow Method"], from: "K-평균 알고리즘", where: "성능평가 방법 (실엘)" });
+// 2026-12-13 DB·경영전략 플로우 PDF 의 두음 — 교재와 표기·묶음이 다른 것(나열은 교재 글자)
+for (const [a, b] of Object.entries({ "테컬관병분추중계이중": "테칼관병분추중계이중" })) if (found.has(b)) found.set(a, found.get(b)!);
+found.set("논물외개내", { items: ["논리적 독립성", "물리적 독립성", "외부 스키마", "개념 스키마", "내부 스키마"], from: "ANSI/SPARC 모델(3-단계 데이터베이스 구조) / 데이터 독립성", where: "3단계 구조 [논물 외개내] · 데이터 독립성 표" });
+found.set("부모·균미", { items: ["부채꼴 함정(Fan Trap) — A-B간 관계 모호", "균열 함정(Chasm Trap) — 지도교수 미할당 학생 학과 불명"], from: "연결함정(Connection Trap)", where: "부채꼴 함정 [부모] · 균열 함정 [균미]" });
+found.set("경할기", { items: ["데이터 경제적 수명", "할인율", "데이터 기여도"], from: "데이터 가치 평가", where: "금액 및 등급 산출의 핵심변수 [경할기]" });
+found.set("조정파가", { items: ["조직과 사람(Organizations & People)", "정보 및 기술(Information & Technology)", "파트너 및 공급업체(Partners & Suppliers)", "가치 흐름과 프로세스(Value streams & Processes)"], from: "ITIL(IT Infrastructure Library) 4.0", where: "구성요소 [지거서지실 조정파가]" });
+found.set("분재시운", { items: ["업무영향분석", "재해복구 전략 수립", "시스템구축 및 복구계획수립", "운영 및 모의훈련"], from: "DRS (Disaster Recovery System)", where: "복구절차 [분재시운]" });
+found.set("재고내학", { items: ["재무 관점", "고객 관점", "내부 프로세스", "학습과 성장"], from: "BSC (Balanced Scorecard), IT-BSC (IT-Balanced Scorecard)", where: "BSC & IT-BSC [재고내학 기사운미]" });
+found.set("기사운미", { items: ["기업 공헌도", "사용자 관점", "운영 프로세스", "미래지향"], from: "BSC (Balanced Scorecard), IT-BSC (IT-Balanced Scorecard)", where: "BSC & IT-BSC [재고내학 기사운미]" });
 found.set("신위보", { items: ["신뢰성", "위험", "보안 관리"], from: "AI TRiSM(AI Trust, Risk and Security Management)", where: "개념도 메모" });
 const out: Record<string, Hit> = {};
 const miss: string[] = [];

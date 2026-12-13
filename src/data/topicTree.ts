@@ -956,262 +956,310 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
     ] },
   ],
   DB: [
-    { name: "DB 구조·설계", groups: [
-      { name: "스키마·독립성", items: [
+    // 2026-12-13 "토픽지도 업데이트" — NS 「141회 대비 핵심토픽 플로우」(데이터베이스)의 17영역 · 단계 차례를 따른다(영역 = PDF 영역, 분류 = PDF 단계).
+    // 하위 토픽은 PDF 에서 상위 토픽과 같은 단계에 있을 때만 그대로 두고, 단계·영역이 다르면 떼어 PDF 자리에 놓았다
+    // (조인 ← SQL, 2PC ← 분산 DB, 함수적 종속성 ← 정규화, 프로파일링 ← 품질관리, 데이터 가상화 ← 패브릭, DaaP ← 메시 …).
+    // PDF 에 없는 토픽(낙관적 검증 · MVCC)은 예전처럼 동시성제어 아래에 둔다.
+    { name: "데이터 모델링·구조", groups: [
+      { name: "구조·모델링", items: [
         "ANSI/SPARC 모델(3-단계 데이터베이스 구조) / 데이터 독립성",
-      ] },
-      { name: "데이터 모델링", items: [
         { t: "데이터베이스 모델링", kids: [
           { t: "엔티티(Entity)", rel: "구성·기법", why: "개념 모델링 구성요소" },
-          { t: "연결함정(Connection Trap)", rel: "문제·해결", why: "ER 관계 모호 문제" },
         ] },
       ] },
       { name: "키·무결성", items: [
         "릴레이션 키(key)",
         "데이터베이스 무결성",
-      ] },
-      { name: "정규화·반정규화", items: [
-        { t: "데이터베이스 정규화(Normalization)", kids: [
-          { t: "함수적 종속성(Functional Dependency)", rel: "구성·기법", why: "정규화 판단 근거", kids: [
-            { t: "암스트롱 공리(Armstrong's Axioms)", rel: "구성·기법", why: "함수종속 추론 규칙" },
-          ] },
-        ] },
-        "데이터베이스 반정규화(De-Normalization)",
-      ] },
-      { name: "관계 연산", items: [
-        "관계대수(Relational Algebra)",
-        "관계해석(Relational Calculus)",
+        "연결함정(Connection Trap)",
       ] },
     ] },
-    { name: "트랜잭션 관리", groups: [
-      { name: "트랜잭션·격리", items: [
+    { name: "정규화", groups: [
+      { name: "종속성·공리", items: [
+        { t: "함수적 종속성(Functional Dependency)", kids: [
+          { t: "암스트롱 공리(Armstrong's Axioms)", rel: "구성·기법", why: "함수종속 추론 규칙" },
+        ] },
+      ] },
+      { name: "설계 조정", items: [
+        "데이터베이스 정규화(Normalization)",
+        "데이터베이스 반정규화(De-Normalization)",
+      ] },
+    ] },
+    { name: "트랜잭션·동시성·회복", groups: [
+      { name: "트랜잭션", items: [
         { t: "트랜잭션", kids: [
           { t: "Isolation Level(격리 레벨)", rel: "구성·기법", why: "고립성 보장 수준" },
         ] },
       ] },
-      { name: "장애 회복", items: [
-        "DB 회복기법",
-      ] },
-      { name: "동시성 제어", items: [
+      { name: "동시성", items: [
         { t: "DB 동시성제어", kids: [
           { t: "낙관적 검증(Validation) 기법", rel: "종류", why: "검증 기반 동시성제어" },
           { t: "MVCC(다중 버전 동시성 제어) 2가지 유형", rel: "종류", why: "버전 기반 동시성제어" },
           { t: "Wait-Die와 Wound-Wait", rel: "문제·해결", why: "Locking 교착상태 회피" },
         ] },
       ] },
+      { name: "회복", items: [
+        "DB 회복기법",
+      ] },
     ] },
-    { name: "SQL·성능", groups: [
-      { name: "SQL·인덱스", items: [
-        { t: "SQL(Structured Query Language)", kids: [
-          { t: "조인(Join)", rel: "구성·기법", why: "테이블 결합 연산" },
-        ] },
+    { name: "관계대수·SQL", groups: [
+      { name: "이론", items: [
+        "관계대수(Relational Algebra)",
+        "관계해석(Relational Calculus)",
+      ] },
+      { name: "구현", items: [
+        "SQL(Structured Query Language)",
+      ] },
+    ] },
+    { name: "성능 최적화", groups: [
+      { name: "질의 처리", items: [
+        "조인(Join)",
         "RDBMS 인덱스(index)",
       ] },
-      { name: "부하 분산·분할", items: [
+      { name: "부하 분산", items: [
         "쿼리오프로딩(Query offloading)",
         "데이터베이스 파티셔닝(Partitioning)",
         "데이터베이스 샤딩(Sharding)",
       ] },
     ] },
-    { name: "분산·NoSQL", groups: [
-      { name: "분산 DB", items: [
-        { t: "분산 DB", kids: [
-          { t: "2PC", rel: "구성·기법", why: "분산 트랜잭션 커밋 규약" },
+    { name: "분산 DB", groups: [
+      { name: "분산 구조", items: [
+        "분산 DB",
+      ] },
+      { name: "분산 트랜잭션", items: [
+        "2PC",
+      ] },
+    ] },
+    { name: "NoSQL·NewSQL", groups: [
+      { name: "NoSQL", items: [
+        { t: "NoSQL", kids: [
+          { t: "NoSQL 데이터모델링 패턴", rel: "구성·기법", why: "NoSQL 테이블 설계 패턴" },
         ] },
       ] },
-      { name: "분산 일관성 이론", items: [
+      { name: "이론", items: [
         { t: "CAP 이론과 BASE 이론", kids: [
           { t: "PACELC", rel: "확장·발전", why: "CAP 한계 보완 이론" },
         ] },
       ] },
-      { name: "NoSQL·NewSQL", items: [
-        { t: "NoSQL", kids: [
-          { t: "NoSQL 데이터모델링 패턴", rel: "구성·기법", why: "NoSQL 테이블 설계 패턴" },
-        ] },
+      { name: "보완", items: [
         "NewSQL",
       ] },
-      { name: "벡터 DB", items: [
-        { t: "벡터 데이터베이스(Vector Database)", kids: [
-          { t: "ANN(Approximate Nearest Neighbor) 알고리즘", rel: "구성·기법", why: "벡터 유사성 검색 알고리즘" },
-        ] },
+    ] },
+    { name: "벡터 DB", groups: [
+      { name: "저장·검색", items: [
+        "벡터 데이터베이스(Vector Database)",
+      ] },
+      { name: "근사 탐색", items: [
+        "ANN(Approximate Nearest Neighbor) 알고리즘",
       ] },
     ] },
-    { name: "데이터 아키텍처", groups: [
-      { name: "아키텍처 유형", items: [
-        "데이터(웨어하우스, 레이크, 패브릭, 메시)",
-        "데이터 레이크하우스(Data Lakehouse)",
-        { t: "데이터패브릭(Data Fabric)", kids: [
-          { t: "데이터 가상화(Data Virtualization)", rel: "구성·기법", why: "패브릭 핵심 통합 기술" },
-        ] },
-        { t: "데이터 메시(Data Mesh)", kids: [
-          { t: "DaaP(Data as a product)", rel: "구성·기법", why: "데이터 메시 핵심 원칙" },
-        ] },
-      ] },
-      { name: "데이터 파이프라인", items: [
-        "아파치 카프카(Apache Kafka)",
-        "데이터 파운드리(Data Foundry)",
-      ] },
-    ] },
-    { name: "데이터 거버넌스", groups: [
-      { name: "거버넌스·표준", items: [
+    { name: "거버넌스·표준·품질", groups: [
+      { name: "기준·체계", items: [
         { t: "데이터 거버넌스(Data Governance)", kids: [
           { t: "데이터 표준화", rel: "구성·기법", why: "거버넌스 표준화 활동" },
         ] },
       ] },
-      { name: "데이터 품질", items: [
-        { t: "데이터 품질관리(ISO 8000)", kids: [
-          { t: "데이터 프로파일링(Data Profiling)", rel: "구성·기법", why: "품질 진단용 데이터 분석" },
-        ] },
+      { name: "관리 활동", items: [
+        "데이터 품질관리(ISO 8000)",
       ] },
-      { name: "메타데이터 관리", items: [
+    ] },
+    { name: "공공데이터 제도·가이드", groups: [
+      { name: "진단·인증", items: [
+        "공공데이터 예방적 품질관리 진단 가이드",
+        "공공데이터 품질인증 매뉴얼(2025.07.)",
+        "데이터 품질인증 가이드라인 - DQ인증 (2025.02.26)",
+      ] },
+      { name: "표준·가치", items: [
+        "공공기관 데이터베이스 표준화지침(2023년 4월 개정 고시)",
+        "데이터 가치 평가",
+      ] },
+    ] },
+    { name: "메타데이터·계보", groups: [
+      { name: "메타데이터", items: [
         { t: "메타 데이터와 데이터 카탈로그", kids: [
           { t: "ISO/IEC 11179", rel: "구성·기법", why: "메타데이터 레지스트리 표준" },
         ] },
+      ] },
+      { name: "계보", items: [
         "데이터 리니지",
       ] },
-      { name: "공공·인증 제도", items: [
-        "공공데이터 예방적 품질관리 진단 가이드",
-        "공공기관 데이터베이스 표준화지침(2023년 4월 개정 고시)",
-        "공공데이터 품질인증 매뉴얼(2025.07.)",
-        "데이터 품질인증 가이드라인 - DQ인증 (2025.02.26)",
-        "데이터 가치 평가",
+    ] },
+    { name: "분석 거버넌스·성숙도", groups: [
+      { name: "체계", items: [
+        "데이터 분석 거버넌스(Data Analytics Governance)",
       ] },
-      { name: "데이터 공유·이동", items: [
-        "데이터 상호운용성과 데이터 이동권",
-        "한국형 데이터 스페이스(K-Data Space)",
+      { name: "진단", items: [
+        "데이터 분석 준비도와 데이터 분석 성숙도",
       ] },
     ] },
-    { name: "데이터 분석", groups: [
-      { name: "분석 거버넌스", items: [
-        { t: "데이터 분석 거버넌스(Data Analytics Governance)", kids: [
-          { t: "데이터 분석 준비도와 데이터 분석 성숙도", rel: "구성·기법", why: "분석 거버넌스 수준진단" },
-        ] },
-      ] },
-      { name: "데이터 준비", items: [
+    { name: "데이터 준비", groups: [
+      { name: "진단·정제", items: [
         { t: "데이터 전처리", kids: [
           { t: "데이터 클렌징(Cleansing)", rel: "구성·기법", why: "전처리의 데이터 정제" },
         ] },
+        "데이터 프로파일링(Data Profiling)",
+      ] },
+      { name: "가공", items: [
         "데이터 랭글링(Data Wrangling)",
       ] },
-      { name: "마이닝 방법론·기법", items: [
+    ] },
+    { name: "분석 방법론·시각화", groups: [
+      { name: "방법론", items: [
         "데이터 마이닝 방법론",
         "탐색적 데이터 분석과 확증적 데이터 분석",
         "정형/비정형 데이터 마이닝",
       ] },
-      { name: "연관 분석", items: [
-        { t: "연관성 분석(association analysis) - 데이터마이닝", kids: [
-          { t: "Apriori 알고리즘", rel: "종류", why: "빈발 항목집합 탐색", kids: [
-            { t: "DHP(Direct Hashing & Pruning) 알고리즘", rel: "확장·발전", why: "해싱으로 후보 축소" },
-          ] },
-          { t: "FP(Frequent Pattern)-Growth 알고리즘", rel: "종류", why: "FP-Tree 기반 탐색" },
-        ] },
-      ] },
-      { name: "데이터 시각화", items: [
+      { name: "시각화", items: [
         { t: "데이터 시각화", kids: [
           { t: "빅데이터 시각화(Visualization)", rel: "종류", why: "빅데이터 대상 시각화" },
         ] },
       ] },
     ] },
+    { name: "연관 규칙 마이닝", groups: [
+      { name: "개념", items: [
+        "연관성 분석(association analysis) - 데이터마이닝",
+      ] },
+      { name: "알고리즘", items: [
+        { t: "Apriori 알고리즘", kids: [
+          { t: "DHP(Direct Hashing & Pruning) 알고리즘", rel: "확장·발전", why: "해싱으로 후보 축소" },
+        ] },
+        "FP(Frequent Pattern)-Growth 알고리즘",
+      ] },
+    ] },
+    { name: "데이터 아키텍처", groups: [
+      { name: "저장·통합", items: [
+        "데이터(웨어하우스, 레이크, 패브릭, 메시)",
+        "데이터패브릭(Data Fabric)",
+        "데이터 메시(Data Mesh)",
+      ] },
+      { name: "접근·스트림", items: [
+        "데이터 가상화(Data Virtualization)",
+        "데이터 레이크하우스(Data Lakehouse)",
+        "아파치 카프카(Apache Kafka)",
+      ] },
+    ] },
+    { name: "데이터 상품·공유", groups: [
+      { name: "상품화", items: [
+        "DaaP(Data as a product)",
+        "데이터 파운드리(Data Foundry)",
+      ] },
+      { name: "공유·이동", items: [
+        "한국형 데이터 스페이스(K-Data Space)",
+        "데이터 상호운용성과 데이터 이동권",
+      ] },
+    ] },
   ],
   MG: [
-    { name: "경영전략 분석", groups: [
-      { name: "환경 분석", items: [
+    // 2026-12-13 "토픽지도 업데이트" — NS 「141회 대비 핵심토픽 플로우」(경영전략)의 12영역 · 단계 차례를 따른다(영역 = PDF 영역, 분류 = PDF 단계).
+    // 하위 토픽은 PDF 에서 상위 토픽과 같은 단계에 있을 때만 그대로 두었다(SLM · BCP 지표 · DRaaS 는 다음 단계로 떼었다).
+    // PDF 에 없는 토픽(리빙랩)은 시빅 해킹 뒤에 둔다.
+    { name: "IT 서비스 관리", groups: [
+      { name: "프레임워크", items: [
+        { t: "ITSM(Information Technology Service Management)", kids: [
+          { t: "ITIL(IT Infrastructure Library) 4.0", rel: "구성·기법", why: "ITSM 대표 프레임워크" },
+        ] },
+      ] },
+      { name: "수준 관리", items: [
+        "서비스 수준 관리 (SLM, Service Level Management)",
+      ] },
+    ] },
+    { name: "비즈니스 연속성", groups: [
+      { name: "계획·분석", items: [
+        { t: "BCP (Business Continuity Planning)", kids: [
+          { t: "BIA (Business Impact Analysis)", rel: "구성·기법", why: "BCP 수립 영향 분석" },
+        ] },
+      ] },
+      { name: "지표·표준", items: [
+        "BCP 지표 중 MBCO, MTPD, MAO",
+        "ISO 22301",
+      ] },
+    ] },
+    { name: "재해복구", groups: [
+      { name: "복구 체계", items: [
+        "DRS (Disaster Recovery System)",
+      ] },
+      { name: "서비스형", items: [
+        "DRaaS(Disaster Recovery as a Service)",
+      ] },
+    ] },
+    { name: "재해·안전 법제", groups: [
+      { name: "법제", items: [
+        "디지털 안전 3법",
+      ] },
+      { name: "등급 관리", items: [
+        "정보시스템 등급제",
+      ] },
+    ] },
+    { name: "IT 거버넌스", groups: [
+      { name: "거버넌스", items: [
+        "IT 거버넌스(IT-Governance)",
+        "ISO 38500:2024",
+        "IT-Compliance",
+      ] },
+    ] },
+    { name: "환경·사업 분석", groups: [
+      { name: "환경·활동", items: [
         { t: "환경분석", kids: [
           { t: "가치사슬(Value Chain)", rel: "구성·기법", why: "내부 활동 역량 분석" },
         ] },
       ] },
-      { name: "사업 전략 기법", items: [
+      { name: "사업 전략", items: [
         "BCG Matrix",
         "Ansoff Matrix",
       ] },
-      { name: "논리적 사고", items: [
+    ] },
+    { name: "전략 실행·성과 관리", groups: [
+      { name: "분석·실행", items: [
         "MECE와 LISS",
+        "PDCA(Plan-Do-Check-Act, Deming Cycle)",
+      ] },
+      { name: "성과 관리", items: [
+        "OKR",
+        "BSC (Balanced Scorecard), IT-BSC (IT-Balanced Scorecard)",
+        "ESG 경영",
       ] },
     ] },
-    { name: "IT 거버넌스", groups: [
-      { name: "거버넌스 체계", items: [
-        "IT 거버넌스(IT-Governance)",
-        "ISO 38500:2024",
-      ] },
-      { name: "규제 준수", items: [
-        "IT-Compliance",
-      ] },
-    ] },
-    { name: "정보화 전략·투자", groups: [
-      { name: "정보화 전략 계획", items: [
-        "ISP (Information Strategy Planning)",
-        "ISMP (Information System Master Plan)",
+    { name: "정보화 계획 수립", groups: [
+      { name: "가이드·전략", items: [
         "ISP 및 ISMP 수립 공통가이드 9판(2025.05)",
+        "ISP (Information Strategy Planning)",
       ] },
-      { name: "시스템 규모 산정", items: [
+      { name: "사업·산정", items: [
+        "ISMP (Information System Master Plan)",
         "정보시스템 하드웨어 규모산정 지침",
       ] },
-      { name: "정보화 투자 관리", items: [
+    ] },
+    { name: "정보화 투자", groups: [
+      { name: "투자 관리", items: [
         "정보화 투자관리 가이드",
         "IT 투자성과 평가",
       ] },
-    ] },
-    { name: "IT 서비스 관리", groups: [
-      { name: "서비스 관리 체계", items: [
-        { t: "ITSM(Information Technology Service Management)", kids: [
-          { t: "ITIL(IT Infrastructure Library) 4.0", rel: "구성·기법", why: "ITSM 대표 프레임워크" },
-          { t: "서비스 수준 관리 (SLM, Service Level Management)", rel: "구성·기법", why: "SLA 기반 수준 관리" },
-        ] },
-      ] },
-      { name: "IT 품질 위험", items: [
+      { name: "부채 관리", items: [
         "기술 부채(Technical Debt)",
       ] },
     ] },
-    { name: "업무 연속성", groups: [
-      { name: "연속성 계획·분석", items: [
-        { t: "BCP (Business Continuity Planning)", kids: [
-          { t: "BIA (Business Impact Analysis)", rel: "구성·기법", why: "BCP 수립 영향 분석", kids: [
-            { t: "BCP 지표 중 MBCO, MTPD, MAO", rel: "구성·기법", why: "BIA로 정할 복구 지표" },
-          ] },
-        ] },
-      ] },
-      { name: "재해 복구", items: [
-        { t: "DRS (Disaster Recovery System)", kids: [
-          { t: "DRaaS(Disaster Recovery as a Service)", rel: "확장·발전", why: "클라우드형 재해복구" },
-        ] },
-      ] },
-      { name: "표준·공공 제도", items: [
-        "ISO 22301",
-        "정보시스템 등급제",
-        "디지털 안전 3법",
-      ] },
-    ] },
-    { name: "기술·성과 평가", groups: [
-      { name: "기술 성숙·수용", items: [
+    { name: "기술 수준·가치", groups: [
+      { name: "기술 성숙", items: [
         "TRL(Technology Readiness Level)",
         "기술수용 주기(Technology Adoption Life Cycle)",
       ] },
-      { name: "기술 가치·권리", items: [
+      { name: "가치·권리", items: [
         "기술 가치 평가",
         "지식재산권",
       ] },
-      { name: "성과 관리", items: [
-        "PDCA(Plan-Do-Check-Act, Deming Cycle)",
-        "BSC (Balanced Scorecard), IT-BSC (IT-Balanced Scorecard)",
-        "OKR",
-      ] },
     ] },
-    { name: "혁신·신경제 모델", groups: [
-      { name: "지속가능 경영", items: [
-        "ESG 경영",
-      ] },
+    { name: "혁신 방법론", groups: [
       { name: "혁신 방법론", items: [
         "디자인 씽킹(Design Thinking)",
         "그로스 해킹(Growth hacking)",
+        "시빅 해킹(Civic Hacking)",
+        "리빙랩(Living Lab), S.O.S랩",
       ] },
-      { name: "신경제 모델", items: [
+    ] },
+    { name: "경제·비즈니스 모델", groups: [
+      { name: "신경제", items: [
         "서비타이제이션(Servitization)",
         "프로토콜 경제(Protocol Economy)",
         "의도 경제(Intention Economy)",
-      ] },
-      { name: "시민 참여 혁신", items: [
-        "시빅 해킹(Civic Hacking)",
-        "리빙랩(Living Lab), S.O.S랩",
       ] },
     ] },
   ],
