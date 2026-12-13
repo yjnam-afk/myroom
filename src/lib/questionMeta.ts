@@ -18,7 +18,11 @@ const M = meta as unknown as {
     topics: [string, number, number, number, number, number][];
   };
   o: Record<string, number>;
+  c?: Record<string, string>;
 };
+
+/** 문항에 걸린 교재 토픽의 과목 코드 — 문항에 적힌 과목과 다를 때만 있다(없으면 적힌 과목이 맞다) */
+export const courseFix = (id: string): string | undefined => M.c?.[id];
 
 export const TIERS = ["상", "중", "하"] as const;
 export type Tier = (typeof TIERS)[number];

@@ -20,6 +20,8 @@ import { COURSE_TOPICS } from "../src/data/curriculum";
 import { MY_NOTES } from "../src/data/myNotes";
 import { questionIdsForTitle, titlesMatching } from "../src/lib/examHistory";
 import { nextOdds, backtest } from "./lib/exam-odds";
+import { matchSubnoteTitle } from "../src/lib/matchSubnote";
+import { DOMAINS } from "../src/lib/domains";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const questions: { id: string; text: string; source?: string; kind?: string }[] = JSON.parse(
@@ -72,6 +74,16 @@ const o: Record<string, number> = {};
 
 const p: Record<string, P> = {};
 const n: Record<string, string[]> = {};
+// 과목 바로잡기 — 문항에 걸린 교재 토픽(답안지 템플릿으로 이어지는 토픽)의 과목이 문항에 적힌 과목과 다르면 토픽 쪽 과목 코드를 적는다.
+// 「운영체제 스케줄링 기법 …」이 소프트웨어공학으로, PEFT 가 네트워크로 적힌 문항이 있다(매일 5문제 과목별 묶음이 이 값을 본다).
+const courseOf = new Map(SUBNOTES.map((s) => [s.title, s.course as string]));
+const labelOf = new Map(DOMAINS.map((d) => [d.code as string, d.label]));
+const c: Record<string, string> = {};
+for (const q of examQs) {
+  const tt = matchSubnoteTitle(q.text);
+  const code = tt ? courseOf.get(tt) : undefined;
+  if (code && labelOf.has(code) && labelOf.get(code) !== (q as { category?: string }).category) c[q.id] = code;
+}
 for (const q of examQs) {
   const head = q.text.split("\n")[0];
   let rank = -1;
@@ -87,7 +99,7 @@ for (const q of examQs) {
   if (ids.length) n[q.id] = ids;
 }
 
-fs.writeFileSync(path.join(root, "src/data/questionFreq.json"), JSON.stringify({ cut, f, p, n, odds, o }));
+fs.writeFileSync(path.join(root, "src/data/questionFreq.json"), JSON.stringify({ cut, f, p, n, odds, o, c }));
 const tier = (v: number) => (v >= cut.상 ? "상" : v >= cut.중 ? "중" : "하");
 const cnt: Record<string, number> = { 상: 0, 중: 0, 하: 0 };
 for (const id of exam) cnt[tier(f[id] ?? 0)]++;
@@ -97,6 +109,7 @@ console.log(
   `questionFreq.json: 문항 ${exam.size} · 빈출 상 ≥${cut.상}회 ${cnt.상} · 중 ≥${cut.중}회 ${cnt.중} · 하 ${cnt.하}` +
     ` · 중요도 상 ${pc.상} 중 ${pc.중} 하 ${pc.하} 교재 밖 ${exam.size - Object.keys(p).length} · 내 정리 걸린 문항 ${Object.keys(n).length}`,
 );
+console.log(`  과목 바로잡기(걸린 교재 토픽의 과목이 적힌 과목과 다른 문항): ${Object.keys(c).length}`);
 const oc = Object.values(o);
 console.log(
   `  ${odds.round}회 출제 가능성: 상(위 ${ODDS_TOP.상} 토픽) 문항 ${oc.filter((r) => r < ODDS_TOP.상).length} · 중(~${ODDS_TOP.중}위) ${oc.filter((r) => r >= ODDS_TOP.상).length}` +

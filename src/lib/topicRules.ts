@@ -57,12 +57,12 @@ export const TRAP: Record<string, RegExp> = {
   // 엔티티 ← NER·개체 무결성·ERD, DB 정규화 ← 배치 정규화·머신러닝 정규화, ML 옵티마이저 ← DB 옵티마이저, 메모리 단편화 ← 패킷·분산DB 단편화,
   // Queue ← 메시지 큐·대기행렬·멀티레벨 큐 스케줄링, 린 방법론 ← CALMS·린 스타트업, 암호화 ← 동형암호(따로 토픽이 있다)
   solid: /solidstate/,
-  stack: /openstack|fullstack|stackoverflow|elkstack/,
+  stack: /openstack|fullstack|stackoverflow|elkstack|mernstack|meanstack|lampstack|dualstack|techstack|기술스택|프로토콜스택/,
   index: /giniindex|entropyindex|developmentindex/,
   entity: /namedentity|entityintegrity|entityrelationship/,
   normalization: /batchnormalization|layernormalization|머신러닝에서정규화normalization/,
   fragmentation: /패킷단편화fragmentation|horizontalfragmentation|verticalfragmentation|데이터단편화fragmentation/,
-  queue: /messagequeue|queuesystem|levelqueue|singlequeue|multiqueue|큐queue멀티프로세서/,
+  queue: /messagequeue|queuesystem|levelqueue|feedbackqueue|singlequeue|multiqueue|큐queue멀티프로세서/,
   lean: /automationleanmeasure|leanstartup|leanstrartup|leancanvas/,
   encryption: /homomorphicencryption/,
   // 2026-11-18 다중화(Multiplexing) ← 「웹 서버의 다중화」(이중화·로드밸런서)·「다중화 안전 기법」(BCP)·HTTP/2 멀티플랙싱(스트림 다중화 — 전송 다중화 FDM·TDM 이 아니다)

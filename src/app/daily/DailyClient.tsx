@@ -6,22 +6,29 @@ import { PageHeader } from "@/components/ui";
 import PeerAnswers from "@/components/PeerAnswers";
 import MyNotes from "@/components/MyNotes";
 import { explainHref } from "@/lib/links";
-import type { DailyQuestion, DailySet } from "@/lib/dailyData";
+import { DOMAINS } from "@/lib/domains";
+import type { DailyQuestion, DailySet, DailyDomain } from "@/lib/dailyData";
 
 /**
- * 매일 5문제 화면. 문제를 보고 → 종이 답안지에 쓰고 → 「다 썼다」를 눌러야 풀이(해설집·모범답안)가 열린다.
- * 기록은 이 브라우저 localStorage(`daily-v1`)에만 남는다: 날짜마다 문항별 결과(ok 썼다 · no 못 썼다)와 바꾼 문제.
+ * 매일 5문제 화면. 과목을 고르면 그 과목 문제만 5개(1교시형 4 + 2교시형 1)씩 차례대로 나온다
+ * (2026-12-13 "매일 5문제는 도메인별로"). 문제를 보고 → 종이 답안지에 쓰고 → 「다 썼다」를 눌러야 풀이가 열린다.
+ *
+ * 기록은 이 브라우저 localStorage(`daily-v2`)에만 남는다: 과목 → 묶음 번호 → 문항별 결과(ok 썼다 · no 못 썼다) · 바꾼 문제 ·
+ * 처음 손댄 날(d) · 다섯 칸을 다 채운 날(done). 과목마다 진도가 따로다 — 끝낸 묶음 다음 것이 다음 날 나온다.
  */
-const KEY = "daily-v1";
+const KEY = "daily-v2";
+const MIX = "ALL";
 type Mark = "ok" | "no";
-type DayLog = { s?: Record<string, Mark>; swap?: Record<string, number> };
-type Store = Record<string, DayLog>;
+type SetLog = { d: string; done?: string; s?: Record<string, Mark>; swap?: Record<string, number> };
+type Logs = Record<string, SetLog>;
+type Store = { dom?: string; sets: Record<string, Logs> };
 
 const load = (): Store => {
   try {
-    return JSON.parse(localStorage.getItem(KEY) || "{}") as Store;
+    const v = JSON.parse(localStorage.getItem(KEY) || "{}") as Partial<Store>;
+    return { dom: v.dom, sets: v.sets ?? {} };
   } catch {
-    return {};
+    return { sets: {} };
   }
 };
 const save = (s: Store) => {
@@ -38,22 +45,47 @@ const shift = (date: string, by: number) => {
   const [y, m, d] = date.split("-").map(Number);
   return ymd(new Date(y, m - 1, d + by));
 };
-const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
-const dayLabel = (date: string) => {
-  const [y, m, d] = date.split("-").map(Number);
-  return `${m}월 ${d}일 (${WEEK[new Date(y, m - 1, d).getDay()]})`;
-};
 
-/** 그날 5문제를 전부 「썼다」로 끝낸 날이 오늘(아직이면 어제)부터 며칠 이어졌나 */
+/** 손댄 묶음 가운데 가장 뒤 번호(없으면 -1) */
+const hiOf = (logs: Logs | undefined) => Object.keys(logs ?? {}).reduce((m, k) => Math.max(m, Number(k)), -1);
+/** 오늘 풀 묶음 — 끝낸 묶음이 어제까지 것이면 그다음, 덜 끝냈거나 오늘 끝낸 것이면 그 묶음 */
+function curOf(logs: Logs | undefined, today: string): number {
+  const hi = hiOf(logs);
+  if (hi < 0) return 0;
+  const done = logs![String(hi)].done;
+  return done && done < today ? hi + 1 : hi;
+}
+/** 열어 볼 수 있는 가장 뒤 묶음 — 마지막 묶음을 끝냈으면 그다음까지 */
+function lastOf(logs: Logs | undefined): number {
+  const hi = hiOf(logs);
+  if (hi < 0) return 0;
+  return logs![String(hi)].done ? hi + 1 : hi;
+}
+const doneCount = (logs: Logs | undefined) => Object.values(logs ?? {}).filter((l) => l.done).length;
+const allLogs = (store: Store) => Object.values(store.sets).flatMap((l) => Object.values(l));
+/** 그날 다섯 칸을 다 채운 묶음 수 */
+const setsOn = (store: Store, date: string) => allLogs(store).filter((l) => l.done === date).length;
+/** 그날 5문제를 전부 「썼다」로 끝낸 묶음이 있나 */
+const fullOn = (store: Store, date: string) =>
+  allLogs(store).some((l) => l.done === date && Object.values(l.s ?? {}).filter((v) => v === "ok").length >= 5);
+/** 5문제를 전부 「썼다」로 끝낸 날이 오늘(아직이면 어제)부터 며칠 이어졌나 */
 function streakOf(store: Store, today: string): number {
-  const full = (date: string) => Object.values(store[date]?.s ?? {}).filter((v) => v === "ok").length >= 5;
-  let d = full(today) ? today : shift(today, -1);
+  let d = fullOn(store, today) ? today : shift(today, -1);
   let n = 0;
-  while (full(d)) {
+  while (fullOn(store, d)) {
     n++;
     d = shift(d, -1);
   }
   return n;
+}
+
+/** 칸마다 지금 보이는 문제 — 바꿨으면 바꿔 풀 문제 */
+function slotsOf(set: DailySet, swap: Record<string, number> | undefined) {
+  return set.main.map((q, i) => {
+    const k = swap?.[String(i)];
+    const pool = set.spare.filter((s) => s.type === q.type);
+    return { q: k != null && pool[k] ? pool[k] : q, swapped: k != null && !!pool[k] };
+  });
 }
 
 const cache = new Map<string, DailySet>();
@@ -72,23 +104,37 @@ const PRIO_BADGE = {
   "교재 밖": "bg-slate-50 text-slate-400",
 } as const;
 
+/** 과목 줄 — 묶음 수를 받기 전에도 이름은 보인다 */
+const CHIPS: { code: string; label: string }[] = [...DOMAINS.map((d) => ({ code: d.code as string, label: d.label })), { code: MIX, label: "섞어서" }];
+
 export default function DailyClient() {
   const [today, setToday] = useState<string | null>(null);
-  const [date, setDate] = useState<string | null>(null);
+  const [store, setStore] = useState<Store>({ sets: {} });
+  const [dom, setDom] = useState<string | null>(null);
+  const [view, setView] = useState(0);
+  const [doms, setDoms] = useState<Record<string, DailyDomain>>({});
   const [set, setSet] = useState<DailySet | null>(null);
   const [err, setErr] = useState(false);
-  const [store, setStore] = useState<Store>({});
 
   useEffect(() => {
     const t = ymd(new Date());
+    const st = load();
     setToday(t);
-    setDate(t);
-    setStore(load());
+    setStore(st);
+    if (st.dom && CHIPS.some((c) => c.code === st.dom)) {
+      setDom(st.dom);
+      setView(curOf(st.sets[st.dom], t));
+    }
+    fetch("/api/daily")
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((j: { domains: DailyDomain[] }) => setDoms(Object.fromEntries(j.domains.map((d) => [d.code, d]))))
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
-    if (!date) return;
-    const hit = cache.get(date);
+    if (!dom) return;
+    const key = `${dom}:${view}`;
+    const hit = cache.get(key);
     if (hit) {
       setSet(hit);
       setErr(false);
@@ -97,43 +143,56 @@ export default function DailyClient() {
     let dead = false;
     setSet(null);
     setErr(false);
-    fetch(`/api/daily?d=${date}`)
+    fetch(`/api/daily?c=${dom}&i=${view}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((j: DailySet) => {
         if (dead) return;
-        cache.set(date, j);
+        cache.set(key, j);
         setSet(j);
       })
       .catch(() => !dead && setErr(true));
     return () => {
       dead = true;
     };
-  }, [date]);
+  }, [dom, view]);
 
-  const log: DayLog = (date && store[date]) || {};
+  const pick = (code: string) => {
+    if (!today) return;
+    setDom(code);
+    setView(curOf(store.sets[code], today));
+    setStore((prev) => {
+      const next = { ...prev, dom: code };
+      save(next);
+      return next;
+    });
+  };
+
+  const logs = dom ? store.sets[dom] : undefined;
+  const log: SetLog | undefined = logs?.[String(view)];
+  const ready = !!set && set.code === dom && set.i === view;
+
+  /** 이 묶음 기록을 고친다 — 다섯 칸이 다 차면 끝낸 날을 적고, 비면 기록을 지운다 */
   const update = useCallback(
-    (fn: (d: DayLog) => DayLog) => {
-      if (!date) return;
+    (fn: (l: SetLog) => SetLog) => {
+      if (!dom || !today || !set || set.code !== dom || set.i !== view) return;
       setStore((prev) => {
-        const next = { ...prev, [date]: fn(prev[date] ?? {}) };
+        const mine = { ...(prev.sets[dom] ?? {}) };
+        const l = fn(mine[String(view)] ?? { d: today });
+        const marked = slotsOf(set, l.swap).every((s) => l.s?.[s.q.id]);
+        if (marked) l.done = l.done ?? today;
+        else delete l.done;
+        if (!Object.keys(l.s ?? {}).length && !Object.keys(l.swap ?? {}).length) delete mine[String(view)];
+        else mine[String(view)] = l;
+        const next = { ...prev, sets: { ...prev.sets, [dom]: mine } };
         save(next);
         return next;
       });
     },
-    [date],
+    [dom, today, set, view],
   );
 
-  /** 칸마다 지금 보이는 문제 — 바꿨으면 바꿔 풀 문제 */
-  const slots = useMemo(() => {
-    if (!set) return [];
-    return set.main.map((q, i) => {
-      const k = log.swap?.[String(i)];
-      const pool = set.spare.filter((s) => s.type === q.type);
-      return { q: k != null && pool[k] ? pool[k] : q, swapped: k != null && !!pool[k] };
-    });
-  }, [set, log.swap]);
-
-  const marks = log.s ?? {};
+  const slots = useMemo(() => (ready && set ? slotsOf(set, log?.swap) : []), [ready, set, log?.swap]);
+  const marks = log?.s ?? {};
   const wrote = slots.filter((s) => marks[s.q.id] === "ok").length;
   const gaveUp = slots.filter((s) => marks[s.q.id] === "no").length;
   const streak = today ? streakOf(store, today) : 0;
@@ -143,17 +202,17 @@ export default function DailyClient() {
     const type = set.main[i].type;
     const pool = set.spare.filter((s) => s.type === type);
     const used = new Set(
-      set.main.map((m, j) => (m.type === type ? log.swap?.[String(j)] : undefined)).filter((v) => v != null),
+      set.main.map((m, j) => (m.type === type ? log?.swap?.[String(j)] : undefined)).filter((v) => v != null),
     );
     const k = pool.findIndex((_, idx) => !used.has(idx));
     if (k < 0) return;
     update((d) => ({ ...d, swap: { ...(d.swap ?? {}), [String(i)]: k } }));
   };
   const canSwap = (i: number) => {
-    if (!set || log.swap?.[String(i)] != null) return false;
+    if (!set || log?.swap?.[String(i)] != null) return false;
     const type = set.main[i].type;
     const pool = set.spare.filter((s) => s.type === type);
-    const used = set.main.filter((m, j) => m.type === type && log.swap?.[String(j)] != null).length;
+    const used = set.main.filter((m, j) => m.type === type && log?.swap?.[String(j)] != null).length;
     return used < pool.length;
   };
   const mark = (id: string, v: Mark | null) =>
@@ -164,110 +223,173 @@ export default function DailyClient() {
       return { ...d, s };
     });
 
-  const isToday = date === today;
+  const cur = today ? curOf(logs, today) : 0;
+  const last = lastOf(logs);
+  const total = set?.sets ?? (dom ? doms[dom]?.sets : 0) ?? 0;
+  const lap = total ? Math.floor(view / total) + 1 : 1;
   const week = today ? Array.from({ length: 7 }, (_, i) => shift(today, i - 6)) : [];
+  const label = CHIPS.find((c) => c.code === dom)?.label ?? "";
 
   return (
     <div>
       <PageHeader
         title="🔥 매일 5문제"
-        desc="하루 1교시형 4문제 + 2교시형 1문제. 답안지에 직접 쓰고, 다 쓴 뒤에만 풀이를 본다."
+        desc="과목을 고르면 그 과목만 1교시형 4문제 + 2교시형 1문제. 답안지에 직접 쓰고, 다 쓴 뒤에만 풀이를 본다."
         up={[
           { href: "/bank", label: "🏦 문제은행" },
           { href: "/exam", label: "📜 기출문제" },
         ]}
       />
 
-      <section className="mb-5 rounded-2xl bg-slate-900 p-4 text-white shadow-sm sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => date && setDate(shift(date, -1))}
-              className="rounded-lg border border-white/20 px-2.5 py-1 text-sm hover:bg-white/10"
-              aria-label="전날 문제"
-            >
-              ←
-            </button>
-            <div className="min-w-[9.5rem] text-center">
-              <div className="text-lg font-black">{date ? dayLabel(date) : " "}</div>
-              <div className="text-[11px] text-amber-300">{isToday ? "오늘 몫" : "지난 날 몫"}</div>
-            </div>
-            <button
-              onClick={() => date && today && date < today && setDate(shift(date, 1))}
-              disabled={!date || !today || date >= today}
-              className="rounded-lg border border-white/20 px-2.5 py-1 text-sm hover:bg-white/10 disabled:opacity-30"
-              aria-label="다음 날 문제"
-            >
-              →
-            </button>
-            {!isToday && today && (
-              <button onClick={() => setDate(today)} className="rounded-lg bg-amber-400 px-2.5 py-1 text-xs font-bold text-slate-900">
-                오늘로
-              </button>
-            )}
-          </div>
-          <div className="text-right">
-            <div className="text-2xl font-black text-amber-300">
-              {wrote} <span className="text-sm font-bold text-white/70">/ 5 썼다</span>
-            </div>
-            <div className="text-[11px] text-white/70">
-              {streak > 0 ? `🔥 ${streak}일 연속 5문제` : "연속 기록 0일 — 오늘부터 쌓아라"}
-            </div>
-          </div>
+      <section className="mb-4 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+        <div className="mb-2 text-xs font-semibold text-slate-500">
+          과목 <span className="font-normal text-slate-400">· 숫자 = 끝낸 묶음 / 전체 묶음 · 과목마다 진도가 따로다</span>
         </div>
-        <div className="mt-3 flex gap-1.5">
-          {slots.map((s, i) => {
-            const m = marks[s.q.id];
+        <div className="flex flex-wrap gap-1.5">
+          {CHIPS.map((c) => {
+            const on = c.code === dom;
+            const n = doms[c.code]?.sets ?? 0;
+            const done = doneCount(store.sets[c.code]);
+            const todayDone = today ? Object.values(store.sets[c.code] ?? {}).some((l) => l.done === today) : false;
             return (
-              <div
-                key={i}
-                className={`h-2 flex-1 rounded-full ${m === "ok" ? "bg-amber-400" : m === "no" ? "bg-red-500" : "bg-white/15"}`}
-                title={`${NUM[i]} ${m === "ok" ? "썼다" : m === "no" ? "못 썼다" : "아직"}`}
-              />
+              <button
+                key={c.code}
+                onClick={() => pick(c.code)}
+                className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
+                  on
+                    ? "border-slate-900 bg-slate-900 text-amber-300"
+                    : todayDone
+                      ? "border-amber-400 bg-amber-50 text-amber-900 hover:bg-amber-100"
+                      : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                } ${c.code === MIX ? "border-dashed" : ""}`}
+              >
+                {todayDone ? "🔥 " : ""}
+                {c.label}
+                {n > 0 && (
+                  <span className="ml-1 font-normal opacity-70">
+                    {n ? done % n : done}/{n}
+                    {done >= n ? ` · ${Math.floor(done / n) + 1}바퀴` : ""}
+                  </span>
+                )}
+              </button>
             );
           })}
         </div>
-        <p className="mt-3 text-sm font-bold text-amber-200">
-          {wrote >= 5
-            ? "오늘 몫 끝. 내일도 똑같이 한다."
-            : wrote + gaveUp >= 5
-              ? `못 쓴 ${gaveUp}문제는 풀이를 덮고 다시 써라. 본 것과 쓴 것은 다르다.`
-              : isToday
-                ? "풀이 먼저 열면 안 쓴 것이다. 종이 꺼내고 시간 재라."
-                : "밀린 날이다. 오늘 몫부터 끝내고 와라."}
+      </section>
+
+      {!dom && (
+        <p className="rounded-2xl bg-slate-900 p-5 text-sm font-bold text-amber-200">
+          과목부터 골라라. 고른 과목만 5문제씩 판다. 끝낸 묶음 다음 것이 내일 나온다.
         </p>
-        {week.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] text-white/60">
-            <span>최근 7일</span>
-            {week.map((d) => {
-              const n = Object.values(store[d]?.s ?? {}).filter((v) => v === "ok").length;
-              return (
-                <button
-                  key={d}
-                  onClick={() => setDate(d)}
-                  className={`rounded-md px-1.5 py-0.5 font-bold ${
-                    d === date ? "ring-1 ring-amber-300" : ""
-                  } ${n >= 5 ? "bg-amber-400 text-slate-900" : n > 0 ? "bg-white/20 text-white" : "bg-white/5 text-white/50"}`}
-                  title={`${dayLabel(d)} — ${n}/5`}
-                >
-                  {Number(d.slice(8))}일 {n}/5
+      )}
+
+      {dom && (
+        <section className="mb-5 rounded-2xl bg-slate-900 p-4 text-white shadow-sm sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setView((v) => Math.max(0, v - 1))}
+                disabled={view <= 0}
+                className="rounded-lg border border-white/20 px-2.5 py-1 text-sm hover:bg-white/10 disabled:opacity-30"
+                aria-label="앞 묶음"
+              >
+                ←
+              </button>
+              <div className="min-w-[10.5rem] text-center">
+                <div className="text-lg font-black">
+                  {label} <span className="text-amber-300">{view + 1}</span>번째 묶음
+                </div>
+                <div className="text-[11px] text-amber-300">
+                  {view < cur ? "지난 묶음" : view > cur ? "한 묶음 더" : "오늘 몫"}
+                  {total > 0 ? ` · 전체 ${total}묶음${lap > 1 ? ` · ${lap}바퀴째` : ""}` : ""}
+                </div>
+              </div>
+              <button
+                onClick={() => setView((v) => Math.min(last, v + 1))}
+                disabled={view >= last}
+                className="rounded-lg border border-white/20 px-2.5 py-1 text-sm hover:bg-white/10 disabled:opacity-30"
+                aria-label="다음 묶음"
+              >
+                →
+              </button>
+              {view !== cur && (
+                <button onClick={() => setView(cur)} className="rounded-lg bg-amber-400 px-2.5 py-1 text-xs font-bold text-slate-900">
+                  오늘 몫으로
                 </button>
+              )}
+            </div>
+            <div className="text-right">
+              <div className="text-2xl font-black text-amber-300">
+                {wrote} <span className="text-sm font-bold text-white/70">/ 5 썼다</span>
+              </div>
+              <div className="text-[11px] text-white/70">
+                {streak > 0 ? `🔥 ${streak}일 연속 5문제` : "연속 기록 0일 — 오늘부터 쌓아라"}
+              </div>
+            </div>
+          </div>
+          <div className="mt-3 flex gap-1.5">
+            {slots.map((s, i) => {
+              const m = marks[s.q.id];
+              return (
+                <div
+                  key={i}
+                  className={`h-2 flex-1 rounded-full ${m === "ok" ? "bg-amber-400" : m === "no" ? "bg-red-500" : "bg-white/15"}`}
+                  title={`${NUM[i]} ${m === "ok" ? "썼다" : m === "no" ? "못 썼다" : "아직"}`}
+                />
               );
             })}
           </div>
-        )}
-      </section>
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="text-sm font-bold text-amber-200">
+              {wrote >= 5
+                ? "이 묶음 끝. 힘 남았으면 한 묶음 더 써라."
+                : wrote + gaveUp >= 5
+                  ? `못 쓴 ${gaveUp}문제는 풀이를 덮고 다시 써라. 본 것과 쓴 것은 다르다.`
+                  : view < cur
+                    ? "지난 묶음이다. 못 쓴 것부터 다시 써라."
+                    : "풀이 먼저 열면 안 쓴 것이다. 종이 꺼내고 시간 재라."}
+            </p>
+            {log?.done && view < last && (
+              <button
+                onClick={() => setView(view + 1)}
+                className="rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-black text-slate-900 hover:bg-amber-300"
+              >
+                {label} 한 묶음 더 →
+              </button>
+            )}
+          </div>
+          {week.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] text-white/60">
+              <span>최근 7일</span>
+              {week.map((d) => {
+                const n = setsOn(store, d);
+                return (
+                  <span
+                    key={d}
+                    className={`rounded-md px-1.5 py-0.5 font-bold ${
+                      fullOn(store, d) ? "bg-amber-400 text-slate-900" : n > 0 ? "bg-white/20 text-white" : "bg-white/5 text-white/50"
+                    }`}
+                    title={`${d} — 끝낸 묶음 ${n}개`}
+                  >
+                    {Number(d.slice(8))}일 {n > 0 ? `${n}묶음` : "–"}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
 
-      {err && (
+      {dom && err && (
         <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
           문제를 받지 못했어요. 통신 상태를 보고 다시 열어 주세요.
         </p>
       )}
-      {!set && !err && <p className="p-6 text-center text-sm text-slate-400">오늘 문제를 가져오는 중…</p>}
+      {dom && !ready && !err && <p className="p-6 text-center text-sm text-slate-400">문제를 가져오는 중…</p>}
 
       {slots.map((s, i) => (
         <QuestionCard
-          key={`${date}-${s.q.id}`}
+          key={`${dom}-${view}-${s.q.id}`}
           no={i}
           q={s.q}
           swapped={s.swapped}
@@ -277,11 +399,14 @@ export default function DailyClient() {
         />
       ))}
 
-      {set && (
+      {ready && set && (
         <p className="mt-6 text-xs leading-relaxed text-slate-400">
-          문제는 문제은행에서 해설집·모범답안이 직접 걸려 있고, 다음 본시험 출제 가능성이 높은 토픽(위 200개 — 최근 1년 모의·파이널 · 기출 누적 ·
-          직전 회차 · 교재 중요도로 매긴 순위)의 것만 낸다(1교시형 {set.pool.one}문제 ·
-          2교시형 {set.pool.two}문제 가운데). 같은 날짜에는 어느 기기에서 열어도 같은 문제다. 기록은 이 브라우저에만 남는다.
+          {set.label} 문제는 1교시형 {set.pool.one}문제 · 2교시형 {set.pool.two}문제가 차례대로 돈다. 그중 「다음 본시험 출제 가능성이 높은 토픽(위 200개) +
+          해설집·모범답안이 직접 걸린 문항」은 1교시형 {set.pool.strict.one} · 2교시형 {set.pool.strict.two}문제다
+          {set.pool.strict.one < set.pool.one || set.pool.strict.two < set.pool.two
+            ? " — 모자라는 만큼은 풀이가 있는 문항, 중요도·빈출 상·중 문항 차례로 채웠다(풀이가 직접 안 걸린 문제도 섞일 수 있다)"
+            : ""}
+          . 과목과 묶음 번호가 같으면 어느 기기에서 열어도 같은 문제지만, 진도 기록은 이 브라우저에만 남는다.
         </p>
       )}
     </div>
