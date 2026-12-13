@@ -22,6 +22,8 @@ export const TOPIC_ALIASES: Record<string, string[]> = {
   "Banker's 알고리즘(은행가 알고리즘)": ["은행가 알고리즘", "은행원 알고리즘", "Banker"],
   "프로세스(Process)와 스레드(Thread) 비교": ["프로세스와 쓰레드", "프로세스와 스레드"],
   "유닉스의 inode": ["inode", "i-node", "아이노드"],
+  // 교재 밖 토픽 — 파이널 2023.05 는 영문으로만 물었다(「Database Replication의 정의, 구조, 구현기법」)
+  "데이터베이스 리플리케이션": ["Database Replication"],
   "라우팅 알고리즘(Routing Protocol, 거리벡터, 링크상태)": ["거리벡터 라우팅", "링크상태 라우팅", "Distance Vector Routing", "Link State Routing"],
   "그래프 순회(Graph Traversal)": ["그래프 탐색 알고리즘", "Depth First Search", "Breadth First Search", "너비 우선 탐색", "깊이 우선 탐색", "너비우선탐색", "깊이우선탐색"],
   "OSI 7 Layer (ISO 7498)": ["OSI 7 계층", "OSI 7계층"],

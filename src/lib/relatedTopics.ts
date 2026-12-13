@@ -152,12 +152,15 @@ const CANDS: Cand[] = (() => {
   for (const s of SUBNOTES) add(s.title, true);
   for (const t of topics) add(t.title, false);
   // 교재 밖 토픽(문제에 나온 주제 — examTopics)은 이름 전체로만 찾는다. 괄호 속 풀이는 열쇠로 쓰지 않는다(넓은 말이 많다).
-  for (const t of examTopics as { name: string }[]) {
+  // `alias` — 같은 토픽의 다른 표기(「데이터베이스 리플리케이션」 ↔ 문제에 영문으로만 적힌 「Database Replication」). 이것도 통째로만 찾는다.
+  for (const t of examTopics as { name: string; alias?: string[] }[]) {
     const bare = t.name.replace(/[(（][^)）]*[)）]/g, "").trim();
-    const key = squeeze(bare);
-    if (key.length < 4 || seen.has(key) || STOP.has(bare)) continue;
-    seen.add(key);
-    list.push({ key, title: t.name, book: false, alias: false, exam: true });
+    for (const name of [bare, ...(t.alias ?? [])]) {
+      const key = squeeze(name);
+      if (key.length < 4 || seen.has(key) || STOP.has(name)) continue;
+      seen.add(key);
+      list.push({ key, title: t.name, book: false, alias: name !== bare, exam: true });
+    }
   }
   // 긴 제목 먼저 — 짧은 제목이 긴 토픽을 가로채지 않게 한다.
   return list.sort((a, b) => b.key.length - a.key.length);

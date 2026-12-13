@@ -2264,7 +2264,7 @@
 {"name": "STEEP 분석", "code": "MG", "area": "경영전략 분석", "group": "환경 분석", "n": 1, "past": 0, "under": "환경분석", "rel": "구성·기법"},
 {"name": "NeRF(Neural radiance Fields)", "code": "AI", "area": "생성 모델·파운데이션 모델", "group": "생성 모델", "n": 1, "past": 0},
 {"name": "mTLS(Mutual TLS)", "code": "SC", "area": "인프라·융합 보안", "group": "통신 보안 프로토콜", "n": 1, "past": 0, "under": "TLS/SSL(Secure Socket Layer)", "rel": "확장·발전"},
-{"name": "Database Replication", "code": "DB", "area": "SQL·성능", "group": "부하 분산·분할", "n": 1, "past": 0},
+{"name": "데이터베이스 리플리케이션", "code": "DB", "area": "SQL·성능", "group": "부하 분산·분할", "n": 4, "past": 0, "alias": ["Database Replication"]},
 {"name": "Flywheel Framework", "code": "MG", "area": "경영전략 분석", "group": "사업 전략 기법", "n": 1, "past": 0},
 {"name": "Vision Transformer", "code": "AI", "area": "NLP·트랜스포머·LLM", "group": "언어 처리", "n": 1, "past": 0, "under": "트랜스포머(Transformer)", "rel": "확장·발전"},
 {"name": "SMB Protocol(Server Message Block Protocol)", "code": "NW", "area": "전송·응용 서비스", "group": "응용 프로토콜", "n": 1, "past": 0},
