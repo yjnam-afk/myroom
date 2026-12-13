@@ -68,6 +68,24 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
+/** 거르기 묶음마다 붙는 「전체 켜기 · 전체 끄기」(2026-12-13 "필터 각각 전체 끄기가 있어야") — 다 끄고 볼 것만 하나씩 켠다 */
+function AllToggle({ size, total, onAll, onNone }: { size: number; total: number; onAll: () => void; onNone: () => void }) {
+  const cls = (dim: boolean) =>
+    `rounded-md border px-2 py-[3px] text-[11px] font-semibold transition ${
+      dim ? "cursor-default border-slate-100 text-slate-300" : "border-slate-300 text-slate-600 hover:bg-slate-100"
+    }`;
+  return (
+    <span className="inline-flex shrink-0 gap-1">
+      <button type="button" onClick={onAll} disabled={size === total} className={cls(size === total)}>
+        전체 켜기
+      </button>
+      <button type="button" onClick={onNone} disabled={size === 0} className={cls(size === 0)}>
+        전체 끄기
+      </button>
+    </span>
+  );
+}
+
 export default function BankPage() {
   const [mode, setMode] = useState<(typeof MODES)[number]>(MODES[0]);
   const [count, setCount] = useState<number>(MODES[0].def);
@@ -100,21 +118,18 @@ export default function BankPage() {
   function toggleSrc(k: string) {
     const next = new Set(srcs);
     next.has(k) ? next.delete(k) : next.add(k);
-    if (next.size === 0) return; // 최소 1개 유지
     setSrcs(next);
   }
 
   function toggleTier(t: Tier) {
     const next = new Set(tiers);
     next.has(t) ? next.delete(t) : next.add(t);
-    if (next.size === 0) return; // 최소 1개 유지
     setTiers(next);
   }
 
   function toggleDom(d: string) {
     const next = new Set(doms);
     next.has(d) ? next.delete(d) : next.add(d);
-    if (next.size === 0) return;
     setDoms(next);
   }
   /** 한 과목만 — 칩을 더블클릭하면 그 과목만 켠다 */
@@ -123,7 +138,6 @@ export default function BankPage() {
   function togglePrio(t: Prio) {
     const next = new Set(prios);
     next.has(t) ? next.delete(t) : next.add(t);
-    if (next.size === 0) return;
     setPrios(next);
   }
 
@@ -167,8 +181,9 @@ export default function BankPage() {
 
         {/* 출처 */}
         <div className="mb-4">
-          <div className="mb-2 text-xs font-semibold text-slate-500">
-            출처 (뽑을 곳)
+          <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-500">
+            <span>출처 (뽑을 곳)</span>
+            <AllToggle size={srcs.size} total={KINDS.length} onAll={() => setSrcs(new Set(KINDS))} onNone={() => setSrcs(new Set())} />
           </div>
           <div className="flex flex-wrap gap-2">
             {KINDS.map((k) => {
@@ -194,20 +209,15 @@ export default function BankPage() {
           </div>
         </div>
 
-        {/* 과목 — 클릭은 켜고 끄기, 더블클릭은 그 과목만, 「전체」는 다 켜기 */}
+        {/* 과목 — 클릭은 켜고 끄기, 더블클릭은 그 과목만 */}
         <div className="mb-4">
-          <div className="mb-2 text-xs font-semibold text-slate-500">
-            과목 <span className="font-normal text-slate-400">· 클릭 = 켜고 끄기 · 더블클릭 = 그 과목만</span>
+          <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-500">
+            <span>
+              과목 <span className="font-normal text-slate-400">· 클릭 = 켜고 끄기 · 더블클릭 = 그 과목만</span>
+            </span>
+            <AllToggle size={doms.size} total={DOMAIN_KEYS.length} onAll={() => setDoms(new Set(DOMAIN_KEYS))} onNone={() => setDoms(new Set())} />
           </div>
           <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => setDoms(new Set(DOMAIN_KEYS))}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
-                doms.size === DOMAIN_KEYS.length ? "border-slate-500 bg-slate-100 text-slate-700" : "border-slate-200 text-slate-400 hover:bg-slate-50"
-              }`}
-            >
-              전체
-            </button>
             {DOMAIN_KEYS.map((d) => {
               const on = doms.has(d);
               const n = POOL.filter(
@@ -235,8 +245,11 @@ export default function BankPage() {
 
         {/* 토픽 중요도 — 교재 Priority. 빈출과 다른 축(2026-11-01 "빈출과 토픽 중요도가 분리되어야지") */}
         <div className="mb-4">
-          <div className="mb-2 text-xs font-semibold text-slate-500">
-            토픽 중요도 <span className="font-normal text-slate-400">· 교재 CONTENTS Priority(★★★ 상 · ★★ 중 · ★ 하)</span>
+          <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-500">
+            <span>
+              토픽 중요도 <span className="font-normal text-slate-400">· 교재 CONTENTS Priority(★★★ 상 · ★★ 중 · ★ 하)</span>
+            </span>
+            <AllToggle size={prios.size} total={PRIOS.length} onAll={() => setPrios(new Set(PRIOS))} onNone={() => setPrios(new Set())} />
           </div>
           <div className="flex flex-wrap gap-2">
             {PRIOS.map((t) => {
@@ -260,8 +273,11 @@ export default function BankPage() {
 
         {/* 빈출 — 같은 토픽이 시험에 나온 횟수 */}
         <div className="mb-4">
-          <div className="mb-2 text-xs font-semibold text-slate-500">
-            빈출 <span className="font-normal text-slate-400">· 같은 토픽이 기출·NS·모의고사·파이널·셀테에 나온 횟수</span>
+          <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-500">
+            <span>
+              빈출 <span className="font-normal text-slate-400">· 같은 토픽이 기출·NS·모의고사·파이널·셀테에 나온 횟수</span>
+            </span>
+            <AllToggle size={tiers.size} total={TIERS.length} onAll={() => setTiers(new Set(TIERS))} onNone={() => setTiers(new Set())} />
           </div>
           <div className="flex flex-wrap gap-2">
             {TIERS.map((t) => {
@@ -320,7 +336,17 @@ export default function BankPage() {
         </Button>
         {candidates.length === 0 && (
           <p className="mt-2 text-xs text-rose-500">
-            선택한 조건에 해당하는 문제가 없어요. 출처·과목·중요도·빈출을 더 켜보세요.
+            {(() => {
+              const off = [
+                srcs.size === 0 && "출처",
+                doms.size === 0 && "과목",
+                prios.size === 0 && "토픽 중요도",
+                tiers.size === 0 && "빈출",
+              ].filter(Boolean);
+              return off.length
+                ? `${off.join(" · ")}이(가) 모두 꺼져 있어요. 뽑을 것을 하나 이상 켜 주세요.`
+                : "선택한 조건에 해당하는 문제가 없어요. 출처·과목·중요도·빈출을 더 켜보세요.";
+            })()}
           </p>
         )}
       </div>
