@@ -188,7 +188,7 @@ export default function GuidePage() {
         <div className="grid gap-2 sm:grid-cols-2">
           {[
             ["인출", "토픽 설명", "/explain", "답안지 템플릿으로 뼈대 잡고 안 보고 꺼내기"],
-            ["분산", "회독 관리", "/review", "망각곡선 간격으로 오늘 복습할 것만 추천"],
+            ["분산", "정의 쓰기", "/define", "과목마다 하루 10개 — 끝낸 묶음 다음 것이 다음 날 나온다"],
             ["탐색", "토픽 지도", "/map", "연관 토픽을 묶음으로 보고 오늘 볼 것을 직접 고르기"],
           ].map(([tag, name, href, d]) => (
             <Link

@@ -2,11 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ReviewItem, loadReview, getItem } from "@/lib/storage";
-import { loadStats, loadNotes } from "@/lib/notes";
 import { loadSession } from "@/lib/session";
-import { CoachPlan, buildPlan } from "@/lib/coach";
-import { recordPlanRounds, reviewTopicIdFor } from "@/lib/planRounds";
 import {
   TodayPlan,
   planForToday,
@@ -40,6 +36,13 @@ const menuGroups = [
         title: "매일 5문제",
         desc: "하루 1교시형 4 + 2교시형 1 — 쓰고 나서 해설·모범답안으로 풀이",
         color: "from-slate-800 to-slate-950",
+      },
+      {
+        href: "/define",
+        emoji: "✍️",
+        title: "정의 쓰기",
+        desc: "과목을 고르면 토픽 10개 — 이름만 보고 정의 한 문장 + 특징 3개를 쓰고 교재와 맞춰 본다",
+        color: "from-amber-600 to-red-700",
       },
       {
         href: "/exam",
@@ -81,20 +84,11 @@ const menuGroups = [
         desc: "도메인별 토픽 정의·키워드·출제 이력을 한 표로",
         color: "from-emerald-500 to-emerald-700",
       },
-      {
-        href: "/review",
-        emoji: "🔁",
-        title: "회독 관리",
-        desc: "망각곡선 간격으로 오늘 복습 추천",
-        color: "from-brand-500 to-brand-600",
-      },
     ],
   },
 ];
 
 export default function Home() {
-  const [review, setReview] = useState<Record<string, ReviewItem>>({});
-  const [plan, setPlan] = useState<CoachPlan | null>(null);
   const [userName, setUserName] = useState("");
 
   // 심화반 커리큘럼 — 오늘의 토픽(내가 정한 계획)
@@ -104,40 +98,16 @@ export default function Home() {
   useEffect(() => {
     setToday(planForToday());
     setDone(loadDone());
+    setUserName(loadSession()?.name || "");
   }, []);
 
-  /**
-   * 오늘 토픽 완료 체크.
-   * 체크를 켜면 그 토픽을 ★회독 1회★로도 기록한다 — 계획대로 공부했는데 회독
-   * 관리가 비어 있던 문제를 여기서 잇는다. 체크를 풀어도 회독은 되돌리지 않는다.
-   */
-  function toggleDone(key: string, t?: { title: string; topicId?: string }) {
+  /** 오늘 토픽 완료 체크 — 이 브라우저에만 남는다(회독 관리와는 잇지 않는다 — 2026-12-13 "회독관리 이제 필요없는거 같아") */
+  function toggleDone(key: string) {
     const next = new Set(done);
-    const turningOn = !next.has(key);
-    turningOn ? next.add(key) : next.delete(key);
+    next.has(key) ? next.delete(key) : next.add(key);
     setDone(next);
     saveDone(next);
-    if (turningOn && t) {
-      recordPlanRounds([{ key, title: t.title, topicId: t.topicId }]);
-      setReview(loadReview());
-    }
   }
-
-  useEffect(() => {
-    const refresh = () => {
-      const rev = loadReview();
-      const st = loadStats();
-      const notes = loadNotes();
-      setReview(rev);
-      // 코치는 회독·오답·퀴즈 기록만 보고 오늘 할 일을 추천한다(토픽 자동 배정 없음).
-      setPlan(buildPlan(rev, notes, st, Date.now()));
-      setUserName(loadSession()?.name || "");
-    };
-    refresh();
-    // 계정 동기화가 끝나면 코치를 다시 계산(다른 기기 진도 반영)
-    window.addEventListener("progress-synced", refresh);
-    return () => window.removeEventListener("progress-synced", refresh);
-  }, []);
 
   return (
     <div>
@@ -171,21 +141,25 @@ export default function Home() {
           <span className="rounded-md border border-amber-300/40 bg-black/30 px-2.5 py-1.5 text-amber-200">안 써 본 건 모르는 것</span>
         </div>
 
-        {/* 개인화 코치 — 오늘 할 일 */}
+        {/* 오늘 할 일 — 쓰는 것 둘뿐이다(2026-12-13 "히어로에서 회독관리로 잇지마") */}
         <div className="mt-5 rounded-2xl border border-white/15 bg-black/45 p-4 backdrop-blur-sm">
           <p className="text-[11px] font-black tracking-widest text-amber-300">오늘 안 하면 내일도 안 한다</p>
-          <p className="mt-1 text-sm font-bold text-white sm:text-base">
-            {plan ? plan.headline : "오늘 할 일부터 끝내라."}
-          </p>
-          {plan?.subline && <p className="mt-1 text-xs leading-relaxed text-slate-300">{plan.subline}</p>}
-          {plan?.primary && (
+          <p className="mt-1 text-sm font-bold text-white sm:text-base">읽지 말고 써라. 과목 하나 골라서 5문제, 정의 10개.</p>
+          <p className="mt-1 text-xs leading-relaxed text-slate-300">다 쓰기 전에는 풀이도 정의도 안 열린다. 못 쓴 것은 덮고 다시 쓴다.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
             <Link
-              href={plan.primary.href}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-black text-slate-950 shadow-lg transition hover:bg-amber-300"
+              href="/daily"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-black text-slate-950 shadow-lg transition hover:bg-amber-300"
             >
-              지금 당장 시작한다 →
+              🔥 매일 5문제 →
             </Link>
-          )}
+            <Link
+              href="/define"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300/60 bg-black/40 px-5 py-2.5 text-sm font-black text-amber-200 shadow-lg transition hover:bg-black/60"
+            >
+              ✍️ 정의 쓰기 10개 →
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -214,7 +188,6 @@ export default function Home() {
             <>
               <div className="mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
                 <span className="text-xs font-semibold text-slate-500">
-                  체크하면 회독 1회로 쌓여요 ·{" "}
                   {today.day.topics.filter((t) => done.has(doneKey(today.week.start, t.title))).length}/
                   {today.day.topics.length} 완료
                 </span>
@@ -230,9 +203,6 @@ export default function Home() {
                   // 교재 원본 서브노트가 있으면 AI 없이 바로 볼 수 있다
                   const sub =
                     subnoteByTopicId(t.topicId) || subnoteByTitle(t.title);
-                  // 체크가 회독으로 쌓인 횟수 — 회독 관리와 같은 값이다.
-                  const rid = reviewTopicIdFor(t.title, t.topicId);
-                  const rounds = rid ? getItem(review, rid).rounds : 0;
                   return (
                     // 폰 화면: 제목 줄(체크·중요도·제목)과 버튼 줄을 나눠 제목이
                     // truncate 로 잘리지 않게 한다. sm 이상에서는 기존처럼 한 줄.
@@ -249,7 +219,7 @@ export default function Home() {
                       </span>
                       <button
                         onClick={() =>
-                          toggleDone(doneKey(today.week.start, t.title), t)
+                          toggleDone(doneKey(today.week.start, t.title))
                         }
                         aria-label="완료"
                         className={`grid h-7 w-7 shrink-0 place-items-center rounded-md border text-sm font-bold transition sm:h-6 sm:w-6 sm:text-xs ${
@@ -278,14 +248,6 @@ export default function Home() {
                             📖 교재
                           </span>
                         )}
-                        {rounds > 0 && (
-                          <span
-                            className="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700"
-                            title="체크한 만큼 회독 관리에 쌓입니다"
-                          >
-                            🔁 {rounds}회독
-                          </span>
-                        )}
                         {/* 두음신공은 topicId 가 없어도 교재 서브노트만 있으면 열린다
                             (제목으로 찾는다). topicId 유무로 버튼을 감추면
                             프로세스 상태 전이도·CPU 스케줄링처럼 topics.json 에
@@ -305,7 +267,7 @@ export default function Home() {
           ) : today.day.kind === "review" ? (
             <div className="rounded-xl bg-gradient-to-br from-amber-50 to-slate-50 p-5">
               <p className="text-2xl">🔁</p>
-              <p className="mt-1 text-sm font-bold text-amber-700">회독하는 날</p>
+              <p className="mt-1 text-sm font-bold text-amber-700">복습하는 날</p>
               <p className="mt-1 text-xs leading-relaxed text-slate-500">
                 {today.day.note}
               </p>
@@ -317,11 +279,10 @@ export default function Home() {
                   🚇 지하철 모드로 퀴즈 풀기
                 </Link>
                 <Link
-                  href="/review"
-                  prefetch={false}
+                  href="/define"
                   className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
                 >
-                  🔁 회독 관리
+                  ✍️ 정의 쓰기 10개
                 </Link>
               </div>
             </div>

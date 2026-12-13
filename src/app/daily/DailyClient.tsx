@@ -8,6 +8,7 @@ import MyNotes from "@/components/MyNotes";
 import { explainHref } from "@/lib/links";
 import { DOMAINS } from "@/lib/domains";
 import type { DailyQuestion, DailySet, DailyDomain } from "@/lib/dailyData";
+import { type Mark, type SetLog, type Store, loadStore, saveStore, pad2, ymd, shiftDay, curOf, lastOf, doneCount, setsOn, fullOn, streakOf, withLog } from "@/lib/setProgress";
 
 /**
  * 매일 5문제 화면. 과목을 고르면 그 과목 문제만 5개(1교시형 4 + 2교시형 1)씩 차례대로 나온다
@@ -18,66 +19,7 @@ import type { DailyQuestion, DailySet, DailyDomain } from "@/lib/dailyData";
  */
 const KEY = "daily-v2";
 const MIX = "ALL";
-type Mark = "ok" | "no";
-type SetLog = { d: string; done?: string; s?: Record<string, Mark>; swap?: Record<string, number> };
-type Logs = Record<string, SetLog>;
-type Store = { dom?: string; sets: Record<string, Logs> };
-
-const load = (): Store => {
-  try {
-    const v = JSON.parse(localStorage.getItem(KEY) || "{}") as Partial<Store>;
-    return { dom: v.dom, sets: v.sets ?? {} };
-  } catch {
-    return { sets: {} };
-  }
-};
-const save = (s: Store) => {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(s));
-  } catch {
-    /* 저장이 막힌 브라우저 — 화면은 그대로 쓴다 */
-  }
-};
-
-const pad = (n: number) => String(n).padStart(2, "0");
-const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const shift = (date: string, by: number) => {
-  const [y, m, d] = date.split("-").map(Number);
-  return ymd(new Date(y, m - 1, d + by));
-};
-
-/** 손댄 묶음 가운데 가장 뒤 번호(없으면 -1) */
-const hiOf = (logs: Logs | undefined) => Object.keys(logs ?? {}).reduce((m, k) => Math.max(m, Number(k)), -1);
-/** 오늘 풀 묶음 — 끝낸 묶음이 어제까지 것이면 그다음, 덜 끝냈거나 오늘 끝낸 것이면 그 묶음 */
-function curOf(logs: Logs | undefined, today: string): number {
-  const hi = hiOf(logs);
-  if (hi < 0) return 0;
-  const done = logs![String(hi)].done;
-  return done && done < today ? hi + 1 : hi;
-}
-/** 열어 볼 수 있는 가장 뒤 묶음 — 마지막 묶음을 끝냈으면 그다음까지 */
-function lastOf(logs: Logs | undefined): number {
-  const hi = hiOf(logs);
-  if (hi < 0) return 0;
-  return logs![String(hi)].done ? hi + 1 : hi;
-}
-const doneCount = (logs: Logs | undefined) => Object.values(logs ?? {}).filter((l) => l.done).length;
-const allLogs = (store: Store) => Object.values(store.sets).flatMap((l) => Object.values(l));
-/** 그날 다섯 칸을 다 채운 묶음 수 */
-const setsOn = (store: Store, date: string) => allLogs(store).filter((l) => l.done === date).length;
-/** 그날 5문제를 전부 「썼다」로 끝낸 묶음이 있나 */
-const fullOn = (store: Store, date: string) =>
-  allLogs(store).some((l) => l.done === date && Object.values(l.s ?? {}).filter((v) => v === "ok").length >= 5);
-/** 5문제를 전부 「썼다」로 끝낸 날이 오늘(아직이면 어제)부터 며칠 이어졌나 */
-function streakOf(store: Store, today: string): number {
-  let d = fullOn(store, today) ? today : shift(today, -1);
-  let n = 0;
-  while (fullOn(store, d)) {
-    n++;
-    d = shift(d, -1);
-  }
-  return n;
-}
+const pad = pad2;
 
 /** 칸마다 지금 보이는 문제 — 바꿨으면 바꿔 풀 문제 */
 function slotsOf(set: DailySet, swap: Record<string, number> | undefined) {
@@ -118,7 +60,7 @@ export default function DailyClient() {
 
   useEffect(() => {
     const t = ymd(new Date());
-    const st = load();
+    const st = loadStore(KEY);
     setToday(t);
     setStore(st);
     if (st.dom && CHIPS.some((c) => c.code === st.dom)) {
@@ -162,7 +104,7 @@ export default function DailyClient() {
     setView(curOf(store.sets[code], today));
     setStore((prev) => {
       const next = { ...prev, dom: code };
-      save(next);
+      saveStore(KEY, next);
       return next;
     });
   };
@@ -176,15 +118,8 @@ export default function DailyClient() {
     (fn: (l: SetLog) => SetLog) => {
       if (!dom || !today || !set || set.code !== dom || set.i !== view) return;
       setStore((prev) => {
-        const mine = { ...(prev.sets[dom] ?? {}) };
-        const l = fn(mine[String(view)] ?? { d: today });
-        const marked = slotsOf(set, l.swap).every((s) => l.s?.[s.q.id]);
-        if (marked) l.done = l.done ?? today;
-        else delete l.done;
-        if (!Object.keys(l.s ?? {}).length && !Object.keys(l.swap ?? {}).length) delete mine[String(view)];
-        else mine[String(view)] = l;
-        const next = { ...prev, sets: { ...prev.sets, [dom]: mine } };
-        save(next);
+        const next = withLog(prev, dom, view, today, (l) => slotsOf(set, l.swap).map((x) => x.q.id), fn);
+        saveStore(KEY, next);
         return next;
       });
     },
@@ -227,7 +162,7 @@ export default function DailyClient() {
   const last = lastOf(logs);
   const total = set?.sets ?? (dom ? doms[dom]?.sets : 0) ?? 0;
   const lap = total ? Math.floor(view / total) + 1 : 1;
-  const week = today ? Array.from({ length: 7 }, (_, i) => shift(today, i - 6)) : [];
+  const week = today ? Array.from({ length: 7 }, (_, i) => shiftDay(today, i - 6)) : [];
   const label = CHIPS.find((c) => c.code === dom)?.label ?? "";
 
   return (
