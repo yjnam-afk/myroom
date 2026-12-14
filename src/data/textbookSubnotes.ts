@@ -21583,6 +21583,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     ],
   },
   {
+    // 예전(기필반) 토픽 「암호화 원리」(sec-3)와 같은 내용이라 그 id 를 건다 — 「암호화 원리」로 열어도 이 교재 쪽이 뜬다(2026-12-14)
+    topicId: "sec-3",
     title: "Shannon의 암호 설계 원칙",
     course: "SC",
     definition: "혼돈과 확산의 과정을 혼합하면 안전한 암호 시스템을 구성할 수 있다는 설계 원칙",

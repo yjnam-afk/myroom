@@ -172,7 +172,8 @@ export const TOPIC_ALIASES: Record<string, string[]> = {
   "Apriori 알고리즘": ["Apriori", "아프리오리"],
   "DRaaS(Disaster Recovery as a Service)": ["DRaaS", "Disaster Recovery as a Service"],
   "PDCA(Plan-Do-Check-Act, Deming Cycle)": ["PDCA", "Deming", "데밍"],
-  "Shannon의 암호 설계 원칙": ["혼돈과 확산", "혼돈(Confusion)과 확산", "Confusion과 Diffusion", "Shannon의 암호", "섀넌의 암호"],
+  // 「암호화 원리」(예전 기필반 토픽 sec-3 — 대체·치환·혼돈·확산·압축·확장)는 이 토픽과 같은 내용이다(2026-12-14 "암호화와 암호화 원리는 다른건가?")
+  "Shannon의 암호 설계 원칙": ["혼돈과 확산", "확산과 혼돈", "혼돈(Confusion)과 확산", "Confusion과 Diffusion", "Shannon의 암호", "섀넌의 암호", "암호화 원리"],
   "딥보이스(Deep Voice) 피싱": ["딥보이스", "Deep Voice", "보이스 피싱", "보이스피싱"],
   "OWASP Top 10:2025": ["OWASP Top 10", "OWASP Top10"],
   "Secure Software Development Framework(SSDF)": ["SSDF"],

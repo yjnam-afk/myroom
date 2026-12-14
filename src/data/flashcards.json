@@ -78674,25 +78674,6 @@
   ]
  },
  {
-  "id": "sec-3",
-  "title": "암호화 원리",
-  "category": "보안",
-  "importance": "출제예상",
-  "source": "기필반",
-  "definition": "대체, 블록, 치환, 확장, 혼돈, 확산, 압축 혼대치수(혼돈, 대치, 치환, S-BOX), 확전순P(확산, 전치, 순열, P-BOX)",
-  "defShort": "S-BOX 혼돈과 P-BOX 확산으로 키·평문 관계를 감추는 암호 설계 기본 원리",
-  "memo": "대블치확혼확압\n혼대치수-확전순P",
-  "sections": [
-   {
-    "label": "두음",
-    "mnemonic": "대블치확혼확압",
-    "keywords": []
-   }
-  ],
-  "mnemonic": "대블치확혼확압",
-  "keywords": []
- },
- {
   "id": "sec-4",
   "title": "스트림 암호화(stream cipher)",
   "category": "보안",

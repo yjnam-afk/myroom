@@ -184,26 +184,59 @@ export type TopicAnswer = {
 
 export type ExplainNav = {
   courseLabel: string;
-  /** 1부터 */
+  /** 1부터 — 교재 토픽 차례(서브 토픽 화면이면 상위 토픽의 차례) */
   index: number;
   total: number;
   prev?: string;
   next?: string;
+  /** 이전·다음이 서브 토픽인가(단추에 🔎 표시) */
+  prevSub?: boolean;
+  nextSub?: boolean;
+  /** 서브 토픽 화면일 때 — 상위 토픽과 그 안에서 몇 번째인지 */
+  sub?: { parent: string; index: number; total: number };
 };
 
-/** 교재 토픽은 같은 과목의 학습계획 순서, 예전 토픽은 같은 카테고리의 topics.json 순서로 이웃을 찾는다. */
-function navFor(textbook: TextbookSubnote | undefined, t: TopicRow | undefined): ExplainNav | undefined {
-  if (textbook) {
-    const list = courseSubnotesInOrder(courseOf(textbook));
-    const i = list.indexOf(textbook);
-    if (i < 0) return undefined;
-    return {
-      courseLabel: DOMAIN_LABEL[courseOf(textbook)] || courseOf(textbook),
-      index: i + 1,
-      total: list.length,
-      prev: list[i - 1]?.title,
-      next: list[i + 1]?.title,
-    };
+/**
+ * 과목의 넘겨 보기 차례 — 교재 토픽을 학습계획 순서로 놓고, 토픽마다 그 안의 서브 토픽을 바로 뒤에 끼운다
+ * (2026-12-14 "토픽 설명에서 이전, 다음에 서브 토픽들도 넣어주면 안돼?" — 그 전엔 교재 토픽만 넘어가고 서브 토픽 화면에는 이전·다음이 없었다).
+ */
+type NavStep = { title: string; sub: boolean; parent: string; at: number };
+const NAV_SEQ = new Map<string, NavStep[]>();
+function navSeq(code: string): NavStep[] {
+  let seq = NAV_SEQ.get(code);
+  if (!seq) {
+    seq = courseSubnotesInOrder(code).flatMap((s, at) => [
+      { title: s.title, sub: false, parent: s.title, at },
+      ...subTopicsOf(s.title).map((st) => ({ title: st.name, sub: true, parent: s.title, at })),
+    ]);
+    NAV_SEQ.set(code, seq);
+  }
+  return seq;
+}
+
+/** 교재 토픽·서브 토픽은 같은 과목의 학습계획 순서(서브 토픽은 상위 토픽 바로 뒤), 예전 토픽은 같은 카테고리의 topics.json 순서로 이웃을 찾는다. */
+function navFor(title: string, textbook: TextbookSubnote | undefined, t: TopicRow | undefined): ExplainNav | undefined {
+  const st = subTopicByName(title);
+  const home = st ? subnoteByTitle(st.parent) : textbook;
+  if (home) {
+    const code = courseOf(home);
+    const seq = navSeq(code);
+    const i = seq.findIndex((x) => (st ? x.sub && x.title === st.name : !x.sub && x.title === home.title));
+    if (i >= 0) {
+      const me = seq[i];
+      const sibs = seq.filter((x) => x.sub && x.parent === me.parent);
+      return {
+        courseLabel: DOMAIN_LABEL[code] || code,
+        index: me.at + 1,
+        total: courseSubnotesInOrder(code).length,
+        prev: seq[i - 1]?.title,
+        next: seq[i + 1]?.title,
+        prevSub: seq[i - 1]?.sub || undefined,
+        nextSub: seq[i + 1]?.sub || undefined,
+        sub: me.sub ? { parent: me.parent, index: sibs.indexOf(me) + 1, total: sibs.length } : undefined,
+      };
+    }
+    if (st || textbook) return undefined;
   }
   if (t) {
     const list = TOPICS.filter((x) => x.category === t.category);
@@ -386,6 +419,6 @@ export function explainTopicData(rawTitle: string): ExplainTopicData {
     mapTables: memoryTablesFor(title),
     extraCompares: extraComparesFor(textbook?.title ?? title),
     answers: topicAnswers(title),
-    nav: navFor(textbook, t),
+    nav: navFor(title, textbook, t),
   };
 }
