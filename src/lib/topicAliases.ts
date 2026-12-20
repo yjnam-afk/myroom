@@ -376,6 +376,10 @@ const SURVEY_ALIASES: Record<string, string[]> = {
   "핑거프린팅(Fingerprinting)": ["전자지문"],
   "클라우드 보안인증 등급제(CSAP)": ["Cloud Security Assurance Program", "클라우드서비스 보안인증", "클라우드 보안인증"],
   "가명처리(Pseudonymization) 기법": ["가명·익명처리"],
+  // 2026-12-20 NS 19기 14주차 1교시 10번 「정보시스템의 접근통제 정책 비교」가 어느 토픽에도 안 걸렸다 — 제목이 「접근 제어/접근 통제」라 붙여 쓴 「접근통제」를 못 찾았다.
+  // 「접근제어」는 넣지 않는다(매체접근제어 · 접근 제어자).
+  "접근 제어/접근 통제(Access Control)": ["접근통제", "접근제어 정책", "접근제어의 개념", "보안 접근제어"],
+  "접근 통제 모델": ["접근제어 모델"],
   "유니버설디자인(universal design)과 웹접근성": ["웹접근성", "웹 접근성", "Web Accessibility", "Web Site 접근성"],
   "리빙랩(Living Lab), S.O.S랩": ["SOS랩", "Solution in Our Society Lab"],
   "BSC (Balanced Scorecard), IT-BSC (IT-Balanced Scorecard)": ["BSC", "Balanced Scorecard", "균형성과표"],

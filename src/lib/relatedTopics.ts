@@ -94,6 +94,9 @@ const SYNONYM: Record<string, string[]> = {
   "AI-DLC(AI-Driven SDLC)": ["AI-Driven Development Life Cycle"],
   // 교재에 CI/CD 서브노트가 따로 없다 — CI/CD 문항은 데브옵스에서 본다.
   "데브옵스 (DevOps)": ["Continuous Integration", "CI/CD"],
+  // 제목이 「접근 제어/접근 통제」라 붙여 쓴 「접근통제」로는 템플릿을 못 찾았다(NS 19기 14주차 1교시 10번 「정보시스템의 접근통제 정책 비교」)
+  // 「접근통제」 한 낱말로는 걸지 않는다 — 접근 통제 모델(BLP·BIBA) 문항과 사고 사례 지문의 템플릿까지 이 토픽이 됐다.
+  "접근 제어/접근 통제(Access Control)": ["접근통제 정책", "접근통제의 정책", "접근통제 유형", "보안 접근통제"],
   // 제목이 "감리/PMO 비교표" 라 PMO 를 다룬 문항이 이 비교표로 오지 않았다.
   "감리/PMO 비교표": ["PMO"],
   // 문항은 "…설계 시 고려해야 할 원칙(일명 SOLID 원칙)" 으로 적는다. "SOLID" 만으로는 걸지 않는다(Solid State Drive).
@@ -182,16 +185,18 @@ const focusCache = new Map<string, string>();
  * 「…모바일 엣지 컴퓨팅(Mobile Edge Computing) 기술이 확대되고 있다. … 가. 모바일 엣지 컴퓨팅의 개념」은 요구 문장에 한글 이름만 있어
  * 영문 제목으로 걸리는 토픽(엣지컴퓨팅)을 놓친다. 「SSPL(System & Software Product Line)이 재조명 … SSPL에 대해」「'○○ 가이드라인'이 발표 … ○○에 대한」도 같다.
  */
-function withGlosses(part: string, bg: string): string {
+function withGlosses(part: string, bg: string, loose = false): string {
   const sq = squeeze(part);
   const tokens = tokensOf(part);
+  // loose — 조사가 붙은 약어(「SSPL에 대해」)도 다시 부른 것으로 본다. 요구 문장만 볼 때(isNameAsk) 쓴다.
+  const attached = loose ? looseTokensOf(part, tokens) : new Set<string>();
   const add: string[] = [];
   // 이름(풀이) — 괄호 앞 낱말 셋까지
   for (const m of bg.matchAll(/((?:[^\s(),.·'"‘’“”「」]+\s?){1,3})\s?[(（]([^)）]{2,90})[)）]/g)) {
     const words = m[1].trim().split(/\s+/);
     const named = (h: string) => {
       const k = squeeze(h);
-      return isLatin(k) ? k.length >= 2 && tokens.has(k) : k.length >= 4 && sq.includes(k);
+      return isLatin(k) ? k.length >= 2 && (tokens.has(k) || attached.has(k)) : k.length >= 4 && sq.includes(k);
     };
     // 요구 문장이 다시 부른 만큼만 붙인다(긴 쪽부터) — 앞 낱말까지 붙이면 「Agent 확산으로 AI-DLC(…)」의 Agent 가 딸려 온다
     const head = [words.join(" "), words.slice(-2).join(" "), words.slice(-1).join(" ")].find(named);
@@ -215,6 +220,16 @@ function withGlosses(part: string, bg: string): string {
  *  - 배경 문장에 풀이가 적힌 이름을 요구 문장이 다시 부르면 풀이를 붙여서 본다(withGlosses).
  * 배경 문장이 없으면 지문 그대로.
  */
+// 「○○에 대하여 설명하시오.」 한 줄 — ○○ 이 낱말 넷 이하의 이름이고 풀어 쓴 말(…하고 · …에서 · …위한)이 아닐 때
+const NAME_ASK = /^([^,，.]{2,30})(에\s*(대하여|대해|대해서|관하여)|을|를)\s*(설명|서술|기술|논)하시오\.?\s*$/;
+function isNameAsk(ask: string): boolean {
+  if (ask.includes("\n")) return false;
+  const m = NAME_ASK.exec(ask.trim());
+  if (!m) return false;
+  const subject = m[1].trim();
+  return subject.split(/\s+/).length <= 4 && !/(하고|하여|하며|에서|으로|위한|따른|대한|관한|통한)(\s|$)/.test(subject);
+}
+
 export function focusOf(text: string): string {
   const hit = focusCache.get(text);
   if (hit !== undefined) return hit;
@@ -226,7 +241,11 @@ export function focusOf(text: string): string {
       // 요구 문장이 배경에 없던 토픽을 새로 적었을 때만 요구 문장만 본다. 배경에 나온 토픽만 다시 적었으면(「…워치독 타이머를 구현하고자 한다.
       // 하드웨어를 설계하고 마이크로프로세서 내부에서 …」) 주제가 배경 문장에 있는 문제다.
       const inBg = new Set(topicsIn(p.bg, 8));
-      if (topicsIn(ask, 8).some((t) => !inBg.has(t))) out = ask;
+      const found = topicsIn(ask, 8);
+      if (found.some((t) => !inBg.has(t))) out = ask;
+      // 요구 문장이 이름 하나만 묻는 꼴(「…'AI 보안 레드티밍'이 주목받고 있다. AI 보안 레드티밍에 대하여 설명하시오.」)이면
+      // 그 이름이 배경에 이미 나왔어도 요구 문장만 본다 — 배경의 「자율형 AI 에이전트(Agentic AI)」가 템플릿이 됐다(NS 19기 14주차 2교시 1번).
+      else if (found.length && isNameAsk(p.ask)) out = withGlosses(p.ask, p.bg, true);
     } else {
       const first = p.ask.split("\n")[1];
       if (first) {
