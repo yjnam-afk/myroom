@@ -139,8 +139,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     topicId: "ca-120",
     title: "CISC vs RISC",
     course: "CA",
-    definition: "명령어 구성 방식에 따른 CPU 유형",
-    defShort: "CISC와 RISC로 나뉘는 명령어 구성 방식에 따른 CPU 유형",
+    definition: "명령어 구성 방식에 따른 CPU 구조",
+    defShort: "CISC와 RISC로 나뉘는 명령어 구성 방식에 따른 CPU 구조",
     lead: "명령어 집합의 양대 방식, CISC vs RISC",
     features: ["가변·고정 명령어", "단일·다중 사이클", "제어 방식 차이"],
     // 2026-11-15 "두 개념이 다 들어가야 하는데 안 들어가 있네" — 교재 표 「정의」 행(ca-120)의 CISC·RISC 정의를 개념마다 따로
@@ -592,8 +592,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "DMA(Direct Memory Access)",
     course: "CA",
     definition:
-      "CPU를 통하지 않고 주변장치(I/O 장치)와 주기억장치 사이의 데이터 전송을 담당하는 장치",
-    defShort: "CPU를 통하지 않고 주변장치·주기억장치 간 데이터 전송을 담당하는 장치",
+      "CPU를 통하지 않고 주변장치(I/O 장치)와 주기억장치 사이의 데이터 전송을 담당하는 입출력 방식",
+    defShort: "CPU를 통하지 않고 주변장치·주기억장치 간 데이터 전송하는 입출력 방식",
     lead: "CPU 개입 없는 전송, DMA",
     features: ["CPU 미경유 전송", "버스 사이클 점유", "사이클 훔침 전송"],
     keywords: [
@@ -1549,8 +1549,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "페이지 교체 알고리즘(Paging Replacement Algorithm)",
     course: "OS",
     definition:
-      "페이지 부재(page fault)가 발생하였을 경우, 가상기억장치의 필요한 페이지를 주기억장치의 어떤 페이지 프레임을 선택, 교체 해야하는가를 결정하는 기법",
-    defShort: "페이지 부재 시 어떤 페이지 프레임을 선택·교체할지 결정하는 기법",
+      "페이지 부재(page fault)가 발생하였을 경우, 가상기억장치의 필요한 페이지를 주기억장치의 어떤 페이지 프레임을 선택, 교체 해야하는가를 결정하는 알고리즘",
+    defShort: "페이지 부재 시 어떤 페이지 프레임을 선택·교체할지 결정하는 알고리즘",
     lead: "빈 프레임 확보 위한 선택, 페이지 교체 알고리즘",
     features: ["페이지 부재 시 교체", "최장 미사용 최적", "낮은 오버헤드 지향"],
     keywords: [
@@ -1954,10 +1954,10 @@ export const SUBNOTES: TextbookSubnote[] = [
   {
     title: "프로세스 상태 전이도",
     course: "OS",
-    definition: "하나의 프로세스가 시스템 내에 존재하는 동안 그 프로세스가 가지는 상태",
+    definition: "하나의 프로세스가 시스템 내에 존재하는 동안 그 프로세스가 가지는 상태의 전이도",
     // 교재 정의는 '…가지는 상태'로 끝나지만 토픽은 그 상태와 전이를 그린 다이어그램이다 —
     // 종결어를 정확히(해설집: "생성·수행·소멸 과정에서 변경되는 상태 및 전이를 표현한 다이어그램").
-    defShort: "하나의 프로세스가 시스템 내 존재하는 동안 프로세스가 가지는 상태",
+    defShort: "프로세스가 시스템 내 존재하는 동안 프로세스가 가지는 상태의 전이도",
     lead:
       "프로세스 일생의 상태 흐름, 프로세스 상태 전이도",
     features: ["스케줄러 의한 전이", "Dispatch로 실행", "I/O 요청 시 대기"],
@@ -2036,7 +2036,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       {
         name: "선점형 스케줄링",
         lead: "실행 중 CPU 회수",
-        def: "실행중인 프로세스를 중단하고 다른 프로세스에게 CPU 자원을 할당",
+        def: "실행중인 프로세스를 중단해 다른 프로세스에 CPU 자원을 할당하는 정책",
         features: ["실행 중 강제 중단", "시간 할당량 부여", "고순위 큐 선점"],
       },
       {
@@ -2692,8 +2692,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "Banker's 알고리즘(은행가 알고리즘)",
     course: "OS",
     definition:
-      "프로세스가 자원을 요구할 때 시스템은 자원을 할당한 후에도 안정 상태로 남아있게 되는 지를 사전에 검사하여 교착상태의 발생을 회피하는 기법",
-    defShort: "자원 할당 후에도 안정 상태인지 사전에 검사해 교착상태를 회피하는 기법",
+      "프로세스가 자원을 요구할 때 시스템은 자원을 할당한 후에도 안정 상태로 남아있게 되는 지를 사전에 검사하여 교착상태의 발생을 회피하는 알고리즘",
+    defShort: "자원 할당 후에도 안정 상태인지 사전 검사해 교착상태 회피하는 알고리즘",
     lead: "안정 상태 검사 교착 회피, Banker's 알고리즘",
     features: ["할당 전 사전 검사", "안정상태 유지", "교착상태 회피"],
     keywords: ["안정상태", "Available", "Max", "Need", "Allocation", "Request"],
@@ -3104,8 +3104,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "파일 시스템(유닉스 파일시스템)",
     course: "OS",
     definition:
-      "파일과 디렉터리를 계층적인 트리 구조로 조직하며, 모든 데이터를 저장하고 관리하는 구조",
-    defShort: "파일과 디렉터리를 계층적 트리 구조로 조직해 저장·관리하는 구조",
+      "파일과 디렉터리를 계층적인 트리 구조로 조직하며, 모든 데이터를 저장하고 관리하는 시스템",
+    defShort: "파일과 디렉터리를 계층적 트리 구조로 조직해 저장·관리하는 시스템",
     lead:
       "계층적 데이터 조직, 유닉스 파일시스템",
     features: ["계층적 트리 구조", "아이노드 정보 관리", "장치도 특수 파일"],
@@ -3619,8 +3619,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "CCM (Critical Chain Management)",
     course: "PM",
     definition:
-      "자원제약사항을 고려하여 계획수립 시 과다하게 설정될 수 있는 여유시간을 줄여 통합된 버퍼로 책정하고 버퍼의 소진율을 모니터링하여 전체 프로젝트 일정을 관리하는 방법",
-    defShort: "통합 버퍼를 책정하고 버퍼 소진율을 모니터링해 일정을 관리하는 방법",
+      "자원제약사항을 고려하여 계획수립 시 과다하게 설정될 수 있는 여유시간을 줄여 통합된 버퍼로 책정하고 버퍼의 소진율을 모니터링하여 전체 프로젝트 일정을 관리하는 기법",
+    defShort: "통합 버퍼를 책정하고 버퍼 소진율을 모니터링해 일정을 관리하는 기법",
     lead:
       "자원제약 기반 버퍼 관리, CCM(Critical Chain Management)",
     features: ["자원제약 반영", "여유시간 통합 버퍼", "버퍼 소진율 감시"],
@@ -3723,8 +3723,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "품질통제도구, QC 7",
     course: "PM",
     definition:
-      "품질의 개발, 개선, 관리의 제 활동에 대한 유용한 도구로, 데이터의 기초적인 정리 방법으로 널리 쓰이며, 품질관리를 하는데 있어서 가장 필수적인 통계적 방법",
-    defShort: "품질의 개발·개선·관리 도구로 품질관리에 가장 필수적인 통계적 방법",
+      "품질의 개발, 개선, 관리의 제 활동에 대한 유용한 도구로, 데이터의 기초적인 정리 방법으로 널리 쓰이며, 품질관리를 하는데 있어서 가장 필수적인 통계적 도구",
+    defShort: "품질 개발·개선·관리에 유용하고 품질관리에 필수적인 통계적 도구",
     lead: "데이터 정리의 통계적 방법, 품질통제도구 QC 7",
     features: ["통계적 품질 관리", "데이터 기초 정리", "현상·원인 파악"],
     keywords: ["품질통제도구", "현원자", "체파히", "특산층", "관"],
@@ -3790,7 +3790,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "PM",
     definition:
       "품질 향상을 위해 수행하는 품질관리와 관련된 활동비용을 원가로 계산한 것. 예방비용과 평가비용을 높여서 실패비용을 줄이는 것이 목표",
-    defShort: "품질 향상을 위해 수행하는 품질관리 관련 활동비용을 원가로 계산한 것",
+    defShort: "품질 향상 위해 수행하는 품질관리 관련 활동비용을 원가로 계산한 비용",
     lead:
       "품질 활동의 원가 환산, SW 품질비용",
     features: ["활동비용 원가 계산", "예방·평가 투자", "실패비용 감소 목표"],
@@ -4318,8 +4318,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "스크럼 (SCRUM)",
     course: "PM",
     definition:
-      "작은 개발팀과 짧은 개발기간 동안 점진적, 반복적으로 SW를 개발하는 애자일 개발방법론",
-    defShort: "작은 개발팀·짧은 개발기간에 점진적·반복적 애자일 개발방법론",
+      "작은 개발팀과 짧은 개발기간 동안 점진적, 반복적으로 SW를 개발하는 애자일 개발 프레임워크",
+    defShort: "작은 개발팀·짧은 개발기간에 점진적·반복적 애자일 개발 프레임워크",
     lead:
       "짧은 주기의 반복 개발, 스크럼(SCRUM)",
     features: ["2~4주 반복 주기", "일일 진척 공유", "작은 개발팀"],
@@ -4622,8 +4622,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "객체지향 프로그래밍 특징",
     course: "SE",
     definition:
-      "현실 세계에서 개체(Entity)를 속성(Attribute)과 메소드(Method)를 결합된 형태의 객체(Object)로 표현하는 개념",
-    defShort: "현실 세계 개체를 속성과 메소드가 결합된 형태의 객체로 표현하는 개념",
+      "현실 세계에서 개체(Entity)를 속성(Attribute)과 메소드(Method)를 결합된 형태의 객체(Object)로 표현하는 프로그래밍 패러다임",
+    defShort: "현실 세계 개체를 속성과 메소드가 결합된 객체로 표현하는 패러다임",
     lead:
       "객체 중심 개발의 성질, 객체지향 프로그래밍 특징",
     features: ["속성·메소드 결합", "구현 내용 은닉", "클래스 재이용"],
@@ -4646,8 +4646,8 @@ export const SUBNOTES: TextbookSubnote[] = [
   {
     title: "다형성 (Polymorphism)",
     course: "SE",
-    definition: "같은 함수(Method) 이름으로, 여러 개의 메서드를 만들 수 있는 기법",
-    defShort: "같은 함수 이름으로 여러 개의 메서드를 만들 수 있는 기법",
+    definition: "같은 함수(Method) 이름으로, 여러 개의 메서드를 만들 수 있는 객체지향 특성",
+    defShort: "같은 함수 이름으로 여러 개의 메서드를 만들 수 있는 객체지향 특성",
     lead:
       "하나의 이름, 여러 구현, 다형성(Polymorphism)",
     features: ["동일 이름 복수 정의", "수평·수직 확장", "상속 시 재정의"],
@@ -4739,8 +4739,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "Product Line",
     course: "SE",
     definition:
-      "제품/서비스군 별로 도메인 기반의 핵심자산(Core Asset)을 개발하여 제품 생산 과정에 재사용성과 생산성을 극대화 시키는 생산 체계",
-    defShort: "도메인 기반 핵심자산 개발로 재사용성과 생산성을 극대화하는 생산 체계",
+      "제품/서비스군 별로 도메인 기반의 핵심자산(Core Asset)을 개발하여 제품 생산 과정에 재사용성과 생산성을 극대화 시키는 개발 방법론",
+    defShort: "도메인 기반 핵심자산 개발로 재사용성·생산성 극대화하는 개발 방법론",
     lead:
       "핵심자산 재사용 생산 체계, Product Line",
     features: ["핵심자산 재사용", "도메인 공통점 분석", "생산성 극대화"],
@@ -4934,8 +4934,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "ISO/IEC/IEEE 42010:2022",
     course: "SE",
     definition:
-      "SW 집약적 시스템의 아키텍처에서 표현해야 하는 내용 및 이들간 관계를 제공하는 아키텍처 명세 위한 표준 메타모델",
-    defShort: "아키텍처의 표현 내용과 관계를 제공하는 아키텍처 명세 표준 메타모델",
+      "SW 집약적 시스템의 아키텍처에서 표현해야 하는 내용 및 이들간 관계를 제공하는 아키텍처 명세 위한 메타모델 국제표준",
+    defShort: "아키텍처 표현 내용과 관계를 제공하는 아키텍처 명세 메타모델 국제표준",
     lead: "아키텍처 기술 메타모델, ISO/IEC/IEEE 42010",
     features: ["표준 메타모델", "요소 간 관계 제공", "Concern 기반 뷰"],
     keywords: ["구성요소들 전부"],
@@ -5180,8 +5180,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "CBAM(Cost Benefit Analysis Method)",
     course: "SE",
     definition:
-      "각 아키텍처 접근법의 시나리오별 효용을 계산하고, 이를 이득과 비용을 기준으로 분석하여 가장 비용 효율이 높은 방법을 선정하는 평가 프레임워크",
-    defShort: "시나리오별 효용을 계산해 비용 효율이 높은 방법을 선정하는 프레임워크",
+      "각 아키텍처 접근법의 시나리오별 효용을 계산하고, 이를 이득과 비용을 기준으로 분석하여 가장 비용 효율이 높은 방법을 선정하는 평가 기법",
+    defShort: "시나리오별 효용을 계산해 비용 효율이 높은 방법을 선정하는 평가 기법",
     lead:
       "비용 대비 효용의 평가, CBAM",
     features: ["효용·비용 분석", "2단계 반복 평가", "불확실성 오차"],
@@ -5254,8 +5254,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "UML의 4+1 View Model",
     course: "SE",
     definition:
-      "소프트웨어 시스템의 아키텍처를 사용자, 개발자, 관리자 등 다양한 이해관계자의 관점에서 효과적으로 설계하고 문서화하기 위한 프레임워크",
-    defShort: "아키텍처를 이해관계자 관점에서 설계하고 문서화하는 프레임워크",
+      "소프트웨어 시스템의 아키텍처를 사용자, 개발자, 관리자 등 다양한 이해관계자의 관점에서 효과적으로 설계하고 문서화하기 위한 뷰 모델",
+    defShort: "아키텍처를 다양한 이해관계자 관점에서 설계하고 문서화하는 뷰 모델",
     lead:
       "이해관계자 관점별 문서화, UML의 4+1 View Model",
     features: ["이해관계자 관점", "Use Case 중심 통합", "설계·문서화"],
@@ -5894,8 +5894,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "데브옵스 (DevOps)",
     course: "SE",
     definition:
-      "시스템 개발자와 운영을 담당하는 정보기술 전문가 사이의 소통, 협업, 통합 및 자동화를 강조하는 소프트웨어 개발론",
-    defShort: "개발자와 운영 전문가 간 소통·협업·통합·자동화를 강조하는 개발론",
+      "시스템 개발자와 운영을 담당하는 정보기술 전문가 사이의 소통, 협업, 통합 및 자동화를 강조하는 소프트웨어 개발 방법론",
+    defShort: "개발자·운영 전문가 간 소통·협업·통합·자동화 강조하는 개발 방법론",
     lead:
       "개발과 운영의 통합, 데브옵스(DevOps)",
     features: ["개발·운영 협업", "지속적 출시 자동화", "사이클타임 축소"],
@@ -6156,13 +6156,13 @@ export const SUBNOTES: TextbookSubnote[] = [
       {
         name: "동등 클래스 분할 기법",
         lead: "입력 도메인의 등가 분할",
-        def: "입력 도메인을 등가 분할해 대표값으로 테스트 케이스를 설계하는 방법",
+        def: "입력 도메인을 등가 분할해 대표값으로 테스트 케이스를 설계하는 기법",
         features: ["입력 도메인 분할", "영역별 대표값", "등가 분할 기반"],
       },
       {
         name: "경계값 분석",
         lead: "경계 근처 결함의 착안",
-        def: "입력 영역 분할 클래스의 경계값으로 테스트 케이스를 설계하는 방법",
+        def: "입력 영역 분할 클래스의 경계값으로 테스트 케이스를 설계하는 기법",
         features: ["분할 클래스 경계", "경계 근처 결함", "경계값 케이스 설계"],
       },
       {
@@ -6727,8 +6727,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "카오스 테스트 (Chaos Test)",
     course: "SE",
     definition:
-      "시스템의 신뢰성을 확인하기 위해 실 서비스에 인위적 혼돈(Chaos)를 주입(Failure Injection)하여, 출시 전 테스트에서 드러나지 않은 아키텍처상의 문제를 테스트하는 방법",
-    defShort: "인위적 혼돈 주입해 출시 전 드러나지 않은 아키텍처 문제 테스트 방법",
+      "시스템의 신뢰성을 확인하기 위해 실 서비스에 인위적 혼돈(Chaos)를 주입(Failure Injection)하여, 출시 전 테스트에서 드러나지 않은 아키텍처상의 문제를 테스트하는 기법",
+    defShort: "인위적 혼돈 주입해 출시 전 드러나지 않은 아키텍처 문제 테스트 기법",
     lead:
       "실 서비스 혼돈 주입 시험, 카오스 테스트",
     features: ["실 서비스 혼돈 주입", "출시 전 미발견 문제", "폭발 최소화 실험"],
@@ -7096,8 +7096,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "ISO/IEC/IEEE 14764",
     course: "SE",
     definition:
-      "ISO/IEC 12207 유지보수 프로세스를 6단계로 상세화한 S/W 유지보수의 표준프로세스",
-    defShort: "ISO/IEC 12207 유지보수 프로세스를 6단계로 상세화한 표준 프로세스",
+      "ISO/IEC 12207 유지보수 프로세스를 6단계로 상세화한 S/W 유지보수의 국제표준",
+    defShort: "ISO/IEC 12207 유지보수 프로세스를 6단계로 상세화한 SW 국제표준",
     lead:
       "유지보수 프로세스의 표준, ISO/IEC/IEEE 14764",
     features: ["12207 상세화", "잠재장애 사전 시정", "구현~폐기 전 과정"],
@@ -7438,8 +7438,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "McCabe 회전 복잡도",
     course: "SE",
     definition:
-      "제어 흐름 그래프를 통해 회전(사이크로매틱)수를 구하여 SW 복잡도를 계산하는 방법",
-    defShort: "제어 흐름 그래프를 통해 회전수를 구해 SW 복잡도를 계산하는 방법",
+      "제어 흐름 그래프를 통해 회전(사이크로매틱)수를 구하여 SW 복잡도를 계산하는 척도",
+    defShort: "제어 흐름 그래프를 통해 회전수를 구해 SW 복잡도를 계산하는 척도",
     lead: "제어 흐름 그래프의 회전수, McCabe 회전 복잡도",
     features: ["흐름 그래프 기반", "e−n+2 계산", "5~10 안정 구조"],
     keywords: ["복잡도 = (edge − node + 2) = (폐구간 + 1) = (의사결정 수 + 조건 수 + 1)"],
@@ -7596,7 +7596,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "SE",
     definition:
       "초기 이벤트를 비롯한 모든 이벤트들의 발생 가능성을 확률로 계산하여 최종 시나리오의 발생 확률을 도출하는 정량적 위험 분석기법",
-    defShort: "이벤트 발생 확률을 계산해 최종 시나리오의 발생 확률을 도출하는 기법",
+    defShort: "이벤트 발생 확률을 계산해 최종 시나리오 발생 확률을 도출하는 분석기법",
     lead:
       "시나리오 확률의 정량 분석, ETA",
     features: ["초기 이벤트 전개", "성공/실패 분기", "발생 확률 정량화"],
@@ -7834,8 +7834,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "정보시스템 운영/유지보수 감리",
     course: "SE",
     definition:
-      "구축 완료 후 인도된 정보시스템에 대한 변경, 개선, 모니터링 등 정보시스템의 안정적인 운영과 성능을 지속적으로 보장하고, 필요에 따라 효율적으로 개선하는 과정을 점검",
-    defShort: "인도된 정보시스템의 안정적 운영과 성능을 지속 보장하는 과정을 점검",
+      "구축 완료 후 인도된 정보시스템에 대한 변경, 개선, 모니터링 등 정보시스템의 안정적인 운영과 성능을 지속적으로 보장하고, 필요에 따라 효율적으로 개선하는 과정을 점검하는 감리",
+    defShort: "인도된 정보시스템의 안정적 운영과 성능을 지속 보장하는 과정 점검 감리",
     lead:
       "운영 단계의 품질 점검, 운영/유지보수 감리",
     features: ["인도 후 시스템 점검", "안정 운영 보장", "감리대상별 점검"],
@@ -8641,7 +8641,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "VLA(Vision-Language-Action) 모델",
     course: "AI",
     definition:
-      "**시각 정보, 자연어 명령, 물리적 행동을 통합한 AI 모델**로, 로봇이나 자율주행차에 **'보고-이해하고-행동하는' 능력을 부여**하는 피지컬 AI의 핵심 기술",
+      "**시각 정보, 자연어 명령, 물리적 행동을 통합한 AI 모델**로, 로봇이나 자율주행차에 **'보고-이해하고-행동하는' 능력을 부여**하는 피지컬 AI의 핵심 모델",
     defShort: "시각 정보, 자연어 명령, 물리적 행동을 통합한 피지컬 AI의 핵심 모델",
     lead: "보고-이해하고-행동하는 피지컬 AI 핵심 기술, VLA 모델",
     features: ["보고-이해-행동", "폐루프 자가 교정", "행동 토큰 출력"],
@@ -9041,8 +9041,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "오류 역전파(Backpropagation)",
     course: "AI",
     definition:
-      "신경망에서 최적의 결과를 유도하기 위하여 계산된 예측 값과 실제 값과의 차이인 오류(Error)를 신경망의 각 노드에 역방향으로 전파하여 각 노드의 가중치를 업데이트하여 최적화하는 기법",
-    defShort: "예측·실제 값 차이를 역방향 전파해 노드 가중치 업데이트하는 기법",
+      "신경망에서 최적의 결과를 유도하기 위하여 계산된 예측 값과 실제 값과의 차이인 오류(Error)를 신경망의 각 노드에 역방향으로 전파하여 각 노드의 가중치를 업데이트하여 최적화하는 알고리즘",
+    defShort: "예측·실제 값 차이를 역방향 전파해 노드 가중치 업데이트하는 알고리즘",
     lead: "오차 역방향의 가중치 갱신, 오류 역전파",
     features: ["오류 역방향 전파", "Chain Rule 미분", "가중치 반복 갱신"],
     keywords: ["오차(오류)", "Chain Rule", "Delta Rule", "경사하강법", "가중치 업데이트"],
@@ -9116,7 +9116,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "AI",
     definition:
       "정규화: 머신러닝에서 사용되는 데이터를 일정한 범위로 변환 하여, 특징간의 스케일 차이를 맞추는 기법 / 규제화: 모델의 과적합되는 것을 방지하기 위해, 손실함수에 패널티 항을 추가하는 기법 / 표준화: 머신러닝에서 사용되는 데이터를 평균 0, 표준편차 1을 갖는 표준정규분포로 변환하는 데이터 전처리 기법",
-    defShort: "스케일 차이 맞추는 정규화·표준화, 손실함수 패널티 추가 규제화",
+    defShort: "스케일 차이 맞추는 정규화·표준화, 손실함수 패널티 추가 규제화 기법",
     lead:
       "스케일 조정과 과적합 억제, 정규화·규제화·표준화",
     features: ["스케일 차이 조정", "손실함수 패널티", "표준정규분포 변환"],
@@ -9168,8 +9168,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "배치 정규화(Batch Normalization)",
     course: "AI",
     definition:
-      "학습 시의 배치를 한 단위로 정규화를 하는 것으로 분포의 평균이 0, 분산이 1이 되도록 정규화하는 작업",
-    defShort: "학습 배치를 한 단위로 평균이 0, 분산이 1이 되도록 정규화하는 작업",
+      "학습 시의 배치를 한 단위로 정규화를 하는 것으로 분포의 평균이 0, 분산이 1이 되도록 정규화하는 기법",
+    defShort: "학습 배치를 한 단위로 평균이 0, 분산이 1이 되도록 정규화하는 기법",
     lead:
       "분포 안정화의 학습 가속, 배치 정규화",
     features: ["배치 단위 정규화", "기울기 소실 해결", "초기값 의존 저하"],
@@ -9590,8 +9590,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "차원 축소(Dimensionality Reduction)",
     course: "AI",
     definition:
-      "매우 많은 피처로 구성된 다차원 데이터 세트의 차원을 축소해 새로운 차원의 데이터 세트를 생성",
-    defShort: "다차원 데이터 세트의 차원을 축소해 새로운 차원의 데이터 세트를 생성",
+      "매우 많은 피처로 구성된 다차원 데이터 세트의 차원을 축소해 새로운 차원의 데이터 세트를 생성하는 기법",
+    defShort: "다차원 데이터 세트 차원을 축소해 새로운 차원 데이터 세트 생성하는 기법",
     lead: "차원의 저주 극복 기법, 차원 축소",
     features: ["과다 특성 축소", "2·3차원 시각화", "새 차원 데이터 생성"],
     keywords: ["차원의 저주", "PCA", "LDA", "ISOMAP", "로컬 선형 임베딩"],
@@ -9774,8 +9774,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "VAE(Variational Autoencoder)",
     course: "AI",
     definition:
-      "모델평균(μ)과 표준편차(σ)를 학습하여 사후확률을 최대화 하여 입력 데이터와 유사한 새로운 데이터를 생성하는 AI 기술",
-    defShort: "평균·표준편차 학습해 입력 데이터와 유사한 새로운 데이터 생성 기술",
+      "모델평균(μ)과 표준편차(σ)를 학습하여 사후확률을 최대화 하여 입력 데이터와 유사한 새로운 데이터를 생성하는 AI 모델",
+    defShort: "평균·표준편차 학습해 입력 데이터와 유사한 새로운 데이터 생성 모델",
     lead:
       "확률 분포 학습의 생성, VAE",
     features: ["μ·σ 분포 학습", "사후확률 최대화", "잠재 공간 샘플링"],
@@ -10010,7 +10010,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "할루시네이션(Hallucination)",
     course: "AI",
     definition:
-      "인공지능 모델이 정확하지 않거나 사실이 아닌 조작된 정보를 생성하는 것을 의미",
+      "인공지능 모델이 정확하지 않거나 사실이 아닌 조작된 정보를 생성하는 현상",
     defShort: "AI 모델이 정확하지 않거나 사실이 아닌 조작된 정보를 생성하는 현상",
     lead: "사실 아닌 정보의 생성, 할루시네이션",
     features: ["사실 아닌 정보 생성", "편향·과적합 원인", "RAG·RLHF로 개선"],
@@ -11042,8 +11042,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "멀티모달 데이터의 품질검증 방법",
     course: "AI",
     definition:
-      "'멀티모달 데이터'의 **품질특성을 정의**하고, 대표 학습업무별 **의미 정확성과 생성형 멀티모달 모델의 유효성**을 검증하기 위한 방법을 제시하는 활동",
-    defShort: "품질특성을 정의해 의미 정확성과 멀티모달 모델 유효성을 검증하는 활동",
+      "'멀티모달 데이터'의 **품질특성을 정의**하고, 대표 학습업무별 **의미 정확성과 생성형 멀티모달 모델의 유효성**을 검증하기 위한 방법",
+    defShort: "품질특성을 정의해 의미 정확성과 멀티모달 모델 유효성을 검증하는 방법",
     lead: "표현·변환·정렬 품질특성과 생성 모델 유효성 지표, 멀티모달 데이터 품질검증",
     features: ["품질특성 정의", "모달간 매핑 정확성", "생성 모델 유효성"],
     keywords: ["표현성", "변환", "정렬", "IS", "FID", "BLUE", "ROUGE-N", "PPL", "Meteor", "CIDEr", "Spice"],
@@ -11382,8 +11382,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "범용 인공지능 위험관리 프레임워크",
     course: "AI",
     definition:
-      "범용 인공지능(AGI)의 개발과 활용 과정에서 발생할 수 있는 다양한 위험 요소를 사전에 식별하고, 이를 체계적으로 관리하기 위한 종합적이고 선제적인 지침 체계",
-    defShort: "위험 요소를 사전에 식별하고 체계적으로 관리하기 위한 종합적 지침 체계",
+      "범용 인공지능(AGI)의 개발과 활용 과정에서 발생할 수 있는 다양한 위험 요소를 사전에 식별하고, 이를 체계적으로 관리하기 위한 종합적이고 선제적인 지침 프레임워크",
+    defShort: "위험 요소를 사전에 식별하고 체계적으로 관리하기 위한 지침 프레임워크",
     lead: "AGI 위험 사전 식별, 범용 인공지능 위험관리 프레임워크",
     features: ["사전 위험 식별", "3D 매트릭스 등급화", "인류 우선 원칙"],
     keywords: ["위험 식별", "분석", "평가 대응", "위험 프로필", "3D 위험 매트릭스"],
@@ -12003,7 +12003,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       {
         name: "단일 에이전트 시스템",
         lead: "단순 업무의 All-in-One Agent",
-        def: "하나의 AI Agent가 분석·판단·실행 전체를 수행하는 구조",
+        def: "하나의 AI Agent가 분석·판단·실행 전체를 수행하는 시스템",
         features: ["1개 Agent 전체 수행", "단순·정형 업무 적합", "순차 처리·속도 제약"],
       },
     ],
@@ -12404,7 +12404,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "AI",
     definition:
       "데이터 및 모델의 편향, 인공지능 기술에 내재한 위험과 한계를 해결하고, 인공지능을 활용하고 확산하는 과정에서 부작용을 방지하기 위해 준수해야 하는 가치 기준",
-    defShort: "AI에 내재한 위험과 한계를 해결, 부작용 방지를 위해 준수할 가치 기준",
+    defShort: "AI에 내재한 위험·한계 해결, 부작용 방지 위해 준수할 가치 기준 인증 제도",
     lead:
       "믿을 수 있는 AI의 조건, AI 신뢰성 인증",
     features: ["편향·위험 해결", "부작용 방지 기준", "생명주기별 요건"],
@@ -12495,7 +12495,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "AI",
     definition:
       "생성형 인공지능 서비스 이용 과정에서 잠재적 위험들 사전 방지 및 이용자 권익 보호 위한 기본 원칙과 실천 방식 제시",
-    defShort: "생성형 AI 위험 사전 방지와 이용자 권익 보호를 위한 원칙·실천 방식 지침",
+    defShort: "생성형 AI 위험 방지와 이용자 권익 보호 위한 원칙·실천 방식 가이드라인",
     lead:
       "잠재적 위험의 사전 방지, 생성형 AI 이용자 보호 가이드라인",
     features: ["위험 사전 방지", "이용자 권익 보호", "AI 생성 고지"],
@@ -12555,7 +12555,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "AI",
     definition:
       "생성형 인공지능 서비스 이용 과정에서 잠재적 위험들 사전 방지 및 이용자 권익 보호 위한 기본 원칙과 실천 방식 제시(방송통신위원회, 2025.02.28)",
-    defShort: "생성형 AI 위험 사전 방지와 이용자 권익 보호를 위한 원칙·실천 방식 지침",
+    defShort: "생성형 AI 위험 방지와 이용자 권익 보호 위한 원칙·실천 방식 가이드라인",
     lead:
       "방통위의 이용자 보호 기준, 생성형 AI 가이드라인",
     features: ["잠재 위험 사전 방지", "인격 침해 방지", "AI 생성 사실 고지"],
@@ -12597,7 +12597,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "AI",
     definition:
       "인공지능 학습용 데이터 품질을 확보하는 데 필요한 조직, 절차, 품질기준, 품질관리 방법이나 활동 정의하여 점검하고 조치하는 일련의 활동",
-    defShort: "데이터 품질 확보에 필요한 조직·절차를 정의해 점검·조치하는 활동",
+    defShort: "데이터 품질 확보 조직·절차를 정의해 점검·조치하는 활동 가이드라인",
     lead:
       "조직·절차·품질기준 점검, 학습용 데이터 품질관리 가이드라인",
     features: ["공정별 품질관리", "구문·의미 정확성", "품질 자가점검"],
@@ -12721,7 +12721,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "AI",
     definition:
       "이용자가 **AI를 사용**하고 있다는 사실과 **AI가 생성한 결과물**이라는 사실을 알 수 있도록 **고지·표시**하는 제도적 장치",
-    defShort: "이용자가 AI 사용과 AI 생성 결과물임을 알도록 고지·표시 제도적 장치",
+    defShort: "이용자가 AI 사용과 AI 생성 결과물임을 알도록 고지·표시 가이드라인",
     lead: "AI 사용·생성 사실을 이용자에게 알리는 제도, 인공지능 투명성 확보 가이드라인",
     features: ["AI 사용 사실 고지", "반출 시 결과물 표시", "딥페이크 명확 표시"],
     keywords: ["인공지능기본법 제31조", "사전 고지 의무(1항)", "표시 의무(2항)", "딥페이크 고지 표시 의무(3항)", "서비스내 제공시", "외부 반출 시"],
@@ -12778,7 +12778,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "AI",
     definition:
       "**사람의 생명, 신체의 안전 및 기본권에 중대한 영향을 미치거나** 위험을 초래할 우려가 있어, **AI기본법에서 지정한 특정 영역에서 활용**되는 인공지능시스템",
-    defShort: "기본권에 중대한 영향을 미치는 AI기본법 지정 영역의 인공지능시스템",
+    defShort: "기본권에 중대한 영향을 미치는 AI기본법 지정 영역 AI 판단 가이드라인",
     lead: "국민 생명·안전·기본권에 중대한 영향, 고영향 인공지능 판단 가이드라인",
     features: ["사업자 자가진단", "장관 판단·통지", "생명·기본권 영향"],
     keywords: ["AI 기본법", "위험관리", "영향 분석", "이행계획", "책임성", "설명가능성"],
@@ -12830,7 +12830,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "AI",
     definition:
       "고영향 인공지능이 **사람의 기본권과 사회에 미치는 영향**을 사전에 식별·평가하고 위험을 완화하기 위한 체계적인 평가 절차",
-    defShort: "고영향 AI가 사람의 기본권과 사회에 미치는 영향을 식별·평가하는 절차",
+    defShort: "고영향 AI가 사람의 기본권과 사회에 미치는 영향 식별·평가 가이드라인",
     lead: "고영향 AI의 기본권·사회 영향을 사전에 평가, 인공지능 영향평가 가이드라인",
     features: ["기본권 영향 식별", "위험 시나리오 분석", "완화·재평가 관리"],
     keywords: ["사전준비", "본평가 수행", "사후관리"],
@@ -12874,7 +12874,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "AI",
     definition:
       "인공지능을 포함한 알고리즘에 의해 크게 변경되거나 생성된 이미지, 동영상, 오디오, 텍스트 등의 정보",
-    defShort: "AI에 의해 변경되거나 생성된 이미지·동영상·오디오·텍스트 등의 정보",
+    defShort: "AI로 변경·생성된 이미지·동영상·오디오·텍스트 워터마크 적용 기술",
     lead:
       "AI 생성물의 식별 표지, 워터마크 적용 기술",
     features: ["인지 불가 삽입", "주파수 변환 삽입", "생성 과정 삽입"],
@@ -12960,8 +12960,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "COT(Chain of Thought)",
     course: "AI",
     definition:
-      "언어 모델이 복잡한 문제를 해결할 때, 단계별로 논리적 추론을 수행하도록 유도하는 방법론",
-    defShort: "복잡한 문제 해결 시 단계별 논리적 추론을 수행하도록 유도하는 방법론",
+      "언어 모델이 복잡한 문제를 해결할 때, 단계별로 논리적 추론을 수행하도록 유도하는 기법",
+    defShort: "복잡한 문제 해결 시 단계별 논리적 추론을 수행하도록 유도하는 기법",
     lead: "단계별 논리 추론의 유도, COT",
     features: ["단계별 논리 추론", "중간 과정 생성", "사고 과정 공개"],
     keywords: ["단계적 논리적 추론", "사고 과정 단계"],
@@ -13191,8 +13191,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "중심극한정리",
     course: "ST",
     definition:
-      "모집단으로부터 추출된 표본의 크기 n이 충분히 크다면(30 이상) 표본 평균들이 이루는 분포는 모집단의 분포와 상관없이 정규분포를 따른다는 원리",
-    defShort: "표본 평균들의 분포는 모집단 분포와 상관없이 정규분포를 따른다는 원리",
+      "모집단으로부터 추출된 표본의 크기 n이 충분히 크다면(30 이상) 표본 평균들이 이루는 분포는 모집단의 분포와 상관없이 정규분포를 따른다는 정리",
+    defShort: "표본 평균들의 분포는 모집단 분포와 상관없이 정규분포를 따른다는 정리",
     lead:
       "표본평균의 정규 수렴, 중심극한정리",
     features: ["표본평균 정규 수렴", "모집단 분포 무관", "표준오차 σ/√n"],
@@ -13257,7 +13257,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "ST",
     definition:
       "확률 추출: 모집단의 모든 요소가 동일한 확률로 표본으로 선택될 기회를 가지는 방법 / 비확률 추출: 모집단의 요소들이 동일한 확률로 선택되지 않는 방법",
-    defShort: "모든 요소가 동일한 확률로 선택되는 확률 추출과 그렇지 않은 비확률 추출",
+    defShort: "요소가 동일한 확률로 선택되는 확률 추출과 그렇지 않은 비확률 추출 방법",
     lead:
       "모집단 대표의 선별, 표본 추출",
     features: ["동일 확률 선택", "층·군집 분할 추출", "주관적 판단 선정"],
@@ -13300,7 +13300,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       {
         name: "왜도",
         lead: "분포의 비대칭성 정도",
-        def: "분포의 비대칭성 정도, 분포가 기울어진 정도와 방향",
+        def: "분포의 비대칭성 정도, 분포가 기울어진 정도와 방향을 나타내는 지표",
         features: ["비대칭 방향 측정", "0이면 정규 유사", "기울어진 정도"],
       },
       {
@@ -13565,8 +13565,8 @@ export const SUBNOTES: TextbookSubnote[] = [
   {
     title: "추정 이론(Estimation Theory)",
     course: "ST",
-    definition: "모집단으로부터 표본을 추출하여 모집단의 특성을 나타내는 모수에 대한 정보를 얻기 위한 일련의 과정",
-    defShort: "모집단으로부터 표본을 추출해 모수에 대한 정보를 얻는 일련의 과정",
+    definition: "모집단으로부터 표본을 추출하여 모집단의 특성을 나타내는 모수에 대한 정보를 얻기 위한 일련의 과정에 관한 이론",
+    defShort: "모집단으로부터 표본을 추출해 모수에 대한 정보를 얻는 과정에 관한 이론",
     lead: "표본으로 얻는 모수 정보, 추정 이론",
     features: ["표본으로 모수 근사", "불확실성 구간 표현", "불편·효율 조건"],
     keywords: ["추정", "추정량", "추정값", "점 추정", "구간 추정"],
@@ -14299,8 +14299,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "퀵 정렬(Quick Sort)",
     course: "AL",
     definition:
-      "분할과 정복(divide and conquer)에 기반한 정렬 알고리즘으로, 기준이 되는 Pivot을 정해서 기준 값을 중심으로 작은 값을 갖는 자료들과 큰 값을 갖는 자료로 분할하여 정렬하는 방법",
-    defShort: "Pivot을 정해서 작은 값과 큰 값으로 분할하여 정렬하는 분할 정복 방법",
+      "분할과 정복(divide and conquer)에 기반한 정렬 알고리즘으로, 기준이 되는 Pivot을 정해서 기준 값을 중심으로 작은 값을 갖는 자료들과 큰 값을 갖는 자료로 분할하여 정렬하는 알고리즘",
+    defShort: "Pivot을 정해서 작은 값과 큰 값으로 분할하는 분할 정복 정렬 알고리즘",
     lead: "피벗 기준의 분할 정복, 퀵 정렬",
     features: ["Pivot 기준 분할", "재귀적 분할 정복", "최악 시 O(n²)"],
     keywords: ["Pivot", "평균실행시간: O(n logn)", "최악의 경우: O(n²)", "분할 정복(divide and conquer)"],
@@ -14346,8 +14346,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "삽입 정렬(Insertion Sort)",
     course: "AL",
     definition:
-      "자료 배열의 모든 요소를 앞에서부터 차례대로 이미 정렬된 배열 부분과 비교하여 자신의 위치를 찾아 삽입하는 정렬",
-    defShort: "요소를 이미 정렬된 배열 부분과 비교해 자신의 위치를 찾아 삽입하는 정렬",
+      "자료 배열의 모든 요소를 앞에서부터 차례대로 이미 정렬된 배열 부분과 비교하여 자신의 위치를 찾아 삽입하는 정렬 알고리즘",
+    defShort: "요소를 정렬된 배열 부분과 비교해 위치를 찾아 삽입하는 정렬 알고리즘",
     lead:
       "정렬 부분에 끼워 넣기, 삽입 정렬",
     features: ["정렬된 부분과 비교", "Shift 후 위치 삽입", "앞에서부터 차례로"],
@@ -14390,8 +14390,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "버블 정렬(Bubble Sort)",
     course: "AL",
     definition:
-      "데이터 집합을 순회하면서 집합 내의 이웃 요소들끼리의 비교 후 교환을 통해 정렬",
-    defShort: "데이터 집합을 순회하면서 이웃 요소들끼리 비교 후 교환을 통해 정렬",
+      "데이터 집합을 순회하면서 집합 내의 이웃 요소들끼리의 비교 후 교환을 통한 정렬 알고리즘",
+    defShort: "데이터 집합을 순회하며 이웃 요소끼리 비교 후 교환을 통한 정렬 알고리즘",
     lead: "이웃 요소 비교·교환 반복, 버블 정렬",
     features: ["인접 원소 비교 교환", "큰 값 맨 뒤 확정", "2중 loop O(n²)"],
     keywords: ["인접 원소 비교", "거품", "완전 정렬", "O(n²)", "위치 교환 방식"],
@@ -14858,8 +14858,8 @@ export const SUBNOTES: TextbookSubnote[] = [
   {
     title: "그래프 순회(Graph Traversal)",
     course: "AL",
-    definition: "주어진 그래프 G=(V, E)에서 정점의 집합 V에 속한 모든 정점들을 한번씩 방문하는 것",
-    defShort: "주어진 그래프의 정점 집합 V에 속한 모든 정점들을 한번씩 방문하는 것",
+    definition: "주어진 그래프 G=(V, E)에서 정점의 집합 V에 속한 모든 정점들을 한번씩 방문하는 과정",
+    defShort: "주어진 그래프의 정점 집합 V에 속한 모든 정점들을 한번씩 방문하는 과정",
     lead:
       "그래프 방문의 두 전략, 그래프 순회",
     features: ["모든 정점 한번 방문", "BFS 큐·DFS 스택", "그래프 형태별 유리"],
@@ -15302,8 +15302,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "IPv6",
     course: "NW",
     definition:
-      "IPv4가 가지고 있는 주소 고갈, 보안성, 이동성 지원 등의 문제점을 해결하기 위해 개발된 128bit의 차세대 주소체계",
-    defShort: "IPv4의 주소 고갈, 보안성 문제를 해결한 128bit의 차세대 주소체계",
+      "IPv4가 가지고 있는 주소 고갈, 보안성, 이동성 지원 등의 문제점을 해결하기 위해 개발된 128bit 주소체계의 차세대 프로토콜",
+    defShort: "IPv4 주소 고갈, 보안성 문제 해결한 128bit 주소체계의 차세대 프로토콜",
     lead:
       "128비트의 차세대 주소, IPv6",
     features: ["128bit 주소 확장", "40B 고정 헤더", "확장 헤더 선택 추가"],
@@ -15433,8 +15433,8 @@ export const SUBNOTES: TextbookSubnote[] = [
   {
     title: "DNS(Domain Name System)",
     course: "NW",
-    definition: "Host Name 또는 URL을 IP Address로 변환하기 위한 Protocol",
-    defShort: "Host Name 또는 URL을 IP Address로 변환하기 위한 프로토콜",
+    definition: "Host Name 또는 URL을 IP Address로 변환하기 위한 시스템",
+    defShort: "Host Name 또는 URL을 IP Address로 변환하기 위한 시스템",
     lead:
       "이름과 주소의 변환, DNS",
     features: ["URL→IP 변환", "Root→TLD 순 질의", "복수 IP 부하 분산"],
@@ -16153,8 +16153,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "CDN(Contents Delivery Network)",
     course: "NW",
     definition:
-      "콘텐츠를 중간경로를 최소화, 효율적으로 전달하기 위해 ISP의 여러 노드(웹 캐시)를 가진 네트워크에 데이터를 복제 저장하여 제공하는 시스템",
-    defShort: "중간경로를 최소화해 ISP 노드에 데이터를 복제 저장해 제공하는 시스템",
+      "콘텐츠를 중간경로를 최소화, 효율적으로 전달하기 위해 ISP의 여러 노드(웹 캐시)를 가진 네트워크에 데이터를 복제 저장하여 제공하는 네트워크",
+    defShort: "중간경로 최소화해 ISP 노드에 데이터를 복제 저장해 제공하는 네트워크",
     lead:
       "가까운 곳에서 콘텐츠를, CDN",
     features: ["복제 저장 후 전달", "중간경로 최소화", "최적 캐시 서버 선정"],
@@ -16245,8 +16245,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "비지상네트워크(NTN, Non-Terrestrial Networks)",
     course: "NW",
     definition:
-      "지상 네트워크가 도달하기 어려운 지역(해상, 산간, 오지 등)이나 광범위한 서비스 제공이 필요한 지역(항공, 재난 지역 등)에 5G 서비스를 제공하기 위해 위성, 고고도 플랫폼(HAPS), 드론 등 비지상 네트워크를 이용하는 기술",
-    defShort: "위성, 고고도 플랫폼, 드론 등 비지상 네트워크로 5G 서비스 제공하는 기술",
+      "지상 네트워크가 도달하기 어려운 지역(해상, 산간, 오지 등)이나 광범위한 서비스 제공이 필요한 지역(항공, 재난 지역 등)에 5G 서비스를 제공하기 위해 위성, 고고도 플랫폼(HAPS), 드론 등을 이용하는 비지상 네트워크",
+    defShort: "위성, 고고도 플랫폼, 드론 등으로 5G 서비스 제공하는 비지상 네트워크",
     lead:
       "지상 밖의 5G 확장, 비지상네트워크(NTN)",
     features: ["도달 어려운 지역", "비지상 플랫폼 활용", "광범위 서비스 제공"],
@@ -16276,8 +16276,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "NWDAF(Network Data Analytics Function)",
     course: "NW",
     definition:
-      "네트워크 운영 중 발생하는 다양한 정보를 수집해 AI 모델을 만들고, 이 모델을 기반으로 네트워크를 실시간으로 제어 기능을 수행하는 3GPP에서 정의한 표준 기술이며 네트워크 장비",
-    defShort: "정보를 수집해 AI 모델로 네트워크를 실시간 제어하는 3GPP 표준 네트워크 장비",
+      "네트워크 운영 중 발생하는 다양한 정보를 수집해 AI 모델을 만들고, 이 모델을 기반으로 네트워크를 실시간으로 제어 기능을 수행하는 3GPP에서 정의한 표준 기술이며 네트워크 기능",
+    defShort: "정보를 수집해 AI 모델로 네트워크를 실시간 제어하는 3GPP 표준 네트워크 기능",
     lead:
       "망 데이터의 AI 분석, NWDAF",
     features: ["정보 수집 AI 모델", "실시간 제어 수행", "학습·추론 분리"],
@@ -16554,8 +16554,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "Wi-Fi 7(IEEE 802.11be)",
     course: "NW",
     definition:
-      "Wi-Fi 6보다 전송속도가 3배 빠른 30GBps급 속도, 초실감 미디어 컨텐츠를 전송하는 차세대 무선통신 기술",
-    defShort: "30Gbps급 속도로 초실감 미디어 컨텐츠를 전송하는 차세대 무선통신 기술",
+      "Wi-Fi 6보다 전송속도가 3배 빠른 30GBps급 속도, 초실감 미디어 컨텐츠를 전송하는 차세대 무선통신 표준",
+    defShort: "30Gbps급 속도로 초실감 미디어 컨텐츠를 전송하는 차세대 무선통신 표준",
     lead:
       "30Gbps급 무선랜, Wi-Fi 7",
     features: ["30Gbps급 속도", "320MHz 대역폭", "기존 장비 하위 호환"],
@@ -17122,8 +17122,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "데이터베이스 무결성",
     course: "DB",
     definition:
-      "데이터의 정확성, 일관성, 유효성이 유지되는 것을 의미하며, 릴레이션을 조작하는 과정에서 수행하기 전과 후에 대한 상태에 대한 정확성 유지 규칙",
-    defShort: "데이터 정확성·일관성·유효성이 조작 수행 전과 후 유지되는 규칙",
+      "데이터의 정확성, 일관성, 유효성이 유지되는 것을 의미하며, 릴레이션을 조작하는 과정에서 수행하기 전과 후에 대한 상태에 대한 정확성 유지 성질",
+    defShort: "데이터 정확성·일관성·유효성이 조작 수행 전과 후 유지되는 성질",
     lead:
       "데이터 정확성 유지 규칙, 데이터베이스 무결성",
     features: ["연산 전후 정확성", "제약조건으로 보장", "외래키 참조 유지"],
@@ -17675,8 +17675,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "2PC",
     course: "DB",
     definition:
-      "분산 데이터베이스 환경에서 원자성을 보장하기 위해 분산 트랜잭션에 관여하는 모든 노드가 Commit하거나, 모든 노드가 Rollback하는 메커니즘",
-    defShort: "분산 트랜잭션의 모든 노드가 Commit하거나 모두 Rollback하는 메커니즘",
+      "분산 데이터베이스 환경에서 원자성을 보장하기 위해 분산 트랜잭션에 관여하는 모든 노드가 Commit하거나, 모든 노드가 Rollback하는 프로토콜",
+    defShort: "분산 트랜잭션의 모든 노드가 Commit하거나 모두 Rollback하는 프로토콜",
     lead:
       "분산 트랜잭션 원자성 보장, 2PC(2-Phase Commit)",
     features: ["분산 원자성 보장", "Prepare 후 Commit", "조정자 중심 결정"],
@@ -17742,8 +17742,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "NoSQL 데이터모델링 패턴",
     course: "DB",
     definition:
-      "Key/Value 저장 구조에 Put/Get 밖에 없는 DBMS에 다양한 형태의 Query 지원을 위한 테이블 디자인 가이드",
-    defShort: "Key/Value 구조 DBMS에 다양한 Query 지원을 위한 테이블 디자인 가이드",
+      "Key/Value 저장 구조에 Put/Get 밖에 없는 DBMS에 다양한 형태의 Query 지원을 위한 테이블 디자인 패턴",
+    defShort: "Key/Value 구조 DBMS에 다양한 Query 지원을 위한 테이블 디자인 패턴",
     lead: "쿼리 중심 테이블 설계, NoSQL 데이터모델링 패턴",
     features: ["Put/Get 한계 보완", "Query 지원 설계", "데이터 중복 허용"],
     keywords: ["기본 데이터 모델링 패턴", "확장 데이터 모델링 패턴", "계층 데이터 모델링 패턴"],
@@ -18032,7 +18032,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       {
         name: "TCL (Transaction Control Language)",
         lead: "트랜잭션의 제어",
-        def: "COMMIT·ROLLBACK만 분리해 데이터베이스 트랜잭션 제어하는 명령",
+        def: "COMMIT·ROLLBACK만 분리해 데이터베이스 트랜잭션 제어하는 언어",
         features: ["트랜잭션 단위 제어", "COMMIT·ROLLBACK", "DCL에서 분리"],
       },
     ],
@@ -18055,8 +18055,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "조인(Join)",
     course: "DB",
     definition:
-      "두 개의 테이블을 엮어서 원하는 데이터를 추출하는 방법",
-    defShort: "SQL JOIN으로 두 개의 테이블을 엮어 원하는 데이터를 추출하는 방법",
+      "두 개의 테이블을 엮어서 원하는 데이터를 추출하는 연산",
+    defShort: "SQL JOIN으로 두 개의 테이블을 엮어 원하는 데이터를 추출하는 연산",
     lead:
       "테이블 결합의 데이터 추출, 조인(Join)",
     features: ["두 테이블 엮어 추출", "소량 NL·대량 Hash", "조인 순서 영향"],
@@ -18883,8 +18883,8 @@ export const SUBNOTES: TextbookSubnote[] = [
   {
     title: "데이터패브릭(Data Fabric)",
     course: "DB",
-    definition: "데이터 **저장 위치에 관계없이 적시**에 올바른 **데이터에 액세스**할 수 있도록 지원하는 프레임워크",
-    defShort: "데이터 저장 위치 관계없이 적시에 올바른 데이터 액세스 지원 프레임워크",
+    definition: "데이터 **저장 위치에 관계없이 적시**에 올바른 **데이터에 액세스**할 수 있도록 지원하는 아키텍처",
+    defShort: "데이터 저장 위치 관계없이 적시에 올바른 데이터 액세스 지원 아키텍처",
     lead: "격리된 데이터의 연결, 데이터패브릭(Data Fabric)",
     features: ["저장 위치 무관", "격리 데이터 연결", "메타데이터 활성화"],
     keywords: ["격리된 데이터", "위치에 관계 없는 데이터 액세스", "데이터 카탈로그", "메타데이터", "추천 엔진", "DataOps"],
@@ -19116,8 +19116,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "공공기관 데이터베이스 표준화지침(2023년 4월 개정 고시)",
     course: "DB",
     definition:
-      "전자정부법 50조, 공공데이터법 23조에 따라 공공기관이 생성 또는 취득하여 관리하는 데이터베이스의 표준화에 필요한 세부 사항을 정의",
-    defShort: "공공기관이 생성·취득해 관리하는 DB의 표준화에 필요한 세부 사항 정의",
+      "전자정부법 50조, 공공데이터법 23조에 따라 공공기관이 생성 또는 취득하여 관리하는 데이터베이스의 표준화에 필요한 세부 사항을 정의한 지침",
+    defShort: "공공기관이 생성·취득해 관리하는 DB 표준화 세부 사항을 정의한 지침",
     lead: "공공 DB 표준 세부 사항, 공공기관 데이터베이스 표준화지침",
     features: ["전자정부법 근거", "표준사전 관리", "산출물 항목 표준"],
     keywords: ["데이터베이스 정의서", "논리데이터모델 다이어그램", "엔티티정의서", "애트리뷰트 정의서", "물리데이터모델 다이어그램", "컬럼정의서"],
@@ -19666,8 +19666,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "Apriori 알고리즘",
     course: "DB",
     definition:
-      "데이터셋을 기반으로 후보 항목 집합(candidate itemset)을 생성하고 이 중 발생 빈도(frequent)가 낮은 집합을 제외하여 빠르게 데이터 간의 연관 관계를 밝히는 분석 방법",
-    defShort: "후보 항목 집합 중 빈도 낮은 집합을 제외해 연관 관계를 밝히는 분석 방법",
+      "데이터셋을 기반으로 후보 항목 집합(candidate itemset)을 생성하고 이 중 발생 빈도(frequent)가 낮은 집합을 제외하여 빠르게 데이터 간의 연관 관계를 밝히는 분석 알고리즘",
+    defShort: "후보 항목 집합 중 빈도 낮은 집합 제외해 연관 관계를 밝히는 분석 알고리즘",
     lead:
       "후보 생성과 가지치기, Apriori 알고리즘",
     features: ["후보 집합 단계 생성", "최소 지지도로 제거", "하위 집합도 빈발"],
@@ -19692,8 +19692,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "DHP(Direct Hashing & Pruning) 알고리즘",
     course: "DB",
     definition:
-      "많은 후보 항목이 생성되어 계산 비용이 증가하는 것을 막기 위해 해싱(hashing)과 가지치기(pruning) 기법을 이용하여 빠르게 빈발 항목 집합(Frequent Itemset)을 탐색하는 연관 분석 기법",
-    defShort: "해싱과 가지치기 기법으로 빈발 항목 집합 탐색하는 연관 분석 기법",
+      "많은 후보 항목이 생성되어 계산 비용이 증가하는 것을 막기 위해 해싱(hashing)과 가지치기(pruning) 기법을 이용하여 빠르게 빈발 항목 집합(Frequent Itemset)을 탐색하는 연관 분석 알고리즘",
+    defShort: "해싱과 가지치기 기법으로 빈발 항목 집합 탐색하는 연관 분석 알고리즘",
     lead: "해시 기반 후보 가지치기, DHP 알고리즘",
     features: ["해시 버킷 count", "후보 집합 크기 감소", "Apriori보다 빠름"],
     keywords: ["가지치기(Pruning)", "해시 테이블(Hash Table)"],
@@ -19773,8 +19773,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "MVCC(다중 버전 동시성 제어) 2가지 유형",
     course: "DB",
     definition:
-      "Lock 을 사용하지 않고 데이터 읽기의 일관성을 보장해주는 방법",
-    defShort: "Lock을 사용하지 않고 다중 버전으로 읽기 일관성 보장하는 방법",
+      "Lock 을 사용하지 않고 데이터 읽기의 일관성을 보장해주는 동시성 제어 기법",
+    defShort: "Lock을 사용하지 않고 다중 버전으로 읽기 일관성 보장 동시성 제어 기법",
     lead:
       "Lock 없는 읽기 일관성, MVCC(다중 버전 동시성 제어)",
     features: ["Lock 없는 읽기", "읽기 일관성 보장", "이전 데이터 보관"],
@@ -19851,8 +19851,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "ITIL(IT Infrastructure Library) 4.0",
     course: "MG",
     definition:
-      "IT 서비스를 비즈니스 요구 사항과 연계하는 데 중점을 둔 서비스 가치 사슬 이용한 ITSM 및 ITAM(IT Asset Management)과 같은 IT 활동에 대한 Best Practice",
-    defShort: "비즈니스 요구와 연계한 서비스 가치 사슬을 이용한 IT 활동 Best Practice",
+      "IT 서비스를 비즈니스 요구 사항과 연계하는 데 중점을 둔 서비스 가치 사슬 이용한 ITSM 및 ITAM(IT Asset Management)과 같은 IT 활동에 대한 Best Practice 프레임워크",
+    defShort: "비즈니스 요구 연계, 서비스 가치 사슬 이용 IT Best Practice 프레임워크",
     lead: "IT 서비스 관리 모범사례, ITIL 4.0",
     features: ["비즈니스 요구 연계", "가치 실현 촉진", "지속적 개선 반복"],
     keywords: ["서비스 가치 시스템", "4차원 모델", "Practice", "Agile"],
@@ -19891,8 +19891,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "ITSM(Information Technology Service Management)",
     course: "MG",
     definition:
-      "고객과 합의된 SLA(Service Level Agreement) 수준에 맞게 품질 유지하도록 프로세스, 조직, 자원, 기술의 종합적 관리 위한 선진 IT 서비스 관리 기법",
-    defShort: "SLA 수준에 맞게 품질 유지, 프로세스·조직·자원·기술 종합 관리 기법",
+      "고객과 합의된 SLA(Service Level Agreement) 수준에 맞게 품질 유지하도록 프로세스, 조직, 자원, 기술의 종합적 관리 위한 선진 IT 서비스 관리 체계",
+    defShort: "SLA 수준에 맞게 품질 유지, 프로세스·조직·자원·기술 종합 관리 체계",
     lead: "SLA 기반 서비스 관리, ITSM",
     features: ["SLA 수준 품질 유지", "종합적 관리 기법", "ITIL 기반 체계"],
     keywords: ["SLA", "SLM", "ITIL", "eSCM(ISO 20000)", "CMMI", "SPICE", "SoW"],
@@ -20129,8 +20129,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "DRS (Disaster Recovery System)",
     course: "MG",
     definition:
-      "정보시스템에 대한 비상 대비체계 유지와 각 업무 조직 별 비상사태에 대비한 복구계획 수립을 통한 업무 연속성을 유지할 수 있는 체제",
-    defShort: "비상 대비체계와 복구계획 수립을 통한 업무 연속성을 유지하는 체제",
+      "정보시스템에 대한 비상 대비체계 유지와 각 업무 조직 별 비상사태에 대비한 복구계획 수립을 통한 업무 연속성을 유지할 수 있는 시스템",
+    defShort: "비상 대비체계와 복구계획 수립을 통한 업무 연속성을 유지하는 시스템",
     lead: "비상 대비의 업무 연속성, DRS(Disaster Recovery System)",
     features: ["비상 대비 복구체제", "DWDM 데이터 복제", "유형별 RTO 차등"],
     keywords: ["Mirror", "Hot", "Warm", "Cold site", "RSO", "RTO", "RPO", "RCO", "BCO", "독자구축", "공동이용", "외부위탁", "상호계약"],
@@ -20442,8 +20442,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "환경분석",
     course: "MG",
     definition:
-      "기업경영에 영향을 주는 기업환경들로 부터 나타나는 그 어떤 징후나 신호 같은 것들을 가능한 한 포착하여 이들 자료나 정보를 이용하여 장래 기업 경영에 영향을 미칠 수 있는 요인들을 분석하는 것",
-    defShort: "징후 자료나 정보를 이용해 장래 경영에 영향을 미칠 요인을 분석하는 것",
+      "기업경영에 영향을 주는 기업환경들로 부터 나타나는 그 어떤 징후나 신호 같은 것들을 가능한 한 포착하여 이들 자료나 정보를 이용하여 장래 기업 경영에 영향을 미칠 수 있는 요인들을 분석하는 활동",
+    defShort: "징후 자료나 정보를 이용해 장래 경영에 영향을 미칠 요인을 분석하는 활동",
     lead: "경영 영향 요인 징후 포착, 환경분석",
     features: ["징후·신호 포착", "기회·위협 도출", "강점·약점 파악"],
     // 2026-12-07 "환경분석 안에 내부환경분석, 외부환경분석 정의 특징도 적어줘" — 교재 두 표의 「개념」 행 문장에서(빨강 강조어 「외부적인 요인을 분석」「보유한 역량을 분석」 유지),
@@ -20483,7 +20483,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       {
         name: "Value Chain 분석",
         lead: "내부 · 가치 창출 활동 분석",
-        def: "가치 창출 활동의 강·약점과 비용 우위를 분석해 전략적 시사점을 분석",
+        def: "가치 창출 활동의 강·약점과 비용 우위를 분석해 전략적 시사점 분석 기법",
         features: ["직·간접 프로세스", "비용 우위 확보", "차별화 속성 창출"],
       },
       {
@@ -20826,7 +20826,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "MG",
     definition:
       "정보시스템 도입 시 기본적인 용량과 성능 요구사항이 제시되었을 때 그것을 시스템 도입을 위한 요구사항으로 변환하기 위한 산정하는 방법 (TTAK.KO-10.0292/R3, 2023.12.06. 개정)",
-    defShort: "용량·성능 요구사항을 시스템 도입 요구사항으로 변환 산정하는 방법",
+    defShort: "용량·성능 요구사항을 시스템 도입 요구사항으로 변환 산정하는 지침",
     lead:
       "HW 용량·성능 산정 표준, 정보시스템 하드웨어 규모산정 지침",
     features: ["요구사항으로 변환", "참조모델 가중치", "tpmC 기준 성능"],
@@ -22231,8 +22231,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "BPF(Berkeley Packet Filter) Door",
     course: "SC",
     definition:
-      "리눅스 커널의 BPF 기술을 악용하여 네트워크 패킷을 감시하며 외부 명령을 수신하고 실행하는 리눅스 기반 백도어 유형의 공격 기법",
-    defShort: "리눅스 커널 BPF 악용해 외부 명령을 수신하고 실행하는 백도어 기법",
+      "리눅스 커널의 BPF 기술을 악용하여 네트워크 패킷을 감시하며 외부 명령을 수신하고 실행하는 리눅스 기반 백도어 유형의 악성코드",
+    defShort: "리눅스 커널 BPF 악용해 외부 명령을 수신하고 실행하는 백도어 악성코드",
     lead: "패킷 필터 악용 백도어, BPF Door",
     features: ["포트 미개방 감청", "매직 패킷 트리거", "커널 방화벽 우회"],
     keywords: ["리눅스 커널", "BPF", "BPF Filter", "매직 패킷", "백도어"],
@@ -22340,8 +22340,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "공급망 공격(Supply Chain Attack)",
     course: "SC",
     definition:
-      "정상 소프트웨어를 개발하여 배포하는 과정에서 취약한 업데이트 서버, 개발자 PC 등에 침투해 소프트웨어를 변조하여 악성코드를 유포하는 해킹 기법",
-    defShort: "SW 개발·배포 과정에 침투해 변조하고 악성코드를 유포하는 해킹 기법",
+      "정상 소프트웨어를 개발하여 배포하는 과정에서 취약한 업데이트 서버, 개발자 PC 등에 침투해 소프트웨어를 변조하여 악성코드를 유포하는 공격 기법",
+    defShort: "SW 개발·배포 과정에 침투해 변조하고 악성코드를 유포하는 공격 기법",
     lead: "배포 과정 침투 SW 변조, 공급망 공격",
     features: ["신뢰 관계 역이용", "변조 업데이트 유포", "감염 범위 확대"],
     keywords: ["공급망", "악성코드", "제조공정", "데이터저장소", "서버 침투", "SBOM"],
@@ -22434,8 +22434,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "DRDoS(Distributed Reflection DoS)",
     course: "SC",
     definition:
-      "별도의 에이전트 설치 없이 네트워크 통신 프로토콜 구조의 취약성을 이용해 정상적인 서비스를 운영하고 있는 시스템을 DDoS 공격의 에이전트로 활용하는 기법",
-    defShort: "프로토콜 취약성으로 정상 시스템을 DDoS 에이전트로 활용하는 기법",
+      "별도의 에이전트 설치 없이 네트워크 통신 프로토콜 구조의 취약성을 이용해 정상적인 서비스를 운영하고 있는 시스템을 DDoS 공격의 에이전트로 활용하는 공격 기법",
+    defShort: "프로토콜 취약성으로 정상 시스템을 DDoS 에이전트로 활용하는 공격 기법",
     lead: "반사와 증폭의 DDoS, DRDoS",
     features: ["에이전트 불필요", "정상 서버 반사", "응답 트래픽 증폭"],
     keywords: ["프로토콜 취약점", "Source IP Spoofing", "Boot 감염 불필요", "경유지 서버 활용", "반사(Reflection)", "증폭(Amplification)", "NTP", "DNS", "SNMP", "CHARGEN", "PPS", "BPS"],
@@ -22966,8 +22966,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "Secure Software Development Framework(SSDF)",
     course: "SC",
     definition:
-      "소프트웨어 개발 생명 주기(SDLC)의 모든 단계에 걸친 보안 관행 통합 및 조직이 보안 소프트웨어 개발에 대한 체계적인 접근 방식",
-    defShort: "SDLC 모든 단계에 보안 관행을 통합한 보안 SW 개발의 체계적인 접근 방식",
+      "소프트웨어 개발 생명 주기(SDLC)의 모든 단계에 걸친 보안 관행 통합 및 조직이 보안 소프트웨어 개발에 대한 체계적인 프레임워크",
+    defShort: "SDLC 모든 단계에 보안 관행을 통합한 보안 SW 개발의 체계적인 프레임워크",
     lead: "SDLC 보안 통합 체계, SSDF",
     features: ["SDLC 전 단계 통합", "상위 프레임워크", "취약점 지속 대응"],
     keywords: ["조직 준비(PO)", "SW 보호(PS)", "보안이 잘된 SW 제작(PW)", "취약점 대응(RV)"],
@@ -23123,8 +23123,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "VPN(Virtual Private Network)",
     course: "SC",
     definition:
-      "암호화된 터널을 통해 인터넷에 연결함으로써 공중망(인터넷망)을 사설망(전용회선)처럼 이용할 수 있는 네트워크 서비스",
-    defShort: "암호화 터널로 공중망을 사설망처럼 이용할 수 있는 네트워크 서비스",
+      "암호화된 터널을 통해 인터넷에 연결함으로써 공중망(인터넷망)을 사설망(전용회선)처럼 이용할 수 있는 네트워크",
+    defShort: "암호화된 터널을 통해 공중망을 사설망처럼 이용할 수 있는 네트워크",
     lead: "공중망 위의 사설 터널, VPN",
     features: ["암호화 터널 연결", "사설망처럼 이용", "가상경로 설정"],
     keywords: ["터널링", "암호화", "기밀성", "무결성", "SSL VPN", "IPSec VPN", "MPLS VPN"],
@@ -23170,12 +23170,12 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "SC",
     definition:
       "[CWPP] 물리적 컴퓨터, 가상 머신, 컨테이너, 서버리스 워크로드 등에 대한 일관된 제어 및 가시성을 확보하고 클라우드 서버 워크로드를 보호하기 위한 솔루션 / [CSPM] 클라우드 기반 시스템 및 인프라에서 위험과 잘못된 구성을 지속적으로 모니터링하는 프로세스",
-    defShort: "클라우드 워크로드 보호 솔루션과 잘못된 구성 모니터링 프로세스",
+    defShort: "클라우드 워크로드 보호 플랫폼과 잘못된 구성 모니터링 프로세스",
     defPair: [
       {
         name: "CWPP(Cloud Workload Protection Platform)",
         lead: "워크로드 보호의 플랫폼",
-        def: "일관된 제어·가시성 확보로 클라우드 서버 워크로드를 보호하는 솔루션",
+        def: "일관된 제어·가시성 확보로 클라우드 서버 워크로드를 보호하는 플랫폼",
         features: ["워크로드 실행 보호", "위·변조 감시", "IaaS 중심 적용"],
       },
       {
@@ -23385,8 +23385,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "전자봉투(Digital Envelope)",
     course: "SC",
     definition:
-      "대칭키, 비대칭키의 장점 이용, 컨텐츠는 비밀키, 비밀키는 공개키로 암호화하여 전송하는 System",
-    defShort: "컨텐츠는 비밀키, 비밀키는 공개키로 암호화하여 전송하는 System",
+      "대칭키, 비대칭키의 장점 이용, 컨텐츠는 비밀키, 비밀키는 공개키로 암호화하여 전송하는 암호화 기법",
+    defShort: "컨텐츠는 비밀키, 비밀키는 공개키로 암호화하여 전송하는 암호화 기법",
     lead: "대칭·비대칭 결합 전송, 전자봉투",
     features: ["대칭·비대칭 결합", "공개키로 키 전달", "기밀성·부인방지"],
     keywords: ["기밀성", "공개키", "개인키", "비밀키", "해시 함수", "메시지 다이제스트", "Message→비밀키 암호화", "비밀키→공개키 암호"],
@@ -24007,8 +24007,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "사이버 디셉션(Cyber Deception)",
     course: "SC",
     definition:
-      "사이버상의 공격자가 서버 또는 시스템을 공격할 때 미끼(Decoy)를 이용하여 유인하는 함정(Traps)",
-    defShort: "공격자가 서버나 시스템을 공격할 때 미끼를 이용해 유인하는 함정",
+      "사이버상의 공격자가 서버 또는 시스템을 공격할 때 미끼(Decoy)를 이용하여 유인하는 함정(Traps) 기반 기만 기술",
+    defShort: "공격자가 서버나 시스템 공격 시 미끼로 유인하는 함정 기반 기만 기술",
     lead: "미끼로 유인하는 탐지, 사이버 디셉션",
     features: ["미끼로 공격자 유인", "오탐율 최소화", "내·외부 포괄 대응"],
     keywords: ["미끼(Decoy)", "함정(Traps)", "허니팟(HoneyPot)"],
@@ -24178,8 +24178,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "기밀컴퓨팅(Confidential Computing)",
     course: "SC",
     definition:
-      "사용중인 데이터 보호와 개인 정보 보안에 중점을 둔 컴퓨팅 환경을 제공하는 기술적 접근 방식의 컴퓨팅",
-    defShort: "사용중인 데이터 보호와 개인 정보 보안에 중점을 둔 컴퓨팅 환경 제공 방식",
+      "사용중인 데이터 보호와 개인 정보 보안에 중점을 둔 컴퓨팅 환경을 제공하는 기술적 접근 방식의 컴퓨팅 기술",
+    defShort: "사용중인 데이터 보호와 개인 정보 보안에 중점을 둔 컴퓨팅 환경 제공 기술",
     lead: "사용 중 데이터 보호, 기밀컴퓨팅",
     features: ["사용 중 데이터 보호", "CPU 격리 영역", "원격 실행증명"],
     keywords: ["신뢰 실행 환경(TEE(Trusted Execution Environment))", "실행증명(Attestation)", "주변장치(peripheral)", "시스템 소프트웨어", "응용"],
@@ -24327,8 +24327,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "위험분석 방법론 (ISO/IEC 13335-1, 위험분석 전략/평가)",
     course: "SC",
     definition:
-      "자산의 위험을 식별·분석·평가하여 적절한 보안 대책을 수립하기 위한 위험분석 접근법과 평가 방법의 체계",
-    defShort: "자산 위험을 식별·분석·평가해 보안 대책을 수립하는 위험분석 체계",
+      "자산의 위험을 식별·분석·평가하여 적절한 보안 대책을 수립하기 위한 위험분석 접근법과 평가 방법을 체계화한 방법론",
+    defShort: "자산 위험을 식별·분석·평가해 보안 대책을 수립하는 위험분석 방법론",
     lead: "위험 식별과 평가의 체계, 위험분석 방법론",
     features: ["자산 위험 식별", "고위험 선별 상세", "정성·정량 평가"],
     keywords: ["베이스라인 접근법", "비정형 접근법", "상세 위험 분석", "복합 접근법", "정성적 평가", "정량적 평가"],
@@ -24565,8 +24565,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "전자증거개시제도(e-Discovery)",
     course: "SC",
     definition:
-      "소송 또는 규제 요구에 대응하기 위해 디지털 형태로 존재하는 전자적 자료(ESI, Electronically Stored Information)를 수집, 준비, 검토, 구성, 생산하여 개시하는 절차",
-    defShort: "소송·규제 요구 대응 위해 전자적 자료를 수집·검토해 개시하는 절차",
+      "소송 또는 규제 요구에 대응하기 위해 디지털 형태로 존재하는 전자적 자료(ESI, Electronically Stored Information)를 수집, 준비, 검토, 구성, 생산하여 개시하는 제도",
+    defShort: "소송·규제 요구 대응 위해 전자적 자료를 수집·검토해 개시하는 제도",
     lead: "전자자료의 소송 개시, e-Discovery",
     features: ["소송 대응 개시", "민사·사전 방어", "ESI 양 최소화"],
     keywords: ["EDRM", "ESI", "정보관리", "식별", "보존·수집", "처리·검토·분석", "산출"],
@@ -24975,8 +24975,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "사이버 보안 성숙도 모델 인증(CMMC, Cybersecurity Maturity Model Certification)",
     course: "SC",
     definition:
-      "국방 계약자가 민감한 국방 정보를 보호하기 위한 현재 보안 요구사항을 준수하는지 확인하기 위해 고안된 평가 표준으로, 미국 국방 계약자를 위한 사이버보안 프레임워크",
-    defShort: "국방 계약자가 국방 정보 보호 요구사항을 준수하는지 확인하는 평가 표준",
+      "국방 계약자가 민감한 국방 정보를 보호하기 위한 현재 보안 요구사항을 준수하는지 확인하기 위해 고안된 평가 표준으로, 미국 국방 계약자를 위한 사이버보안 인증 제도",
+    defShort: "국방 계약자가 국방 정보 보호 요구사항을 준수하는지 확인하는 인증 제도",
     lead: "국방 공급망 보안 인증, CMMC",
     features: ["국방 정보 보호", "등급별 평가 주체", "NIST 800-171 기준"],
     keywords: ["FOUNDATIONAL", "ADVANCED", "EXPERT", "NIST SP 800-171", "NIST SP 800-172"],
@@ -25917,8 +25917,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "리눅스 컨테이너(Linux Container, LXC)",
     course: "DX",
     definition:
-      "**리눅스 커널**을 **공유**하면서 **애플리케이션**과 그 **실행 환경**(라이브러리, 설정 파일 등)을 **격리된 공간**에서 **실행**할 수 있게 해주는 가벼운 **가상화**",
-    defShort: "리눅스 커널 공유, 애플리케이션 실행 환경을 격리된 공간에서 실행하는 가상화",
+      "**리눅스 커널**을 **공유**하면서 **애플리케이션**과 그 **실행 환경**(라이브러리, 설정 파일 등)을 **격리된 공간**에서 **실행**할 수 있게 해주는 가벼운 **가상화** 기술",
+    defShort: "리눅스 커널 공유, 애플리케이션 실행 환경을 격리해 실행하는 가상화 기술",
     lead: "커널 공유 경량 가상화, 리눅스 컨테이너",
     features: ["리눅스 커널 공유", "격리된 실행 환경", "가벼운 가상화"],
     keywords: ["Application 격리된 공간 실행", "Cgroup", "Namespace"],
@@ -26359,8 +26359,8 @@ export const SUBNOTES: TextbookSubnote[] = [
   {
     title: "클라우드 네이티브(Cloud Native) 참조 아키텍처",
     course: "DX",
-    definition: "**클라우드 네이티브 애플리케이션**을 설계하고 구축하기 위한 지침과 **모범 사례**를 제공하는 **프레임워크**",
-    defShort: "클라우드 네이티브 애플리케이션 설계·구축 지침과 모범 사례를 제공하는 프레임워크",
+    definition: "**클라우드 네이티브 애플리케이션**을 설계하고 구축하기 위한 지침과 **모범 사례**를 제공하는 **참조 아키텍처**",
+    defShort: "클라우드 네이티브 애플리케이션 설계 지침·모범 사례의 참조 아키텍처",
     lead: "클라우드 네이티브 설계 지침, 참조 아키텍처",
     features: ["기술 스택 표준화", "기술 스택간 호환성", "빠른 개발·배포 지원"],
     keywords: ["클라우드 애플리케이션", "컨테이너", "DB", "API G/W", "CI/CD", "인프라영역(IaaS, PaaS)", "모니터링"],
@@ -26531,7 +26531,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "DX",
     definition:
       "**행정·공공기관 업무처리**를 위한 정보시스템이나 **소프트웨어**를 직접 구축하거나 구매하지 않고 **민간 클라우드** 업체에 **이용**료를 내고 사용할 수 있는 서비스",
-    defShort: "행정·공공기관이 소프트웨어를 민간 클라우드에 이용료 내고 사용하는 서비스",
+    defShort: "행정·공공기관이 SW를 민간 클라우드에서 이용하는 서비스 가이드라인",
     lead: "구축 대신 이용, 공공부문 SaaS 이용가이드",
     features: ["구축·구매 없이 이용", "사업 절차 간소화", "보안인증 SaaS 우선"],
     keywords: ["이용기획 → 이용계약 준비 → 이용계약 → 이용 → 이용종료", "클라우딩 컴퓨팅 법/시행령", "클라우드 보안 인증"],
@@ -26749,8 +26749,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "레이더(RADAR) & 라이다(LiDAR)",
     course: "DX",
     definition:
-      "(레이더) **전자기파(무선주파수)**를 **물체**에 **반사**시킨 후 반사결과를 인식하여 물체와의 거리, 방향, 고도를 측정하는 센서 / (라이다) **레이저(광파, Light pulse)**를 **물체**에 **반사**시킨 후 돌아오는 결과를 이용해 3차원 공간의 거리 및 형상 정보를 측정하는 기법",
-    defShort: "전자기파·레이저를 물체에 반사시켜 거리를 측정하는 레이더·라이다",
+      "(레이더) **전자기파(무선주파수)**를 **물체**에 **반사**시킨 후 반사결과를 인식하여 물체와의 거리, 방향, 고도를 측정하는 센서 / (라이다) **레이저(광파, Light pulse)**를 **물체**에 **반사**시킨 후 돌아오는 결과를 이용해 3차원 공간의 거리 및 형상 정보를 측정하는 센서",
+    defShort: "전자기파·레이저를 물체에 반사시켜 거리 측정하는 레이더·라이다 센서",
     lead: "반사 신호로 거리 측정, 레이더와 라이다",
     features: ["물체 반사 결과 인식", "거리·형상 측정", "전파·레이저 송수신"],
     defPair: [
@@ -26763,7 +26763,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       {
         name: "라이다(LiDAR)",
         lead: "레이저 기반 3차원 측정",
-        def: "레이저를 물체에 반사시켜 3차원 거리·형상 정보를 측정하는 기법",
+        def: "레이저를 물체에 반사시켜 3차원 거리·형상 정보를 측정하는 센서",
         features: ["반경 360도 3D 정보", "TOF·PS 변조 방식", "감지거리 짧음"],
       },
     ],
@@ -27530,8 +27530,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "블록체인 오라클 문제(Oracle Problem)",
     course: "DX",
     definition:
-      "**블록체인 밖의 데이터를 블록체인 안으로 가져올 때** 원 데이터의 **오류** 또는 **위변조**가 발생하여 **블록체인의 신뢰성이 훼손되는 현상**",
-    defShort: "블록체인 밖 데이터의 오류·위변조로 블록체인 신뢰성이 훼손되는 현상",
+      "**블록체인 밖의 데이터를 블록체인 안으로 가져올 때** 원 데이터의 **오류** 또는 **위변조**가 발생하여 **블록체인의 신뢰성이 훼손되는 문제**",
+    defShort: "블록체인 밖 데이터의 오류·위변조로 블록체인 신뢰성이 훼손되는 문제",
     lead: "외부 데이터 신뢰 문제, 블록체인 오라클 문제",
     features: ["데이터 위변조", "중간자 신뢰 의존", "투표·중앙값 해결"],
     keywords: ["하드웨어 오라클 문제", "소프트웨어 오라클 문제", "투표", "중간값", "중간자"],
@@ -27661,8 +27661,8 @@ export const SUBNOTES: TextbookSubnote[] = [
   {
     title: "RWA(Real World Asset) 토큰화 프로토콜",
     course: "DX",
-    definition: "부동산, 금, 채권, 예술품, 기업 지분 등과 같은 **실물 자산**을 블록체인에서 **디지털 토큰으로 변환**하는 기술적 표준 및 절차",
-    defShort: "실물 자산을 블록체인에서 디지털 토큰으로 변환하는 기술적 표준 및 절차",
+    definition: "부동산, 금, 채권, 예술품, 기업 지분 등과 같은 **실물 자산**을 블록체인에서 **디지털 토큰으로 변환**하는 기술적 표준 및 절차인 프로토콜",
+    defShort: "실물 자산을 블록체인 디지털 토큰으로 변환하는 표준·절차인 프로토콜",
     lead: "실물 자산의 온체인화, RWA 토큰화 프로토콜",
     features: ["실물 자산 디지털화", "RWA 토큰 담보 대출", "DeFi 대출 연계"],
     keywords: ["RWA 토큰", "실물 자산", "스테이블 코인", "De-Fi"],
@@ -28163,8 +28163,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "클라우드 로봇 지능(Cloud Robot Intelligence)",
     course: "DX",
     definition:
-      "**클라우드**를 통해 **지능**을 **배포**하고 실시간 **학습**과 자율적으로 **최적화** 및 **진화**하는 **로봇**(또는 **지능**)",
-    defShort: "클라우드로 지능 배포, 실시간 학습과 자율적으로 최적화·진화하는 로봇",
+      "**클라우드**를 통해 **지능**을 **배포**하고 실시간 **학습**과 자율적으로 **최적화** 및 **진화**하는 **로봇 지능**",
+    defShort: "클라우드로 지능 배포, 실시간 학습과 자율 최적화·진화하는 로봇 지능",
     lead: "클라우드에서 배우고 진화하는, 클라우드 로봇 지능",
     features: ["클라우드 지능 배포", "서버가 판단·실행", "실시간 학습·진화"],
     keywords: ["클라우드 로봇", "서비스 로봇", "전이학습", "도메인", "지식 증류", "멀티모달"],
@@ -28475,7 +28475,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "DX",
     definition:
       "**ICT를 활용**해 원격, 자동으로 **시간과 공간의 제약 없이 작물&축산**의 생육 환경을 관측하고 관리하는 과학 기반의 **농업(농장)**",
-    defShort: "ICT를 활용해 시간과 공간 제약 없이 작물·축산 생육 환경을 관리하는 농업",
+    defShort: "ICT를 활용해 시간과 공간 제약 없이 작물·축산 생육 환경을 관리하는 농장",
     lead: "ICT 원격·자동 생육 관리, 스마트 팜",
     features: ["원격·자동 관리", "시공간 제약 없음", "최적환경 자동조절"],
     keywords: ["ICT 활용", "상황인지 센서", "생체인식 센서", "모델관리서비스(MMS)", "스마트팜 모니터서비스(FMS)", "스마트팜 제어서비스(FCS)", "스마트팜 운영서비스(FOS)"],
@@ -28683,7 +28683,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     course: "DX",
     definition:
       "고객과 대면하는 \"**프론트엔드**\"와 결제, 재고 관리 등의 커머스(commerce) 기능을 담당하는 \"**백엔드**\"를 **분리**하는 이커머스 시스템 기술 또는 애플리케이션 아키텍처",
-    defShort: "고객 대면 프론트엔드와 커머스 백엔드를 분리하는 이커머스 시스템 기술",
+    defShort: "고객 대면 프론트엔드와 커머스 백엔드를 분리하는 이커머스 아키텍처",
     lead: "프론트엔드·백엔드 분리, 헤드리스 커머스",
     features: ["디자인 제약 없음", "API 호출 위주", "자유로운 맞춤화"],
     keywords: ["프론트엔드 & 백엔드 분리", "API", "옴니 채널", "더 나은 고객 경험"],
@@ -28706,8 +28706,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "유니버설디자인(universal design)과 웹접근성",
     course: "DX",
     definition:
-      "(유니버설디자인) 장애, 연령, 성별, 언어 등에 관계없이 **모든 사용자가** 시설물, 제품이나 서비스를 **편리하게 이용할 수 있도록** 하는 건축, 환경, 서비스 등의 디자인 / (웹접근성) 누구든지 신체적·기술적 여건과 관계없이 웹사이트를 통하여 원하는 서비스를 이용할 수 있도록 접근성이 보장되는 웹사이트",
-    defShort: "모든 사용자가 편리하게 이용하는 디자인과 접근성이 보장되는 웹사이트",
+      "(유니버설디자인) 장애, 연령, 성별, 언어 등에 관계없이 **모든 사용자가** 시설물, 제품이나 서비스를 **편리하게 이용할 수 있도록** 하는 건축, 환경, 서비스 등의 디자인 / (웹접근성) 누구든지 신체적·기술적 여건과 관계없이 웹사이트를 통하여 원하는 서비스를 이용할 수 있도록 보장하는 접근성",
+    defShort: "모든 사용자가 편리하게 이용하는 디자인과 웹사이트 이용 보장 접근성",
     lead: "모든 사용자 편리한 이용, 유니버설디자인과 웹접근성",
     features: ["모든 사용자 이용", "인식·운용 용이성", "접근성 법령 보장"],
     defPair: [
@@ -28720,7 +28720,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       {
         name: "웹접근성",
         lead: "누구든지 웹사이트 이용",
-        def: "신체적·기술적 여건과 관계없이 접근성이 보장되는 웹사이트",
+        def: "신체적·기술적 여건과 관계없이 웹사이트 이용을 보장하는 접근성",
         features: ["인식·운용 용이성", "대체 텍스트 제공", "WCAG 기반 표준"],
       },
     ],
@@ -29325,7 +29325,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       {
         name: "디지털시장법(DMA)",
         lead: "게이트키퍼 반경쟁 행위 규율",
-        def: "게이트키퍼 역할 온라인 플랫폼의 반경쟁적/불공정적 행위 규율 법안",
+        def: "게이트키퍼 역할 온라인 플랫폼의 반경쟁적/불공정적 행위 규율 법",
         features: ["게이트키퍼 규율", "최혜 대우 요구 금지", "이용자 권리 보장"],
       },
       {

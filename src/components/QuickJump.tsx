@@ -39,6 +39,7 @@ const MENU: [string, string][] = [
   ["/commute", "🚇 지하철"],
   ["/daily", "🔥 매일 5문제"],
   ["/define", "✍️ 정의 쓰기"],
+  ["/frames", "🧩 돌려막기 묶음"],
   ["/exam", "📝 기출문제"],
   ["/bank", "🏦 문제은행"],
   ["/map", "🗺️ 토픽지도"],

@@ -45,6 +45,13 @@ const menuGroups = [
         color: "from-amber-600 to-red-700",
       },
       {
+        href: "/frames",
+        emoji: "🧩",
+        title: "돌려막기 묶음",
+        desc: "개념도와 3단락을 같이 쓸 수 있는 토픽 — 틀 하나에 이름·항목만 갈아끼운다",
+        color: "from-indigo-600 to-violet-700",
+      },
+      {
         href: "/exam",
         emoji: "📜",
         title: "기출문제",

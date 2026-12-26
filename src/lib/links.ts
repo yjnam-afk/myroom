@@ -18,7 +18,7 @@ export const commuteHref = (code: string, title: string) => `/commute/${code}#${
  * 무거운 쪽이 메뉴·머리말에 걸려 있어 **어느 화면을 열든 10MB 넘게** 뒤에서 내려받았다(2026-11-24 "토픽 설명 메뉴 누를 때 꽤 오래 걸려").
  * 폰에서는 이 내려받기가 정작 필요한 요청(목록·토픽 자료)과 회선을 나눠 쓴다. 무거운 쪽은 눌렀을 때 받는다.
  */
-const HEAVY = ["/sheet", "/map", "/exam", "/bank", "/answers", "/basics", "/plan", "/review", "/answer", "/grade"];
+const HEAVY = ["/sheet", "/map", "/exam", "/bank", "/answers", "/basics", "/answer", "/grade"];
 export const prefetchFor = (href: string): false | undefined =>
   // 메인(「/」)도 교재 서브노트·예전 토픽 목록을 브라우저에서 쓰는 쪽이라(스크립트 2.4MB) 미리 받지 않는다.
   href === "/" || HEAVY.some((h) => href === h || href.startsWith(h + "#") || href.startsWith(h + "?") || href.startsWith(h + "/")) ? false : undefined;

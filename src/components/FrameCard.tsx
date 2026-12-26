@@ -81,6 +81,9 @@ export default function FrameCard({ title, compact }: { title: string; compact?:
               <span className="font-semibold text-slate-700">🔁 돌려막기 묶음 · {f.family}</span>
               {fam.map((t) => chip(t, g.cls))}
               <span className="text-[10px] text-slate-400">같은 틀 — 이름·항목만 갈아끼운다</span>
+              <Link href="/frames" className="text-[10px] font-semibold text-brand-700 hover:underline">
+                묶음 전체 보기 →
+              </Link>
             </div>
           )}
           {!compact && same.length > 0 && (
