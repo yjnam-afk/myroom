@@ -4712,7 +4712,7 @@
   "period": "1교시",
   "category": "디지털서비스",
   "source": "119회 1교시",
-  "text": "블록체인(Blockchain)에 대하여 설명하시오."
+  "text": "DID(Decentralized Identity)에 대하여 설명하시오."
  },
  {
   "id": "k119-105",
@@ -4958,6 +4958,13 @@
   "category": "네트워크",
   "source": "118회 1교시",
   "text": "모바일 엣지 컴퓨팅(Mobile Edge Computing)에 대하여 설명하시오."
+ },
+ {
+  "id": "k118-109",
+  "period": "1교시",
+  "category": "디지털서비스",
+  "source": "118회 1교시",
+  "text": "금융권에서 블록체인 시스템을 도입할 시 고려해야 할 정보보안 이슈에 대하여 설명하시오."
  },
  {
   "id": "k118-110",
@@ -5364,6 +5371,13 @@
   "category": "디지털서비스",
   "source": "116회 1교시",
   "text": "파스-타(PaaS-TA) 3.0에 대하여 설명하시오."
+ },
+ {
+  "id": "k116-106",
+  "period": "1교시",
+  "category": "네트워크",
+  "source": "116회 1교시",
+  "text": "제로 레이팅(Zero Rating)에 대하여 설명하시오."
  },
  {
   "id": "k116-107",

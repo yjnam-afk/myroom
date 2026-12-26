@@ -18,6 +18,10 @@
  * 예외(scripts/reprint-links.json): 해설집이 **문구가 다른 문제에 같은 해설을 그대로 다시 실은** 경우. 2026-11-29 중복 해설을 지우면서
  * 남긴 해설에 지운 쪽 문항을 걸었는데(은행가 알고리즘 124회 해설 ← NS 9주차 「…의 자료구조」), 문구만 보면 다른 요구다.
  * 쪽 그림을 나란히 놓고 같은 해설임을 본 것만 그 파일에 적는다 — 문구가 비슷하다는 까닭으로 넣지 않는다.
+ *
+ * 예외 둘(ownExam): **기출 해설집의 해설은 같은 회·교시·번호의 기출 문항**에 건다(`peer-itpe{회}-{교시}-{번호}` ↔ `k{회}-{교시}{번호}`, 컴시응은 `c…`).
+ * 문제은행의 기출 문장은 줄여 적은 것이 많아(「힐버트(Hilbert) R-tree」 ↔ 「R-tree에 대하여 설명하시오」) 문구로는 다른 요구로 나오지만,
+ * 그 시험 그 번호의 해설이다. 2026-12-26 전체 검수 때 193편이 자기 문항에 안 걸려 있었다(11-15 에 문구만 보고 끊었다).
  */
 import { writeFileSync } from "node:fs";
 import questions from "../src/data/questions.json";
@@ -26,6 +30,15 @@ import { sameQuestionText } from "../src/lib/questionText";
 import reprints from "./reprint-links.json";
 
 const REPRINT = new Set((reprints as { id: string; qid: string }[]).map((r) => `${r.id}|${r.qid}`));
+/** 문제은행 id 가 번호와 어긋난 기출 문항(138회 2교시 2번이 `k138-201-b` 로 들어 있다) */
+const OWN_FIX: Record<string, string> = { "k138-202": "k138-201-b" };
+/** 기출 해설집 해설 ↔ 같은 회·교시·번호의 기출 문항 */
+export function ownExamQid(answerId: string): string | undefined {
+  const m = /^peer-itpe(cs)?(\d+)-(\d)-(\d+)$/.exec(answerId);
+  if (!m) return undefined;
+  const qid = `${m[1] ? "c" : "k"}${m[2]}-${m[3]}${m[4].padStart(2, "0")}`;
+  return OWN_FIX[qid] ?? qid;
+}
 
 type Q = { id: string; text: string; round?: string };
 const BANK = new Map((questions as Q[]).map((q) => [q.id, q]));
@@ -165,7 +178,7 @@ export function sameAsk(a: string, b: string): boolean {
 function main() {
   const opsAt = process.argv.indexOf("--ops");
   const drop: { id: string; qid: string; title: string; q: string }[] = [];
-  let pairs = 0, same = 0, near = 0, reprint = 0;
+  let pairs = 0, same = 0, near = 0, reprint = 0, own = 0;
   const nearSample: string[] = [];
   for (const a of PEER_ANSWERS) {
     for (const qid of a.questionIds ?? []) {
@@ -174,13 +187,14 @@ function main() {
       pairs++;
       if (sameQuestionText(a.question, q.text)) same++;
       else if (REPRINT.has(`${a.id}|${qid}`)) reprint++;
+      else if (ownExamQid(a.id) === qid) own++;
       else if (sameAsk(a.question, q.text)) {
         near++;
         if (near % 9 === 0) nearSample.push(`  = ${a.question.replace(/\n/g, " / ").slice(0, 70)}  ≒  ${qid} ${q.text.replace(/\n/g, " / ").slice(0, 70)}`);
       } else drop.push({ id: a.id, qid, title: a.question, q: q.text });
     }
   }
-  console.log(`직접 연결 ${pairs}쌍 — 같은 문제 ${same} · 같은 요구(표기 차이) ${near} · 해설집이 다시 실은 해설 ${reprint} · 다른 요구 ${drop.length}`);
+  console.log(`직접 연결 ${pairs}쌍 — 같은 문제 ${same} · 같은 요구(표기 차이) ${near} · 해설집이 다시 실은 해설 ${reprint} · 그 시험 그 번호의 기출 해설 ${own} · 다른 요구 ${drop.length}`);
   if (opsAt > 0) {
     writeFileSync(process.argv[opsAt + 1], JSON.stringify(drop.map((d) => ({ op: "rm-qid", id: d.id, qid: d.qid })), null, 1));
     writeFileSync(process.argv[opsAt + 1].replace(/\.json$/, "") + ".list.json", JSON.stringify(drop, null, 1));
