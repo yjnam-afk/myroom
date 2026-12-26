@@ -2469,5 +2469,8 @@
 {"name": "PicoCast", "code": "NW", "area": "무선 LAN·IoT", "group": "IoT·무선 기술", "n": 1, "past": 0},
 {"name": "ISA(Instruction Set Architecture)", "code": "CA", "area": "CPU·명령어", "group": "명령어 처리", "n": 1, "past": 0},
 {"name": "Wearable Robot", "code": "DX", "area": "제조·IoT·로봇", "group": "로봇·자동화", "n": 1, "past": 0},
-{"name": "Massive MIMO", "code": "NW", "area": "5G·6G 이동통신", "group": "무선 전송 기술", "n": 1, "past": 0}
+{"name": "Massive MIMO", "code": "NW", "area": "5G·6G 이동통신", "group": "무선 전송 기술", "n": 1, "past": 0},
+{"name": "UEBA(User and Entity Behavior Analytics)", "code": "SC", "area": "관제·침해 대응", "group": "위협 탐지·대응", "n": 1, "past": 0, "under": "차세대 SIEM(Security Information and Event Management)", "rel": "구성·기법"},
+{"name": "Parquet와 Avro(Column-based·Row-based format)", "code": "DB", "area": "데이터 아키텍처", "group": "빅데이터 개념·기술", "n": 1, "past": 0},
+{"name": "통계학 4가지 척도(명목·서열·등간·비율)", "code": "ST", "area": "데이터 이해·요약", "group": "데이터 이해", "n": 2, "past": 1}
 ]

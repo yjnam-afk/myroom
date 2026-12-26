@@ -73,11 +73,14 @@ function TopicRow({
   group?: string;
   onPick: (t: string) => void;
 }) {
+  // 좁은 화면(휴대폰)에서는 제목이 첫 줄을 통째로 쓰고 태그는 그 아랫줄로 내려간다 —
+  // 한 줄에 다 넣으니 태그(📖 · 📜기출 · 🛡️NS · 📝 정리 · 💡)가 자리를 다 먹어 제목이 안 보였다(2026-12-26).
+  const tags = !!it.src || (it.past ?? 0) > 0 || (it.ns ?? 0) > 0 || !!it.mine;
   return (
     <li>
       <button
         onClick={() => onPick(it.title)}
-        className="flex w-full items-center gap-2 px-4 py-2 text-left transition hover:bg-brand-50/60"
+        className="flex w-full flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2 text-left transition hover:bg-brand-50/60 sm:flex-nowrap"
       >
         <span className="w-6 shrink-0 text-right text-[11px] font-bold tabular-nums text-slate-400">
           {it.subOf ? "" : no}
@@ -89,30 +92,38 @@ function TopicRow({
         ) : (
           <>
             <PriorityBadge p={it.imp} />
-            <LevelBadge level={it.lv} />
+            <span className="hidden shrink-0 sm:contents">
+              <LevelBadge level={it.lv} />
+            </span>
           </>
         )}
-        <span className={`min-w-0 flex-1 truncate text-sm ${it.subOf ? "text-teal-800" : "text-slate-800"}`}>
+        <span
+          className={`min-w-0 flex-1 break-keep text-sm leading-snug sm:truncate ${it.subOf ? "text-teal-800" : "text-slate-800"}`}
+        >
           {it.title}
           {group && <span className="ml-1.5 text-[10px] text-slate-400">{group}</span>}
         </span>
-        {it.src === "심화반" ? (
-          <span
-            className="shrink-0 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700"
-            title="교재 서브노트 원본 있음"
-          >
-            📖
+        {tags && (
+          <span className="flex w-full flex-wrap items-center gap-1.5 pl-8 sm:w-auto sm:shrink-0 sm:flex-nowrap sm:gap-2 sm:pl-0">
+            {it.src === "심화반" ? (
+              <span
+                className="shrink-0 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700"
+                title="교재 서브노트 원본 있음"
+              >
+                📖
+              </span>
+            ) : (
+              it.src && (
+                <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ${SRC_CHIP[it.src] || ""}`}>
+                  {it.src}
+                </span>
+              )
+            )}
+            <HistChips it={it} />
+            {it.mine && <MineChip />}
           </span>
-        ) : (
-          it.src && (
-            <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ${SRC_CHIP[it.src] || ""}`}>
-              {it.src}
-            </span>
-          )
         )}
-        <HistChips it={it} />
-        {it.mine && <MineChip />}
-        <span className="shrink-0 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600">
+        <span className="hidden shrink-0 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 sm:inline">
           💡
         </span>
       </button>
