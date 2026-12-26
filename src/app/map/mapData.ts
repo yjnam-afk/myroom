@@ -337,13 +337,23 @@ function autoInnerParts(title: string): { cap0: string; node: Inner }[] {
   const out: { cap0: string; node: Inner }[] = [];
   const capCount = new Map<string, number>();
   for (const t of s.tables.slice(0, 8)) {
-    // 표 이름 앞의 토픽 이름은 뗀다 — 「서버리스 아키텍처(Serverless Architecture) 동작 방식」 → 「동작 방식」. 「BSC & IT-BSC 4관점」처럼 이름이 이어지면 안 뗀다
+    // 표 이름 앞의 토픽 이름은 뗀다 — 「서버리스 아키텍처(Serverless Architecture) 동작 방식」 → 「동작 방식」. 「BSC & IT-BSC 4관점」「I2C vs SPI」처럼 이름이 이어지면 안 뗀다
     const cap0 = cellName(t.caption || "");
-    const cut = [title, headOf(title)].reduce((c, x) => (x.length >= 2 && c.startsWith(x) && /^(?:\s*[(（][^)）]*[)）])?\s*(?:의\s|에서의\s|에 대한\s|\s)\s*[^&/,·와과\s]/.test(c.slice(x.length)) ? c.slice(x.length) : c), cap0);
+    const cut = [title, headOf(title)].reduce((c, x) => (x.length >= 2 && c.startsWith(x) && /^(?:\s*[(（][^)）]*[)）])?\s*(?:의\s|에서의\s|에 대한\s|\s)\s*(?!vs\b|및\s|대\s)[^&/,·와과↔\s]/i.test(c.slice(x.length)) ? c.slice(x.length) : c), cap0);
     // 「의」는 조사일 때만 뗀다(뒤가 띄어쓰기) — 「감리 의무 대상」의 「의」를 떼어 「무 대상」이 됐었다
     const cut1 = cut.replace(/^\s*(?:[(（][^)）]*[)）])?\s*(?:(?:의|에서의|에 대한)\s+)?/, "").trim();
     // 떼고 남은 것이 두음 표시뿐이면(「Isolation Level [언커리씨]」) 떼지 않는다
-    const cap1 = cut1.replace(/[(（[][^)）\]]*[)）\]]/g, "").trim().length >= 2 ? cut1 : cap0;
+    // 떼고 남은 말이 같은 토픽의 다른 표 이름 끝과 같으면 떼지 않는다 — 「레이더(RADAR) 동작 방식」을 「동작 방식」으로 줄이면 「라이다(LiDAR) 동작 방식」과 구분이 안 된다
+    // (두 개념 토픽에서만 — 다른 표 이름의 앞머리가 제목 속 다른 개념 이름일 때)
+    const clash =
+      cut1 !== cap0 &&
+      s.tables.some((o) => {
+        const oc = cellName(o.caption || "");
+        if (o === t || !oc.endsWith(cut1)) return false;
+        const head = oc.slice(0, oc.length - cut1.length).trim().replace(/의$/, "");
+        return head.length >= 2 && title.includes(head) && !cap0.startsWith(head);
+      });
+    const cap1 = !clash && cut1.replace(/[(（[][^)）\]]*[)）\]]/g, "").trim().length >= 2 ? cut1 : cap0;
     // 긴 표 이름은 **끝에 붙은** 괄호 풀이만 뗀다 — 「종류 (포함 관계: SC ⊂ DC ⊂ …)」 → 「종류」. 가운데 괄호(「최대 힙(Max Heap)과 최소 힙」)는 그대로
     const bare = cap1.replace(/\s*[(（[][^)）\]]*[)）\]]\s*$/, "").trim();
     const cap = cap1.length > 22 && bare.length >= 2 ? bare : cap1;

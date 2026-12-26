@@ -1551,9 +1551,10 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       ] },
       { name: "디지털 트윈·전환", items: [
         { t: "디지털 트윈(Digital Twin)", kids: [
-          { t: "디지털 스레드(Digital Thread)", rel: "확장·발전", why: "생애주기 데이터 연결" },
-          { t: "트윈 트랜스포메이션(Twin Transformation)", rel: "확장·발전", why: "트윈 기반 전환" },
+          { t: "디지털 스레드(Digital Thread)", rel: "구성·기법", why: "디지털 트윈을 실현하는 기반 기술" },
         ] },
+        // 트윈 트랜스포메이션 = 디지털 전환 + 지속가능성(ESG) 전환 — 디지털 트윈의 확장이 아니다(2026-12-26 지도 검수, 교재 표 「DT와 ESG의 비교」)
+        "트윈 트랜스포메이션(Twin Transformation)",
         "DXaaS/DTaaS(Digital Transformation as a Service)",
       ] },
       { name: "IoT·저전력 컴퓨팅", items: [

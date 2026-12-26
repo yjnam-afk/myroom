@@ -51,7 +51,7 @@ export const TOPIC_INNER: Record<string, Inner[]> = {
     },
   ],
   "CSMA/CD": [{ n: "Persistent 방식 3종", kids: ["1-Persistent", "Non-Persistent", "P-Persistent"] }, "Back-off"],
-  "CSMA/CA": [{ n: "IFS (Inter Frame Space)", kids: ["DIFS", "SIFS"] }, "경쟁 윈도우 (Contention Window)", "RTS", "CTS"],
+  "CSMA/CA": [{ n: "IFS (Inter Frame Space)", kids: ["SIFS", "PIFS", "DIFS"] }, "경쟁 윈도우 (Contention Window)", "RTS", "CTS"],
   IPv6: [
     { n: "기본 헤더", kids: ["Version", "Traffic Class", "Flow Label", "Payload Length", "Next header", "Hop Limit", "Source Address", "Destination Address"] },
     "확장 헤더",
@@ -104,7 +104,7 @@ export const TOPIC_INNER: Record<string, Inner[]> = {
   ],
   "HTTP/3": [
     { n: "프로토콜 스택", kids: ["QUIC", "TLS 1.3", "UDP"] },
-    { n: "특징", kids: ["HOL 블로킹 해결", "멀티 스트리밍 전송", "Selective ACK(SACK)", "Seamless Connection", "보안성 강화"] },
+    { n: "특징", kids: ["0-RTT/1-RTT 연결", "HOL 블로킹 해결", "멀티 스트리밍 전송", "Selective ACK(SACK)", "Seamless Connection", "보안성 강화"] },
   ],
   "QoS(Quality of Service)": [
     { n: "주요 지표", kids: ["대역폭", "지연", "지터", "패킷 손실"] },
@@ -121,7 +121,7 @@ export const TOPIC_INNER: Record<string, Inner[]> = {
   ],
   "CDN(Contents Delivery Network)": [
     { n: "구성 요소", kids: ["CDN SP", "CP", "ISP", "POP", "IX"] },
-    { n: "기술 요소", kids: ["Global Server Load Balancing", "로드 밸런싱(Load Balancing)", "Streaming기술", "콘텐츠 배포", "동기화 기술", "Grid Delivery", "Request Routing"] },
+    { n: "기술 요소", kids: ["Caching", "Global Server Load Balancing", "로드 밸런싱(Load Balancing)", "Streaming기술", "콘텐츠 배포", "동기화 기술", "Grid Delivery", "Request Routing"] },
   ],
   "망 중립성(Network Neutrality)": [
     { n: "3대 원칙", kids: ["비차별성 확립", "상호접속 허용", "접근성 제공"] },
@@ -136,7 +136,7 @@ export const TOPIC_INNER: Record<string, Inner[]> = {
     { n: "망 분리", kids: ["Network Segmentation"] },
   ],
   "네트워크 지능": [
-    { n: "기술요소", kids: ["빅데이터 분석기술", "엣지 컴퓨팅(Edge Computing)", "SDN/NFV"] },
+    { n: "기술요소", kids: ["인공지능/머신러닝", "빅데이터 분석기술", "엣지 컴퓨팅(Edge Computing)", "SDN/NFV"] },
     { n: "관리요소", kids: ["폐쇄형 반복 제어(Closed-loop control)", "OAM / MANO"] },
   ],
   "NWDAF(Network Data Analytics Function)": [
@@ -164,7 +164,7 @@ export const TOPIC_INNER: Record<string, Inner[]> = {
   ],
   "5G 특화망": [
     { n: "구성 요소", kids: ["5G 주파수", "UPF(User Plane Function)", "MEC(Multi-access Edge Computing)", "gNB"] },
-    { n: "5G 특화망 유형", kids: ["자가구축", "이음 5G 사업자"] },
+    { n: "5G 특화망 유형", kids: ["On-Premise 형", "5G Core CP 공유형", "5G Core 전체 공유형"] },
   ],
   "비지상네트워크(NTN, Non-Terrestrial Networks)": [
     { n: "구성요소", kids: ["저궤도 위성(LEO)", "GEO", "피더 링크(Feeder Link)", "서비스 링크(Service Link)", "위성 간 링크", "Transparent 위성 / Regenerative 위성", "고고도 플랫폼(HAPS)", "드론(UAV)"] },
@@ -175,7 +175,7 @@ export const TOPIC_INNER: Record<string, Inner[]> = {
     { n: "지원 기술", kids: ["테라 헤르츠 대역", "주파수 공유", "통신-컴퓨팅 융합", "네이티브 AI", "안테나 기술"] },
   ],
   "ISAC(Integrated Sensing and Communication)": [
-    { n: "기술 요소", kids: ["응용 서비스", "인프라 및 자원", "RIS", "SLAM(Simultaneous Localization and Mapping)"] },
+    { n: "기술 요소", kids: ["응용 서비스", "통합설계/지능화", "인프라 및 자원", "RIS", "SLAM(Simultaneous Localization and Mapping)"] },
     { n: "기술 구현 과제", kids: ["신호처리", "하드웨어 설계", "스펙트럼 규제", "보안 및 프라이버시"] },
   ],
   "Wi-Fi 7(IEEE 802.11be)": [

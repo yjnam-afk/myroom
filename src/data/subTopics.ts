@@ -82,7 +82,6 @@ export const SUB_TOPICS: SubTopic[] = [
   { name: "IaC(Infrastructure as Code)", parent: "릴리즈 엔지니어링", aliases: ["IaC", "Infrastructure as Code", "Infrastructure-as-Code", "코드형 인프라"] },
   { name: "CBD(Component Based Development)", parent: "소프트웨어 개발 방법론", aliases: ["CBD", "Component Based Development", "컴포넌트 기반 개발"] },
   { name: "오버라이딩·오버로딩", parent: "다형성 (Polymorphism)", aliases: ["오버라이딩", "오버로딩", "Overriding", "Overloading"] },
-  { name: "REST API", parent: "MSA (Micro Service Architecture)", aliases: ["REST API", "RESTful", "REpresentational State Transfer", "Representational State Transfer"] },
   { name: "EA/ITA(Enterprise Architecture)", parent: "IT 거버넌스(IT-Governance)", aliases: ["EA/ITA", "Enterprise Architecture", "정보기술 아키텍처", "엔터프라이즈 아키텍처", "ITA"] },
   { name: "COBIT", parent: "IT 거버넌스(IT-Governance)", aliases: ["COBIT"] },
   // 데이터베이스
@@ -256,7 +255,7 @@ export const SUB_TOPICS: SubTopic[] = [
   { name: "망 분리", parent: "국가 망 보안체계(N2SF)", aliases: ["망 분리", "망분리", "Network Separation"] },
   { name: "로드 밸런싱(Load Balancing)", parent: "CDN(Contents Delivery Network)", aliases: ["Load Balancing", "로드 밸런싱", "로드밸런싱", "부하 분산", "부하분산"] },
   { name: "Service Mesh(서비스 메시)", parent: "클라우드 네이티브(Cloud Native) 참조 아키텍처", aliases: ["Service Mesh", "ServiceMesh", "서비스 메시", "서비스 메쉬", "서비스메시"] },
-  { name: "REST API·Open API", parent: "MSA (Micro Service Architecture)", aliases: ["REST API", "RESTful", "REST", "Open API", "개방형 API", "오픈 API"] },
+  { name: "REST API·Open API", parent: "MSA (Micro Service Architecture)", aliases: ["REST API", "RESTful", "REST", "REpresentational State Transfer", "Representational State Transfer", "Open API", "개방형 API", "오픈 API"] },
   { name: "BaaS·FaaS", parent: "서버리스 아키텍처(Serverless Architecture)", aliases: ["BaaS", "FaaS", "Backend as a Service", "Function as a Service"] },
   { name: "DaaS(Desktop as a Service)", parent: "클라우드 보안인증 등급제(CSAP)", aliases: ["DaaS", "Desktop as a Service"] },
   { name: "Scale-Up·Scale-Out", parent: "오토 스케일링(Auto-Scaling)", aliases: ["Scale-out", "Scale-up", "Scale Out", "Scale Up", "스케일 아웃", "스케일 업", "스케일아웃", "스케일업"] },

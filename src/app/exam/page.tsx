@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui";
 import CopyButton from "@/components/CopyButton";
 import questions from "@/data/questions.json";
 import PeerAnswers from "@/components/PeerAnswers";
-import { isSameQuestion, answersForQuestion, topicChips } from "@/lib/questionAnswers";
+import { useQuestionExtras } from "@/lib/questionExtras";
+import { useDebounced } from "@/lib/useDebounced";
 import ClaudeAnswer from "@/components/ClaudeAnswer";
 import answerIndex from "@/data/examAnswerIndex.json";
-import { matchSubnoteTitle } from "@/lib/matchSubnote";
 import ClearButton from "@/components/ClearButton";
 import { QuestionBadges, QuestionMyNotes } from "@/components/QuestionMeta";
 import { kindOf, roundOf, roundNum } from "@/lib/questionText";
@@ -83,6 +83,142 @@ const KIND_LABEL: Record<string, string> = {
 /** 검색할 때만 보이는 「전체」 탭 — 모든 구분(연습문제 포함)에서 찾는다 */
 const ALL_KIND = "__all";
 
+/** 검색용 글자(지문·과목·출처·회차를 소문자로 이은 것) — 문항마다 한 번만 만든다 */
+const HAY = new WeakMap<Q, string>();
+function hayOf(q: Q): string {
+  let h = HAY.get(q);
+  if (h === undefined) {
+    h = `${q.text}\n${q.category}\n${q.source || ""}\n${roundOf(q)}`.toLowerCase();
+    HAY.set(q, h);
+  }
+  return h;
+}
+
+/** 문항 카드 — 검색어가 바뀌어도 그대로 남는 문항은 다시 그리지 않는다 */
+const ExamCard = memo(function ExamCard({ q, i }: { q: Q; i: number }) {
+  // 수작업 모범답안 우선, 없으면 교재/토픽 자료 기반 자동 생성본.
+  // 수작업 모범답안과 자동 조립본은 라벨을 구분해 보여준다.
+  const hand = HAND.has(q.id);
+  const gen = !hand && GEN.has(q.id);
+  // 템플릿·관련 토픽·답안은 무거워서 한 장씩 차례로 계산해 붙인다(lib/questionExtras)
+  const ex = useQuestionExtras(q);
+  const tpl = ex?.tpl;
+  // 같은 문제가 기출·모의고사에 중복 출제되면 답안 페이지를 공유한다.
+  const sharedFrom = ALIAS[q.id];
+  const sharedLabel = sharedFrom
+    ? ALL.find((x) => x.id === sharedFrom)?.source
+    : undefined;
+  return (
+  <div
+    className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand-300"
+  >
+    <div className="flex items-start gap-3">
+      <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-slate-100 text-xs font-bold text-slate-500">
+        {i + 1}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="whitespace-pre-line text-sm leading-relaxed text-slate-800">
+          {q.text}
+        </p>
+        <div className="mt-1 flex flex-wrap items-center gap-1">
+          <span className="rounded bg-slate-50 px-1.5 py-0.5 text-[10px] text-slate-400">
+            {q.category}
+          </span>
+          {/* 토픽 중요도(교재 ★)·빈출 — 2026-11-01 "기출문제도 토픽 상중하 표시해줘" */}
+          <QuestionBadges id={q.id} />
+        </div>
+      </div>
+    </div>
+    <div className="mt-3 flex flex-wrap gap-2 pl-9">
+      {hand && (
+        <span className="self-center rounded-md bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-700">
+          📘 모범답안 제공
+        </span>
+      )}
+      {sharedLabel && (
+        <span className="self-center rounded-md bg-sky-100 px-2 py-1 text-[10px] font-bold text-sky-700">
+          🔁 {sharedLabel}와 동일 — 답안 공유
+        </span>
+      )}
+      {gen && (
+        <span className="self-center rounded-md bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-500">
+          🧩 조립 답안(자동)
+        </span>
+      )}
+      {tpl && (
+        <Link
+          href={explainHref(tpl)}
+          className="rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700"
+        >
+          📝 답안지 템플릿 →
+        </Link>
+      )}
+      <CopyButton
+        text={q.text}
+        className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
+      />
+    </div>
+
+    {/* 해설집 원본 개념도 — 답안지에 6줄 내로 옮겨 그린다 */}
+    {q.image && (
+      <details className="mt-2">
+        <summary className="cursor-pointer pl-9 text-xs font-semibold text-emerald-700 hover:underline">
+          📐 {q.imageLabel || "해설집 개념도"} 보기
+        </summary>
+        {/* 좁은 화면에서는 글자가 작다 — 누르면 원본 크기로 열린다 */}
+        <a href={q.image} target="_blank" rel="noreferrer" className="mt-2 block">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={q.image}
+            alt={`${q.text.slice(0, 20)} 개념도`}
+            className="w-full max-w-2xl rounded-lg border border-slate-200 bg-white"
+          />
+        </a>
+      </details>
+    )}
+
+    {/* 관련 토픽 — 이 문제로 뭘 공부해야 하는지 바로 연결 */}
+    {(() => {
+      const rel = ex?.chips ?? [];
+      if (!rel.length) return null;
+      return (
+        <div className="mt-2 flex flex-wrap items-center gap-1 pl-9">
+          <span className="text-[10px] font-bold text-slate-400">
+            관련 토픽
+          </span>
+          {rel.map((t) => (
+            <Link
+              key={t}
+              href={explainHref(t)}
+              className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] text-slate-600 hover:border-brand-400 hover:bg-brand-50 hover:text-brand-700"
+            >
+              {t}
+            </Link>
+          ))}
+        </div>
+      );
+    })()}
+
+    {/* 📝 내 정리·내 답안지 — 이 문항 토픽에 걸린 것 */}
+    <div className="pl-9">
+      <QuestionMyNotes id={q.id} />
+    </div>
+
+    {/* 남이 쓴 답안 — 같은 문제이거나, 같은 토픽에 걸린 실제 시험지 스캔과 첨삭 */}
+    {(() => {
+      const peers = ex?.peers ?? [];
+      return peers.length ? (
+        <div className="mt-3 pl-9">
+          <PeerAnswers items={peers} want={q.period} collapsed same={ex?.same ?? []} />
+        </div>
+      ) : null;
+    })()}
+
+    {(hand || gen) && <ClaudeAnswer id={q.id} hand={hand} />}
+  </div>
+  );
+});
+
 export default function ExamPage() {
   const [kind, setKind] = useState<string>(KINDS[0] || "기출");
   const [round, setRound] = useState<string>("전체");
@@ -102,7 +238,8 @@ export default function ExamPage() {
   const inDomain = (q: Q) => domain === "전체" || (domain === "미분류" ? !q.category : q.category === domain);
   // 검색어 — 입력하면 구분·회차·교시 필터를 무시하고 전체 문제에서 찾는다.
   const [query, setQuery] = useState("");
-  const nq = query.trim().toLowerCase();
+  // 찾기는 입력이 잠깐 멈춘 뒤에 — 글자마다 15,000문항을 훑고 목록을 다시 그리면 입력이 버벅인다(2026-12-26 "키워드 검색할때 너무 렉이 심해")
+  const nq = useDebounced(query, 220).trim().toLowerCase();
 
   // 기수(NS 주간 모의고사) — 11기~19기가 섞이면 주차 목록이 수백 줄이라 기수로 먼저 거른다.
   const [cohort, setCohort] = useState<string>("전체");
@@ -156,11 +293,7 @@ export default function ExamPage() {
 
   // 검색 — 지금 탭(구분) 안에서 기수·교시 필터와 함께 찾는다. 회차는 검색 중엔 보지 않는다(기본값이 최신 회차라 너무 좁다).
   // 「전체」 탭(검색할 때만 보임)은 연습문제까지 모든 문제에서 찾는다.
-  const hit = (q: Q) =>
-    q.text.toLowerCase().includes(nq) ||
-    q.category.toLowerCase().includes(nq) ||
-    (q.source || "").toLowerCase().includes(nq) ||
-    roundOf(q).toLowerCase().includes(nq);
+  const hit = (q: Q) => hayOf(q).includes(nq);
   const searchAll = nq && kind === ALL_KIND;
   const hitsByKind = useMemo(() => {
     const m: Record<string, number> = {};
@@ -396,128 +529,9 @@ export default function ExamPage() {
               )}
             </h3>
             <div className="space-y-2">
-              {qs.map((q, i) => {
-                // 수작업 모범답안 우선, 없으면 교재/토픽 자료 기반 자동 생성본.
-                // 수작업 모범답안과 자동 조립본은 라벨을 구분해 보여준다.
-                const hand = HAND.has(q.id);
-                const gen = !hand && GEN.has(q.id);
-                const tpl = matchSubnoteTitle(q.text);
-                // 같은 문제가 기출·모의고사에 중복 출제되면 답안 페이지를 공유한다.
-                const sharedFrom = ALIAS[q.id];
-                const sharedLabel = sharedFrom
-                  ? ALL.find((x) => x.id === sharedFrom)?.source
-                  : undefined;
-                return (
-                <div
-                  key={q.id}
-                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand-300"
-                >
-                  <div className="flex items-start gap-3">
-                    <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-slate-100 text-xs font-bold text-slate-500">
-                      {i + 1}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="whitespace-pre-line text-sm leading-relaxed text-slate-800">
-                        {q.text}
-                      </p>
-                      <div className="mt-1 flex flex-wrap items-center gap-1">
-                        <span className="rounded bg-slate-50 px-1.5 py-0.5 text-[10px] text-slate-400">
-                          {q.category}
-                        </span>
-                        {/* 토픽 중요도(교재 ★)·빈출 — 2026-11-01 "기출문제도 토픽 상중하 표시해줘" */}
-                        <QuestionBadges id={q.id} />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-3 flex flex-wrap gap-2 pl-9">
-                    {hand && (
-                      <span className="self-center rounded-md bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-700">
-                        📘 모범답안 제공
-                      </span>
-                    )}
-                    {sharedLabel && (
-                      <span className="self-center rounded-md bg-sky-100 px-2 py-1 text-[10px] font-bold text-sky-700">
-                        🔁 {sharedLabel}와 동일 — 답안 공유
-                      </span>
-                    )}
-                    {gen && (
-                      <span className="self-center rounded-md bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-500">
-                        🧩 조립 답안(자동)
-                      </span>
-                    )}
-                    {tpl && (
-                      <Link
-                        href={explainHref(tpl)}
-                        className="rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700"
-                      >
-                        📝 답안지 템플릿 →
-                      </Link>
-                    )}
-                    <CopyButton
-                      text={q.text}
-                      className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
-                    />
-                  </div>
-
-                  {/* 해설집 원본 개념도 — 답안지에 6줄 내로 옮겨 그린다 */}
-                  {q.image && (
-                    <details className="mt-2">
-                      <summary className="cursor-pointer pl-9 text-xs font-semibold text-emerald-700 hover:underline">
-                        📐 {q.imageLabel || "해설집 개념도"} 보기
-                      </summary>
-                      {/* 좁은 화면에서는 글자가 작다 — 누르면 원본 크기로 열린다 */}
-                      <a href={q.image} target="_blank" rel="noreferrer" className="mt-2 block">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={q.image}
-                          alt={`${q.text.slice(0, 20)} 개념도`}
-                          className="w-full max-w-2xl rounded-lg border border-slate-200 bg-white"
-                        />
-                      </a>
-                    </details>
-                  )}
-
-                  {/* 관련 토픽 — 이 문제로 뭘 공부해야 하는지 바로 연결 */}
-                  {(() => {
-                    const rel = topicChips(q.text);
-                    if (!rel.length) return null;
-                    return (
-                      <div className="mt-2 flex flex-wrap items-center gap-1 pl-9">
-                        <span className="text-[10px] font-bold text-slate-400">
-                          관련 토픽
-                        </span>
-                        {rel.map((t) => (
-                          <Link
-                            key={t}
-                            href={explainHref(t)}
-                            className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] text-slate-600 hover:border-brand-400 hover:bg-brand-50 hover:text-brand-700"
-                          >
-                            {t}
-                          </Link>
-                        ))}
-                      </div>
-                    );
-                  })()}
-
-                  {/* 📝 내 정리·내 답안지 — 이 문항 토픽에 걸린 것 */}
-                  <div className="pl-9">
-                    <QuestionMyNotes id={q.id} />
-                  </div>
-
-                  {/* 남이 쓴 답안 — 같은 문제이거나, 같은 토픽에 걸린 실제 시험지 스캔과 첨삭 */}
-                  {(() => {
-                    const peers = answersForQuestion(q.text, q.id, q.period);
-                    return peers.length ? (
-                      <div className="mt-3 pl-9">
-                        <PeerAnswers items={peers} want={q.period} collapsed same={peers.filter((a) => isSameQuestion(a, q.text, q.id)).map((a) => a.id)} />
-                      </div>
-                    ) : null;
-                  })()}
-
-                  {(hand || gen) && <ClaudeAnswer id={q.id} hand={hand} />}
-                </div>
-                );
-              })}
+              {qs.map((q, i) => (
+                <ExamCard key={q.id} q={q} i={i} />
+              ))}
             </div>
           </section>
         ))}

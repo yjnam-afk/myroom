@@ -1,14 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import Link from "next/link";
 import { PageHeader, Button } from "@/components/ui";
 import ShareButton from "@/components/ShareButton";
 import CopyButton from "@/components/CopyButton";
 import questions from "@/data/questions.json";
 import PeerAnswers from "@/components/PeerAnswers";
-import { isSameQuestion, answersForQuestion, topicChips } from "@/lib/questionAnswers";
-import { matchSubnoteTitle } from "@/lib/matchSubnote";
+import { useQuestionExtras } from "@/lib/questionExtras";
 import { TIERS, type Tier, PRIOS, type Prio, freqTier, prioOf, FREQ_DESC, PRIO_STARS, ODDS, ODDS_TIERS, type OddsTier, oddsTier } from "@/lib/questionMeta";
 import { QuestionBadges, QuestionMyNotes } from "@/components/QuestionMeta";
 import { kindOf, roundOf } from "@/lib/questionText";
@@ -94,6 +93,111 @@ function AllToggle({ size, total, onAll, onNone }: { size: number; total: number
   );
 }
 
+/** 문항마다 한 번만 뽑아 두는 거르기 값(출처 · 과목 · 빈출 · 중요도 · 출제 가능성) */
+type Attr = { q: Q; kind: string; dom: string; tier: Tier; prio: Prio; odds: OddsTier };
+let ATTRS: Attr[] | null = null;
+const attrs = () =>
+  (ATTRS ??= POOL.map((q) => ({ q, kind: kindOf(q), dom: domKey(q), tier: freqTier(q.id), prio: prioOf(q.id), odds: oddsTier(q.id) })));
+
+/** 뽑힌 문항 카드 — 거르기 칩을 눌러도 다시 그리지 않고, 템플릿·답안·칩은 한 장씩 차례로 계산해 붙인다(lib/questionExtras) */
+const BankCard = memo(function BankCard({ q, i }: { q: Q; i: number }) {
+  const ex = useQuestionExtras(q);
+  return (
+    <li className="rounded-xl border border-slate-100 bg-slate-50/60 p-4">
+      <div className="flex items-start gap-3">
+        <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-800 text-xs font-bold text-white">
+          {i + 1}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="whitespace-pre-line text-sm leading-relaxed text-slate-800">
+            {q.text}
+          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <span
+              className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${KIND_BADGE[kindOf(q)]}`}
+            >
+              {kindOf(q)}
+            </span>
+            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">
+              {roundOf(q)} · {q.period}
+            </span>
+            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">
+              {q.category}
+            </span>
+            <QuestionBadges id={q.id} />
+            <CopyButton
+              text={q.text}
+              className="ml-auto rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-500 hover:bg-slate-100"
+            />
+            {ex?.tpl && (
+              <Link
+                href={explainHref(ex.tpl)}
+                className="rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-emerald-700"
+              >
+                📝 답안지 템플릿 →
+              </Link>
+            )}
+          </div>
+        {/* 해설집 원본 개념도 — 답안지에 6줄 내로 옮겨 그린다 */}
+        {q.image && (
+          <details className="mt-2">
+            <summary className="cursor-pointer text-xs font-semibold text-emerald-700 hover:underline">
+              📐 {q.imageLabel || "해설집 개념도"} 보기
+            </summary>
+            {/* 좁은 화면에서는 글자가 작다 — 누르면 원본 크기로 열린다 */}
+            <a href={q.image} target="_blank" rel="noreferrer" className="mt-2 block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={q.image}
+                alt={`${q.text.slice(0, 20)} 개념도`}
+                className="w-full max-w-2xl rounded-lg border border-slate-200 bg-white"
+              />
+            </a>
+          </details>
+        )}
+
+          {/* 📝 내 정리·내 답안지 — 이 문항 토픽에 걸린 것 */}
+          <QuestionMyNotes id={q.id} />
+
+          {/* 남이 쓴 답안 — 같은 문제이거나, 같은 토픽에 걸린 실제 시험지가 있으면. */}
+          {(() => {
+            const found = ex?.peers ?? [];
+            if (!found.length) return null;
+            return (
+              <div className="mt-2">
+                <PeerAnswers items={found} want={q.period} collapsed same={ex?.same ?? []} />
+              </div>
+            );
+          })()}
+
+          {/* 관련 토픽 — 이 문제로 뭘 공부해야 하는지 바로 연결 */}
+          {(() => {
+            const rel = ex?.chips ?? [];
+            if (!rel.length) return null;
+            return (
+              <div className="mt-1.5 flex flex-wrap items-center gap-1">
+                <span className="text-[10px] font-bold text-slate-400">
+                  관련 토픽
+                </span>
+                {rel.map((t) => (
+                  <Link
+                    key={t}
+                    href={explainHref(t)}
+                    className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] text-slate-600 hover:border-brand-400 hover:bg-brand-50 hover:text-brand-700"
+                  >
+                    {t}
+                  </Link>
+                ))}
+              </div>
+            );
+          })()}
+
+        </div>
+      </div>
+    </li>
+  );
+});
+
 export default function BankPage() {
   const [mode, setMode] = useState<(typeof MODES)[number]>(MODES[0]);
   const [count, setCount] = useState<number>(MODES[0].def);
@@ -107,19 +211,28 @@ export default function BankPage() {
   const [drew, setDrew] = useState(false);
 
   // 현재 조건(교시·출처)에 맞는 후보 풀.
-  const candidates = useMemo(
-    () =>
-      POOL.filter(
-        (q) =>
-          (mode.periods as readonly string[]).includes(q.period) &&
-          srcs.has(kindOf(q)) &&
-          tiers.has(freqTier(q.id)) &&
-          prios.has(prioOf(q.id)) &&
-          doms.has(domKey(q)) &&
-          odds.has(oddsTier(q.id)),
-      ),
-    [mode, srcs, tiers, prios, doms, odds],
-  );
+  // 칩마다 붙는 개수도 여기서 한 번 훑어 같이 센다 — 예전엔 칩마다(35개) 전체 문항을 따로 훑어, 칩 하나 누를 때마다 버벅였다(2026-12-26).
+  const { candidates, nKind, nOdds, nDom, nPrio, nTier } = useMemo(() => {
+    const candidates: Q[] = [];
+    const nKind: Record<string, number> = {};
+    const nOdds: Record<string, number> = {};
+    const nDom: Record<string, number> = {};
+    const nPrio: Record<string, number> = {};
+    const nTier: Record<string, number> = {};
+    const inc = (m: Record<string, number>, k: string) => { m[k] = (m[k] ?? 0) + 1; };
+    const periods = mode.periods as readonly string[];
+    for (const a of attrs()) {
+      if (!periods.includes(a.q.period)) continue;
+      inc(nKind, a.kind);
+      const s = srcs.has(a.kind), d = doms.has(a.dom), t = tiers.has(a.tier), p = prios.has(a.prio), o = odds.has(a.odds);
+      if (s && d && t && p) inc(nOdds, a.odds);
+      if (s && t && p && o) inc(nDom, a.dom);
+      if (s && d && t && o) inc(nPrio, a.prio);
+      if (s && d && p && o) inc(nTier, a.tier);
+      if (s && d && t && p && o) candidates.push(a.q);
+    }
+    return { candidates, nKind, nOdds, nDom, nPrio, nTier };
+  }, [mode, srcs, tiers, prios, doms, odds]);
 
   function draw() {
     setDrawn(shuffle(candidates).slice(0, Math.min(count, candidates.length)));
@@ -158,7 +271,6 @@ export default function BankPage() {
     setPrios(next);
   }
 
-  const inScope = (q: Q) => (mode.periods as readonly string[]).includes(q.period) && srcs.has(kindOf(q)) && doms.has(domKey(q));
 
   function pickMode(m: (typeof MODES)[number]) {
     setMode(m);
@@ -205,9 +317,7 @@ export default function BankPage() {
           <div className="flex flex-wrap gap-2">
             {KINDS.map((k) => {
               const on = srcs.has(k);
-              const n = POOL.filter(
-                (q) => (mode.periods as readonly string[]).includes(q.period) && kindOf(q) === k,
-              ).length;
+              const n = nKind[k] ?? 0;
               return (
                 <button
                   key={k}
@@ -238,9 +348,7 @@ export default function BankPage() {
           <div className="flex flex-wrap gap-2">
             {ODDS_TIERS.map((t) => {
               const on = odds.has(t);
-              const n = POOL.filter(
-                (q) => inScope(q) && tiers.has(freqTier(q.id)) && prios.has(prioOf(q.id)) && oddsTier(q.id) === t,
-              ).length;
+              const n = nOdds[t] ?? 0;
               return (
                 <button
                   key={t}
@@ -273,9 +381,7 @@ export default function BankPage() {
           <div className="flex flex-wrap gap-2">
             {DOMAIN_KEYS.map((d) => {
               const on = doms.has(d);
-              const n = POOL.filter(
-                (q) => (mode.periods as readonly string[]).includes(q.period) && srcs.has(kindOf(q)) && tiers.has(freqTier(q.id)) && prios.has(prioOf(q.id)) && odds.has(oddsTier(q.id)) && domKey(q) === d,
-              ).length;
+              const n = nDom[d] ?? 0;
               if (!n && (d === "신기술" || d === "미분류")) return null;
               return (
                 <button
@@ -307,7 +413,7 @@ export default function BankPage() {
           <div className="flex flex-wrap gap-2">
             {PRIOS.map((t) => {
               const on = prios.has(t);
-              const n = POOL.filter((q) => inScope(q) && tiers.has(freqTier(q.id)) && odds.has(oddsTier(q.id)) && prioOf(q.id) === t).length;
+              const n = nPrio[t] ?? 0;
               return (
                 <button
                   key={t}
@@ -335,7 +441,7 @@ export default function BankPage() {
           <div className="flex flex-wrap gap-2">
             {TIERS.map((t) => {
               const on = tiers.has(t);
-              const n = POOL.filter((q) => inScope(q) && prios.has(prioOf(q.id)) && odds.has(oddsTier(q.id)) && freqTier(q.id) === t).length;
+              const n = nTier[t] ?? 0;
               return (
                 <button
                   key={t}
@@ -439,98 +545,7 @@ export default function BankPage() {
 
           <ol className="space-y-4">
             {drawn.map((q, i) => (
-              <li key={q.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-4">
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-800 text-xs font-bold text-white">
-                    {i + 1}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="whitespace-pre-line text-sm leading-relaxed text-slate-800">
-                      {q.text}
-                    </p>
-                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                      <span
-                        className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${KIND_BADGE[kindOf(q)]}`}
-                      >
-                        {kindOf(q)}
-                      </span>
-                      <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">
-                        {roundOf(q)} · {q.period}
-                      </span>
-                      <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">
-                        {q.category}
-                      </span>
-                      <QuestionBadges id={q.id} />
-                      <CopyButton
-                        text={q.text}
-                        className="ml-auto rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-500 hover:bg-slate-100"
-                      />
-                      {matchSubnoteTitle(q.text) && (
-                        <Link
-                          href={explainHref(matchSubnoteTitle(q.text)!)}
-                          className="rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-emerald-700"
-                        >
-                          📝 답안지 템플릿 →
-                        </Link>
-                      )}
-                    </div>
-                  {/* 해설집 원본 개념도 — 답안지에 6줄 내로 옮겨 그린다 */}
-                  {q.image && (
-                    <details className="mt-2">
-                      <summary className="cursor-pointer text-xs font-semibold text-emerald-700 hover:underline">
-                        📐 {q.imageLabel || "해설집 개념도"} 보기
-                      </summary>
-                      {/* 좁은 화면에서는 글자가 작다 — 누르면 원본 크기로 열린다 */}
-                      <a href={q.image} target="_blank" rel="noreferrer" className="mt-2 block">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={q.image}
-                          alt={`${q.text.slice(0, 20)} 개념도`}
-                          className="w-full max-w-2xl rounded-lg border border-slate-200 bg-white"
-                        />
-                      </a>
-                    </details>
-                  )}
-
-                    {/* 📝 내 정리·내 답안지 — 이 문항 토픽에 걸린 것 */}
-                    <QuestionMyNotes id={q.id} />
-
-                    {/* 남이 쓴 답안 — 같은 문제이거나, 같은 토픽에 걸린 실제 시험지가 있으면. */}
-                    {(() => {
-                      const found = answersForQuestion(q.text, q.id, q.period);
-                      if (!found.length) return null;
-                      return (
-                        <div className="mt-2">
-                          <PeerAnswers items={found} want={q.period} collapsed same={found.filter((a) => isSameQuestion(a, q.text, q.id)).map((a) => a.id)} />
-                        </div>
-                      );
-                    })()}
-
-                    {/* 관련 토픽 — 이 문제로 뭘 공부해야 하는지 바로 연결 */}
-                    {(() => {
-                      const rel = topicChips(q.text);
-                      if (!rel.length) return null;
-                      return (
-                        <div className="mt-1.5 flex flex-wrap items-center gap-1">
-                          <span className="text-[10px] font-bold text-slate-400">
-                            관련 토픽
-                          </span>
-                          {rel.map((t) => (
-                            <Link
-                              key={t}
-                              href={explainHref(t)}
-                              className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] text-slate-600 hover:border-brand-400 hover:bg-brand-50 hover:text-brand-700"
-                            >
-                              {t}
-                            </Link>
-                          ))}
-                        </div>
-                      );
-                    })()}
-
-                  </div>
-                </div>
-              </li>
+              <BankCard key={q.id} q={q} i={i} />
             ))}
           </ol>
 
