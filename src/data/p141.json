@@ -1,0 +1,402 @@
+{
+ "p141-001": {
+  "domain": "경영전략",
+  "topic": "에이전틱 커머스(Agentic Commerce)"
+ },
+ "p141-002": {
+  "domain": "인공지능",
+  "topic": "범정부 AI공통기반"
+ },
+ "p141-003": {
+  "domain": "인공지능",
+  "topic": "AgentOps"
+ },
+ "p141-004": {
+  "domain": "소프트웨어공학",
+  "topic": "AI-DLC(AI-Driven Development Life Cycle)"
+ },
+ "p141-005": {
+  "domain": "소프트웨어공학",
+  "topic": "정보시스템 표준운영절차(SOP)"
+ },
+ "p141-006": {
+  "domain": "소프트웨어공학",
+  "topic": "전자정부 표준프레임워크 5.0"
+ },
+ "p141-007": {
+  "domain": "소프트웨어공학",
+  "topic": "획득가치 관리(EVM)"
+ },
+ "p141-008": {
+  "domain": "소프트웨어공학",
+  "topic": "SDD(Spec-Driven Development)"
+ },
+ "p141-009": {
+  "domain": "디지털서비스",
+  "topic": "지오패트리에이션(Geopatriation)"
+ },
+ "p141-010": {
+  "domain": "디지털서비스",
+  "topic": "SDV와 ADV(AI-Defined Vehicle)"
+ },
+ "p141-011": {
+  "domain": "네트워크",
+  "topic": "AI-RAN(Artificial Intelligence in Radio Access Network)"
+ },
+ "p141-012": {
+  "domain": "네트워크",
+  "topic": "O-RAN(Open RAN)"
+ },
+ "p141-013": {
+  "domain": "디지털서비스",
+  "topic": "소버린테크(SovTech)"
+ },
+ "p141-014": {
+  "domain": "보안",
+  "topic": "CNAPP(Cloud-Native Application Protection Platform)"
+ },
+ "p141-015": {
+  "domain": "보안",
+  "topic": "정보보호공시제도"
+ },
+ "p141-016": {
+  "domain": "보안",
+  "topic": "FIDO 2.0과 패스키(Passkey) 비교"
+ },
+ "p141-017": {
+  "domain": "보안",
+  "topic": "선제적 사이버 보안(Preemptive Cybersecurity)"
+ },
+ "p141-018": {
+  "domain": "보안",
+  "topic": "C2PA(Content Provenance and Authenticity)"
+ },
+ "p141-019": {
+  "domain": "보안",
+  "topic": "HNDL(Harvest Now Decrypt Later) 공격"
+ },
+ "p141-020": {
+  "domain": "보안",
+  "topic": "MITRE ATLAS 매트릭스"
+ },
+ "p141-021": {
+  "domain": "보안",
+  "topic": "SDP(Software Defined Perimeter)"
+ },
+ "p141-022": {
+  "domain": "보안",
+  "topic": "AIBOM(AI Bill of Materials)"
+ },
+ "p141-023": {
+  "domain": "보안",
+  "topic": "오펜시브 AI(Offensive AI)"
+ },
+ "p141-024": {
+  "domain": "보안",
+  "topic": "가명정보 처리 가이드라인(2026 전면 개정)"
+ },
+ "p141-025": {
+  "domain": "보안",
+  "topic": "AI-SPM(AI Security Posture Management)"
+ },
+ "p141-026": {
+  "domain": "보안",
+  "topic": "SLSA(Supply-chain Levels for Software Artifacts)"
+ },
+ "p141-027": {
+  "domain": "데이터베이스",
+  "topic": "함수적 종속성(Functional Dependency)"
+ },
+ "p141-028": {
+  "domain": "데이터베이스",
+  "topic": "데이터 패브릭과 데이터 메시 비교"
+ },
+ "p141-029": {
+  "domain": "데이터베이스",
+  "topic": "DQ 인증 가이드라인"
+ },
+ "p141-030": {
+  "domain": "데이터베이스",
+  "topic": "2PC와 SAGA 패턴 비교"
+ },
+ "p141-031": {
+  "domain": "컴퓨터구조",
+  "topic": "기밀 컴퓨팅 (CC, Confidential Computing)"
+ },
+ "p141-032": {
+  "domain": "컴퓨터구조",
+  "topic": "PIM(Processing in Memory)"
+ },
+ "p141-033": {
+  "domain": "컴퓨터구조",
+  "topic": "DPU(Data Processing Unit)"
+ },
+ "p141-034": {
+  "domain": "운영체제",
+  "topic": "문맥교환(Context Switching)"
+ },
+ "p141-035": {
+  "domain": "확률·통계",
+  "topic": "상관분석(Correlation Analysis)"
+ },
+ "p141-036": {
+  "domain": "확률·통계",
+  "topic": "분산분석(ANOVA)"
+ },
+ "p141-037": {
+  "domain": "인공지능",
+  "topic": "AI 에이전트 설계 디자인패턴"
+ },
+ "p141-038": {
+  "domain": "인공지능",
+  "topic": "루프 엔지니어링 (Loop Engineering)"
+ },
+ "p141-039": {
+  "domain": "인공지능",
+  "topic": "컨텍스트 엔지니어링(Context Engineering)"
+ },
+ "p141-040": {
+  "domain": "인공지능",
+  "topic": "MCP와 A2A 프로토콜"
+ },
+ "p141-041": {
+  "domain": "인공지능",
+  "topic": "Shadow AI"
+ },
+ "p141-042": {
+  "domain": "인공지능",
+  "topic": "인공지능 가드레일(AI Guardrails)"
+ },
+ "p141-043": {
+  "domain": "인공지능",
+  "topic": "월드 모델(World Model)"
+ },
+ "p141-044": {
+  "domain": "인공지능",
+  "topic": "Graph RAG"
+ },
+ "p141-045": {
+  "domain": "인공지능",
+  "topic": "AI 네이티브 개발 플랫폼 (AI-Native Development Platforms)"
+ },
+ "p141-046": {
+  "domain": "인공지능",
+  "topic": "AI풀스택(AI Full Stack)"
+ },
+ "p141-047": {
+  "domain": "인공지능",
+  "topic": "Agentic RAG (Retrieval-Augmented Generation)"
+ },
+ "p141-048": {
+  "domain": "인공지능",
+  "topic": "AI 오케스트레이션(AI Orchestration)"
+ },
+ "p141-049": {
+  "domain": "인공지능",
+  "topic": "대규모 정량 모델(LQM, Large Quantitative Model)"
+ },
+ "p141-050": {
+  "domain": "인공지능",
+  "topic": "모델 붕괴(Model Collapse)"
+ },
+ "p141-051": {
+  "domain": "경영전략",
+  "topic": "AI 에이전트 신원(AI Agent Identity)"
+ },
+ "p141-052": {
+  "domain": "경영전략",
+  "topic": "정보화 투자관리 가이드 및 ISP/ISMP 산출"
+ },
+ "p141-053": {
+  "domain": "경영전략",
+  "topic": "공공 SLA 의무화와 정보시스템 등급별 재해복구(국정자원 화재 후속)"
+ },
+ "p141-054": {
+  "domain": "경영전략",
+  "topic": "AI 사업 정보시스템 감리(감리 프레임워크 V3.0)"
+ },
+ "p141-055": {
+  "domain": "소프트웨어공학",
+  "topic": "AI-DLC 기반 PM 역할 및 품질관리"
+ },
+ "p141-056": {
+  "domain": "소프트웨어공학",
+  "topic": "AI·SW사업 대가체계 및 SNAP"
+ },
+ "p141-057": {
+  "domain": "소프트웨어공학",
+  "topic": "MSA 장애 격리(서킷 브레이커·Bulkhead)"
+ },
+ "p141-058": {
+  "domain": "소프트웨어공학",
+  "topic": "AI 기반 생성 코드 기술부채와 품질 통제"
+ },
+ "p141-059": {
+  "domain": "소프트웨어공학",
+  "topic": "SW진흥법 개정(과업변경·적정대가)"
+ },
+ "p141-060": {
+  "domain": "소프트웨어공학",
+  "topic": "SDD(Spec-Driven Development)"
+ },
+ "p141-061": {
+  "domain": "소프트웨어공학",
+  "topic": "CPM 임계경로(Critical Path) 계산"
+ },
+ "p141-062": {
+  "domain": "디지털서비스",
+  "topic": "마이데이터"
+ },
+ "p141-063": {
+  "domain": "디지털서비스",
+  "topic": "FinOps와 FOCUS"
+ },
+ "p141-064": {
+  "domain": "디지털서비스",
+  "topic": "AP2(Agent Payments Protocol)"
+ },
+ "p141-065": {
+  "domain": "네트워크",
+  "topic": "IMT-2030 및 TN-NTN 통합 네트워크"
+ },
+ "p141-066": {
+  "domain": "네트워크",
+  "topic": "자율 네트워크(Autonomous Network)"
+ },
+ "p141-067": {
+  "domain": "네트워크",
+  "topic": "ISAC(Integrated Sensing and Communication)"
+ },
+ "p141-068": {
+  "domain": "보안",
+  "topic": "SW 공급망 공격"
+ },
+ "p141-069": {
+  "domain": "보안",
+  "topic": "양자내성암호(PQC) 전환 전략"
+ },
+ "p141-070": {
+  "domain": "보안",
+  "topic": "개인정보의 안전성 확보조치 기준 개정 및 망분리"
+ },
+ "p141-071": {
+  "domain": "보안",
+  "topic": "ISMS-P"
+ },
+ "p141-072": {
+  "domain": "보안",
+  "topic": "개정 정보통신망법(CISO 거버넌스·과징금·침해사고 대응)"
+ },
+ "p141-073": {
+  "domain": "보안",
+  "topic": "AI 보안 레드티밍(AI Security Red Teaming)"
+ },
+ "p141-074": {
+  "domain": "보안",
+  "topic": "OWASP Top 10 For Agentic Applications 2026"
+ },
+ "p141-075": {
+  "domain": "보안",
+  "topic": "국정원 AI 보안 가이드북·KISA AI 보안 안내서"
+ },
+ "p141-076": {
+  "domain": "보안",
+  "topic": "EU 사이버복원력법(CRA)"
+ },
+ "p141-077": {
+  "domain": "보안",
+  "topic": "접근제어와 제로트러스트(AI 에이전트·NHI 권한 통제)"
+ },
+ "p141-078": {
+  "domain": "보안",
+  "topic": "국가 망 보안체계(N2SF) 도입·적용"
+ },
+ "p141-079": {
+  "domain": "보안",
+  "topic": "AI 도입 시 개인정보 영향평가(고시 개정)"
+ },
+ "p141-080": {
+  "domain": "보안",
+  "topic": "OWASP Top 10:2025"
+ },
+ "p141-081": {
+  "domain": "보안",
+  "topic": "생성형 AI 개발·활용을 위한 개인정보 처리 안내서"
+ },
+ "p141-082": {
+  "domain": "데이터베이스",
+  "topic": "DB 회복기법(WAL·ARIES)"
+ },
+ "p141-083": {
+  "domain": "데이터베이스",
+  "topic": "DB 동시성제어(격리수준·주요 기법)"
+ },
+ "p141-084": {
+  "domain": "데이터베이스",
+  "topic": "한국형 데이터 스페이스(K-Data Space)"
+ },
+ "p141-085": {
+  "domain": "데이터베이스",
+  "topic": "AI-Ready 공공데이터 관리체계"
+ },
+ "p141-086": {
+  "domain": "데이터베이스",
+  "topic": "Data Lakehouse 아키텍처"
+ },
+ "p141-087": {
+  "domain": "컴퓨터구조",
+  "topic": "메모리 벽(Memory Wall)"
+ },
+ "p141-088": {
+  "domain": "자료구조",
+  "topic": "B트리와 B+트리(삽입·삭제)"
+ },
+ "p141-089": {
+  "domain": "자료구조",
+  "topic": "최소 신장 트리(MST, Minimum Spanning Tree)"
+ },
+ "p141-090": {
+  "domain": "확률·통계",
+  "topic": "이산형·연속형 확률변수와 확률분포"
+ },
+ "p141-091": {
+  "domain": "인공지능",
+  "topic": "소버린 AI(Sovereign AI)"
+ },
+ "p141-092": {
+  "domain": "인공지능",
+  "topic": "인공지능 투명성 확보 가이드라인"
+ },
+ "p141-093": {
+  "domain": "인공지능",
+  "topic": "고영향 인공지능 영향 평가"
+ },
+ "p141-094": {
+  "domain": "인공지능",
+  "topic": "피지컬 AI"
+ },
+ "p141-095": {
+  "domain": "인공지능",
+  "topic": "시각-언어-행동(VLA: Vision-Language-Action) 모델"
+ },
+ "p141-096": {
+  "domain": "인공지능",
+  "topic": "온톨로지와 지식그래프 기반 지능형 서비스"
+ },
+ "p141-097": {
+  "domain": "인공지능",
+  "topic": "하네스 엔지니어링(Harness Engineering)"
+ },
+ "p141-098": {
+  "domain": "인공지능",
+  "topic": "MCP·A2A 보안위협과 대응"
+ },
+ "p141-099": {
+  "domain": "인공지능",
+  "topic": "컴퓨터 활용형 에이전트(CUA, Computer-Using Agent)"
+ },
+ "p141-100": {
+  "domain": "인공지능",
+  "topic": "리워드 해킹(Reward Hacking)"
+ }
+}

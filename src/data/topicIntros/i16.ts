@@ -74,7 +74,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-32": {
     lead: "신뢰 호스트로 위장하는 공격, IP Spoofing",
-    defShort: "출발지 주소 미검증 취약점 악용해 IP를 위조, IP 기반 인증 무력화하는 기법",
+    defShort: "출발지 주소 미검증 취약점 악용해 IP를 위조, IP 기반 인증 무력화하는 공격",
     features: ["주소 위조", "ISN 랜덤화", "인그레스 필터"],
   },
   "sec-337": {
@@ -109,7 +109,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-344": {
     lead: "침해사고 추적의 근거, utmp·wtmp·history",
-    defShort: "현재 접속자·로그인 이력·입력 명령어를 기록하는 유닉스 계열 로그 체계",
+    defShort: "현재 접속자·로그인 이력·입력 명령어를 기록하는 유닉스 계열 로그 파일",
     features: ["접속 기록", "명령어 이력", "책임 추적성"],
   },
   "sec-345": {
@@ -124,12 +124,12 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-347": {
     lead: "안전한 메일을 위한 S/MIME, 이메일 보안 프로토콜",
-    defShort: "MIME 메일에 인증서 암호화·서명 적용해 기밀성·부인방지 제공하는 기술",
+    defShort: "MIME 메일에 인증서 암호화·서명 적용해 기밀성·부인방지 제공 프로토콜",
     features: ["전자서명", "X.509 인증서", "부인방지"],
   },
   "sec-35": {
     lead: "MAC 테이블을 노리는, ARP poisoning",
-    defShort: "인증 없는 ARP 응답 위조해 MAC 테이블 오염시키고 트래픽을 가로채는 기법",
+    defShort: "인증 없는 ARP 응답 위조해 MAC 테이블 오염시키고 트래픽을 가로채는 공격",
     features: ["ARP 위조", "MAC 오염", "정적 ARP 대응"],
   },
   "sec-352": {
@@ -149,17 +149,17 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-355": {
     lead: "공공 블록체인 구축 지침, 블록체인 암호기술 가이드라인",
-    defShort: "국가·공공기관 블록체인 구축을 위한 암호·계정·합의 17개 준수 기준 지침",
+    defShort: "국가·공공기관 블록체인 구축 암호·계정·합의 17개 준수 기준 가이드라인",
     features: ["17개 기준", "암호모듈 검증", "합의 프로토콜"],
   },
   "sec-356": {
     lead: "SW 안전 확보의 길잡이, 소프트웨어 안전진단 가이드",
-    defShort: "국가·공공기관이 SW 안전 진단 기획·수행할 때 참고하는 절차 중심 지침서",
+    defShort: "국가·공공기관이 SW 안전 진단 기획·수행할 때 참고하는 절차 중심 가이드",
     features: ["진단 절차", "진단 기법", "템플릿 제공"],
   },
   "sec-359": {
     lead: "워크로드 중심 클라우드 보안, CWPP",
-    defShort: "하이브리드·멀티 클라우드 워크로드를 8대 기능으로 보호하는 보안 체계",
+    defShort: "하이브리드·멀티 클라우드 워크로드 8대 기능으로 보호하는 보안 플랫폼",
     features: ["취약점 관리", "세그멘테이션", "워크로드 EDR"],
   },
   "sec-37": {
@@ -244,7 +244,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-75": {
     lead: "IoT를 좀비로 만든, Mirai 봇넷",
-    defShort: "디폴트 계정 취약점으로 IoT 기기를 좀비화해 트래픽을 유발하는 DDoS 공격",
+    defShort: "디폴트 계정 취약점으로 IoT 기기를 좀비화해 트래픽을 유발하는 DDoS 봇넷",
     features: ["IoT 감염", "디폴트 계정", "C&C 통제"],
   },
   "sec-76": {
@@ -254,7 +254,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-77": {
     lead: "DNS를 속이는 진화형 피싱, 파밍(Pharming)",
-    defShort: "도메인 탈취나 DNS 변조로 진짜 사이트로 오인 유도해 개인정보 훔치는 기법",
+    defShort: "도메인 탈취나 DNS 변조로 진짜 사이트로 오인 유도해 개인정보 훔치는 공격",
     features: ["DNS 변조", "도메인 탈취", "OTP 대응"],
   },
   "sec-80": {
@@ -309,7 +309,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "alg-11": {
     lead: "완전이진트리 기반 정렬, 힙정렬",
-    defShort: "키 값이 가장 크거나 작은 노드 찾는 완전이진트리 활용 O(N log N) 정렬 기법",
+    defShort: "키 값 가장 크거나 작은 노드 찾는 완전이진트리 O(N log N) 정렬 알고리즘",
     features: ["힙 구성", "루트 추출", "O(1) 공간"],
   },
   "alg-19": {
@@ -324,7 +324,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "alg-21": {
     lead: "모든 쌍 최단경로, 플로이드와샬 알고리즘",
-    defShort: "경유 정점 늘려가며 행렬 갱신해 모든 정점 쌍 최단경로 구하는 동적계획법",
+    defShort: "경유 정점 늘려 행렬 갱신해 모든 쌍 최단경로 구하는 동적계획법 알고리즘",
     features: ["동적계획법", "행렬 갱신", "모든 정점 쌍"],
   },
   "alg-25": {
@@ -339,7 +339,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "alg-27": {
     lead: "반복 데이터 압축, Run-Length Coding",
-    defShort: "반복 데이터를 반복문자와 횟수로 치환해 탈출문자로 구분하는 비손실 압축",
+    defShort: "반복 데이터 반복문자·횟수로 치환, 탈출문자 구분하는 비손실 압축 기법",
     features: ["반복문자", "탈출문자", "무손실"],
   },
   "alg-29": {
@@ -364,7 +364,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "alg-8": {
     lead: "분할정복 기반 고속 정렬, 퀵정렬",
-    defShort: "Pivot 기준 작은 값과 큰 값을 좌우로 분할하며 재귀 정렬하는 분할정복 기법",
+    defShort: "Pivot 기준 작은 값·큰 값 좌우 분할하며 재귀하는 분할정복 정렬 알고리즘",
     features: ["Pivot 분할", "재귀 정렬", "평균 NlogN"],
   },
   "ca-101": {

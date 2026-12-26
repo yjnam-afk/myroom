@@ -9,7 +9,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "dm-0": {
     lead: "데이터 차이의 정량화 체계, 거리 공식",
-    defShort: "데이터 사이 차이와 닮음을 재는 척도 총칭으로 자료 유형별로 선택해 쓴다",
+    defShort: "자료 유형별로 선택해 쓰는 데이터 사이 차이와 닮음을 재는 척도 총칭",
     features: ["수치형 거리", "유사도 계열", "유형별 선택"],
   },
   "dm-1": {

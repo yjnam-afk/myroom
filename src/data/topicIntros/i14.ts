@@ -114,7 +114,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-368": {
     lead: "차량 SW 표준 플랫폼, AUTOSAR",
-    defShort: "계층 구조와 표준 인터페이스로 ECU SW 재사용성을 확보하는 전장 플랫폼",
+    defShort: "계층 구조와 표준 인터페이스로 ECU SW 재사용성 확보하는 전장 SW 아키텍처",
     features: ["계층형 구조", "RTE 분리", "HW 추상화"],
   },
   "ds-369": {
@@ -194,7 +194,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-385": {
     lead: "딥러닝으로 달리는 차, 자율주행 인공지능 기술",
-    defShort: "센서 데이터를 딥러닝으로 처리해 인지·판단·제어하는 자율주행 인공지능",
+    defShort: "센서 데이터를 딥러닝 처리해 인지·판단·제어하는 자율주행 인공지능 기술",
     features: ["센서 퓨전", "딥러닝 인지", "경로 계획"],
   },
   "ds-386": {
@@ -274,7 +274,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-417": {
     lead: "누르는 힘까지 읽는 화면, 3D 터치기술",
-    defShort: "평면 좌표에 압력·근접 Z축 정보를 더해 입력을 세분화하는 인터페이스",
+    defShort: "평면 좌표에 압력·근접 Z축 정보 더해 입력을 세분화하는 인터페이스 기술",
     features: ["압력 감지", "Z축 입력", "햅틱 연동"],
   },
   "ds-419": {
@@ -299,7 +299,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-423": {
     lead: "전방위를 담는 카메라, 360도 카메라",
-    defShort: "여러 광각 렌즈 영상을 정합·스티칭해 전방위 구면 영상을 생성하는 기술",
+    defShort: "여러 광각 렌즈 영상을 정합·스티칭해 전방위 구면 영상 생성하는 카메라",
     features: ["스티칭", "듀얼 어안렌즈", "VR 연계"],
   },
   "ds-424": {

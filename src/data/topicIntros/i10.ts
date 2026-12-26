@@ -399,7 +399,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "net-231": {
     lead: "망 임차 이동통신 사업 모델, MVNO",
-    defShort: "망 없이 MNO 망 임차해 자사 브랜드로 이동통신 서비스 제공하는 사업 모델",
+    defShort: "망 없이 MNO 망 임차해 자사 브랜드로 이동통신 서비스 제공하는 사업자",
     features: ["망 임차", "도매 대가", "MNO 의존"],
   },
 };

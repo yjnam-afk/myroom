@@ -159,12 +159,12 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-68": {
     lead: "최초의 ICS 사이버 무기, 스턱스넷",
-    defShort: "제로데이와 USB 전파로 폐쇄망에 침투해 PLC 변조해 설비 파괴한 표적 공격",
+    defShort: "제로데이와 USB 전파로 폐쇄망 침투해 PLC 변조해 설비 파괴한 표적 공격 웜",
     features: ["PLC 변조", "제로데이", "사이버 무기"],
   },
   "sec-8": {
     lead: "단방향 무결성의 기반, 암호학적 해시 함수",
-    defShort: "임의 길이 입력 고정 길이로 매핑해 역상·충돌저항성 갖춘 단방향 알고리즘",
+    defShort: "임의 길이 입력 고정 길이로 매핑해 역상·충돌저항성 갖춘 단방향 함수",
     features: ["충돌저항성", "단방향성", "전자서명 활용"],
   },
   "sec-87": {
@@ -214,7 +214,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "alg-18": {
     lead: "단일 출발 최단경로, Dijkstra 알고리즘",
-    defShort: "출발점에서 최소 비용 노드 탐욕 확정해 모든 노드까지 최단 경로 구하는 기법",
+    defShort: "출발점에서 최소 비용 노드 탐욕 확정해 모든 노드까지 최단 경로 알고리즘",
     features: ["탐욕 기법", "간선 완화", "음수 불가"],
   },
   "alg-24": {
@@ -224,7 +224,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "alg-37": {
     lead: "줄서기의 확률 모형, 대기행렬이론",
-    defShort: "고객 도착과 서비스 확률 모형으로 대기시간 예측과 적정 규모 정하는 기법",
+    defShort: "고객 도착과 서비스 확률 모형으로 대기시간 예측과 적정 규모 정하는 이론",
     features: ["도착·서비스율", "대기시간 예측", "적정 규모"],
   },
   "alg-4": {
@@ -415,7 +415,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-103": {
     lead: "설계 문제의 검증된 해법, Design Pattern",
-    defShort: "반복 설계 문제 검증 해결책 이름·문제·해법·결과로 정형화한 재사용 체계",
+    defShort: "반복 설계 문제 검증 해결책 이름·문제·해법·결과로 정형화한 재사용 패턴",
     features: ["GoF 23개", "생성·구조·행위", "재사용성"],
   },
 };

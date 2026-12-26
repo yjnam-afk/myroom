@@ -34,7 +34,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "net-156": {
     lead: "실내 음영 해소 초소형 기지국, 펨토셀",
-    defShort: "가정 사무실 설치해 유선 인터넷을 백홀로 쓰는 초소형 기지국 스몰셀 단위",
+    defShort: "가정 사무실 설치해 유선 인터넷을 백홀로 쓰는 스몰셀 초소형 기지국",
     features: ["오프로딩", "IPSec 백홀", "자가 최적화"],
   },
   "net-157": {
@@ -124,7 +124,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "net-198": {
     lead: "선로 위의 신뢰 전송, 유선통신기술",
-    defShort: "물리 전송매체로 신호를 전달하며 다중화 접근제어 전송제어를 갖춘 체계",
+    defShort: "물리 전송매체로 신호를 전달하며 다중화 접근제어 전송제어를 갖춘 기술",
     features: ["광섬유", "다중화", "오류제어"],
   },
   "net-199": {
@@ -269,7 +269,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "net-260": {
     lead: "입체 영상의 압축, 3차원 비디오 부호화",
-    defShort: "다시점 영상과 깊이 정보를 압축해 임의 시점 영상을 복원하는 3차원 부호화",
+    defShort: "다시점 영상·깊이 정보 압축해 임의 시점 영상 복원하는 3차원 부호화 기술",
     features: ["시점 간 예측", "깊이맵", "DIBR 합성"],
   },
   "net-261": {

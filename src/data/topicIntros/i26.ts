@@ -19,12 +19,12 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-451": {
     lead: "대규모 네트워크 커뮤니티 탐지, 루베인 알고리즘",
-    defShort: "모듈성 이득 최대 방향으로 노드 이동과 커뮤니티 축약 반복하는 탐지 기법",
+    defShort: "모듈성 이득 최대로 노드 이동과 커뮤니티 축약 반복하는 탐지 알고리즘",
     features: ["모듈성 최적화", "계층적 축약", "탐욕적 반복"],
   },
   "ds-452": {
     lead: "라벨 다수결 기반 커뮤니티 탐지, LPA",
-    defShort: "각 노드가 이웃 다수 라벨을 반복 채택해 커뮤니티를 찾는 그래프 탐지 기법",
+    defShort: "노드가 이웃 다수 라벨을 반복 채택해 커뮤니티 찾는 그래프 탐지 알고리즘",
     features: ["다수결 갱신", "준선형 시간", "결과 비결정성"],
   },
   "ds-453": {
@@ -164,7 +164,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-92": {
     lead: "도시 상황 통합관리 소프트웨어, 스마트시티 통합플랫폼",
-    defShort: "방범·교통 등 개별 시스템을 센터로 연계·관제·운영하는 기반 SW",
+    defShort: "방범·교통 등 개별 시스템을 센터로 연계·관제·운영하는 기반 SW 플랫폼",
     features: ["통합 관제", "5대 안전망", "표준 플랫폼"],
   },
   "ds-93": {
@@ -374,7 +374,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-228": {
     lead: "통신 존재의 은닉, 스테가노그래피",
-    defShort: "디지털 매체 잉여 공간에 비밀 메시지를 은닉해 통신 사실 숨기는 심층 암호",
+    defShort: "디지털 매체 잉여 공간에 메시지를 은닉해 통신 사실 숨기는 심층 암호 기술",
     features: ["LSB 삽입", "존재 은닉", "안티포렌식"],
   },
   "sec-231": {
@@ -389,7 +389,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-234": {
     lead: "유료방송 수신제한시스템, CAS",
-    defShort: "가입자만 시청하도록 방송 신호 스크램블하고 키 배포하는 수신제한 체계",
+    defShort: "가입자만 시청하게 방송 신호 스크램블하고 키 배포하는 수신제한 시스템",
     features: ["스크램블", "ECM·EMM", "DRM과 구분"],
   },
   "sec-237": {

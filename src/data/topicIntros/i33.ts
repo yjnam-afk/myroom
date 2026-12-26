@@ -9,7 +9,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gp-101": {
     lead: "자원 중심 인터페이스 표준화, REST",
-    defShort: "분산 하이퍼미디어 자원을 주소로 식별해 메서드로 행위를 표현하는 양식",
+    defShort: "분산 하이퍼미디어 자원 주소로 식별해 메서드로 행위 표현하는 아키텍처",
     features: ["무상태성", "일관 인터페이스", "계층 구조"],
   },
   "gp-105": {
@@ -24,7 +24,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gp-109": {
     lead: "공정별 기능 분산 제어, DCS",
-    defShort: "공정 제어를 단위 서브시스템으로 분리해 통신으로 통합 운영하는 체계",
+    defShort: "공정 제어를 단위 서브시스템으로 분리해 통신으로 통합 운영하는 시스템",
     features: ["기능 분산", "고신뢰성", "증설 용이"],
   },
   "gp-11": {
@@ -64,7 +64,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gp-121": {
     lead: "감리 일관성 확보, 감리 프레임워크",
-    defShort: "사업유형과 감리시점을 축으로 감리영역과 점검항목을 표준화한 체계",
+    defShort: "사업유형과 감리시점 축으로 감리영역과 점검항목 표준화한 프레임워크",
     features: ["유형 구분", "점검 표준화", "품질 균질화"],
   },
   "gp-122": {
@@ -114,12 +114,12 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gp-17": {
     lead: "자료의 정보화 도구, 통계학",
-    defShort: "자료를 수집하고 정리·분석해 정보를 얻는 학문으로 두 분야로 구분된다",
+    defShort: "두 분야로 구분되며 자료를 수집하고 정리·분석해 정보를 얻는 학문",
     features: ["기술통계", "추측통계", "의사결정"],
   },
   "gp-18": {
     lead: "추론의 대상 집합, 모집단",
-    defShort: "통계 조사에서 알고자 하는 관심 대상 전체 집합으로 특성값을 모수라 한다",
+    defShort: "특성값을 모수라 하며 통계 조사에서 알고자 하는 관심 대상 전체 집합",
     features: ["관심 대상", "모수 보유", "전수 곤란"],
   },
   "gp-19": {
@@ -174,7 +174,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gp-32": {
     lead: "실험 결과의 수치화, 확률변수",
-    defShort: "무작위 실험 결과를 수치값으로 대응시켜 확률 부여한 변수로 두 유형이 있다",
+    defShort: "무작위 실험 결과를 수치값으로 대응시켜 확률 부여한 두 유형의 변수",
     features: ["이산형", "연속형", "누적분포"],
   },
   "gp-33": {
@@ -184,7 +184,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gp-35": {
     lead: "연속형 확률의 표현, 확률밀도함수",
-    defShort: "연속확률변수의 확률분포를 표현하며 구간 적분이 확률이 되는 함수이다",
+    defShort: "연속확률변수의 확률분포를 표현하며 구간 적분이 확률이 되는 함수",
     features: ["넓이가 확률", "전체 적분 일", "점 확률 영"],
   },
   "gp-36": {
@@ -209,7 +209,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gp-40": {
     lead: "소표본 평균 검정 기준, T분포",
-    defShort: "자유도에 따라 꼬리 두께 달라지는 좌우대칭 분포로 소표본 검정에 사용된다",
+    defShort: "소표본 검정에 사용되며 자유도에 따라 꼬리 두께 달라지는 좌우대칭 분포",
     features: ["소표본", "자유도 의존", "정규 수렴"],
   },
   "gp-41": {
@@ -274,7 +274,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gp-54": {
     lead: "조사 정밀도 설계, 표본의 크기",
-    defShort: "목표한 신뢰수준과 허용 오차한계를 만족하기 위해 최소 표본 수를 정하는 것",
+    defShort: "목표한 신뢰수준과 허용 오차한계를 만족하기 위해 정하는 최소 표본 수",
     features: ["오차한계", "신뢰수준", "제곱 관계"],
   },
   "gp-55": {

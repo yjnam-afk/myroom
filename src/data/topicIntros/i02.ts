@@ -144,7 +144,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-179": {
     lead: "안전하고 확장 가능한 설계, 클라우드 아키텍처",
-    defShort: "다수 이용자에게 안전한 서비스 위해 자원 격리·가용성을 설계한 구조",
+    defShort: "다수 이용자에게 안전한 서비스 위해 자원 격리·가용성 설계한 아키텍처",
     features: ["멀티테넌시", "Zone 격리", "가용성 설계"],
   },
   "ds-194": {

@@ -64,7 +64,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "rq-14": {
     lead: "역할 기반 협업 팀, Crew AI",
-    defShort: "역할 부여한 에이전트를 팀으로 묶어 작업을 분담하는 멀티 에이전트 도구",
+    defShort: "역할 부여한 에이전트 팀으로 작업 분담하는 멀티 에이전트 프레임워크",
     features: ["역할 분담", "태스크 협업", "실행 흐름"],
   },
   "rq-15": {
@@ -74,7 +74,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "rq-16": {
     lead: "안팎으로 나눈 설계, MSA Inner·Outer",
-    defShort: "서비스 내부 설계와 서비스 간 연계 운영 기반을 나눠 접근하는 MSA 설계 관점",
+    defShort: "서비스 내부 설계와 서비스 간 연계 운영 기반을 나눠 접근하는 MSA 아키텍처",
     features: ["내부 로직", "운영 인프라", "관심사 분리"],
   },
   "rq-17": {
@@ -94,7 +94,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "rq-20": {
     lead: "흐르는 데이터 질의, Streaming DBMS",
-    defShort: "유입 데이터 스트림에 연속 질의를 실행해 실시간 분석하는 데이터베이스",
+    defShort: "유입 데이터 스트림에 연속 질의를 실행해 실시간 분석하는 DB 관리 시스템",
     features: ["연속 질의", "윈도우 처리", "실시간 분석"],
   },
   "rq-21": {
@@ -124,7 +124,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "rq-26": {
     lead: "자연스러운 조작, NUI",
-    defShort: "터치, 음성, 제스처, 시선 등 자연스러운 행동으로 상호작용하는 접속 방식",
+    defShort: "터치, 음성, 제스처 등 자연스러운 행동으로 상호작용하는 인터페이스",
     features: ["자연 입력", "학습 최소화", "접근성 향상"],
   },
   "rq-27": {

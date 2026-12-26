@@ -14,7 +14,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "net-298": {
     lead: "사람 개입 없는 자율망 운영, 자율 최적화",
-    defShort: "AI 망이 수집·분석·결정·실행 폐루프로 개입 없이 성능 유지하는 자율망",
+    defShort: "AI 망이 수집·분석·결정·실행 폐루프로 개입 없이 성능 유지하는 기술",
     features: ["폐루프 자동화", "AI 내재화", "자율망 레벨"],
   },
   "net-33": {
@@ -64,7 +64,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "net-61": {
     lead: "소형 패킷 남발 방지, 네이글 알고리즘",
-    defShort: "소량 데이터를 버퍼에 모아 ACK 도착 시 전송해 패킷 남발을 막는 TCP 기법",
+    defShort: "소량 데이터 버퍼에 모아 ACK 도착 시 전송해 패킷 남발을 막는 TCP 알고리즘",
     features: ["버퍼 축적", "ACK 대기", "일괄 전송"],
   },
   "net-62": {
@@ -99,7 +99,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "net-9": {
     lead: "잡음에 강한 위상 변조, PSK",
-    defShort: "반송파 위상을 비트값에 따라 변화시켜 잡음에 강한 위상 편이 변조",
+    defShort: "반송파 위상을 비트값에 따라 변화시켜 잡음에 강한 위상 편이 변조 기법",
     features: ["위상 변화", "잡음 강인", "성상도 매핑"],
   },
   "db-1": {
@@ -179,7 +179,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "db-153": {
     lead: "오픈데이터 포털의 표준 기반, CKAN",
-    defShort: "등록·검색 API와 메타데이터 하베스팅을 지원하는 공공데이터 포털",
+    defShort: "등록·검색 API와 메타데이터 하베스팅 지원하는 공공데이터 포털 플랫폼",
     features: ["오픈소스", "개방 API", "DCAT 연동"],
   },
   "db-155": {
@@ -209,7 +209,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "db-168": {
     lead: "전사 데이터 구조화의 청사진, 데이터 아키텍처",
-    defShort: "전사 데이터를 원칙·프레임워크·참조모델로 구조화해 일관성 확보 체계",
+    defShort: "데이터를 원칙·프레임워크·참조모델로 구조화해 일관성 확보 아키텍처",
     features: ["전사 관점", "참조모델", "거버넌스"],
   },
   "db-182": {
@@ -349,7 +349,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "db-231": {
     lead: "시각화로 찾는 통찰, 빅데이터 시각화 인사이트 프로세스",
-    defShort: "탐색·분석·활용 절차로 데이터 간 숨은 관계를 시각화해 해결안 얻는 기법",
+    defShort: "탐색·분석·활용으로 데이터 간 숨은 관계 시각화해 해결안 얻는 프로세스",
     features: ["탐색·분석", "관계 시각화", "통찰 도출"],
   },
   "db-232": {
@@ -374,7 +374,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "db-236": {
     lead: "데이터 품질의 상시 감시, 데이터 관측가능성",
-    defShort: "신선도·분포·볼륨·스키마·계보 축으로 데이터 문제 감지·예방하는 관행",
+    defShort: "신선도·분포·볼륨·스키마·계보 축으로 데이터 문제 감지·예방하는 능력",
     features: ["5대 축", "사전 감지", "상시 관측"],
   },
   "db-238": {

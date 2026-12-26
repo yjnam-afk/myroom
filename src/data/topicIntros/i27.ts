@@ -49,7 +49,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-284": {
     lead: "로그와 인증의 기준 시각 동기, NTP",
-    defShort: "네트워크 시스템 시각을 계층적 시간 서버와 동기화하는 UDP 123번 규격",
+    defShort: "네트워크 시스템 시각 계층적 시간 서버와 동기화하는 UDP 123번 프로토콜",
     features: ["계층 구조", "UDP 123", "증폭 DDoS"],
   },
   "sec-288": {
@@ -174,12 +174,12 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-360": {
     lead: "패치 없는 취약점의 습격, 제로데이 취약점",
-    defShort: "보안 패치가 배포되지 않은 취약점을 방어 공백 구간에 악용하는 공격 기법",
+    defShort: "보안 패치가 배포되지 않아 방어 공백 구간에 공격에 악용되는 취약점",
     features: ["패치 부재", "방어 공백", "악용 코드"],
   },
   "sec-361": {
     lead: "세션마다 바뀌는 무선 키, 동적 WEP 키",
-    defShort: "세션별 WEP 키를 배포하고 주기 갱신해 정적 키 노출을 보완한 무선랜 보안",
+    defShort: "세션별 WEP 키 배포하고 주기 갱신해 정적 키 노출 보완한 무선랜 보안 방식",
     features: ["802.1X 인증", "세션별 키", "주기 갱신"],
   },
   "sec-362": {
@@ -269,7 +269,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-383": {
     lead: "로봇 계층별 보안 요구, 로봇 보안모델",
-    defShort: "로봇의 계층별 위협에 인증·데이터·네트워크·SW 보호 요건을 정한 체계",
+    defShort: "로봇 계층별 위협에 인증·데이터·네트워크·SW 보호 요건을 정한 모델",
     features: ["계층별 위협", "인증·권한", "SW 보호"],
   },
   "sec-385": {
@@ -304,7 +304,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-391": {
     lead: "안에서 밖으로 여는 뒷문, 리버스 웹셸",
-    defShort: "공격자 서버로 역접속해 인바운드 차단을 우회해 명령 권한을 얻는 공격",
+    defShort: "공격자 서버로 역접속해 인바운드 차단을 우회해 명령 권한을 얻는 웹셸",
     features: ["아웃바운드", "방화벽 우회", "역접속"],
   },
   "sec-392": {
@@ -364,7 +364,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-59": {
     lead: "사람을 해킹하는 공격, 사회공학",
-    defShort: "인간의 신뢰와 심리 허점을 악용해 정보를 얻거나 절차를 우회하는 수단",
+    defShort: "인간 신뢰와 심리 허점을 악용해 정보를 얻거나 절차를 우회하는 공격 기법",
     features: ["심리 악용", "피싱·미끼", "인적 보안"],
   },
   "sec-60": {

@@ -119,7 +119,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ai-44": {
     lead: "숨은 변수를 다루는 반복 추정, EM 알고리즘",
-    defShort: "잠재변수 모델 기댓값·최대화 단계 반복해 최대가능도 모수 추정하는 기법",
+    defShort: "잠재변수 모델 기댓값·최대화 단계 반복, 최대가능도 모수 추정 알고리즘",
     features: ["E-Step", "M-Step", "최대가능도"],
   },
   "ai-46": {
@@ -364,7 +364,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gj-120": {
     lead: "감독당국의 AI 감독 기술, 섭테크",
-    defShort: "감독당국이 AI·빅데이터로 이상탐지 자동화해 금융감독 효율화하는 기법",
+    defShort: "감독당국이 AI·빅데이터로 이상탐지 자동화해 금융감독 효율화하는 기술",
     features: ["이상거래 탐지", "상시 감시", "레그테크 대비"],
   },
   "gj-121": {

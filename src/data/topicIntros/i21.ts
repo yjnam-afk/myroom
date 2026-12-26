@@ -64,7 +64,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "pm-67": {
     lead: "사람을 얻는 프로젝트 전략, 이해관계자관리",
-    defShort: "이해관계자 식별해 기대치·영향도 분석으로 프로젝트 참여 이끄는 전략",
+    defShort: "이해관계자 식별, 기대치·영향도 분석해 프로젝트 참여 이끄는 프로세스",
     features: ["식별·분석", "참여계획", "현저성 모델"],
   },
   "pm-68": {
@@ -334,7 +334,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gj-71": {
     lead: "EA의 공통 분류 기준, RM(참조모델)",
-    defShort: "성과·업무·서비스·데이터·기술 5대 모델로 EA 구성요소 분류하는 체계",
+    defShort: "성과·업무·서비스·데이터·기술 5대 모델로 EA 구성요소 분류 참조 모델",
     features: ["5대 참조모델", "상호운용성", "중복투자 방지"],
   },
   "gj-72": {

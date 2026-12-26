@@ -139,7 +139,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-125": {
     lead: "이벤트 기반 XML 파서, SAX",
-    defShort: "XML 순차로 읽으며 태그 이벤트마다 콜백 호출하는 저메모리 구문 분석기",
+    defShort: "XML 순차로 읽으며 태그 이벤트마다 콜백 호출하는 저메모리 구문 분석 API",
     features: ["순차 판독", "콜백 처리", "저메모리 고속"],
   },
   "ds-126": {
@@ -269,7 +269,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-197": {
     lead: "위성이 방송하는 GPS 보정, SBAS",
-    defShort: "기준국 GPS 보정정보를 정지궤도 위성으로 방송하는 위성 기반 보강항법",
+    defShort: "기준국 GPS 보정정보 정지궤도 위성으로 방송하는 위성항법 보강 시스템",
     features: ["오차 보정", "무결성 정보", "정지궤도 방송"],
   },
   "ds-198": {

@@ -39,7 +39,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-256": {
     lead: "커널 위에 런타임과 프레임워크를 쌓은, 안드로이드 아키텍처",
-    defShort: "리눅스 커널 위에 라이브러리·런타임·프레임워크 계층화한 플랫폼 구조",
+    defShort: "리눅스 커널 위에 라이브러리·런타임·프레임워크 계층화한 아키텍처",
     features: ["계층 구조", "하드웨어 추상화", "오픈소스"],
   },
   "ds-257": {
@@ -99,7 +99,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-268": {
     lead: "몸을 중심으로 3미터를 잇는 통신망, WBAN",
-    defShort: "인체에 이식·부착·착용 장치 3m 이내 무선 연결해 생체정보 통신하는 기술",
+    defShort: "인체에 이식·부착·착용 장치 3m 이내 연결해 생체정보 통신하는 무선망",
     features: ["초저전력", "802.15.6", "생체 신호"],
   },
   "ds-269": {
@@ -114,7 +114,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-275": {
     lead: "콘센트 단위로 전기를 재고 끊는, Smart Plug System",
-    defShort: "콘센트 단위 전력 사용 계측, 원격 차단·제어해 대기전력 줄이는 관리 체계",
+    defShort: "콘센트 단위 전력 사용 계측, 원격 차단·제어해 대기전력 줄이는 시스템",
     features: ["대기전력 절감", "원격 제어", "수요반응 연계"],
   },
   "ds-276": {
@@ -129,7 +129,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-278": {
     lead: "흩어진 자원을 하나의 발전소로 묶는, VPP",
-    defShort: "분산 에너지 자원을 클라우드로 통합 제어해 전력시장에 입찰하는 발전 체계",
+    defShort: "분산 에너지 자원 클라우드로 통합 제어해 전력시장 입찰하는 가상 발전소",
     features: ["자원 집합", "발전량 예측", "시장 입찰"],
   },
   "ds-279": {
@@ -209,7 +209,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-319": {
     lead: "직원 없이 스스로 처리하는 무인 창구, 디지털 키오스크",
-    defShort: "이용자가 직접 조작해 금융·발급·안내·주문 처리하는 무인 자동화 서비스",
+    defShort: "이용자가 직접 조작해 금융·발급·안내·주문 처리하는 무인 자동화 단말",
     features: ["무인 처리", "발급 업무", "접근성 과제"],
   },
   "ds-32": {
@@ -224,7 +224,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-324": {
     lead: "쓰지 않은 출력으로 잔액을 세는, UTXO",
-    defShort: "사용되지 않은 트랜잭션 출력을 잔액 단위 관리해 거래 검증하는 계정 모델",
+    defShort: "사용되지 않은 트랜잭션 출력을 잔액 단위 관리해 거래 검증하는 모델",
     features: ["이중지불 방지", "잔액 계산", "거래 검증"],
   },
   "ds-336": {

@@ -74,7 +74,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "net-275": {
     lead: "설치 없는 표준 웹 시대, 노플러그인 기술",
-    defShort: "액티브X 설치 SW 없이 표준 웹 기술로 인증·결제 제공하는 무설치 웹 서비스",
+    defShort: "액티브X 설치 SW 없이 표준 웹 기술로 인증·결제 제공하는 무설치 웹 기술",
     features: ["무설치", "웹 표준", "FIDO 인증"],
   },
   "net-276": {
@@ -139,12 +139,12 @@ export const I: Record<string, AnswerIntro> = {
   },
   "net-48": {
     lead: "여러 경로를 동시에 쓰는 TCP, MPTCP",
-    defShort: "TCP 연결을 다중 경로 서브플로우로 묶어 회선 동시 사용하는 전송 계층 표준",
+    defShort: "TCP 연결을 다중 경로 서브플로우로 묶어 회선 동시 사용하는 전송 프로토콜",
     features: ["다중 경로", "대역 결합", "무중단 전환"],
   },
   "net-51": {
     lead: "연속 전송으로 처리율을 높이는, Sliding Window 알고리즘",
-    defShort: "수신 윈도우만큼 응답 없이 연속 전송, ACK 수신 시 전진시키는 TCP 흐름제어",
+    defShort: "수신 윈도우만큼 연속 전송, ACK 수신 시 전진시키는 TCP 흐름제어 알고리즘",
     features: ["연속 전송", "윈도우 전진", "흐름 제어"],
   },
   "net-53": {
@@ -229,7 +229,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "net-74": {
     lead: "다중 경로로 TCP를 넓히는, MTCP",
-    defShort: "TCP 성능 개선 위해 경로·인터페이스 동시 사용하는 다중경로 전송 표준",
+    defShort: "TCP 성능 개선에 경로·인터페이스 동시 사용하는 다중경로 전송 프로토콜",
     features: ["다중 경로", "동시 사용", "성능 향상"],
   },
   "net-75": {

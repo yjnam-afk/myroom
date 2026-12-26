@@ -31,6 +31,13 @@ const menuGroups = [
     group: "✍️ 2단계 · 문제 풀기",
     items: [
       {
+        href: "/p141",
+        emoji: "🎯",
+        title: "141회 대비 예상 100제",
+        desc: "ITPE 예상 문제 100개(1교시 50 · 2교시 50) — 도메인·토픽별로 보고 문제마다 풀이로",
+        color: "from-red-700 to-amber-600",
+      },
+      {
         href: "/daily",
         emoji: "🔥",
         title: "매일 5문제",

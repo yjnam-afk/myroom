@@ -14,7 +14,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-321": {
     lead: "실제 장비 없는 폐루프 검증, SIL 테스팅",
-    defShort: "실제 HW 없이 제어 코드와 플랜트 모델을 PC에서 폐루프 검증하는 시험 단계",
+    defShort: "실제 HW 없이 제어 코드와 플랜트 모델 PC에서 폐루프 검증하는 테스트 기법",
     features: ["호스트 실행", "폐루프 검증", "조기 결함 발견"],
   },
   "se-322": {
@@ -79,7 +79,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-97": {
     lead: "객체지향 설계의 공통 언어, UML 2.X",
-    defShort: "OMG 표준 모델링 언어로 구조 7종·행위 7종 다이어그램으로 시스템 표현",
+    defShort: "구조 7종·행위 7종 다이어그램으로 시스템 표현하는 OMG 표준 모델링 언어",
     features: ["구조 7종", "행위 7종", "OMG 표준"],
   },
   "ai-10": {
@@ -154,7 +154,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ai-162": {
     lead: "생성 텍스트의 품질 조절, AI모델의 Decoding 전략",
-    defShort: "LLM이 다음 토큰을 고르는 결정적·확률적 방식으로 품질을 조절하는 기법",
+    defShort: "LLM이 다음 토큰을 고르는 결정적·확률적 방식으로 품질을 조절하는 전략",
     features: ["빔 서치", "Top-p 샘플링", "Temperature"],
   },
   "ai-164": {

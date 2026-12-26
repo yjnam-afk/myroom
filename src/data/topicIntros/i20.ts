@@ -234,7 +234,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ai-146": {
     lead: "개인정보 중심 설계의 실천, AI 개인정보보호 자율점검표",
-    defShort: "적법성·안전성·투명성 원칙으로 AI 수명주기별 개인정보 위험 점검 도구",
+    defShort: "적법성·안전성·투명성 원칙으로 AI 수명주기별 개인정보 위험 점검표",
     features: ["자율 점검", "원칙 기반", "수명주기별"],
   },
   "ai-149": {
@@ -249,7 +249,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ai-153": {
     lead: "AGI 위험의 선제 관리, 범용 AI 위험관리 프레임워크",
-    defShort: "AGI 개발·활용 과정의 기술·윤리·사회 위험을 식별해 관리하는 지침 체계",
+    defShort: "AGI 개발·활용 과정 기술·윤리·사회 위험을 식별해 관리하는 프레임워크",
     features: ["AGI 위험", "사전 식별", "선제 관리"],
   },
   "ai-18": {
@@ -329,7 +329,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ai-77": {
     lead: "모델 유용성의 정량 평가, 머신러닝 성능지표",
-    defShort: "정확성·정밀성·F1로 모델 예측 정확도와 유용성을 평가하는 지표 체계",
+    defShort: "정확성·정밀성·F1로 모델 예측 정확도와 유용성을 평가하는 성능지표",
     features: ["정량 평가", "F1·ROC", "오차 지표"],
   },
   "ai-83": {

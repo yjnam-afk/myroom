@@ -299,7 +299,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-175": {
     lead: "파드 수평 확장 기능, HPA",
-    defShort: "쿠버네티스에서 부하에 따라 파드 개수를 늘리거나 줄이는 오토스케일링",
+    defShort: "쿠버네티스에서 부하에 따라 파드 개수를 늘리거나 줄이는 오토스케일러",
     features: ["수평 확장", "부하 감시", "레플리카 조정"],
   },
   "ds-19": {

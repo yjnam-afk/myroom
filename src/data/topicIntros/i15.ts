@@ -69,7 +69,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-125": {
     lead: "SDLC 전 단계 시큐어코딩, SW 개발 보안 가이드",
-    defShort: "개발 전 단계에서 보안약점을 제거하도록 KISA가 제시한 시큐어코딩 기준",
+    defShort: "개발 전 단계 보안약점을 제거하도록 KISA가 제시한 시큐어코딩 가이드",
     features: ["사전 제거", "7대 유형", "감리 의무화"],
   },
   "sec-128": {

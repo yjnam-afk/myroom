@@ -124,7 +124,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-252": {
     lead: "EISDOM 점검 기준 틀, 정보시스템 감리 Framework",
-    defShort: "사업유형·감리영역·감리관점을 정의해 감리 일관성을 보장하는 기준 틀",
+    defShort: "사업유형·감리영역·감리관점 정의해 감리 일관성 보장하는 프레임워크",
     features: ["EISDOM", "감리영역", "점검기준"],
   },
   "se-253": {
@@ -214,7 +214,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-57": {
     lead: "시스템의 청사진, SW Architecture",
-    defShort: "시스템 컴포넌트와 상호관계, 설계·진화 원리를 담은 청사진",
+    defShort: "시스템 컴포넌트와 상호관계, 설계·진화 원리를 담은 SW 기본 구조",
     features: ["컴포넌트", "이해관계자", "설계 원리"],
   },
   "se-58": {
@@ -334,7 +334,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ai-33": {
     lead: "이미지를 읽는 신경망, CNN",
-    defShort: "합성곱으로 특징을 추출하고 풀링으로 차원을 줄여 이미지를 분류하는 모델",
+    defShort: "합성곱으로 특징 추출하고 풀링으로 차원 줄여 이미지를 분류하는 신경망",
     features: ["합성곱", "풀링", "특징 추출"],
   },
   "ai-35": {

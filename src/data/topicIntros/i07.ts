@@ -24,7 +24,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-350": {
     lead: "해커 관점의 자산 상시 관리, 공격표면관리 ASM",
-    defShort: "해커 관점 외부 노출 자산 지속 발견·분류·우선순위화하는 보안 모니터링",
+    defShort: "해커 관점 외부 노출 자산 지속 발견·분류·우선순위화하는 관리 프로세스",
     features: ["해커 관점", "자산 발견", "지속 모니터링"],
   },
   "sec-351": {
@@ -44,7 +44,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-371": {
     lead: "암호키 없는 해독 시도 분류, 암호문 공격 기법",
-    defShort: "암호키 없이 암호문 해독하거나 패스워드 알아내는 적극적 공격 분류 체계",
+    defShort: "암호키 없이 암호문 해독하거나 패스워드 알아내는 적극적 공격 기법",
     features: ["COA·KPA", "CPA·CCA", "키 없는 해독"],
   },
   "sec-46": {
@@ -194,7 +194,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-130": {
     lead: "단방향 상태 관리 UI 설계, MVI 패턴",
-    defShort: "의도와 상태 단방향 흐름으로 순환시켜 일관된 UI 갱신 지향하는 설계방식",
+    defShort: "의도와 상태 단방향 흐름으로 순환시켜 일관된 UI 갱신 지향하는 설계 패턴",
     features: ["단방향 흐름", "단일 상태", "의도 기반"],
   },
   "se-131": {
@@ -249,7 +249,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-182": {
     lead: "테스트 가능 여부의 사전 확인, 스모크 테스트",
-    defShort: "본격 테스트에 앞서 시스템 간단히 실행해 테스트 가능여부 판단하는 활동",
+    defShort: "본격 테스트 앞서 시스템 간단히 실행해 테스트 가능여부 판단하는 테스트",
     features: ["빌드 검증", "핵심 기능", "사전 확인"],
   },
   "se-183": {
@@ -269,7 +269,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-186": {
     lead: "키워드로 부품화한 자동화, 키워드 기반 테스팅",
-    defShort: "테스트 동작 키워드로 정의해 실행엔진으로 조합·실행하는 자동화 접근법",
+    defShort: "테스트 동작 키워드로 정의해 실행엔진으로 조합·실행하는 자동화 테스트",
     features: ["키워드 정의", "실행엔진", "자동화 지원"],
   },
   "se-187": {

@@ -4,12 +4,12 @@ import type { AnswerIntro } from "./index";
 export const I: Record<string, AnswerIntro> = {
   "gj-136": {
     lead: "지속가능경영의 출발점, CSR",
-    defShort: "이해관계자 경제·법·윤리·자선 책임 다해 지속가능성 기여하는 경영 기법",
+    defShort: "이해관계자 경제·법·윤리·자선 책임 다해 지속가능성 기여하는 경영 활동",
     features: ["경법윤자 책임", "ISO 26000", "지속가능성"],
   },
   "gj-141": {
     lead: "공급망 책임의 법제화, EU 기업 지속가능성 실사 지침",
-    defShort: "공급망 인권·환경 영향 식별·예방·공시 실사 의무화한 EU 지속가능성 규제",
+    defShort: "공급망 인권·환경 영향 식별·예방·공시 실사 의무화한 EU 지속가능성 지침",
     features: ["실사 6단계", "역외 적용", "그린워싱 억제"],
   },
   "gj-143": {
@@ -179,12 +179,12 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gj-23": {
     lead: "혼선 없는 복구의 각본, DRP",
-    defShort: "재해 시 정해진 절차와 업무 복구 순서로 복구하도록 사전 수립한 문서 체계",
+    defShort: "재해 시 정해진 절차와 업무 복구 순서로 복구하도록 사전 수립한 계획",
     features: ["복구 절차서", "우선순위 복구", "모의훈련"],
   },
   "gj-24": {
     lead: "복구 우선순위의 출발점, BIA",
-    defShort: "재난 시 업무별 영향도 평가해 복구 우선순위와 RTO·RPO를 정의하는 활동",
+    defShort: "재난 시 업무별 영향도 평가해 복구 우선순위·RTO·RPO 정의하는 분석 활동",
     features: ["영향도 평가", "RTO·RPO 도출", "손실 곡선"],
   },
   "gj-26": {
@@ -204,7 +204,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gj-29": {
     lead: "조직 정합성의 일곱 요소, 7S 모델",
-    defShort: "일곱 경영 요소의 조화와 정합성 관점에서 조직 역량 진단하는 프레임워크",
+    defShort: "일곱 경영 요소의 조화와 정합성 관점에서 조직 역량 진단하는 모델",
     features: ["하드 3S", "소프트 4S", "공유가치 중심"],
   },
   "gj-3": {
@@ -234,7 +234,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gj-34": {
     lead: "모순을 넘어서는 발명 원리, TRIZ",
-    defShort: "문제에 숨은 모순을 규명하고 모순 해소로 이상적 해결안에 이르는 방법론",
+    defShort: "문제에 숨은 모순을 규명하고 모순 해소로 이상적 해결안에 이르는 이론",
     features: ["모순 해소", "40가지 원리", "IFR 지향"],
   },
   "gj-35": {
@@ -269,12 +269,12 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gj-42": {
     lead: "만족의 품질 방정식, 카노모델",
-    defShort: "품질요소 충족도와 만족도의 이원 관계로 요구 우선순위 정하는 분석 기법",
+    defShort: "품질요소 충족도와 만족도의 이원 관계로 요구 우선순위 정하는 분석 모델",
     features: ["매력적 품질", "당위적 품질", "이원적 인식"],
   },
   "gj-43": {
     lead: "IT 서비스 관리의 교본, ITIL",
-    defShort: "IT 서비스 전 생애주기를 5단계 프로세스로 정의한 ITSM 모범사례 집합체",
+    defShort: "IT 서비스 생애주기 5단계 프로세스로 정의한 ITSM 모범사례 프레임워크",
     features: ["생애주기 5단계", "ISO 20000 기반", "모범사례"],
   },
   "gj-45": {
@@ -339,7 +339,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "gj-69": {
     lead: "전사 IT의 청사진, EA Framework",
-    defShort: "조직 업무와 IT를 다섯 아키텍처 관점으로 분류·정의하는 전사 아키텍처 틀",
+    defShort: "조직 업무와 IT를 다섯 아키텍처 관점으로 분류·정의하는 EA 프레임워크",
     features: ["업무·응용", "데이터·기술", "산출물 관계"],
   },
   "gj-75": {

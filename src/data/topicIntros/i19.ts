@@ -109,7 +109,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-164": {
     lead: "대중이 하는 실환경 시험, Crowdingsourcing Test",
-    defShort: "개발 중 SW를 불특정 다수에 공개해 실환경 시험과 피드백을 얻는 방식",
+    defShort: "개발 중 SW를 불특정 다수에 공개해 실환경 시험과 피드백을 얻는 테스트",
     features: ["실환경 다양성", "비용 유연성", "NDA 필요"],
   },
   "se-165": {
@@ -129,7 +129,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-180": {
     lead: "실제와 기호 실행의 결합, 콘콜릭 테스트",
-    defShort: "실제 값 실행과 심볼릭 실행을 결합해 시험 데이터를 생성하는 동적 기법",
+    defShort: "실제 값 실행과 심볼릭 실행 결합해 시험 데이터 생성하는 동적 테스트 기법",
     features: ["경로 탐색", "제약 솔버", "고커버리지"],
   },
   "se-19": {
@@ -169,7 +169,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-202": {
     lead: "시험 종료의 잣대, Test Criteria",
-    defShort: "테스트 종료 판단 위해 커버리지·결함 등 정량 기준을 사전 설정하는 활동",
+    defShort: "테스트 종료 판단 위해 사전에 설정하는 커버리지·결함 등 정량 기준",
     features: ["정량 기준", "사전 설정", "종료 판단"],
   },
   "se-205": {
@@ -244,7 +244,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-243": {
     lead: "가이드워드로 찾는 이탈, HAZOP",
-    defShort: "공정변수와 가이드워드를 조합해 설계 의도 이탈을 분석하는 위험분석",
+    defShort: "공정변수와 가이드워드 조합해 설계 의도 이탈을 분석하는 위험분석 기법",
     features: ["가이드워드", "이탈 도출", "정성적 분석"],
   },
   "se-244": {
@@ -254,7 +254,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-245": {
     lead: "고장 없는 사고의 분석, STPA",
-    defShort: "제어구조를 도식화해 비안전 제어행위를 찾는 시스템 이론 기반 위험분석",
+    defShort: "제어구조 도식화해 비안전 제어행위 찾는 시스템 이론 기반 위험분석 기법",
     features: ["STAMP 기반", "UCA 도출", "상호작용 분석"],
   },
   "se-254": {

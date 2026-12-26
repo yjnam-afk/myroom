@@ -86,6 +86,16 @@ const ALL_KIND = "__all";
 export default function ExamPage() {
   const [kind, setKind] = useState<string>(KINDS[0] || "기출");
   const [round, setRound] = useState<string>("전체");
+  // 주소로 구분·회차·문항을 정해 들어온다(/exam?kind=모의고사&round=…&id=p141-001) — 「141회 대비 예상 100제」 화면에서 문제 하나의 풀이로 건너올 때 쓴다
+  const [only, setOnly] = useState<string | null>(null);
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    const k = sp.get("kind");
+    if (k && (KINDS as string[]).includes(k)) setKind(k);
+    const r = sp.get("round");
+    if (r) setRound(r);
+    setOnly(sp.get("id"));
+  }, []);
   const [period, setPeriod] = useState<(typeof PERIODS)[number]>("전체");
   // 과목(도메인) — 2026-11-09 "기출문제를 도메인별로도 분류해줘". 구분·회차·교시와 함께 거른다. 과목이 비어 있는 문항은 「미분류」.
   const [domain, setDomain] = useState<string>("전체");
@@ -162,6 +172,7 @@ export default function ExamPage() {
   }, [nq]);
 
   const list = useMemo(() => {
+    if (only && !nq) return ALL.filter((q) => q.id === only);
     if (nq) {
       const pool = searchAll ? ALL : EXAMS.filter((q) => kindOf(q) === kind && inCohort(q));
       return pool
@@ -177,7 +188,7 @@ export default function ExamPage() {
         inDomain(q),
     ).sort((a, b) => roundNum(roundOf(b)) - roundNum(roundOf(a)) || (a.period ?? "").localeCompare(b.period ?? ""));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [kind, cohort, round, period, nq, domain]);
+  }, [kind, cohort, round, period, nq, domain, only]);
 
   // 과목 칩 — 지금 구분·기수·회차·교시(과목 빼고)에서 과목마다 몇 문항인지. 0건인 과목은 안 보인다.
   const domainCounts = useMemo(() => {
@@ -323,6 +334,14 @@ export default function ExamPage() {
             </button>
           ))}
         </div>
+        {only && !nq && (
+          <button
+            onClick={() => setOnly(null)}
+            className="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800"
+          >
+            이 문제 하나만 보는 중 — 회차 전체 보기 ✕
+          </button>
+        )}
         <span className="ml-auto text-xs text-slate-400">
           {nq ? "🔍 검색결과 " : ""}
           {Math.min(visible, list.length)}/{list.length}문제

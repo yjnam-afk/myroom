@@ -139,7 +139,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-17": {
     lead: "모두를 위한 웹 설계 원칙, 웹 접근성",
-    defShort: "장애인·고령자 등 모두가 웹 콘텐츠를 동등하게 이용하도록 보장하는 원칙",
+    defShort: "장애인·고령자 모두가 웹 콘텐츠를 동등하게 이용하도록 보장하는 접근성",
     features: ["인식의 용이성", "운용의 용이성", "이해의 용이성"],
   },
   "ds-170": {
@@ -184,7 +184,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-193": {
     lead: "위치정보의 관문 플랫폼, LEP",
-    defShort: "측위로 산출한 위치정보 수집·저장·가공해 서비스에 제공하는 미들웨어",
+    defShort: "측위로 산출한 위치정보 수집·저장·가공해 서비스에 제공하는 플랫폼",
     features: ["위치 게이트웨이", "프라이버시", "LBS 연계"],
   },
   "ds-195": {
@@ -199,7 +199,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-20": {
     lead: "새로고침 없는 웹 경험, SPA",
-    defShort: "최초 1회만 로드해 화면 전환 없이 데이터만 수신해 DOM 갱신하는 웹 아키텍처",
+    defShort: "1회만 로드해 화면 전환 없이 데이터만 수신해 DOM 갱신하는 웹 애플리케이션",
     features: ["비동기 갱신", "CSR", "라우팅"],
   },
   "ds-200": {
@@ -289,7 +289,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-243": {
     lead: "감각으로 통하는 인터페이스, 직감기술",
-    defShort: "음성·터치·동작·AR 감각을 통해 직관적으로 상호작용하는 인터페이스",
+    defShort: "음성·터치·동작·AR 감각 통해 직관적으로 상호작용하는 인터페이스 기술",
     features: ["감각 기반", "직관 조작", "NUI"],
   },
   "ds-244": {
@@ -304,7 +304,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-246": {
     lead: "공공 서비스 UX의 기준, 디지털 정부서비스 UI/UX 가이드라인",
-    defShort: "행정·공공 디지털 서비스의 UI·UX 요소 준수 사항을 제시한 행안부 설계 지침",
+    defShort: "행정·공공 디지털 서비스 UI·UX 요소 준수 사항 제시한 행안부 가이드라인",
     features: ["사용자 중심", "일관성", "공공 UX"],
   },
   "ds-247": {

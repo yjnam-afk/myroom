@@ -144,7 +144,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ca-158": {
     lead: "PCB 없는 반도체 패키징, FoWLP",
-    defShort: "에폭시 위 칩 실장, 솔더볼을 칩 밖까지 재배치해 PCB 없이 만드는 패키징",
+    defShort: "에폭시 위 칩 실장, 솔더볼 칩 밖까지 재배치해 PCB 없이 만드는 패키징 기술",
     features: ["솔더볼 재배치", "PCB 제거", "소형·고성능"],
   },
   "ca-159": {

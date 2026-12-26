@@ -169,7 +169,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-171": {
     lead: "도입 전 갭 분석 검증, 패키지 소프트웨어 테스트",
-    defShort: "기업 요구와 패키지 명세 차이 분석해 자동·수동으로 평가·검사하는 과정",
+    defShort: "기업 요구와 패키지 명세 차이 분석해 자동·수동 평가·검사하는 테스트",
     features: ["갭 분석", "평가 명세", "V&V 병행"],
   },
   "se-173": {
@@ -179,7 +179,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-189": {
     lead: "둘 중 무엇인가 맞히기, ABX test",
-    defShort: "A와 B를 제시한 뒤 미지 자극 X가 어느 쪽인지 맞히는 이중맹검 지각 판별 기법",
+    defShort: "A·B 제시한 뒤 미지 자극 X가 어느 쪽인지 맞히는 이중맹검 지각 판별 테스트",
     features: ["이중맹검", "무작위 제시", "통계 판정"],
   },
   "se-191": {
@@ -204,7 +204,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-197": {
     lead: "테스트 프로세스 심사 잣대, ISO/IEC 33063",
-    defShort: "테스팅 프로세스를 참조모델로 조직 테스팅 능력 심사하는 국제표준 모델",
+    defShort: "테스팅 프로세스를 참조모델로 조직 테스팅 능력 심사하는 모델 국제표준",
     features: ["29119 참조", "능력 수준", "프로세스 심사"],
   },
   "se-223": {
@@ -304,7 +304,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "se-286": {
     lead: "실적 데이터의 국가 창고, SW사업정보저장소",
-    defShort: "공공 SW사업 실적자료 수집·검증해 예산·대가 산정에 제공하는 체계",
+    defShort: "공공 SW사업 실적자료 수집·검증해 예산·대가 산정에 제공하는 저장소",
     features: ["실적 수집", "데이터 검증", "대가 참조"],
   },
   "se-288": {

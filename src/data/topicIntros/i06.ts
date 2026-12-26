@@ -89,7 +89,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ds-5": {
     lead: "검색되지 않는 숨은 웹, Deep Web",
-    defShort: "검색엔진에 색인되지 않는 웹 영역을 지칭하며 다크웹 포함하는 상위 개념",
+    defShort: "검색엔진에 색인되지 않는 웹 영역으로 다크웹 포함하는 상위 영역",
     features: ["비색인 영역", "폐쇄성", "다크웹 포함"],
   },
   "ds-52": {
@@ -304,7 +304,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "sec-250": {
     lead: "안전한 개인정보 활용 지침, 가명처리 가이드라인",
-    defShort: "개인정보 일부 삭제·대체해 추가 정보 없이 개인을 알아볼 수 없게 하는 기법",
+    defShort: "개인정보 일부 삭제·대체해 추가 정보 없이 알아볼 수 없게 하는 가이드라인",
     features: ["가명처리", "적정성 검토", "사후관리"],
   },
   "sec-251": {

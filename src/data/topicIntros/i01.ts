@@ -164,7 +164,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "net-209": {
     lead: "이웃 정보 기반 경로 계산, 거리벡터 알고리즘",
-    defShort: "이웃 라우터와 거리·방향 벡터 교환, 벨만포드로 최단 경로 계산하는 기법",
+    defShort: "이웃 라우터와 거리·방향 벡터 교환, 벨만포드로 최단 경로 계산 알고리즘",
     features: ["벨만포드", "주기 광고", "루프 방지"],
   },
   "net-21": {
@@ -174,7 +174,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "net-210": {
     lead: "토폴로지 기반 최단 경로, 링크상태 알고리즘",
-    defShort: "링크 상태를 망 전체 플러딩해 다익스트라로 최소 비용 경로 계산하는 기법",
+    defShort: "링크 상태를 망 전체 플러딩해 다익스트라로 최소 비용 경로 계산 알고리즘",
     features: ["LSA 플러딩", "다익스트라", "빠른 수렴"],
   },
   "net-233": {
@@ -329,7 +329,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "db-128": {
     lead: "지능화 서비스의 토대, 빅데이터 플랫폼 아키텍처",
-    defShort: "소스 데이터를 수집·분석해 지식 추출하고 지능형 서비스 제공하는 환경",
+    defShort: "소스 데이터 수집·분석해 지식 추출하고 지능형 서비스 제공하는 플랫폼",
     features: ["계층 구조", "람다·카파", "거버넌스"],
   },
   "db-143": {
@@ -389,7 +389,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "db-36": {
     lead: "설계 소통의 공통 언어, ERD와 EERD",
-    defShort: "업무 데이터를 엔티티·속성·관계로 도식화하는 개체관계 모델 표기법",
+    defShort: "업무 데이터를 엔티티·속성·관계로 도식화하는 개체관계 다이어그램",
     features: ["까마귀발", "카디널리티", "슈퍼·서브타입"],
   },
   "db-44": {

@@ -29,7 +29,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "alg-2": {
     lead: "자기 호출로 문제를 쪼개는, 재귀 알고리즘",
-    defShort: "함수가 자신을 호출해 문제를 작은 문제로 축소하며 해를 구하는 설계 기법",
+    defShort: "함수가 자신을 호출해 문제를 작은 문제로 축소하며 해를 구하는 알고리즘",
     features: ["기저 조건", "재귀 호출", "호출 스택"],
   },
   "alg-22": {
@@ -64,7 +64,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "alg-38": {
     lead: "재귀와 DP의 대표 예제, 피보나치 수",
-    defShort: "앞 두 항의 합으로 정의되는 점화식 수열로 재귀와 DP 차이를 보여주는 예제",
+    defShort: "앞 두 항의 합으로 정의되며 재귀와 DP 차이를 보여주는 점화식 수열",
     features: ["점화식", "메모이제이션", "상향식 DP"],
   },
   "alg-39": {
@@ -174,7 +174,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ca-15": {
     lead: "명령·데이터 분리 구조, 하버드 아키텍처",
-    defShort: "명령어·데이터 메모리를 분리해 독립 버스로 접근하며 병목을 해소한 구조",
+    defShort: "명령어·데이터 메모리 분리해 독립 버스로 접근해 병목 해소한 아키텍처",
     features: ["메모리 분리", "독립 버스", "동시 접근"],
   },
   "ca-16": {
@@ -189,7 +189,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ca-177": {
     lead: "IP 기반 블록 스토리지 망, IP-SAN",
-    defShort: "FC 전용망 대신 IP 네트워크로 iSCSI 스토리지 입출력을 전달하는 기술",
+    defShort: "FC 전용망 대신 IP 네트워크로 iSCSI 입출력 전달하는 스토리지 네트워크",
     features: ["iSCSI", "FCIP·iFCP", "비용 절감"],
   },
   "ca-178": {
@@ -229,7 +229,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ca-197": {
     lead: "실행 시점 모듈 공유, 동적 연결 라이브러리",
-    defShort: "실행 시점에 모듈을 연결해 여러 프로세스가 공유하는 라이브러리 방식",
+    defShort: "실행 시점에 모듈을 연결해 여러 프로세스가 공유하는 라이브러리",
     features: ["묵시적 링킹", "명시적 링킹", "모듈 공유"],
   },
   "ca-199": {
@@ -339,7 +339,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "ca-99": {
     lead: "모바일 4계층 공개 플랫폼, Android Architecture",
-    defShort: "커널부터 애플리케이션 4계층으로 모바일 개발을 제공하는 공개 플랫폼",
+    defShort: "커널부터 애플리케이션 4계층으로 모바일 개발 제공하는 공개 아키텍처",
     features: ["리눅스 커널", "ART 런타임", "프레임워크"],
   },
   "dst-1": {
@@ -364,7 +364,7 @@ export const I: Record<string, AnswerIntro> = {
   },
   "dst-17": {
     lead: "극값 즉시 조회 자료구조, Heap",
-    defShort: "완전 이진 트리 부모-자식 대소 관계 유지해 극값을 조회하는 우선순위 큐",
+    defShort: "완전 이진 트리 부모-자식 대소 관계 유지해 극값을 조회하는 자료구조",
     features: ["힙 속성", "Sift 연산", "우선순위 큐"],
   },
   "dst-20": {
