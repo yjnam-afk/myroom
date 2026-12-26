@@ -2830,7 +2830,7 @@
         },
         {
          "t": "3점 산정",
-         "s": "낙관치 · 평균치 · 비관치",
+         "s": "낙관치 · 최빈치 · 비관치",
          "topics": [
           "3점 산정"
          ]
@@ -2844,7 +2844,7 @@
          "t": "② CPM",
          "s": "임계경로 · Total float",
          "topics": [
-          "CPM (Critical Path Management)"
+          "CPM (Critical Path Method)"
          ]
         },
         {
@@ -3279,8 +3279,8 @@
    "요구사항 수집기법": "인터뷰 · 포커스 그룹 · 브레인스토밍",
    "요구사항 명세서 SRS": "명세원리 · 작성시 유의사항",
    "활동기간 산정기법": "유사 산정 · 모수 산정 · 상향식 산정",
-   "3점 산정": "낙관치 · 평균치 · 비관치",
-   "CPM (Critical Path Management)": "임계경로 · Total float · Free float",
+   "3점 산정": "낙관치 · 최빈치 · 비관치",
+   "CPM (Critical Path Method)": "임계경로 · Total float · Free float",
    "CCM (Critical Chain Management)": "프로젝트 버퍼 · 피딩 버퍼 · 자원 버퍼",
    "일정단축 기법": "Crashing · Fast Tracking",
    "EVM(Earned Value Management, 획득 가치 관리)": "EV · SPI · CPI",
@@ -6430,7 +6430,7 @@
    "드라이브 바이 다운로드(Drive By Download)": "Landing Site · Exploit Server",
    "공급망 공격(Supply Chain Attack)": "개발환경 침투 · SBOM",
    "사이버전(Cyber Warfare)": "비대칭 전력 · 전선의 부재",
-   "APT(Advanced Persistent Threat) 공격": "지능화/지속적 · 침투 · 제어(유출)",
+   "APT(Advanced Persistent Threat) 공격": "지능화/지속적 · 침투 · 유출",
    "딥보이스(Deep Voice) 피싱": "음성 클로닝 · Neural TTS",
    "OWASP Top 10:2021": "인젝션 · 취약한 접근 통제",
    "OWASP Top 10:2025": "소프트웨어 공급망 실패 · 예외적 조건의 오처리",

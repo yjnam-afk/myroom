@@ -169,8 +169,20 @@ function shape(text: string): Shape {
 
 /** 두 문제가 같은 요구인가 */
 export function debugLine(t: string) { return line(t); }
-export function sameAsk(a: string, b: string): boolean {
-  if (sameQuestionText(a, b)) return true;
+/**
+ * 「가트너 2026년 10대 전략 기술의 ○○」「○○ (Gartner 2026년 10대 전략 기술 트렌드)」의 가트너 꼬리표 — 묻는 것은 ○○ 이다.
+ * 떼고 남는 것이 없으면(가트너 트렌드 자체를 묻는 문제) 그대로 둔다. 141회 대비 100제가 이 꼴로 적어 같은 주제의 해설이 다른 요구로 나왔다(2026-12-26).
+ */
+const GARTNER = /\(?\s*(?:가트너|gartner)(?:\s*\([^)]*\))?\s*(?:가\s*(?:선정|발표)한\s*)?(?:20\d\d\s*년?)?\s*(?:10\s*대)?\s*전략\s*기술(?:\s*트렌드)?(?:의|인|\s*중\s*하나인)?\s*\)?/gi;
+function noGartner(t: string): string {
+  if (t.includes("\n")) return t;
+  const out = t.replace(GARTNER, " ").trim();
+  return out.replace(/[^가-힣A-Za-z]/g, "").length >= 4 ? out : t;
+}
+
+export function sameAsk(a0: string, b0: string): boolean {
+  if (sameQuestionText(a0, b0)) return true;
+  const a = noGartner(a0), b = noGartner(b0);
   const x = shape(a), y = shape(b);
   if (!x.subs.length && !y.subs.length) return sameLine(x.stem, y.stem);
   // 소문항 지문 — 소문항 수가 같고 줄마다 같은 요구여야 한다(머리말은 한쪽에 없어도 된다)

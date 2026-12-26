@@ -1057,7 +1057,7 @@
       ["Practices", "목적과 가치를 달성하려고 수행하는 주요 활동"]
     ],
     "how": [
-      "조직의 성숙도를 다섯 레벨로 나눈다. 1은 Initial(초기), 2는 Managed(관리), 3은 Defined(정의), 4는 Quantitively Managed(정량적 관리), 5는 Optimizing(최적화)다.",
+      "조직의 성숙도를 다섯 레벨로 나눈다. 1은 Initial(초기), 2는 Managed(관리), 3은 Defined(정의), 4는 Quantitatively Managed(정량적 관리), 5는 Optimizing(최적화)다.",
       "레벨 2는 프로젝트 단위로 관리가 이뤄지는 단계, 레벨 3은 조직 차원의 표준 프로세스가 정의된 단계, 레벨 4는 측정값으로 관리하는 단계, 레벨 5는 지속적으로 개선하는 단계다.",
       "레벨에 오르려면 정해진 Practices를 수행해야 한다. Practices는 영역으로 묶이는데, 모든 도메인에 공통인 영역이 17개, 도메인별 특정 영역이 14개다.",
       "관련된 Practice 영역들을 묶은 것이 Capability Area(12개)이고, 이를 다시 Doing, Managing, Enabling, Improving의 Category Area로 묶는다.",

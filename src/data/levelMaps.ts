@@ -1777,7 +1777,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             [
               { k: "활동기간 산정기법", t: "활동기간 산정기법" },
               { k: "3점 산정", t: "3점 산정" },
-              { k: "CPM", t: "CPM (Critical Path Management)" },
+              { k: "CPM", t: "CPM (Critical Path Method)" },
               { k: "CCM", t: "CCM (Critical Chain Management)" },
             ],
             [
@@ -2054,7 +2054,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             [
               { k: "관리 계획서", t: "프로젝트 관리 계획서" },
               { k: "WBS", t: "WBS (Work Breakdown Structure)" },
-              { k: "CPM", t: "CPM (Critical Path Management)" },
+              { k: "CPM", t: "CPM (Critical Path Method)" },
             ],
             [
               "Product Backlog",
@@ -6511,7 +6511,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             [
               { k: "디지털 포렌식", t: "디지털 포렌식(Digital Forensic)" },
               { k: "클라우드 포렌식", t: "클라우드 포렌식(Cloud Forensic)" },
-              "Staganalysis",
+              "Steganalysis",
               "TimeLine분석",
             ],
             [

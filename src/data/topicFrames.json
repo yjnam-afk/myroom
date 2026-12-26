@@ -20,7 +20,7 @@
  "3점 산정": {
   "group": "C11",
   "type": "연관 비교",
-  "slot": "가로 기간 × 세로 확률 베타분포 곡선, 낙관치·평균치·비관치 값 라벨",
+  "slot": "가로 기간 × 세로 확률 베타분포 곡선, 낙관치·최빈치·비관치 값 라벨",
   "target": "모수 산정·유사 산정·PERT",
   "pair": "활동기간 산정기법",
   "family": "",
@@ -517,7 +517,7 @@
   "type": "성공 전략",
   "slot": "버퍼 종류(프로젝트 버퍼(안전·모니터링·행동)·피딩 버퍼·자원 버퍼) 결합, 버퍼 소진율",
   "target": "학생 증후군·파킨슨 법칙 방지·버퍼 소진율 Fever Chart 감시",
-  "pair": "CPM (Critical Path Management)",
+  "pair": "CPM (Critical Path Method)",
   "family": "일정관리 기법 계열",
   "course": "PM"
  },
@@ -566,7 +566,7 @@
   "family": "",
   "course": "AI"
  },
- "CPM (Critical Path Management)": {
+ "CPM (Critical Path Method)": {
   "group": "C6",
   "type": "연관 비교",
   "slot": "메인: 절차(활동 정의 → 순서 배열 → 전진·후진 계산 → 주 경로 도출) / 하위: ES·EF·LS·LF·Float",

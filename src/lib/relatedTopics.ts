@@ -27,6 +27,8 @@ const STOP = new Set([
   "구성요소", "조정", "조건", "용어", "기타 용어", "종류", "자료", "해결방안", "문제점", "수행시점", "statement",
   // 과목 이름 수준의 예전 토픽 — 「인공지능 가드레일」「AI 학습용 데이터 품질관리」에 「인공지능」 칩과 AGI·학습률·리터러시 답안이 붙었다(2026-12-05)
   "인공지능",
+  // 「위협(Threat)」 — CTEM(…Threat Exposure…)·SWOT(…Threats) 문항에 칩으로 붙었다(2026-12-26)
+  "위협",
 ]);
 const STOP_EN = new Set([
   "process", "service", "system", "data", "management", "security", "network",
@@ -50,6 +52,8 @@ const STOP_EN = new Set([
   "test", "testing", "function", "structure", "interface", "resource",
   // 「리그레이션(회귀, Regression) 테스트」의 별칭 — 선형 회귀(Linear Regression) 문항을 끌어왔다.
   "regression",
+  // 「낙관적 검증(Validation) 기법」의 별칭 — 교차검증(Cross Validation)·KCMVP(…Module Validation Program)·V&V 문항 20여 개의 템플릿·칩이 됐다(2026-12-26)
+  "validation",
 ]);
 
 /**
@@ -65,7 +69,7 @@ const STOP_KO_ALIAS = new Set([
 const lower = (s: string) => s.toLowerCase();
 /** 공백·기호를 지운 형태 — 한글/긴 영문 제목 비교용 */
 const squeeze = (s: string) =>
-  lower(s).replace(/[\s·,/\-_()（）.:;'"!?~+&]+/g, "");
+  lower(s).replace(/[\s·‧ㆍ・™®,/\-_()（）.:;'"!?~+&]+/g, "");
 /** 낱말 집합 — 짧은 영문 약어 비교용 */
 const tokensOf = (s: string) => {
   const low = lower(s);
@@ -101,6 +105,13 @@ const SYNONYM: Record<string, string[]> = {
   "감리/PMO 비교표": ["PMO"],
   // 문항은 "…설계 시 고려해야 할 원칙(일명 SOLID 원칙)" 으로 적는다. "SOLID" 만으로는 걸지 않는다(Solid State Drive).
   "객체지향 설계 원리": ["SOLID 원칙"],
+  // 별칭 "validation" 을 막았으니 DB 쪽 표기를 따로 건다(「낙관적 병행 제어기법(Validation)」).
+  "낙관적 검증(Validation) 기법": ["낙관적 병행 제어", "낙관적 병행제어"],
+  // 문항은 「퍼즈 테스팅」「Fuzz Testing」「퍼징(Fuzzing) 테스트」로 적는다 — 퍼즈 테스팅 문항 8개에 템플릿이 없었고,
+  // 「…그레이박스 퍼징을 중심으로 설명하고, LLM을 활용한 퍼징 자동화를 …」는 LLM 템플릿으로 갔다(2026-12-26 ITPE 모의고사 2026.11).
+  "퍼징 테스트 (Fuzzing Test)": ["퍼즈 테스팅", "퍼즈 테스트", "Fuzz Testing", "Fuzz Test", "Fuzz테스팅", "그레이박스 퍼징", "퍼징 자동화"],
+  // 문항은 「AI 학습용 데이터 품질관리」「AI 데이터 품질관리 가이드라인 v3.5」(같은 가이드라인의 뒤 판)로 적는다 — 「데이터 품질관리(ISO 8000)」 템플릿으로 갔다.
+  "인공지능 학습용 데이터 품질관리 가이드라인 v3.1": ["AI 학습용 데이터 품질관리", "인공지능 학습용 데이터 품질관리", "AI 데이터 품질관리 가이드라인"],
   // 교재 제목은 "회전", 기출은 "순환"으로 적는다.
   "McCabe 회전 복잡도": ["순환 복잡도", "Cyclomatic Complexity"],
   // 별칭 "regression" 을 막았으니 테스트 쪽 표기를 따로 건다.
@@ -132,6 +143,8 @@ const CANDS: Cand[] = (() => {
   const list: Cand[] = [];
   const add = (title: string, book: boolean) => {
     const bare = title.replace(/[(（][^)）]*[)）]/g, "").trim();
+    // 예전 토픽 가운데 제목이 흔한 영어 한 낱말뿐인 것(「State」「Application(7)」) — REST(…State Transfer)·API(Application …) 문항 100여 개에 칩으로 붙었다(2026-12-26)
+    if (!book && STOP_EN.has(squeeze(bare))) return;
     const push = (key: string, alias: boolean, sub = false) => {
       if (key.length < 3 || seen.has(key)) return;
       if (STOP.has(bare) || (alias && (STOP_EN.has(key) || STOP_KO_ALIAS.has(key)))) return;
@@ -240,8 +253,8 @@ export function focusOf(text: string): string {
     if (p.explicit) {
       // 요구 문장이 배경에 없던 토픽을 새로 적었을 때만 요구 문장만 본다. 배경에 나온 토픽만 다시 적었으면(「…워치독 타이머를 구현하고자 한다.
       // 하드웨어를 설계하고 마이크로프로세서 내부에서 …」) 주제가 배경 문장에 있는 문제다.
-      const inBg = new Set(topicsIn(p.bg, 8));
-      const found = topicsIn(ask, 8);
+      const inBg = new Set(topicsIn(p.bg, 8, false));
+      const found = topicsIn(ask, 8, false);
       if (found.some((t) => !inBg.has(t))) out = ask;
       // 요구 문장이 이름 하나만 묻는 꼴(「…'AI 보안 레드티밍'이 주목받고 있다. AI 보안 레드티밍에 대하여 설명하시오.」)이면
       // 그 이름이 배경에 이미 나왔어도 요구 문장만 본다 — 배경의 「자율형 AI 에이전트(Agentic AI)」가 템플릿이 됐다(NS 19기 14주차 2교시 1번).
@@ -249,8 +262,8 @@ export function focusOf(text: string): string {
     } else {
       const first = p.ask.split("\n")[1];
       if (first) {
-        const inBg = new Set(topicsIn(p.bg, 8));
-        if (topicsIn(withGlosses(first, p.bg), 8).some((t) => inBg.has(t))) out = ask;
+        const inBg = new Set(topicsIn(p.bg, 8, false));
+        if (topicsIn(withGlosses(first, p.bg), 8, false).some((t) => inBg.has(t))) out = ask;
       }
     }
   }
@@ -259,7 +272,10 @@ export function focusOf(text: string): string {
   return out;
 }
 
-function topicsIn(text: string, limit: number): string[] {
+// 덫이 서브 토픽 뜻(MDM = Master Data Management)에 맞춰져 있는데 같은 이름의 예전 토픽은 딴 뜻(Mobile Device Management) 화면도 가진 것 — 예전 토픽 칩에는 그 덫을 안 본다
+const NO_TRAP_LEGACY = new Set(["mdm"]);
+
+function topicsIn(text: string, limit: number, trap = true): string[] {
   const sq = squeeze(text);
   // 괄호 병기를 걷어낸 지문 — "인공지능(AI, Artificial Intelligence) 학습용 데이터"
   // 처럼 괄호가 제목을 끊어 놓는 경우를 위해 따로 만든다.
@@ -282,6 +298,9 @@ function topicsIn(text: string, limit: number): string[] {
       ? tokens.has(c.key) || loose.has(c.key)
       : (sq.includes(c.key) || sqBare.includes(c.key)) && edgeOk(c.key);
     if (!ok) continue;
+    // 딴 뜻 낱말에만 걸린 열쇠는 건너뛴다(템플릿 찾기와 같은 덫) — 「eBPF(Extended Berkeley Packet Filter)」에 악성코드 「BPF Door」 칩이 붙었다(2026-12-26)
+    // 요구 문장을 가릴 때(focusOf)는 덫을 보지 않는다 — 배경에서만 덫에 걸리면 「배경에 없던 토픽」으로 보여 요구 문장만 남고, 거기엔 덫 낱말이 없다(소프트웨어 정의 로봇 SDR → SDR 라디오)
+    if (trap && !(NO_TRAP_LEGACY.has(c.key) && !c.book) && trappedKey(sq, c.key)) continue;
     if (short && !tokens.has(c.key)) weak.add(c);
     // 더 긴 토픽에 포함되면 생략. 다만 교재 밖 토픽(examTopics)의 긴 이름이 교재·예전 토픽을 가리지는 않는다 —
     // 「가트너 2025년 전략 기술」「보정계수」 같은 이름이 먼저 잡혀 교재 토픽과 그 답안이 빠졌다.

@@ -211,7 +211,7 @@ const PM_PLAN: CurriculumTopic[] = [
 
 const PM_SCHEDULE: CurriculumTopic[] = [
   { title: "3점 산정", topicId: "pm-35", priority: "하" },
-  { title: "CPM (Critical Path Management)", topicId: "pm-36", priority: "중" },
+  { title: "CPM (Critical Path Method)", topicId: "pm-36", priority: "중" },
   { title: "CCM (Critical Chain Management)", topicId: "pm-37", priority: "중" },
   { title: "일정단축 기법", priority: "중" },
   { title: "EVM(Earned Value Management, 획득 가치 관리)", topicId: "pm-46", priority: "중" },

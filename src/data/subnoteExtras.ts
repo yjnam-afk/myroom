@@ -4033,7 +4033,7 @@ export const EXTRAS: Record<string, SubnoteExtra> = {
       usage: "일정 계획의 기간 추정입니다. 시험은 기법별 특성, 3점 산정·CPM과의 연계입니다.",
       links: [
         { topic: "3점 산정", how: "불확실성을 반영하는 대표 기법입니다." },
-        { topic: "CPM (Critical Path Management)", how: "산정 기간으로 임계경로를 계산합니다." },
+        { topic: "CPM (Critical Path Method)", how: "산정 기간으로 임계경로를 계산합니다." },
       ],
       exam: "활동기간 산정기법은 유사·모수·3점·상향식 산정 등으로 활동 소요 기간을 추정하며, 정확도·비용·불확실성 반영 정도에 따라 상황에 맞게 선택한다.",
     }, image: "/concept/book/PM/duration-estimating.png", easy: "활동기간 산정기법은 한정된 자원으로 각 활동을 수행하는 데 걸릴 기간을 추정하는 기법 모음이며, 두음이 [전유모3상데의미]입니다. 전문가 판단(유사 프로젝트 경험자 활용), 유사 산정(과거 유사 프로젝트의 실제 기간 참조 — 상세 정보가 제한적일 때 유용), 모수 산정(과거 실적 데이터로 수학적 함수를 만들어 계산), 3점 산정(낙관치·비관치·평균치 셋으로 계산 — 불확실성 반영), 상향식 산정(WBS 최하위 단위부터 더해 올림 — 가장 정확하지만 오래 걸림), 데이터 분석(대안 분석 + 예비 분석: 불확실성 대비 버퍼를 전체 일정에 포함), 의사결정(Fist to Five 손가락 거수법), 미팅. '유사 산정은 빠르지만 부정확, 상향식은 느리지만 정확, 3점은 위험 반영'이라는 정확도 스펙트럼으로 비교 서술하는 것이 답안 포인트입니다." },
@@ -4089,7 +4089,7 @@ export const EXTRAS: Record<string, SubnoteExtra> = {
       ],
       usage: "자원 제약 프로젝트 일정 관리입니다. 시험은 CPM과의 차이, 버퍼 종류, TOC·학생 증후군입니다.",
       links: [
-        { topic: "CPM (Critical Path Management)", how: "CCM이 자원 제약·버퍼를 더한 발전형입니다." },
+        { topic: "CPM (Critical Path Method)", how: "CCM이 자원 제약·버퍼를 더한 발전형입니다." },
         { topic: "자원 최적화", how: "자원 제약 반영과 연결됩니다." },
       ],
       exam: "CCM은 TOC 기반으로 자원 제약을 고려한 임계 사슬을 찾고 개별 안전시간을 프로젝트·피딩·자원 버퍼로 모아 관리하는 기법으로, CPM의 자원 무한 가정을 보완한다.",
@@ -4108,7 +4108,7 @@ export const EXTRAS: Record<string, SubnoteExtra> = {
       ],
       usage: "일정 지연·마감 대응입니다. 시험은 Crashing/Fast Tracking 원리·대가 구분입니다.",
       links: [
-        { topic: "CPM (Critical Path Management)", how: "임계경로가 단축 대상입니다." },
+        { topic: "CPM (Critical Path Method)", how: "임계경로가 단축 대상입니다." },
         { topic: "자원 최적화", how: "자원 조정 기법과 구분됩니다." },
       ],
       exam: "일정단축은 임계경로 활동에 자원을 추가하는 Crashing(비용 증가)과 순차 활동을 병렬화하는 Fast Tracking(재작업 위험)으로 나뉘며, 범위·품질은 유지한다.",
@@ -4128,7 +4128,7 @@ export const EXTRAS: Record<string, SubnoteExtra> = {
       usage: "프로젝트 성과 측정·예측입니다. 시험은 PV/EV/AC, SV/CV·SPI/CPI 계산, EAC 예측입니다.",
       links: [
         { topic: "WBS (Work Breakdown Structure)", how: "EVM은 WBS 기반으로 성과를 측정합니다." },
-        { topic: "CPM (Critical Path Management)", how: "일정 성과(SV/SPI)와 연계됩니다." },
+        { topic: "CPM (Critical Path Method)", how: "일정 성과(SV/SPI)와 연계됩니다." },
       ],
       exam: "EVM은 계획가치(PV)·획득가치(EV)·실제원가(AC)로 일정편차(SV)·비용편차(CV)와 SPI·CPI를 산출해 성과를 측정하고 EAC로 완료 원가를 예측하는 기법이다.",
     }, image: "/concept/book/PM/pm-46.png", images: ["/concept/diagram/pm-46.webp"], imagesLabel: "개념도", easy: "'지금 일정과 비용이 계획대로인가'를 숫자 하나로 보는 기법입니다. 값 세 개만 알면 됩니다 — PV(오늘까지 하기로 계획한 일의 값), EV(오늘까지 실제로 끝낸 일의 값), AC(오늘까지 실제로 쓴 돈). 여기서 SV = EV − PV(음수면 일정 지연), CV = EV − AC(음수면 예산 초과)가 나오고, 나눗셈으로 SPI = EV/PV, CPI = EV/AC(1보다 작으면 나쁨)가 나옵니다. 헷갈릴 때는 '항상 EV가 앞에 온다'로 기억하면 됩니다. 지연이면 Crashing·Fast Tracking, 예산 초과면 원가 통제로 대응합니다." },
@@ -4222,7 +4222,7 @@ export const EXTRAS: Record<string, SubnoteExtra> = {
       ],
       usage: "자원 과부하 해소·일정 조정입니다. 시험은 평준화 vs 평활화 차이(완료일·임계경로)입니다.",
       links: [
-        { topic: "CPM (Critical Path Management)", how: "평준화가 임계경로를 바꿀 수 있습니다." },
+        { topic: "CPM (Critical Path Method)", how: "평준화가 임계경로를 바꿀 수 있습니다." },
         { topic: "일정단축 기법", how: "자원 조정 기법과 구분됩니다." },
       ],
       exam: "자원 최적화는 자원 제약을 우선해 완료일이 바뀔 수 있는 평준화와 여유 범위 내에서만 조정해 완료일을 유지하는 평활화로 나뉜다.",
@@ -9580,7 +9580,7 @@ export const EXTRAS: Record<string, SubnoteExtra> = {
         { topic: "전자증거개시제도(e-Discovery)", how: "증거 무결성 확보가 공통 관심입니다." },
       ],
       exam: "안티 포렌식은 완전 삭제·은닉·흔적 조작으로 디지털 포렌식을 방해하는 기술로, 실시간 원격 로그 보존과 해시 무결성으로 대응한다.",
-    }, image: "/concept/book/SC/sc-anti-forensic.png", easy: "안티 포렌식은 자신에게 불리한 디지털 증거를 훼손하거나 숨겨서 포렌식 수사를 방해하는 행위입니다. 디지털 포렌식(증거를 찾는 것)의 정반대죠. 기술은 두 갈래 — ① 데이터 삭제: 디가우징(강한 자기장으로 디스크를 물리적으로 영구 삭제), 와이핑(디스크를 난수나 0으로 덮어씀) ② 데이터 은닉·변조: 스테가노그래피(데이터의 존재 자체를 이미지 등에 숨김), 디스크 슬랙공간 은닉(파일시스템의 낭비 영역에 숨김), 데이터 암호화(BitLocker·TrueCrypt), 데이터 변조(파일 헤더 조작·날짜 수정). 이에 맞서는 대응기술 — 스테가노그래피 탐지(Staganalysis: 픽셀 색상변화 비교), 데이터 검색·탐지(인덱스 기반·BitWise·Hash 검증), 데이터 복구(유실 헤더 재구성·메모리/Swap 검색). '증거를 없애거나 숨기는 기술'과 그에 맞선 '탐지·복구 대응'이 창과 방패처럼 짝을 이룬다는 게 시험 포인트입니다." },
+    }, image: "/concept/book/SC/sc-anti-forensic.png", easy: "안티 포렌식은 자신에게 불리한 디지털 증거를 훼손하거나 숨겨서 포렌식 수사를 방해하는 행위입니다. 디지털 포렌식(증거를 찾는 것)의 정반대죠. 기술은 두 갈래 — ① 데이터 삭제: 디가우징(강한 자기장으로 디스크를 물리적으로 영구 삭제), 와이핑(디스크를 난수나 0으로 덮어씀) ② 데이터 은닉·변조: 스테가노그래피(데이터의 존재 자체를 이미지 등에 숨김), 디스크 슬랙공간 은닉(파일시스템의 낭비 영역에 숨김), 데이터 암호화(BitLocker·TrueCrypt), 데이터 변조(파일 헤더 조작·날짜 수정). 이에 맞서는 대응기술 — 스테가노그래피 탐지(Steganalysis: 픽셀 색상변화 비교), 데이터 검색·탐지(인덱스 기반·BitWise·Hash 검증), 데이터 복구(유실 헤더 재구성·메모리/Swap 검색). '증거를 없애거나 숨기는 기술'과 그에 맞선 '탐지·복구 대응'이 창과 방패처럼 짝을 이룬다는 게 시험 포인트입니다." },
 "sc-blockchain-crypto": {
     guide: {
       hook: "블록체인이 '위·변조 불가'를 어떻게 달성하는지를 암호기술로 정리한 가이드라인입니다.",
@@ -11196,7 +11196,7 @@ export const EXTRAS: Record<string, SubnoteExtra> = {
       usage: "작업 스케줄링·빌드·git·파이프라인입니다. 시험은 위상 정렬, 사이클 탐지, 활용입니다.",
       links: [
         { topic: "그래프 순회(Graph Traversal)", how: "위상 정렬에 DFS를 씁니다." },
-        { topic: "CPM (Critical Path Management)", how: "DAG의 임계경로 계산입니다." },
+        { topic: "CPM (Critical Path Method)", how: "DAG의 임계경로 계산입니다." },
       ],
       exam: "DAG는 방향이 있고 사이클이 없는 그래프로 의존·순서 관계를 표현하며, 위상 정렬로 실행 순서를 정하고 작업 스케줄링·빌드·git 이력에 쓰인다.",
     }, image: "/concept/book/DS/ds-dag.png", images: ["/concept/diagram/ds-dag.webp"], imagesLabel: "개념도", easy: "간선에 방향이 있고 순환이 없는 그래프 — 선수과목 이수 체계나 작업 의존 관계(빌드 순서, Airflow 파이프라인)를 표현하는 구조입니다. 핵심 알고리즘이 위상 정렬(Topological Ordering): 방향을 거스르지 않게 정점을 한 줄로 나열합니다. 절차: ① 정점별 진입차수(in-degree: 들어오는 간선 수) 표 작성 → ② 진입차수 0인 정점을 큐에 삽입하며 그 정점과 간선 제거 → ③ 새로 진입차수 0이 된 정점을 계속 큐에 삽입 → ④ 모든 정점 제거되면 완료. 교재 예제 결과: 4→1→6→2→3→5. DFS나 큐로 풀 수 있고, 순환이 있으면 위상 정렬이 불가능하다는 것도 시험 포인트입니다." },

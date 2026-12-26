@@ -2,7 +2,7 @@
  * 토픽 안 갈래 — 교재가 토픽 안에서 나눠 둔 종류·구성(표 캡션 → 구분 → 항목). 토픽 지도에서 토픽 칩 아래에 그린다.
  *
  * 2026-11-22 "라우팅에 거리벡터 등등등 하이라키 왤케 빈약하냐" — 지도는 토픽까지만 내려가 「라우팅 알고리즘」 아래에
- * BGP 와 서브 토픽 하나뿐이었다. 교재 표에는 거리벡터(벨만-포드·RIP·IGRP) / 링크상태(다익스트라·OSPF·EIGRP)가 그대로 있다.
+ * BGP 와 서브 토픽 하나뿐이었다. 교재 표에는 거리벡터(벨만-포드·RIP·IGRP) / 링크상태(다익스트라·OSPF)가 그대로 있다(EIGRP 는 교재가 링크상태 칸에 두었지만 2026-12-26 거리벡터로 바로잡음).
  *
  * 규칙
  * - 이름은 **교재 서브노트(표·키워드·정의)에 있는 말만** 쓴다 — `npx tsx scripts/check-sub-topics.ts` 가 본다(공백·줄바꿈은 떼고 견준다).
@@ -71,8 +71,8 @@ export const TOPIC_INNER: Record<string, Inner[]> = {
   ],
   "DNS(Domain Name System)": ["Recursive", "Iterative", { n: "주요 기능", kids: ["Name Resolution", "Host Aliasing", "Mail Server Aliasing", "Load Distribution"] }],
   "라우팅 알고리즘(Routing Protocol, 거리벡터, 링크상태)": [
-    { n: "거리벡터 라우팅(Distance Vector Routing)", kids: ["벨만-포드", "RIP(Routing Information Protocol)", "IGRP"] },
-    { n: "링크상태 라우팅(Link State Routing)", kids: ["다익스트라", "LSA 수집", "토폴로지 DB", "SPF 계산", "OSPF(Open Shortest Path First)", "EIGRP"] },
+    { n: "거리벡터 라우팅(Distance Vector Routing)", kids: ["벨만-포드", "RIP(Routing Information Protocol)", "IGRP", "EIGRP"] },
+    { n: "링크상태 라우팅(Link State Routing)", kids: ["다익스트라", "LSA 수집", "토폴로지 DB", "SPF 계산", "OSPF(Open Shortest Path First)"] },
     { n: "Metric 정보", kids: ["홉수(Hop count)", "심볼길이(Symbolic length)"] },
   ],
   "BGP(Border Gateway Protocol)": [
@@ -150,7 +150,7 @@ export const TOPIC_INNER: Record<string, Inner[]> = {
     { n: "참조 아키텍처", kids: ["물리적 네트워크", "데이터 도메인", "모델 도메인", "관리 도메인", "네트워크 애플리케이션"] },
   ],
   "C-RAN(Centralized / Cloud RAN)": [
-    { n: "구성 요소", kids: ["RU(Radio Unit)", "Centralized DU(Data Unit)"] },
+    { n: "구성 요소", kids: ["RU(Radio Unit)", "Centralized DU(Digital Unit)"] },
     { n: "인터페이스 규격 종류", kids: ["CPRI", "OBSAI", "ORI"] },
   ],
   "O-RAN": [

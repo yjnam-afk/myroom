@@ -1190,7 +1190,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       "IPC(Inter Process Communication)",
       "네트워크",
       "File System",
-      "운영모드/커널모드",
+      "사용자모드/커널모드",
       "모놀리틱 커널/마이크로 커널",
     ],
     tables: [
@@ -1240,13 +1240,14 @@ export const SUBNOTES: TextbookSubnote[] = [
         caption: "CPU의 2가지 실행 모드",
         headers: ["모드", "설명"],
         rows: [
-          ["운영 모드(user mode)", "사용자 앱 실행\n제한된 권한\n시스템 호출 사용"],
+          ["사용자 모드(user mode)", "사용자 앱 실행\n제한된 권한\n시스템 호출 사용"],
           ["시스템 호출(system call)", "커널 기능 사용\n인터페이스 제공"],
           ["커널 모드(kernel mode)", "운영체제 기능\n최고 권한 소유\nHW 직접 접근"],
         ],
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「CPU의 2가지 실행 모드」의 「운영 모드(user mode)」 → 「사용자 모드(user mode)」 · 키워드 「운영모드/커널모드」 → 「사용자모드/커널모드」. 슬라이드 표와 키워드 둘 다 「운영 모드」「운영모드」로 인쇄돼 있다(옮김은 그대로). 같은 칸의 영문이 「user mode」이고 설명이 「사용자 애플리케이션이 실행되는 모드」, 맞은편 행이 「커널 모드(kernel mode) — 운영체제 기능을 수행하는 모드」라 user mode = 사",
       "교재 구조도: System Call Interface → 파일 시스템 관리 / I/O 관리(Device Drivers) / 메모리 관리 / 프로세스 관리 · 스케줄러 · IPC · 동기화 / Protection → Hardware Control(Interrupt Handler..) → Hardware",
       "커널 보호: 사용자 모드와 Supervisor 모드를 분리하는 CPU Level Ring(Ring 0 커널 ~ Ring 3 사용자)으로 답안을 닫으면 좋다 — 15점 답안에서 Good",
       "시스템 콜 상세(6유형 — 프로세스 제어·파일 조작·장치 관리·정보 유지·통신·보호, 유저↔커널 모드 전환 5단계, 두 모드 비교)는 '시스템 콜(System Call)' 토픽에 정리",
@@ -2001,8 +2002,8 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["Timeout", "할당된 CPU Time Slice 초과로\nCPU 점유\n프로세스 변경"],
           ["Block I/O", "긴급 입출력 등\n외부 요인으로\nCPU 자원 반납"],
           ["Wake up", "입출력 작업 종료\n등 기다리던\n이벤트 완료"],
-          ["Swap in", "프로세스가\nCPU에 적재되는\n이벤트"],
-          ["Swap out", "프로세스가\nCPU에서\n해제되는 이벤트"],
+          ["Swap in", "프로세스가\n주기억장치에 적재되는\n이벤트"],
+          ["Swap out", "프로세스가\n주기억장치에서\n해제되는 이벤트"],
         ],
       },
       {
@@ -2017,6 +2018,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「프로세스 전이 이벤트」의 「CPU에 적재되는」 → 「주기억장치에 적재되는」 · 표 「프로세스 전이 이벤트」의 「CPU에서\n해제되는」 → 「주기억장치에서\n해제되는」. 의심받은 표가 교재 슬라이드에 없어 교재 오기인지 옮김 오류인지는 가릴 수 없다(같은 과목 「스케줄러」 · 「문맥교환」 슬라이드도 열어 봤지만 없다. 붙어 있는 손글씨 그림 process-state-hand.png 에도 SWAP IN/OUT 화살표만 있고 풀이는 없다 — 교재 밖에서 들",
       "스케줄러 이름 대조: 같은 것을 교재마다 달리 부른다 — 장기=Job Scheduler, 단기=Process Scheduler(CPU Scheduler), 중기=Swapper. '스케줄러(Scheduler)' 토픽은 장기·중기·단기로, 이 토픽은 Job·Process로 적혀 있으니 한 쌍으로 외운다",
       "전이 중 스케줄러가 일으키지 않는 것: 실행→대기(프로세스 자신의 I/O 요청)와 대기→준비(I/O 완료 인터럽트) 둘뿐 — 나머지는 모두 스케줄러가 고른 결과다",
       "상태 전이 Diagram: 생성(New) → 준비(Ready) ⇄ 실행(Running) → 종료(Finished) / 준비→실행: 디스패칭, 실행→준비: 시간 만료, 실행→대기(Waiting): 보류, 대기→준비: 조건만족",
@@ -3487,7 +3489,7 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["프로세스 개발", "범위 추가를 위한\n프로세스 개발"],
           ["서비스 범위 확정", "명확하게 정의된\n서비스 범위 및\n추정치 개발"],
           ["고객 요구 확정", "확정된 서비스\n범위에 대한 고객\n요구 사항 최종\n확인"],
-          ["공식 범위 체결", "프로젝트 범위와\n프로젝트 팀 간의\n결약 체결"],
+          ["공식 범위 체결", "프로젝트 범위와\n프로젝트 팀 간의\n계약 체결"],
           ["타임 시트 기입", "타임 시트 등을\n활용한 추가\n서비스에 대한\n목록 기입"],
         ],
       },
@@ -3503,6 +3505,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
+    notes: ["교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「Scope Creep 방지방안」의 「결약 체결」 → 「계약 체결」. 슬라이드에 「결약 체결」로 인쇄돼 있다(옮김은 맞음). 「결약(結約)」이 사전에 있는 말이긴 하나 「약속을 맺음」이라는 뜻이라 「결약 체결」은 겹말이 되고, 행 이름이 「공식 범위 체결」이라 「계약 체결」의 오탈자로 본다(누구나 아는 표기). 다만 같은 슬라이드에 「계약」이라는 글자가 "],
   },
   {
     title: "활동기간 산정기법",
@@ -3535,18 +3538,18 @@ export const SUBNOTES: TextbookSubnote[] = [
     title: "3점 산정",
     course: "PM",
     definition:
-      "프로젝트 일정산정에 있어 낙관치(O), 비관치(P), 평균치(M) 의 산정 값을 계산하여 일정을 산정하는 기법",
-    defShort: "낙관치·비관치·평균치를 계산하여 프로젝트 일정을 산정하는 기법",
-    lead: "낙관·비관·평균치의 가중, 3점 산정",
+      "프로젝트 일정산정에 있어 낙관치(O), 비관치(P), 최빈치(M) 의 산정 값을 계산하여 일정을 산정하는 기법",
+    defShort: "낙관치·비관치·최빈치를 계산하여 프로젝트 일정을 산정하는 기법",
+    lead: "낙관·비관·최빈치의 가중, 3점 산정",
     features: ["낙관·비관치 반영", "베타분포 가중", "불확실성 위험 고려"],
-    keywords: ["낙관치", "비관치", "평균치"],
+    keywords: ["낙관치", "비관치", "최빈치"],
     tables: [
       {
         caption: "3점 산정 기법 구성요소",
         headers: ["구분", "요소", "설명"],
         rows: [
           ["추정치 요소", "낙관치(o)", "Optimistic: 낙관적 추정치"],
-          ["추정치 요소", "평균치(m)", "Most likely: 가능성 최고 추정치"],
+          ["추정치 요소", "최빈치(m)", "Most likely: 가능성 최고 추정치"],
           ["추정치 요소", "비관치(p)", "Pessimistic: 비관적 추정치"],
           ["계산식 종류", "삼각분포", "Triangular: tE=(tO+tM+tP)/3"],
           ["계산식 종류", "베타분포", "Beta: tE=(tO+4tM+tP)/6"],
@@ -3565,16 +3568,17 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["PERT(Program Evaluation and Review Technique): 작업 분해 → 네트워크 구성 → 시간 추정(te = (a+4m+b)/6, σ² = ((b−a)/6)²) → 임계경로(Critical Path) 분석"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 교재는 정의·키워드·표에서 Most likely(m)를 「평균치」로 적었다. 같은 표 설명이 「Most likely: 가능성 가장 높은 추정치」라 「최빈치」로 바로잡음(평균은 계산식 tE 의 결과다).","PERT(Program Evaluation and Review Technique): 작업 분해 → 네트워크 구성 → 시간 추정(te = (a+4m+b)/6, σ² = ((b−a)/6)²) → 임계경로(Critical Path) 분석"],
   },
   {
     topicId: "pm-36",
-    title: "CPM (Critical Path Management)",
+    title: "CPM (Critical Path Method)",
     course: "PM",
     definition: "시간과 비용을 고려하여 프로젝트의 최소 시간을 결정하는 네트워크 분석기법",
     defShort: "시간·비용을 고려해 프로젝트 최소 시간을 결정하는 네트워크 분석기법",
     lead:
-      "최소 소요 기간의 도출, CPM(Critical Path Management)",
+      "최소 소요 기간의 도출, CPM(Critical Path Method)",
     features: ["최소 시간 결정", "전진·후행 계산", "여유 0 임계경로"],
     keywords: ["CP (Critical Path, 임계경로)", "ES", "EF", "LS", "LF", "Free float", "Total float"],
     tables: [
@@ -3612,7 +3616,8 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["절차: 액티비티 정의 > 액티비티 수행기간 추정 > 네트워크 다이어그램 작성 > Forward(ES, EF 계산) > Backward(LS, LF 계산) > Float 계산 > 주 경로 분석 > 프로젝트 수행기간 추정", "ES: 빠른 개시일, EF: 빠른 종료일, LS: 늦은 개시일, LF: 늦은 종료일, TF: 여유 기간(Total Float), FF: 자유 여유(Free Float)"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 교재는 제목·리드문에 「CPM (Critical Path Management)」로 적었다. CPM 은 Critical Path Method(주공정법)다. 제목이 바뀌어 지도·커리큘럼·답안 연결도 함께 고쳤다.","절차: 액티비티 정의 > 액티비티 수행기간 추정 > 네트워크 다이어그램 작성 > Forward(ES, EF 계산) > Backward(LS, LF 계산) > Float 계산 > 주 경로 분석 > 프로젝트 수행기간 추정", "ES: 빠른 개시일, EF: 빠른 종료일, LS: 늦은 개시일, LF: 늦은 종료일, TF: 여유 기간(Total Float), FF: 자유 여유(Free Float)"],
   },
   {
     topicId: "pm-37",
@@ -3637,7 +3642,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
       {
         caption: "CPM과 CCM 비교",
-        headers: ["구분", "Critical Path Management", "Critical Chain Management"],
+        headers: ["구분", "Critical Path Method", "Critical Chain Management"],
         rows: [
           ["착수일", "ES 빠른 개시", "LS 늦은 개시"],
           ["관리 관점", "진척율·EVM", "버퍼 소진율"],
@@ -3947,7 +3952,7 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["관계 상 목표", "수용", "소속감", "지원", "자긍심"],
           ["주요 딜레마", "회의vs안정", "동질vs이질", "지원vs간섭", "관심vs고립"],
           ["필요한 리더십", "지시형", "지도형", "참여형", "위임형"],
-          ["필요한 행동", "팀 방향성 정립", "역할 명료화", "업무 역할 몰입", "수행 관리 평가"],
+          ["필요한 행동", "팀 방향성 정립", "계획 및\n역할 명료화", "업무 역할 몰입", "수행 관리 평가"],
         ],
       },
     ],
@@ -4155,7 +4160,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       "원칙과 가치 중심의 전환, PMBOK 7판",
     features: ["원칙·가치 중심", "모든 프로젝트 적용", "Tailoring 조정"],
     keywords: [
-      "성과: 이해관계자, 팀, 개발방식 및 생애주기, 기획, 성과, 인도, 측정, 불확실성 및 모호성 탐색",
+      "성과: 이해관계자, 팀, 개발방식 및 생애주기, 기획, 프로젝트 작업, 인도, 측정, 불확실성 및 모호성 탐색",
       "원칙: 스튜어드쉽, 팀, 이해관계자, 가치, 시스템 사고, 리더쉽, 조정, 품질, 복잡성, 위험, 적응성과 복원력, 변화",
     ],
     tables: [
@@ -4167,7 +4172,7 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["팀 (Team)", "갈등관리\n팀 관리"],
           ["개발방식 및 생애주기 (Development Approach and Life Cycle)", "Tailoring\n개발 방법론 조정"],
           ["기획 (Planning)", "프로젝트 관리 계획 및 검토"],
-          ["성과 (Project Work)", "프로젝트 실행\n자원 관리"],
+          ["프로젝트 작업 (Project Work)", "프로젝트 실행\n자원 관리"],
           ["인도 (Delivery)", "통합 변경관리\nCI/CD"],
           ["측정 (Measurement)", "비용성과지수\n일정성과지수, EVM"],
           ["불확실성 및 모호성 탐색 (Uncertainty)", "위험관리\n이슈관리"],
@@ -4192,6 +4197,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
+    notes: ["교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「8개 성과 영역 (이팀개기 성인측불)」의 「성과 (Project Work)」 → 「프로젝트 작업 (Project Work)」 · 키워드 「기획, 성과, 인도」 → 「기획, 프로젝트 작업, 인도」. 슬라이드에 표 · 키워드 · 두음 모두 「성과」로 인쇄돼 있다(옮김 오류 아님). 괄호 속 영문 Project Work 의 PMBOK 7판 한글판 정식 이름은 「프로젝트 작업」 성과영역이다(나머지 일곱은 이해관계자 · 팀 · 개발방식 및 생애주기 · 기획 · 인도 · 측정 · 불확실성)"],
   },
   {
     topicId: "pm-90",
@@ -5169,12 +5175,14 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["시나리오 기반 평가모델", "ATAM", "SAAM 계승\n품질 요소간 Trade-Off", "품질목표 간 Trade off 파악 평가"],
           ["시나리오 기반 평가모델", "CBAM", "편익·투자가치", "ATAM 보완, 경제성 평가까지 수행"],
           ["시나리오 기반 평가모델", "EATAM", "Product Line 확장 평가", "스테이지 기반 Product Line 평가"],
-          ["설계/혼합 기반 평가모델", "ADR", "ATAM·ARID 혼합", "설계기반 구성요소 간 응집도 평가"],
-          ["설계/혼합 기반 평가모델", "ARID", "특정 품질 집중", "초기 일부 설계만으로 쉽게 평가\nATAM·SAAM과 ARD 혼합"],
+          ["설계/혼합 기반 평가모델", "ADR", "응집도 평가", "설계기반 구성요소 간 응집도 평가"],
+          ["설계/혼합 기반 평가모델", "ARID", "특정 품질 집중", "초기 일부 설계만으로 쉽게 평가\nATAM·SAAM과 ADR 혼합"],
         ],
       },
     ],
-    notes: ["관계도: SAAM ─계승/발전→ ATAM. ATAM ↔ CBAM(경제성 평가보강), ATAM → ADR, ADR+ATAM → ARID, SAAM → EATAM(Product Line 평가·스테이지 기반)"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「SW아키텍처 평가모델 상세 설명」의 「ATAM·ARID 혼합」 → 「응집도 평가」 · 표 「SW아키텍처 평가모델 상세 설명」의 「ATAM·SAAM과 ARD 혼합」 → 「ATAM·SAAM과 ADR 혼합」. 슬라이드에도 ADR 목표 칸이 「ATM과 ARID 혼합」, ARID 설명이 「ARD를 혼합」으로 인쇄돼 있다(서브노트는 ATM 만 ATAM 으로 고쳐 옮겼다). ① 같은 슬라이드의 관계도가 「ATAM과 ADR 혼합 → ARID」로 그려 두었다 — 혼합인 쪽은 ARID 이고 ADR 은 섞",
+      "관계도: SAAM ─계승/발전→ ATAM. ATAM ↔ CBAM(경제성 평가보강), ATAM → ADR, ADR+ATAM → ARID, SAAM → EATAM(Product Line 평가·스테이지 기반)"],
   },
   {
     title: "CBAM(Cost Benefit Analysis Method)",
@@ -7021,7 +7029,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     lead:
       "기능 불변의 구조 개선, 소프트웨어 리팩토링",
     features: ["외부기능 변경 없음", "내부 구조 단순화", "코드 스멜 제거"],
-    keywords: ["외부기능 변경없이 내부 구조 수정", "코드 스멜", "Move", "Extract", "Push Down", "Full Up"],
+    keywords: ["외부기능 변경없이 내부 구조 수정", "코드 스멜", "Move", "Extract", "Push Down", "Pull Up"],
     tables: [
       {
         caption: "리팩토링 대상 [중긴큰긴산]",
@@ -7048,7 +7056,9 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["절차도: 동작하는 프로그램 → 리팩토링 수행여부 판단(Bad Smell) → 개선 대상 코드 영역 → 테스트 Set 작성 → 코드 수정(구조 개선) → 테스트 통과? → 리팩토링 목적 달성까지 (작은 수정/테스트) 반복 → 개선 완료된 코드 영역 → 새로운 기능 추가"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 키워드 「Full Up」 → 「Pull Up」. 슬라이드 키워드 칸에 「Full Up」으로 인쇄돼 있다(4배로 키워 확인). 같은 슬라이드 기법 표의 이름이 「Pull Up」(Pull up Method, Pull up Field)이고 Push Down 과 짝인 리팩토링 기법 이름이다 — 키워드의 오탈자.",
+      "절차도: 동작하는 프로그램 → 리팩토링 수행여부 판단(Bad Smell) → 개선 대상 코드 영역 → 테스트 Set 작성 → 코드 수정(구조 개선) → 테스트 통과? → 리팩토링 목적 달성까지 (작은 수정/테스트) 반복 → 개선 완료된 코드 영역 → 새로운 기능 추가"],
   },
   {
     title: "유지보수",
@@ -7262,12 +7272,14 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["1", "Initial (초기)"],
           ["2", "Managed (관리)"],
           ["3", "Defined (정의)"],
-          ["4", "Quantitively Managed\n(정량적 관리)"],
+          ["4", "Quantitatively Managed\n(정량적 관리)"],
           ["5", "Optimizing (최적화)"],
         ],
       },
     ],
-    notes: ["구조도: Model → Category → Capability Area → Practices Group(Level 1~n) → Practices(1.1~n.x) → Informative Material(Context Specific)"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「성숙도 레벨」의 「Quantitively」 → 「Quantitatively」. 슬라이드에도 「Quantitively」로 인쇄돼 있다. CMMI 성숙도 4단계의 정식 이름은 Quantitatively Managed(④ 영문 철자).",
+      "구조도: Model → Category → Capability Area → Practices Group(Level 1~n) → Practices(1.1~n.x) → Informative Material(Context Specific)"],
   },
   {
     title: "GS 인증",
@@ -7749,7 +7761,7 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["4. 사용환경(Heavily Used Configuration)"],
           ["5. 처리율(Transaction Rate)"],
           ["6. 온라인 데이터 입력(Online Data Entry)"],
-          ["7. 최종사용자 편리성(End-Used Efficiency)"],
+          ["7. 최종사용자 편리성(End-User Efficiency)"],
           ["8. 온라인 갱신(Online Update)"],
           ["9. 처리복잡성(Complex Processing)"],
           ["10. 재사용성(Reusability)"],
@@ -7760,6 +7772,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
+    notes: ["교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「조정인자 14개 (난이도에 따라 0~5점의 가중치 부여)」의 「End-Used Efficiency」 → 「End-User Efficiency」. 슬라이드에도 「End-Used Efficiency」로 인쇄돼 있다(옮김은 그대로). IFPUG 일반 시스템 특성(GSC) 7번의 정식 이름은 End-User Efficiency 이고 한글도 「최종사용자 편리성」이다(④ 영문 철자)."],
   },
   {
     title: "SW 사업대가 ('25년 개정판)",
@@ -7885,7 +7898,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         caption: "클라우드 특성으로 인한 취약점",
         headers: ["취약점"],
         rows: [
-          ["1) 클라우스 서비스 모델 유형"],
+          ["1) 클라우드 서비스 모델 유형"],
           ["2) 기존 IT 운영 관리체계 수준"],
           ["3) 현행 업무 위험 수용 수준"],
           ["4) 클라우드 적재 데이터의 통합적 가치"],
@@ -7905,6 +7918,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「클라우드 특성으로 인한 취약점」의 「클라우스」 → 「클라우드」. 슬라이드에 「1) 클라우스 서비스 모델 유형」으로 인쇄돼 있다(옮김은 맞음 — 교재 오탈자). 같은 목록의 4)~7)과 표 이름이 모두 「클라우드」다.",
       "사업 유형은 세 축으로 나눈다 — 클라우드 모델(G-Cloud·자체 클라우드·민간 클라우드), 개발 단계(기획·구축·운영/전환), 클라우드 유형(IaaS·PaaS·SaaS).",
     ],
   },
@@ -7978,14 +7992,18 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
       {
+        // 2026-12-26 슬라이드 대조: 교재는 표가 아니라 그림이다 — 단계 상자 하나(요구정의단계)에서 점선이 수행 절차 줄 전체(A00~C00)로 벌어진다.
+        // 예전엔 단계 3개를 열로 놓아 「요구정의 = 예비조사 · 설계 = 현장감리 · 종료 = 조치확인」으로 읽혔다(옮김 오류).
         caption: "정보시스템 3단계 감리 수행 절차",
-        headers: ["구분", "요구정의단계", "설계단계", "종료단계"],
+        headers: ["구분", "내용"],
         rows: [
-          ["수행 절차", "A00 예비조사", "B00 현장감리", "C00 조치확인"],
-          ["산출물", "001.감리계획서", "002.감리수행결과보고서", "003.시정조치확인보고서"],
+          ["3단계 감리", "요구정의단계\n설계단계\n종료단계"],
+          ["수행 절차", "A00 예비조사\nB00 현장감리\nC00 조치확인"],
+          ["산출물", "001.감리계획서\n002.감리수행결과보고서\n003.시정조치확인보고서"],
         ],
       },
     ],
+    notes: ["3단계 감리(요구정의·설계·종료)는 단계마다 수행 절차 A00 예비조사 → B00 현장감리 → C00 조치확인을 밟고, 절차마다 산출물(001 감리계획서 · 002 감리수행결과보고서 · 003 시정조치확인보고서)이 나온다."],
   },
   {
     title: "공통감리 절차",
@@ -11046,7 +11064,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     defShort: "품질특성을 정의해 의미 정확성과 멀티모달 모델 유효성을 검증하는 방법",
     lead: "표현·변환·정렬 품질특성과 생성 모델 유효성 지표, 멀티모달 데이터 품질검증",
     features: ["품질특성 정의", "모달간 매핑 정확성", "생성 모델 유효성"],
-    keywords: ["표현성", "변환", "정렬", "IS", "FID", "BLUE", "ROUGE-N", "PPL", "Meteor", "CIDEr", "Spice"],
+    keywords: ["표현성", "변환", "정렬", "IS", "FID", "BLEU", "ROUGE-N", "PPL", "Meteor", "CIDEr", "SPICE"],
     tables: [
       {
         caption: "품질특성",
@@ -11061,7 +11079,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         caption: "이미지 생성 모델의 유효성 측정 지표 및 지표 선택 방법",
         headers: ["지표", "설명", "선택방법"],
         rows: [
-          ["IS\n(Inception Score)", "Inception v3 활용\n품질·다양성\n동시 측정 지표", "객체 명확할 때\nn-gram 기반 정밀도"],
+          ["IS\n(Inception Score)", "Inception v3 활용\n품질·다양성\n동시 측정 지표", "객체 명확할 때"],
           ["FID(Fréchet\nInception distance)", "실제·생성 특징\n벡터 분포 유사성", "다른 모델과 성능\n정량적 비교 시"],
           ["Improved Precision\nand Recall", "정밀도·재현율\n두 축 독립 평가", "품질·다양성\n분석하고 싶을 때\nFID 총점만 나옴"],
           ["Density and\nCoverage", "이상치 취약 보완", "이상치 많을 때"],
@@ -11081,6 +11099,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 키워드 「BLUE」 → 「BLEU」 · 키워드 「Spice」 → 「SPICE」 · 표 「이미지 생성 모델의 유효성 측정 지표 및 지표 선택 방법」의 「객체 명확할 때\nn-gram 기반 정밀도」 → 「객체 명확할 때」. 슬라이드 키워드 칸에도 「BLUE」「Spice」로 인쇄돼 있다(옮김은 슬라이드 그대로). 같은 슬라이드 「텍스트 생성 모델의 유효성 측정 지표」 표가 「BLEU」「SPICE」로 적고 Meteor 설명도 「BLEU의 단점을 개선」이라 표 표기로 맞춘다(BLEU = Bilingual Eva",
       "품질특성 원문: 표현성(Representation) — 유니모달별 라벨링 정보와 실제 참값이 부합하는지 확인하는 특성(개체식별 판단) / 변환(일치)성(Translation) — 멀티모달간의 매핑이 정확한지를 판단 / 정렬(관계)성(Alignment) — 둘 이상의 양식에서 인스턴스의 하위 구성 요소간의 관계와 대응이 정확한지를 평가, 시간정렬·공간정렬·관계정렬.",
       "이미지 지표 원문: IS(Inception Score) — 이미지 분류 모델인 'Inception v3'를 활용해, 생성된 이미지의 품질과 다양성을 동시에 측정하는 전통적인 지표 → 명확한 객체(개, 고양이)가 존재할 때 사용하는 지표, n-gram 기반 정밀도 / FID(Fréchet Inception distance) — 실제 이미지 데이터셋과 생성한 이미지 데이터셋의 특징 벡터 분포가 얼마나 유사한지 측정하는 지표 → 다른 모델과 성능을 정량적으로 비교할 때 / Improved Precision and Recall — 생성 모델의 성능을 정밀도와 재현율 두 가지 독립된 축으로 나누어 정밀하게 평가 → 모델의 품질 또는 다양성을 분석하고 싶을 때, FID 총점만 나옴 / Density and Coverage — Improved Precision and Recall의 이상치 취약점을 보완한 지표 → 데이터에 이상치가 많아 측정이 어려울 때.",
       "텍스트 지표 원문: BLEU — 정답 문장과 생성 문장이 얼마나 겹치는지 정밀도 기반 지표 → 생성문장이 정답과 얼마나 유사한지 평가가 필요할 때, n-gram 기반 정밀도 / ROUGE-N — 정답 문장과 생성 문장이 얼마나 겹치는지 재현율 기반 지표 → n-gram 기반 재현율 / PPL — 모델이 다음을 예측할 때 얼마나 오류가 발생하는지 측정하는 지표 → 모델의 완성도를 평가하는 내적 평가(Intrinsic Evaluation) 지표 / Meteor — BLEU의 단점을 개선하여 동의어, 어근 변형, 형태소까지 고려하는 평가 지표 → 번역에서 동의어를 인정해 평가할 때, 정밀도와 재현율 모두 반영 / CIDEr — 이미지 설명을 다는 이미지 캡셔닝(Image Captioning) 모델을 위해 고안된 지표 → 하나의 이미지에서 여러 개의 설명이 있을 때 / SPICE — 문장의 '의미론적 관계'와 '문맥 구조'를 씬 그래프(Scene Graph) 형태로 변환하여 평가하는 최신 멀티모달 지표 → 비전-언어 모델에서 이미지의 인과관계나 속성을 평가하고자 할 때.",
@@ -11550,7 +11569,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     keywords: ["범위", "용어", "AI시스템", "테스트 소개", "AI 시스템 리스크 식별", "AI 테스트 접근법"],
     tables: [
       {
-        caption: "품질관리 활동",
+        caption: "표준 구성",
         headers: ["구분", "구성요소", "설명"],
         rows: [
           ["서문", "범위(Scope)", "29119 적용 범위 한정\nAI 시스템 테스트 개요"],
@@ -11564,7 +11583,9 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["표준 구성: 서문(범위 → Normative references → Terms 40개 → Abbrev. terms) / 기술 본론(AI 시스템·테스트 소개 → AI 시스템 리스크 식별 → AI 테스트 접근법 → Annex A~C)", "출제 이력: 2026.02 ITPE FR 1일차 1교시"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 이름을 교재는 「품질관리 활동」로 적었다 → 「표준 구성」. 슬라이드에도 「품질관리 활동」으로 인쇄돼 있다. 표의 행(서문 4 · 기술 본론 4)이 같은 슬라이드 가운데 그림 「■ 표준 구성」(ISO/IEC/IEEE 42119-2 → 서문 / 기술 본론 아래 상자 8개)과 글자까지 같으므로 그 그림의 머리 「표준 구성」으로 바꾼다(① 같은 슬라이",
+      "표준 구성: 서문(범위 → Normative references → Terms 40개 → Abbrev. terms) / 기술 본론(AI 시스템·테스트 소개 → AI 시스템 리스크 식별 → AI 테스트 접근법 → Annex A~C)", "출제 이력: 2026.02 ITPE FR 1일차 1교시"],
   },
   {
     title: "AI 레드팀(Red team) 테스트",
@@ -12499,7 +12520,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     lead:
       "잠재적 위험의 사전 방지, 생성형 AI 이용자 보호 가이드라인",
     features: ["위험 사전 방지", "이용자 권익 보호", "AI 생성 고지"],
-    keywords: ["인간 존엄성 보호", "설명 가능성", "이용자 인격권 보호", "다양한 존중 노력"],
+    keywords: ["인간 존엄성 보호", "설명 가능성", "이용자 인격권 보호", "다양성 존중 노력"],
     tables: [
       {
         caption: "기본원칙 [인설안공비]",
@@ -12548,7 +12569,9 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["적용범위: 생성형 인공지능 개발사 및 서비스 제공자, 이용자 / 생성형 인공지능 서비스 및 산출물", "출제 이력: 2025.05 ITPE FR 1일차 2교시, 2025.04 KPC 모의고사 3교시"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 키워드 「다양한 존중 노력」 → 「다양성 존중 노력」. 슬라이드 키워드 칸에도 「다양한 존중 노력」으로 인쇄돼 있다(옮김 오류 아님). 같은 슬라이드 「가이드라인 실행 방안 – 이용자 권익 보호 [이결다입]」 표의 행 이름이 「다양성 존중 노력」이고 두음 「다」도 그 행이라 표 글자로 바로잡는다.",
+      "적용범위: 생성형 인공지능 개발사 및 서비스 제공자, 이용자 / 생성형 인공지능 서비스 및 산출물", "출제 이력: 2025.05 ITPE FR 1일차 2교시, 2025.04 KPC 모의고사 3교시"],
   },
   {
     title: "생성형 AI 서비스 이용자 보호 가이드라인(2025.02.28)",
@@ -12559,7 +12582,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     lead:
       "방통위의 이용자 보호 기준, 생성형 AI 가이드라인",
     features: ["잠재 위험 사전 방지", "인격 침해 방지", "AI 생성 사실 고지"],
-    keywords: ["인간 존엄성 보호", "설명 가능성", "이용자 인격권 보호", "다양한 존중 노력"],
+    keywords: ["인간 존엄성 보호", "설명 가능성", "이용자 인격권 보호", "다양성 존중 노력"],
     tables: [
       {
         caption: "기본원칙 [인설안공비]",
@@ -12590,7 +12613,9 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["'생성형 인공지능 서비스 이용자 보호 가이드라인'과 동일 문서(발표일 표기판) — 상세 표는 해당 서브노트 참조", "출제 이력: 138회 정보관리 3교시, 2025.05 ITPE FR 1일차 2교시, 2025.04 KPC 모의고사 3교시"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 키워드 「다양한 존중 노력」 → 「다양성 존중 노력」. 같은 슬라이드 「가이드라인 실행 방안 – 이용자 권익 보호 [이결다입]」 표의 셋째 행 이름이 「다양성 존중 노력」(두음 「다」)이고, 키워드 칸만 「다양한」으로 인쇄돼 있다. 서브노트는 슬라이드 글자 그대로 옮긴 것.",
+      "'생성형 인공지능 서비스 이용자 보호 가이드라인'과 동일 문서(발표일 표기판) — 상세 표는 해당 서브노트 참조", "출제 이력: 138회 정보관리 3교시, 2025.05 ITPE FR 1일차 2교시, 2025.04 KPC 모의고사 3교시"],
   },
   {
     title: "인공지능 학습용 데이터 품질관리 가이드라인 v3.1",
@@ -13602,11 +13627,13 @@ export const SUBNOTES: TextbookSubnote[] = [
         headers: ["구분", "설명"],
         rows: [
           ["표본평균의 추정량", "Σxᵢ/n = a 표본평균 기대값\n모수 동일 특성 불편추정량 성립"],
-          ["표준분산의 추정량", "편차 제곱합 n 나눔 시 불일치\nn−1 자유도 불편추정량 확보"],
+          ["표본분산의 추정량", "편차 제곱합 n 나눔 시 불일치\nn−1 자유도 불편추정량 확보"],
         ],
       },
     ],
-    notes: ["자유도: 모집단에 대한 정보를 제공하는 독립된 표본의 수. 예) x + y + z = 10 방정식에서, x와 y값을 알면 z는 자동으로 결정 — 즉, 2개의 값만 알면 자동으로 알 수 있는 것으로, 예시는 자유도 2"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「불편추정량」의 「표준분산의 추정량」 → 「표본분산의 추정량」. 슬라이드에 「표준분산」으로 세 번 인쇄돼 있다(2배로 키워 확인). 첫 행이 「표본평균의 추정량」이고 둘째 행 수식이 n−1 로 나누는 표본분산 식이다 — 「표준분산」이라는 통계량은 없다(표준편차 · 표본분산). 서브노트 설명 칸에는 「표준분산」이 안 옮겨져 있어 1열만 고치면 된다.",
+      "자유도: 모집단에 대한 정보를 제공하는 독립된 표본의 수. 예) x + y + z = 10 방정식에서, x와 y값을 알면 z는 자동으로 결정 — 즉, 2개의 값만 알면 자동으로 알 수 있는 것으로, 예시는 자유도 2"],
   },
   {
     title: "연관성 분석(association analysis) - 기초통계",
@@ -13788,12 +13815,12 @@ export const SUBNOTES: TextbookSubnote[] = [
         caption: "용어",
         headers: ["구분", "설명"],
         rows: [
-          ["Ho", "귀무가설 H₀ 영가설 별칭\n직접 검정 대상 옳다고 가정 시작"],
+          ["H₀", "귀무가설 H₀ 영가설 별칭\n직접 검정 대상 옳다고 가정 시작"],
           ["H₁", "대립가설 H₁ 연구가설 별칭\n새 주장 입증 귀무가설에 대립"],
           ["통계분석 방법", "표본분포 고려 표본통계량 분포\n검정통계량 계산 방법 고려"],
-          ["검정통계량", "Ho 근접도 수치 모수 예측 판단\nZ·t 통계량 정규·t 분포"],
+          ["검정통계량", "H₀ 근접도 수치 모수 예측 판단\nZ·t 통계량 정규·t 분포"],
           ["검정통계량", "χ² 통계량 적합도 검정용\nF 통계량 분산비 검정용"],
-          ["유의수준(α, 알파값)", "Ho 참 전제 귀무가설 가정\n관찰 확률 통계량 관찰 확률"],
+          ["유의수준(α, 알파값)", "H₀ 참 전제 귀무가설 가정\n관찰 확률 통계량 관찰 확률"],
           ["임계치", "기각·수용 경계 경계 검정통계량"],
           ["기각/수용", "p≤α 시 기각 통계량≥임계치\np≥α 시 수용 통계량≤임계치"],
           ["검정 유형", "좌측검정 왼쪽 기각역\n우측검정 오른쪽 기각역"],
@@ -13818,7 +13845,9 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["유의수준: 귀무가설이 실제 옳음에도 기각할 오류 → 일반적으로 유의수준은 주어진 값을 이용(예. 0.05). 임계값: 귀무가설이 기각 or 채택인지 판단하기 위한 기준", "귀무가설이 기각영역에 속하면 귀무가설은 기각되고, 대립가설이 채택됨. p-value 값이 유의수준보다 작거나 같으면, 귀무가설은 기각되고, 대립가설이 채택됨", "1종 오류와 2종 오류는 크기가 서로 상반되므로(하나가 커지면, 다른 것은 작아짐) α 오류에 기준을 두고 기각·채택"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「용어」의 「Ho 근접도」 → 「H₀ 근접도」 · 표 「용어」의 「Ho 참 전제」 → 「H₀ 참 전제」. 슬라이드 용어 표가 귀무가설을 영문자 o 로 「Ho」라 인쇄했다(옮김은 맞음). 같은 슬라이드의 절차 칸은 아래첨자 0 의 「H₀」, 대립가설은 아래첨자 「H₁」이라 표기가 섞인 교재 오기다. 서브노트도 절차 표와 「귀무가설 H₀」에서는 이미 H₀ 를 쓰므로 남은 세 곳(1열 이름 · ",
+      "유의수준: 귀무가설이 실제 옳음에도 기각할 오류 → 일반적으로 유의수준은 주어진 값을 이용(예. 0.05). 임계값: 귀무가설이 기각 or 채택인지 판단하기 위한 기준", "귀무가설이 기각영역에 속하면 귀무가설은 기각되고, 대립가설이 채택됨. p-value 값이 유의수준보다 작거나 같으면, 귀무가설은 기각되고, 대립가설이 채택됨", "1종 오류와 2종 오류는 크기가 서로 상반되므로(하나가 커지면, 다른 것은 작아짐) α 오류에 기준을 두고 기각·채택"],
   },
   {
     title: "ANOVA(Analysis of variance)",
@@ -15504,6 +15533,7 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["동작방식", "동작방식 ④", "홉 수 비교 큰 값이면 갱신\n최소값 선택 아니면 유지"],
           ["프로토콜", "RIP", "이웃 경로 비교 라우팅 정보 교환\n적은 값 갱신 테이블 갱신"],
           ["프로토콜", "IGRP", "전송능력·지연 복합 지표 경로\n사용률·신뢰성 로드밸런싱"],
+          ["프로토콜", "EIGRP", "IGRP 기반 개방형 프로토콜\n라우터 대역폭/처리 능력 이용\n토폴로지 변경 후 불안정 최소화"],
         ],
       },
       {
@@ -15517,11 +15547,11 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["동작방식", "동작방식 ④", "SPF 트리 최단 경로 트리"],
           ["동작방식", "동작방식 ⑤", "라우팅 테이블 트리 기반 생성"],
           ["프로토콜", "OSPF", "링크 상태 수집 최적 경로 계산"],
-          ["프로토콜", "EIGRP", "IGRP 기반 개방형 프로토콜\n라우터 대역폭/처리 능력 이용\n토폴로지 변경 후 불안정 최소화"],
         ],
       },
     ],
-    notes: ["한 줄 비교: 거리벡터는 '이웃이 알려준 거리'만 믿고 홉 수로 판단(벨만-포드, RIP·IGRP), 링크상태는 '전체 지도'를 만들어 최소 비용 경로를 직접 계산(다익스트라, OSPF·IS-IS). EIGRP는 둘의 특성을 섞은 고급 거리벡터(하이브리드)로 분류"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 교재는 EIGRP 를 「링크상태(Link State Routing)」 표의 프로토콜 칸에 두었다. 같은 칸 설명이 「IGRP 기반」이고 EIGRP 는 향상된 거리벡터(하이브리드) 프로토콜이라 「거리벡터」 표의 IGRP 뒤로 옮김(칸 글자는 그대로).","한 줄 비교: 거리벡터는 '이웃이 알려준 거리'만 믿고 홉 수로 판단(벨만-포드, RIP·IGRP), 링크상태는 '전체 지도'를 만들어 최소 비용 경로를 직접 계산(다익스트라, OSPF·IS-IS). EIGRP는 둘의 특성을 섞은 고급 거리벡터(하이브리드)로 분류"],
   },
   {
     title: "BGP(Border Gateway Protocol)",
@@ -15864,14 +15894,16 @@ export const SUBNOTES: TextbookSubnote[] = [
         headers: ["구분", "기술요소", "설명"],
         rows: [
           ["구성 요소", "RU(Radio Unit)", "DU 디지털 신호 RF 신호로 변환\n안테나 송·수신 변환 장치\nRF 증폭기로 구성"],
-          ["구성 요소", "Centralized DU(Data Unit)", "클라우드 센터 형태 한 곳에 집중\n셀 간의 간섭 조정 용이\n협력 통신 등 고품질 서비스 가능"],
+          ["구성 요소", "Centralized DU(Digital Unit)", "클라우드 센터 형태 한 곳에 집중\n셀 간의 간섭 조정 용이\n협력 통신 등 고품질 서비스 가능"],
           ["인터페이스 규격 종류", "CPRI(Common Public Radio Interface)", "REC(DU측)와 RE(RU측) 간 송·수신\nUser Data, 제어/관리, 동기 정보"],
-          ["인터페이스 규격 종류", "OBSAI(Open Baseband Remote Radiohead Interface)", "개방형 기지국 구조 목표\n기지국 기능 모듈 단위로 나눔\nRP(Reference Point)로 모듈 연결\nCPRI와 유사한 경쟁 규격"],
+          ["인터페이스 규격 종류", "OBSAI(Open Base Station Architecture Initiative)", "개방형 기지국 구조 목표\n기지국 기능 모듈 단위로 나눔\nRP(Reference Point)로 모듈 연결\nCPRI와 유사한 경쟁 규격"],
           ["인터페이스 규격 종류", "ORI(Open Radio Interface)", "CPRI 호환성 한계 극복\n벤더 간 호환성 개선\nETSI 주도 표준화"],
         ],
       },
     ],
-    notes: ["구성도: RRH(무선부문, 리모트 라디오 헤드) ←프론트홀→ 중앙 집중화된 디지털부문(DU) → 접속노드(PoP) → 패킷 코어"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「기술 요소」의 「Centralized DU(Data Unit)」 → 「Centralized DU(Digital Unit)」 · 표 「기술 요소」의 「OBSAI(Open Baseband Remote Radiohead Interface)」 → 「OBSAI(Open Base Station Architecture Initiative)」. 두 곳 모두 슬라이드에 그렇게 인쇄돼 있다(옮김 오류 아님). DU: 같은 슬라이드 정의가 「DU: Digital Unit」이고 그림도 「중앙 집중화된 디지털부문(DU)」이라 표의 「Data Unit」이 오기. OBSAI: 정식 이름은 Open Base Station Architectu",
+      "구성도: RRH(무선부문, 리모트 라디오 헤드) ←프론트홀→ 중앙 집중화된 디지털부문(DU) → 접속노드(PoP) → 패킷 코어"],
   },
   {
     title: "O-RAN",
@@ -16186,7 +16218,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         caption: "기술 요소",
         headers: ["기술요소", "설명"],
         rows: [
-          ["Cashing 기술", "자주 찾는 페이지 복사·저장\n사용자 요청 시 저장 정보 전송"],
+          ["Caching 기술", "자주 찾는 페이지 복사·저장\n사용자 요청 시 저장 정보 전송"],
           ["Global Server Load Balancing", "최상 서비스 캐시 서버 선정·연결"],
           ["Load Balancing 기술", "서버별 트래픽 분산 성능 향상\n고장난 서버 제외 후 나머지로 할당"],
           ["Streaming기술", "멀티미디어 다운 없이 즉시 재생"],
@@ -16197,7 +16229,9 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["개념도: 사용자 ─ POP 서버(Cache) ─ IX ─ ISP ─ CP. 구간 명칭은 사용자쪽부터 Last-mile / Middle-mile / First-mile"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「기술 요소」의 「Cashing」 → 「Caching」. 슬라이드 표에 「Cashing 기술」로 인쇄돼 있다(옮김은 맞음 — 교재 오탈자). 같은 슬라이드 키워드 칸은 「Caching」으로 맞게 적혀 있고, 설명도 복사·저장(캐싱)이다.",
+      "개념도: 사용자 ─ POP 서버(Cache) ─ IX ─ ISP ─ CP. 구간 명칭은 사용자쪽부터 Last-mile / Middle-mile / First-mile"],
   },
   {
     title: "5G 특화망",
@@ -16623,7 +16657,7 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["OFDMA(#RU/STA)", "다중", "OFDMA: 직교 주파수 분할 다중 접속\nRU: 자원 유닛(Resource Unit)\nSTA: 스테이션(Station)"],
           ["멀티 링크 작동", "지원", ""],
           ["멀티 AP 협력", "지원", ""],
-          ["DSO/NPCA", "지원", "DSO: 동적 스펙트럼 최적화\nNPCA: 네트워크 성능 및 혼잡 방지"],
+          ["DSO/NPCA", "지원", "DSO Dynamic Subband Operation\nNPCA Non-Primary Channel Access"],
           ["dRU", "지원", "dRU: dynamic Resource Unit\n동적 자원 유닛"],
           ["IEEE 표준", "802.11bn", "Wi-Fi 8"],
         ],
@@ -16648,6 +16682,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
+    notes: ["교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「성능 스펙」의 「DSO: 동적 스펙트럼 최적화\nNPCA: 네트워크 성능 및 혼잡 방지」 → 「DSO: Dynamic Subband Operation\nNPCA: Non-Primary Channel Access」. 슬라이드가 영문 풀이부터 「Dynamic Spectrum Optimization」「Network Performance and Congestion Avoidance」로 인쇄했다(서브노트는 그 한글 풀이만 옮김 — 옮김은 슬라이드와 같다). IEEE 802.11bn(UHR)에서 DSO 는 "],
   },
   {
     title: "IoT Matter",
@@ -17969,8 +18004,8 @@ export const SUBNOTES: TextbookSubnote[] = [
     keywords: ["차원의 저주 극복", "고차원 벡터 유사성 탐색", "k-d 트리", "LSH", "HNSW", "NSG", "IVF", "PQ", "벡터DB"],
     tables: [
       {
-        caption: "ANN(Approximate Nearest Neighbor) 특징",
-        headers: ["특징", "설명"],
+        caption: "정확한 검색(Brute Force)의 단점",
+        headers: ["단점", "설명"],
         rows: [
           ["탐색 성능 저하", "Brute Force 방식 이웃 탐색\n정확도 높으나 속도 비효율"],
           ["차원의 저주", "차원 높을수록 속도 현저히 저하"],
@@ -18000,7 +18035,9 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["기출: 2025.10 KPC 모의고사 1교시, 2025.10 ITPE 모의고사 3교시", "개념도: 정확한 검색(모든 데이터 비교 → 느린 속도, 최적의 결과) ↔ 근사 검색 ANN(Query Vector → 데이터 그룹화/트리 구조 → 효율적 탐색, 일부 영역만 탐색 → 매우 빠른 속도, 충분히 정확한 결과)"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 이름을 교재는 「ANN(Approximate Nearest Neighbor) 특징」로 적었다 → 「정확한 검색(Brute Force)의 단점」. 슬라이드에도 표 이름·머리글이 「특징」으로 인쇄돼 있다(옮김은 맞음). 세 행은 ANN 의 특징이 아니라 모든 벡터를 견주는 정확 탐색의 한계다 — 1행 설명이 「Brute Force 방식의 이웃 탐색은 정확도 높으나 속도 비효율」이고, 같은 슬라이드 개념도가 왼쪽 「정확한 검색 — 단",
+      "기출: 2025.10 KPC 모의고사 1교시, 2025.10 ITPE 모의고사 3교시", "개념도: 정확한 검색(모든 데이터 비교 → 느린 속도, 최적의 결과) ↔ 근사 검색 ANN(Query Vector → 데이터 그룹화/트리 구조 → 효율적 탐색, 일부 영역만 탐색 → 매우 빠른 속도, 충분히 정확한 결과)"],
   },
   {
     title: "SQL(Structured Query Language)",
@@ -18523,6 +18560,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
+    notes: ["교재 표기 그대로(2026-12-26 슬라이드 대조) — 키워드·특징의 「COA」는 교재에 그렇게 인쇄돼 있고 풀이가 어디에도 없다(CoE·CAO 의 오기일 수 있으나 확인 못 함)."],
   },
   {
     title: "데이터 분석 준비도와 데이터 분석 성숙도",
@@ -18699,7 +18737,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         headers: ["구분", "기법"],
         rows: [
           ["분류(Classification)", "로지스틱 회귀모형\n신경망분석\n의사결정나무 모형"],
-          ["군집(Clustering)", "계층적 군집, 평균 군집\n혼합분포 군집\nSOM(Self-Organizing Maps)"],
+          ["군집(Clustering)", "계층적 군집, K-평균 군집\n혼합분포 군집\nSOM(Self-Organizing Maps)"],
           ["연관(Association)", "연관규칙(Association Rule)"],
         ],
       },
@@ -18728,6 +18766,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「정형 데이터 마이닝 기법」의 「평균 군집」 → 「K-평균 군집」. 슬라이드에도 「평균 군집」으로 인쇄돼 있다(옮김은 그대로). 계층적 군집 · 혼합분포 군집 · SOM 과 나란히 놓이는 군집분석 기법의 정식 이름은 「K-평균 군집(K-means)」이고 「평균 군집」이라는 기법은 없다 — 널리 쓰는 표기로 K- 를 되살린다(④).",
       "데이터 마이닝 절차도: 데이터 → 선택 → 목표데이터 → 전처리 → 전처리된 데이터 → 변환 → 변환된 데이터 → 데이터 마이닝 → 패턴 → 해석과 평가 → 지식",
     ],
   },
@@ -19542,6 +19581,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
+    notes: ["교재 표기 그대로(2026-12-26 슬라이드 대조) — 「기술 요소」 표의 세 행(표준화·메타데이터 / 사용 추적·접근 제어 / 개인정보 가명·익명화)은 이름과 설명이 안 맞게 인쇄돼 있다(설명이 정제·증강·클라우드 구성 내용). 어느 쪽이 틀렸는지 슬라이드로 정할 수 없어 그대로 둠."],
   },
   {
     title: "데이터 상호운용성과 데이터 이동권",
@@ -19895,7 +19935,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     defShort: "SLA 수준에 맞게 품질 유지, 프로세스·조직·자원·기술 종합 관리 체계",
     lead: "SLA 기반 서비스 관리, ITSM",
     features: ["SLA 수준 품질 유지", "종합적 관리 기법", "ITIL 기반 체계"],
-    keywords: ["SLA", "SLM", "ITIL", "eSCM(ISO 20000)", "CMMI", "SPICE", "SoW"],
+    keywords: ["SLA", "SLM", "ITIL", "eSCM, ISO 20000", "CMMI", "SPICE", "SoW"],
     tables: [
       {
         caption: "ITSM 프레임워크",
@@ -19940,7 +19980,9 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
-    notes: ["프레임워크 개념도: ITIL(IT 베스트 프랙티스 제공) + eSCM/ISO20000(아웃소싱 제공업자 능력 평가 및 인증) + CMMI·SPICE·PMO(프로젝트 관리 및 SW 품질 인증) + SLM·SLA·SoW·MTTF·MTBF·MTTR(IT 아웃소싱 서비스 수준 및 서비스 가용 측정) → ITSM(기업의 IT 서비스 관리 체계)"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 키워드 「eSCM(ISO 20000)」 → 「eSCM, ISO 20000」. 같은 슬라이드 그림은 한 상자에 「eSCM」과 「ISO20000」을 두 줄로 따로 적었다(오른쪽 상자 「CMMI, SPICE, PMO」, 아래 상자 「SLM, SLA, SoW, MTTF …」와 같은 나열). 키워드 칸만 괄호로 묶어 eSCM = ISO 20000 처럼 읽힌다. eSCM(",
+      "프레임워크 개념도: ITIL(IT 베스트 프랙티스 제공) + eSCM/ISO20000(아웃소싱 제공업자 능력 평가 및 인증) + CMMI·SPICE·PMO(프로젝트 관리 및 SW 품질 인증) + SLM·SLA·SoW·MTTF·MTBF·MTTR(IT 아웃소싱 서비스 수준 및 서비스 가용 측정) → ITSM(기업의 IT 서비스 관리 체계)"],
   },
   {
     title: "서비스 수준 관리 (SLM, Service Level Management)",
@@ -20011,12 +20053,14 @@ export const SUBNOTES: TextbookSubnote[] = [
         caption: "구성요소 — DR 사이트 유형",
         headers: ["구분", "유형"],
         rows: [
-          ["구축 유형", "Mirror Site\nHot Site\nWorm Site\nCold Site"],
+          ["구축 유형", "Mirror Site\nHot Site\nWarm Site\nCold Site"],
           ["운영형태 유형", "상호계약형\n공동이용형\n외부위탁형\n독자구축형"],
         ],
       },
     ],
-    notes: ["개념도 절차: 위기 분석(프로젝트 착수 → 취약성 분석·리스크 평가 → 업무 분석·BIA·CBA·대안개발·리스크 관리 → IT 분석 → 안전/보안 분석 → Resource 분석) → 전략 수립(업무별 복구 전략, Risk Mitigation전략: BA구현·HUMAN·IT·Data Center, 안전/보안 전략 → BCP 전략) → 계획 수립(상시 운영 계획, 대응/복구 계획, 복구 진행 관리, 위기 상황 전달) → 실행(훈련 관리, 학습 관리, Plan Backup, 프로젝트 종료)"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「구성요소 — DR 사이트 유형」의 「Worm Site」 → 「Warm Site」. 슬라이드에도 「Worm Site」로 인쇄돼 있다. DR 센터 구축 유형은 Mirror · Hot · Warm · Cold Site(④ 누구나 아는 표기) — Worm 은 철자 오기.",
+      "개념도 절차: 위기 분석(프로젝트 착수 → 취약성 분석·리스크 평가 → 업무 분석·BIA·CBA·대안개발·리스크 관리 → IT 분석 → 안전/보안 분석 → Resource 분석) → 전략 수립(업무별 복구 전략, Risk Mitigation전략: BA구현·HUMAN·IT·Data Center, 안전/보안 전략 → BCP 전략) → 계획 수립(상시 운영 계획, 대응/복구 계획, 복구 진행 관리, 위기 상황 전달) → 실행(훈련 관리, 학습 관리, Plan Backup, 프로젝트 종료)"],
   },
   {
     title: "BIA (Business Impact Analysis)",
@@ -20612,13 +20656,15 @@ export const SUBNOTES: TextbookSubnote[] = [
           ["평가 기준", "시장 (Market)", "진출하려는 산업의 시장 방향 기준"],
           ["평가 기준", "제품 (Product)", "보유·개발할 제품의 방향 기준"],
           ["선택 전략", "시장 침투(Market Penetration)", "기존 시장에 기존 제품 추가 판매"],
-          ["선택 전략", "시장 개발(Net Market)", "기존 제품으로 새로운 시장 진출"],
+          ["선택 전략", "시장 개발(New Market)", "기존 제품으로 새로운 시장 진출"],
           ["선택 전략", "제품 개발(Product Development)", "기존 시장에 새로운 제품 활동"],
           ["선택 전략", "다각화(Diversification)", "새 제품으로 새로운 시장 진입"],
         ],
       },
     ],
-    notes: ["기출: 2025.10 ITPE 모의고사 2교시", "4분면 배치: 기존 제품×기존 시장=시장 침투, 기존 제품×신시장=시장 개발, 신제품×기존 시장=제품 개발, 신제품×신시장=다각화. 축을 따라 멀어질수록 위험도 증가"],
+    notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「개념도 [시제 침개개다]」의 「Net Market」 → 「New Market」. 슬라이드 표에 「(Net Market)」으로 인쇄돼 있다(옮김은 그대로). 같은 슬라이드 개념도 그림의 같은 칸은 「(New Markets)」이고 설명도 「새로운 시장으로 진출」이라 t ↔ w 오타다. 표의 단수 꼴을 살려 「New Market」으로 적었다(그림 글자 그대로 쓰려면 「N",
+      "기출: 2025.10 ITPE 모의고사 2교시", "4분면 배치: 기존 제품×기존 시장=시장 침투, 기존 제품×신시장=시장 개발, 신제품×기존 시장=제품 개발, 신제품×신시장=다각화. 축을 따라 멀어질수록 위험도 증가"],
   },
   {
     title: "PDCA(Plan-Do-Check-Act, Deming Cycle)",
@@ -21077,13 +21123,13 @@ export const SUBNOTES: TextbookSubnote[] = [
         headers: ["구분", "준수사항", "설명"],
         nameCol: 1,
         rows: [
-          ["디지털 서비스", "클라우드 기술 우선 적용 권고", "근거: 클라우드컴퓨팅법\n민간 > 공공 > 자체 클라우드"],
+          ["디지털 서비스", "클라우드 기술 우선 적용 권고", "근거: 클라우드컴퓨팅법\n민간 > 공공\n> 자체 클라우드 > 장비도입"],
           ["AI", "AI 사업 PoC 수행 의무화", "중규모: ISP·ISMP에 PoC 결과\n소규모: 구축 1차년도 PoC"],
-          ["비용", "정보시스템 효율화 방안 검토", "구조조정(고도화, 재구축)\n대안검토(구축, 재구축)\n시스템 구축 효율화"],
+          ["비용", "정보시스템 효율화 방안 검토", "구조조정(고도화, 재구축,\n유지관리)\n대안검토(구축, 재구축)\n시스템 구축 효율화"],
         ],
       },
       {
-        caption: "등급 분류·관리 절차",
+        caption: "규모별 정보화 사업 구분",
         headers: ["구분", "대규모", "중규모", "소규모"],
         nameCol: [1, 2, 3],
         rows: [
@@ -21118,6 +21164,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
     ],
+    notes: ["교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 이름을 교재는 「등급 분류·관리 절차」로 적었다 → 「규모별 정보화 사업 구분」. 슬라이드에도 「등급 분류·관리 절차」로 인쇄돼 있다(정보시스템 등급제 표 이름이 복사된 교재 오기 — 표에 등급도 절차도 없다). 같은 슬라이드 정의 「규모·유형별 정보화 사업 투자 및 관리」와 표 머리글(구분 | 대규모 · 중규모 · 소규모), 키워드 「대규모, 중규모, 소규모」에서 "],
   },
   {
     title: "지식재산권",
@@ -21664,7 +21711,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
       {
         caption: "역상 공격",
-        headers: ["성질(속성)", "특징"],
+        headers: ["역상 공격", "설명"],
         rows: [
           ["제 1역상 공격", "해시 값을 출력하는 입력값 탐색\n예) 5를 출력하는 입력값 찾기"],
           ["제 2역상 공격", "같은 해시값 출력 다른 입력값 탐색\n예) 12 아닌 다른 입력으로 5 출력"],
@@ -21672,6 +21719,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「역상 공격」 머리글을 교재는 「성질(속성) | 특징」로 적었다 → 「역상 공격 | 설명」. 슬라이드에 머리글이 왼쪽 표와 같은 「성질(속성) | 특징」으로 인쇄돼 있다(옮김은 맞음 — 왼쪽 표 머리글이 복사된 교재 오기). 1열은 공격 이름, 2열은 그 풀이와 예다. 「역상 공격」은 이 표의 이름, 「설명」은 왼쪽 표의 풀이 열 머리글에서 왔다.",
       "해시함수 정의: 가변길이의 Data를 입력으로 받아 고정길이의 Message Digest를 출력으로 하는 단방향 암호 알고리즘",
       "해시함수 개념도: '안녕하세요'와 '안녕하세여' — 한 글자만 달라도 전혀 다른 다이제스트 출력",
     ],
@@ -21860,7 +21908,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         rows: [
           ["유형", "부분적 동형암호\nPartial homomorphic encryption(PHE)", "오직 한 유형의 연산만 지원"],
           ["유형", "준 동형암호\nSomewhat homomorphic encryption(SHE)", "덧셈·곱셈 모두 지원\n몇 번의 연산에도 값 보존"],
-          ["유형", "완전 동형함수\nFully homomorphic encryption(FHE)", "준동형암호 + bootstrapping\n덧셈·곱셈·XOR 무한번 수행"],
+          ["유형", "완전 동형암호\nFully homomorphic encryption(FHE)", "준동형암호 + bootstrapping\n덧셈·곱셈·XOR 무한번 수행"],
           ["설계원리", "부트스트래핑", "암호화된 비밀키로 노이즈 감소\n새 암호문 생성 후 연산 수행"],
           ["설계원리", "스쿼싱", "노이즈 증가 감소, 평문 변형 방지\n복호화 알고리즘·공개키 변형"],
           ["알고리즘", "RAD78", "최초 동형암호\n속도 느림, 암호문 수십배 커짐"],
@@ -21871,6 +21919,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「동형 암호의 유형, 설계원리와 알고리즘」의 「완전 동형함수」 → 「완전 동형암호」. 슬라이드에 「완전 동형함수」로 인쇄돼 있다(4배로 키워 확인). 같은 표 위 두 행이 「부분적 동형암호」「준 동형암호」이고 이 행의 영문이 Fully homomorphic encryption(FHE)이라 「동형암호」의 오탈자. (row 는 1열이 「유형」인 셋째 행 — 2열 칸의 글자다",
       "개념도: A·B를 비밀키로 암호화 → E(A)·E(B) 상태에서 모든 사칙연산 동일 결과 → E(A)+E(B)를 복호화하면 C=A+B",
       "예시: 8+10=18 — ÷4·÷7 나머지로 암호화한 (0,1)+(2,3)=(2,4)가 '4로 나눈 나머지 2, 7로 나눈 나머지 4인 수' 18과 일치(암호화된 상태에서 연산)",
     ],
@@ -22144,7 +22193,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     defShort: "특정 대상을 오랜 기간 지속적으로 공격하는 정교한 사이버 공격 기법",
     lead: "표적을 노린 지속 공격, APT",
     features: ["특정 대상 표적", "장기간 지속 공격", "은밀한 거점 구축"],
-    keywords: ["침투", "탐색", "수집", "제어(유출)", "지능화/지속적"],
+    keywords: ["침투", "검색", "수집", "유출", "지능화/지속적"],
     tables: [
       {
         caption: "APT 공격 절차와 기법",
@@ -22152,7 +22201,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         rows: [
           ["침투(Incursion)", "관찰(Reconnaissance)\n사회공학\n제로데이 취약점\n수동공격", "인증정보·SQL 인젝션·악성코드\n오랜 시간 대상 시스템 거점 구축"],
           ["탐색(Discovery)", "다중벡터(Multiple Vector)\n은밀한 활동\n연구 및 분석", "침입 후 목표 기관 시스템 정보 수집\n기밀데이터 자동 검색"],
-          ["수집(Capture)", "은닉(Convert)\n권한상승", "보호되지 않은 시스템 데이터 노출"],
+          ["수집(Capture)", "은닉(Covert)\n권한상승", "보호되지 않은 시스템 데이터 노출"],
           ["제어(Control)", "유출(Exfiltration)\n중단(Disruption)", "표적시스템 제어권 장악\n기밀 데이터 유출, SW·HW 손상"],
         ],
       },
@@ -22170,6 +22219,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「APT 공격 절차와 기법」의 「은닉(Convert)」 → 「은닉(Covert)」. 슬라이드에도 「은닉(Convert)」로 인쇄돼 있다(옮김 오류 아님). 「은닉」의 영문은 Covert(은밀한)이고 Convert(변환)는 뜻이 안 맞는 오탈자 — 영문 철자로 바로잡는다.",
       "공격 절차: 침투(Incursion) → 탐색(Discovery) → 수집(Capture) → 제어(Control) — 정상 계정·제로데이를 이용해 은밀하고 지속적으로 진행",
       "4단계 이름: 공식(시만텍) 마지막 단계는 유출(Exfiltration)이지만 기술사 답안·기출은 「제어(Control)」로 쓴다 — 유출·중단은 제어 단계의 공격기법",
     ],
@@ -22385,7 +22435,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     tables: [
       {
         caption: "DoS 공격 유형",
-        headers: ["단계", "절차", "목적"],
+        headers: ["구분", "공격 유형", "설명"],
         rows: [
           ["Flooding 공격", "SYN Flooding", "TCP 3Way 악용"],
           ["Flooding 공격", "ICMP Flooding", "Ping 응답 집중"],
@@ -22427,6 +22477,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「DoS 공격 유형」 머리글을 교재는 「단계 | 절차 | 목적」로 적었다 → 「구분 | 공격 유형 | 설명」. 슬라이드에 그렇게 인쇄돼 있다(3배로 키워 확인). 내용은 1열 Flooding · Connection · Application 공격(묶음), 2열 공격 이름, 3열 설명이라 「단계 | 절차 | 목적」은 「대응 절차」 표 머리글이 복사된 것. 「구분」「설명」은 같은 슬라이드 「대응 방법",
       "DoS는 단일 공격원, DDoS는 다수 좀비 PC 분산 공격 — DoS 대응 절차는 인지→유형 파악→차단→사후 조치 4단계",
     ],
   },
@@ -22507,6 +22558,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 표기 그대로(2026-12-26 슬라이드 대조) — 「RaaS 대응 방안」 표의 앞 세 행(백업 수행 · 사용자 교육 · 최신 패치)은 교재에도 이름과 설명이 안 맞게 인쇄돼 있다(설명은 관리·기술·사후 대응 묶음 꼴). 한 칸씩 밀어도 맞지 않아 그대로 둠 — 이름만 외운다.",
       "핵심: 랜섬웨어가 '서비스 상품'이 되어 제작자-공격자가 수익을 배분하는 분업 구조 — 기술 없는 사람도 구독만으로 공격 가능해 위협 확산",
     ],
   },
@@ -22518,7 +22570,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     defShort: "관리자 권한 탈취 후 탐지를 피해 불법 접근을 허용하는 악성 SW 모음",
     lead: "권한 탈취 후 은닉, 루트킷",
     features: ["root 권한 탈취", "탐지 회피 은닉", "지속적 불법 접근"],
-    keywords: ["익명 네트워크", "권한상승", "은닉·후킹", "백도어", "User-Mode", "Kernel-Mode", "부트킷", "하이퍼바이저 루트킷"],
+    keywords: ["권한상승", "은닉·후킹", "백도어", "User-Mode", "Kernel-Mode", "부트킷", "하이퍼바이저 루트킷"],
     tables: [
       {
         caption: "루트킷의 침투 매커니즘(동작원리)",
@@ -22545,6 +22597,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 키워드 「익명 네트워크」 뺌(이 토픽의 표·정의에 없는 말). 루트킷 슬라이드의 키워드 칸에 RaaS 슬라이드(SC_sc-raas.png)의 키워드 「익명 네트워크, 랜섬웨어, 서비스」가 그대로 복사돼 인쇄돼 있다. 서브노트는 뒤 둘을 빼고 이 슬라이드 표의 강조어(권한상승 · 은닉 및 후킹 · 백도어 설치 · 사용자 모드 루트킷 · 부트킷 · 하",
       "은닉 계층이 깊을수록 강력·탐지 곤란: 사용자 모드 < 부트킷(MBR) < 펌웨어 < 하이퍼바이저 순으로 OS보다 낮은 계층을 장악",
       "탐지·대응: XDR·NTA·SIEM·CTI·위협 헌팅·MITRE ATT&CK, AI 기반(UEBA·SOAR)으로 커널·부팅 무결성 검증",
     ],
@@ -22681,9 +22734,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         rows: [
           ["공격 유형", "Non-blind SSRF", "악의적 요청의 반환 데이터 노출"],
           ["공격 유형", "Blind SSRF", "유출 아닌 유해 작업 수행 초점"],
-          ["대응", "One Time Token 사용", "예측 불가 토큰 값 매 요청 인증 사용"],
           ["대응", "입력값 검증", "입력값·파라미터 유효성 검증"],
-          ["대응", "쿠키 관리", "쿠키 내 중요정보 미포함\n쿠키 외 추가 인증 처리"],
           ["대응", "인증 강화", "민감 데이터 재인증 요청 등"],
           ["대응", "From Network Layer", "Segment remote resource access\ndeny by default firewall"],
           ["대응", "From Application Layer", "URL schema, port allow list\nDisable HTTP redirections"],
@@ -22701,6 +22752,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 교재는 SSRF 대응 방안 표에 「One Time Token 사용」「쿠키 관리」를 함께 적었다. 사용자 브라우저의 인증 쿠키를 악용하는 CSRF 의 대응책이라 뺐다(「인증 강화 — 재인증 요청」도 CSRF 쪽 문구에 가깝지만 교재 그대로 둠).",
       "SSRF는 OWASP Top 10:2021 A10 신규 항목 — 2025판에서는 A01 접근 제어로 통합됨",
       "SSRF vs CSRF: SSRF는 서버가 위조 요청의 주체(내부 자원 노림), CSRF는 사용자 브라우저가 주체(사용자 권한 도용)",
     ],
@@ -23759,7 +23811,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     defShort: "AI·UEBA로 지능형 위협을 탐지하고 SOAR로 자동 대응하는 보안 플랫폼",
     lead: "지능형 로그 분석 대응, 차세대 SIEM",
     features: ["AI·UEBA 분석", "SOAR 자동 대응", "Unknown 위협 탐지"],
-    keywords: ["수집", "가설 수립", "헌팅", "탐지자 개발", "위협 탐지", "조사 및 대응", "Cyber Kill Chain"],
+    keywords: ["대규모 로그", "AI·UEBA", "SOAR", "자동 대응", "위협 탐지", "XDR", "TIP"],
     tables: [
       {
         caption: "SIEM 수집 Log 유형",
@@ -23784,6 +23836,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 키워드 「수집」 → 「대규모 로그」 · 키워드 「가설 수립」 → 「AI·UEBA」 · 키워드 「헌팅」 → 「SOAR」 · 키워드 「탐지자 개발」 → 「자동 대응」 · 키워드 「조사 및 대응」 → 「XDR」 · 키워드 「Cyber Kill Chain」 → 「TIP」. SIEM 슬라이드의 키워드 칸에 위협 헌팅 절차(수집 → 가설 수립 → 헌팅 → 탐지자 개발 → 위협 탐지 → 조사 및 대응)와 Cyber Kill Chain 이 그대로 인쇄돼 있다 — 「위협 헌팅(Threat Hunting)」 서브노트 키워드와 글자까지 같은 복사다. SIEM 슬라이드",
       "위협 헌팅 프로세스: 수집 → 가설 수립 → 헌팅 → 탐지자 개발 → 위협 탐지 → 조사 및 대응(Cyber Kill Chain 기반)",
       "기존 SIEM과 차이: 룰 기반 상관분석에 AI/ML·UEBA·SOAR·XDR·TIP을 결합해 알려지지 않은 위협까지 능동 탐지",
     ],
@@ -23877,12 +23930,12 @@ export const SUBNOTES: TextbookSubnote[] = [
         rows: [
           ["웹 애플리케이션 방화벽(WAF)", "웹 공격, 정보 유출\n부정 접근\n웹 위변조"],
           ["DDoS(분산 서비스 거부) 보호", "DDoS(분산 서비스 거부)"],
-          ["API 보호", "API 탈취"],
+          ["API 보호", "API 통신"],
           ["Bot 보호", "무차별 대입공격\n핑거프린팅\n크리덴셜 스터핑\n런타임 자기방어(RASP)"],
         ],
       },
       {
-        caption: "웹 방화벽(WAP)의 기능",
+        caption: "웹 방화벽(WAF)의 기능",
         headers: ["분류", "기능"],
         rows: [
           ["사용자 요청 검사", "어플리케이션 접근 제어\nWeb Dos 제어\n업로드 파일/요청 형식 검사\n버퍼오버플로우/스크립트 차단"],
@@ -23902,6 +23955,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 이름을 교재는 「웹 방화벽(WAP)의 기능」로 적었다 → 「웹 방화벽(WAF)의 기능」 · 표 「WAAP 주요 기능」의 「API 탈취」 → 「API 통신」. 표 이름은 슬라이드에도 「(WAP)」로 인쇄돼 있다(교재 오기). 같은 슬라이드 정의 「웹방화벽(WAF)」, 주요 기능 표 「웹 애플리케이션 방화벽 (WAF, Web Application Firewall)」, 비교표 머리글 「WAF」로 맞춘다. 둘째 fix 는 옮김 오류 — extra ",
       "핵심: WAF(웹 공격 방어) + API 보호 + DDoS + Bot 보호를 통합 — API 경제·클라우드 확산으로 API가 새 공격면이 되며 부상",
     ],
   },
@@ -24823,7 +24877,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         rows: [
           ["PP(보호 프로파일)", "공통적인 보안 요구사항 모음"],
           ["ST(보안목표 명세서)", "보안 기능·보증 수단 정의\n벤더는 PP 참조 후 ST 작성"],
-          ["EAL 등급", "EAL0~7 부적절~정형화\n평가노력 증가 범위·상세 엄격"],
+          ["EAL 등급", "EAL0 부적절\nEAL1 기능시험~EAL7 정형적\n평가노력 증가 범위·상세 엄격"],
         ],
       },
       {
@@ -24926,11 +24980,12 @@ export const SUBNOTES: TextbookSubnote[] = [
         rows: [
           ["관리체계 수립 및 운영(16개)", "관리체계 기반\n위험 관리\n관리체계 운영\n점검 및 개선", "PDCA 모델 4개 분야 16개 인증 기준\n정책·목적 수립, 개선 절차 수립"],
           ["보호대책 요구사항(64개)", "정책·조직·자산\n인적·외부자·물리\n인증·권한·접근통제\n사고예방·재해복구", "12개 분야 64개 인증 기준\n관리체계 운영 중 보호 대책 수립\n위험 평가 반영 수립·이행 점검"],
-          ["개인정보 처리단계별 요구사항(21개)", "개인정보 수집\n보유 및 이용\n제공/파기\n권리보호", "5개 분야 22개 기준, 법규 준수\nLife Cycle 단계별 요구사항 심사"],
+          ["개인정보 처리단계별 요구사항(21개)", "개인정보 수집\n보유 및 이용\n제공/파기\n권리보호", "5개 분야 21개 기준, 법규 준수\nLife Cycle 단계별 요구사항 심사"],
         ],
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「ISMS-P 인증 기준 세부 항목」의 「5개 분야 22개 기준」 → 「5개 분야 21개 기준」. 슬라이드 표는 영역 칸 「(22개)」 · 설명 칸 「5개 분야 22개 인증 기준」 둘 다 22 이고, 같은 슬라이드 그림은 「(21개)」다 — 교재 안에서 어긋난다. 현행 인증기준은 101개(16 + 64 + 21 — 2023년 고시 개정으로 3.4.3 휴면 이용자 관리가 빠져 22 →",
       "법적 근거: ISMS(정보통신망법 제47조)·PIMS(개인정보보호법 제32조의2) → ISMS-P로 통합",
       "3분야: 관리체계 수립·운영(16, PDCA) + 보호대책 요구사항(64) + 개인정보 처리단계별(21) — ISMS만 받으면 앞 2분야, +P는 3분야 전체",
     ],
@@ -25130,13 +25185,14 @@ export const SUBNOTES: TextbookSubnote[] = [
         caption: "안티포렌식 대응기술",
         headers: ["분류", "대응 기술", "상세 설명"],
         rows: [
-          ["스테가노그래피 탐지", "Staganalysis", "이미지 변화 감지\n픽셀 색상 비교"],
+          ["스테가노그래피 탐지", "Steganalysis", "이미지 변화 감지\n픽셀 색상 비교"],
           ["데이터 검색 및 탐지", "인덱스 기반 탐색\nBitWise\nHash 검증", "키워드 탐색\n슬랙공간 텍스트\nMD5·SHA-1 비교"],
           ["데이터 복구", "슬랙·미할당영역\n메모리·스왑", "파일헤더 재구성\n캐쉬·프로세스"],
         ],
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「안티포렌식 대응기술」의 「Staganalysis」 → 「Steganalysis」. 슬라이드에도 「Staganalysis」로 인쇄돼 있다(옮김 오류 아님). 같은 슬라이드 은닉 기술 표가 「Steganography」로 적고 있고, 스테가노그래피 분석의 영문 철자는 Steganalysis 다.",
       "디지털 포렌식과 반대: 안티 포렌식은 '증거를 없애거나 숨긴다'(디가우징·와이핑·스테가노그래피·암호화·변조)",
       "대응은 삭제된 데이터 복구·은닉 데이터 탐지(Staganalysis)·해시 검증으로 포렌식의 창과 방패 관계",
     ],
@@ -26079,7 +26135,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         rows: [
           ["Manual", "수동으로 원하는 값 입력 정책"],
           ["Scheduled", "지정 시간에 지정 값만큼 스케일링"],
-          ["Dynamic(Simple 방식)", "꿰거시 방식, 임계점 되었을 때\n지정한 하나의 Action 수행"],
+          ["Dynamic(Simple 방식)", "레거시 방식, 임계점 되었을 때\n지정한 하나의 Action 수행"],
           ["Dynamic(Step 방식)", "임계점 기준 알람 발생\n임계 값 구간 복수 정의\n각기 다른 Action 수행"],
         ],
       },
@@ -26402,7 +26458,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         rows: [
           ["1", "코드 베이스(One Code, One App)", "버전 관리되는 하나의 코드 베이스\n다양한 배포"],
           ["2", "종속성(Dependency Management)", "명시적 선언·분리된 종속성\n기반 개발"],
-          ["3", "설정(Configuration, Credentials)", "코드로부터 분리\n배포환경에 저장되는 설정\n(Sprint Cloud config)"],
+          ["3", "설정(Configuration, Credentials)", "코드로부터 분리\n배포환경에 저장되는 설정\n(Spring Cloud Config)"],
           ["4", "Back-end 서비스(Backing Services)", "Config에 백엔드 서비스 URL 저장\n연결된 리소스 취급"],
           ["5", "빌드, 릴리즈, 실행(Build, Release, Run)", "철저하게 분리된\nBuild, Release, Run 단계 개발"],
           ["6", "무상태 프로세스(Stateless Processes)", "App, 하나 이상 프로세스 실행\n프로세스 메모리·파일 공유 불가"],
@@ -26419,6 +26475,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「12-Factor App & 15-Factor(코종설B 빌무포동 폐환로관 A관인)」의 「Sprint Cloud config」 → 「Spring Cloud Config」. 슬라이드에 「Sprint Cloud config」(줄이 넘어가 「Spri / nt」)로 인쇄돼 있다 — 옮김은 맞고 교재 오탈자다. 설정을 코드 밖 배포환경에 두는 도구의 정식 이름은 Spring Cloud Config(Spring 프레임워크의 외부 설정 서버)다 — 누구나 아는 제품 ",
       "개념도: Not Cloud Ready → 0 Factor(Auto-scale, Auto-restart) → Container Ready → 1-4 Factor(Readiness, Liveness, Health Check, Logging) → Cloud Compatible → 5-9 Factor(Service Discovery, Externalize Configuration) → Cloud Native → 10-12/15 Factor(A&A Security, Telemetry, API First). Developer Productivity · Operational Benefits 가 CLOUD NATIVE APPLICATION SCALING 을 따라 커진다.",
       "12-Factor/15-Factor의 요소가 충족될수록 클라우드 네이티브 확장성은 증대.",
     ],
@@ -26433,7 +26490,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     keywords: ["CSPM", "CWPP", "CIEM", "KSPM", "IaC"],
     tables: [
       {
-        caption: "CWPP 구성요소",
+        caption: "CNAPP 구성요소",
         headers: ["구분", "구성요소", "설명"],
         rows: [
           ["Cloud", "CSPM(Cloud Security Posture Management)", "Public Cloud 서비스 구성\n보안 설정 위험 자동 모니터링\n보안 표준 및 정책에 매핑"],
@@ -26448,6 +26505,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 이름을 교재는 「CWPP 구성요소」로 적었다 → 「CNAPP 구성요소」. 슬라이드 제목이 CNAPP 이고 왼쪽 그림 이름이 「CNAPP 구성도」, 그 아래 글이 「CWPP, CIEM, CSPM 등을 포함하고 …」다. 표는 CWPP 자신을 한 행(구성요소)으로 담고 있어 CWPP 의 구성요소일 수 없다 — 표 이름의 CWPP 는 CNAPP 의 오기.",
       "구성도: Artifact 스캐닝 · Security 보안 · Runtime Protection / CSNS · IaC 스캐닝 / Cloud Configuration(CWPP · CIEM · CSPM) → Application · 클라우드 인프라스트럭처.",
       "클라우드 보안 솔루션인 CWPP, CIEM, CSPM 등을 포함하고 클라우드 네이티브 어플리케이션 개발 프로세스의 보안을 포함하는 형태의 구성.",
       "Cloud Configuration 외에 Artifact 스캐닝, Runtime Protection의 구성을 포함.",
@@ -26486,6 +26544,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 표기 그대로(2026-12-26 슬라이드 대조) — 운영(유지관리) 2번 「CI/CD 자동화」와 3번 「협업 및 보안 운영 체계」의 「기술적 검토 요소」 칸이 교재에도 글자까지 같다(DevSecOps · 취약점 진단 · 감사 로그 — 3번 내용으로 보인다). 2번 칸에 들어갈 글자가 슬라이드에 없어 그대로 둠.",
       "개념도: 1. Micro Service Architecture(MSA, 구조 — 작은 서비스로 분리해 독립 개발·배포) · 2. Container(실행 환경 — 앱과 실행 환경을 함께 묶어 어디서나 동일하게 실행) · 3. DevOps(문화/운영 방식 — 개발·운영이 협업하고 자동화로 빠르게 개선) · 4. CI/CD(전달/배포 자동화 — 코드 변경을 자동으로 빌드·테스트·배포).",
       "구축·운영 가이드 절차 그림 — 기획: 01 정보화 추진기획(대상 정보시스템 결정, 클라우드네이티브 사업 검토 및 의사결정, 사업예산 수립) → 02 클라우드네이티브 상세설계 사업계획 수립(사업계획 수립, 제안요청서 작성, 보안성 검토, 사전 협의, 과업 심의) → 03 클라우드네이티브 상세설계(사업 착수, 환경 및 현황 분석, 목표모델 수립, 이행계획 수립, 사업 종료).",
       "구축: 01 구축 사업계획 수립 → 02 클라우드네이티브 구축(사업 착수, 분석/설계, 구축/시험, 전환/안정화, 사업 종료) → 03 감리(감리 대상 사업 확인, 감리발주 계획 수립, 단계별 감리 점검). 운영: 01 운영 유지관리 사업계획 수립(사업계획 수립, 제안요청서 작성, SLA 체결) → 02 클라우드네이티브 운영 유지관리(서비스수준관리, 용량/가용성 관리, 장애/문제 관리, 변경/형상 관리, 보안/성과 관리).",
@@ -27002,22 +27061,23 @@ export const SUBNOTES: TextbookSubnote[] = [
         caption: "ASIL 평가",
         headers: ["심각도 분류", "발생확률 분류", "C1", "C2", "C3"],
         rows: [
-          ["S1", "E1", "QM", "QM", ""],
-          ["S1", "E2", "QM", "QM", ""],
+          ["S1", "E1", "QM", "QM", "QM"],
+          ["S1", "E2", "QM", "QM", "QM"],
           ["S1", "E3", "QM", "QM", "A"],
           ["S1", "E4", "QM", "A", "B"],
-          ["S2", "E1", "QM", "QM", ""],
+          ["S2", "E1", "QM", "QM", "QM"],
           ["S2", "E2", "QM", "QM", "A"],
           ["S2", "E3", "QM", "A", "B"],
           ["S2", "E4", "A", "B", "C"],
           ["S3", "E1", "QM", "QM", "A"],
-          ["S3", "E2", "QM", "Q", "B"],
+          ["S3", "E2", "QM", "A", "B"],
           ["S3", "E3", "A", "B", "C"],
           ["S3", "E4", "B", "C", "D"],
         ],
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 「ASIL 평가」 표의 S3·E2·C2 칸을 교재는 「Q」로 적었고 S1·E1 / S1·E2 / S2·E1 의 C3 칸은 비워 두었다. 같은 표의 규칙(S+E+C 합 7 = A · 6 이하 = QM — 나머지 32칸이 모두 이 규칙)에 맞춰 「A」「QM」으로 채움.",
       "결정 요소 그림: Exposure(Probability of exposure) + Controllability + Severity(Severity of failure) = ASIL.",
       "등급 분류 그림: A → B → C → D(오른쪽으로 갈수록 높은 등급).",
     ],
@@ -27036,7 +27096,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         caption: "MaaS(Mobility as a service)의 구조",
         headers: ["구성 요소", "기반 기술", "설명"],
         rows: [
-          ["MaaS Platform", "클라우드\n인공지능\nLocaticn System\n통합 결제 시스템", "제공 받은 데이터와 고객 니즈 매칭\n최적의 경로 서비스 제공 플랫폼"],
+          ["MaaS Platform", "클라우드\n인공지능\nLocation System\n통합 결제 시스템", "제공 받은 데이터와 고객 니즈 매칭\n최적의 경로 서비스 제공 플랫폼"],
           ["Data Provider", "빅데이터, HDFS, IoT", "고객 제공 서비스, 교통 정보 등\n수집 및 제공"],
           ["Transport Operator", "GPS, 차량 관리", "운송 수단 이용 고객에게\nSeamless 교통수단 제공 운송업자"],
           ["MaaS Customer", "스마트 폰\n스마트 카드", "월별 구독·종량제 지불 옵션\n이용하여 MaaS 이용하는 사용자"],
@@ -27055,6 +27115,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「MaaS(Mobility as a service)의 구조」의 「Locaticn System」 → 「Location System」. 슬라이드에 「Locaticn」으로 인쇄돼 있다(3배로 키워 확인 — o 가 아니라 c). 영문 철자 Location 의 오탈자.",
       "MaaS Architecture: MaaS 통합 서비스(생활 서비스 연계 — 레저 활동 · E-commerce / On-Demand 서비스 — 여행사 연계 · 자율 주행 시스템 / 필요 인프라 — 실시간 교통 정보 · 스마트 시티) – MaaS 플랫폼(물류/비용 · 대중교통 · e-Mobility · 항공/해상 운송 → MaaS Platform → MaaS Operator: 데이터, API) – MaaS 연동 수단(공유형 이동 수단 — 공유 차량/자전거 · 크라우드펀딩 물류 / 개인화 서비스 — 맞춤형 여행 계획 · Seamless 연계 / 결제, 편의 서비스 — 마이데이터 · 간편 결제).",
     ],
   },
@@ -27534,7 +27595,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     defShort: "블록체인 밖 데이터의 오류·위변조로 블록체인 신뢰성이 훼손되는 문제",
     lead: "외부 데이터 신뢰 문제, 블록체인 오라클 문제",
     features: ["데이터 위변조", "중간자 신뢰 의존", "투표·중앙값 해결"],
-    keywords: ["하드웨어 오라클 문제", "소프트웨어 오라클 문제", "투표", "중간값", "중간자"],
+    keywords: ["하드웨어 오라클 문제", "소프트웨어 오라클 문제", "투표", "중앙값", "중간자"],
     tables: [
       {
         caption: "오라클문제 유형 [하소]",
@@ -27557,6 +27618,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 키워드 「중간값」 → 「중앙값」. 슬라이드 키워드 칸에 「중간값」으로 인쇄돼 있다(옮김은 그대로). 같은 슬라이드 해결 방안 표의 이름 칸과 설명이 「중앙값(median)」이라 표 표기로 맞춘다.",
       "개념도: 인터넷 · 센서(오프체인) → 중간자(오라클 문제) → 블록체인(온체인). 해커 → Oracle → 블록체인 그림(오라클을 거쳐 위변조된 데이터가 들어감).",
     ],
   },
@@ -28731,7 +28793,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         headers: ["원칙", "설명"],
         rows: [
           ["공평한 사용", "장애나 능력 관련하여\n다양한 사람들에게 유용하고\n시장성이 있도록 디자인"],
-          ["사용의 유통성", "개인선호나 장애, 능력 관련하여\n넓은 범위에 맞추도록 디자인"],
+          ["사용의 융통성", "개인선호나 장애, 능력 관련하여\n넓은 범위에 맞추도록 디자인"],
           ["간단, 직관적 사용", "사용자 경험이나 지식, 언어와\n무관한 디자인"],
           ["인지할 수 있는 정보", "사용자 감각 능력이나\n환경 조건과 무관하게\n충분한 정보 효과적 전달 디자인"],
           ["실수에 대한 관대함", "사용자가 예상하지 못한 행동에도\n위험이나 역효과 최소 디자인"],
@@ -28744,7 +28806,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         headers: ["원리", "지침"],
         rows: [
           ["인식 용이성(Perceivable)", "대체 텍스트 제공\n멀티미디어 대체 수단 제공\n명료성(콘텐츠 명확히 전달)"],
-          ["운용 용이성(Parable)", "키보드 접근성\n충분한 시간 제공\n광 과민성 발작 예방\n쉬운 내비게이션"],
+          ["운용 용이성(Operable)", "키보드 접근성\n충분한 시간 제공\n광 과민성 발작 예방\n쉬운 내비게이션"],
           ["이해 용이성(Understandable)", "가독성\n예측 가능성\n콘텐츠의 논리성\n입력 도움"],
           ["견고성(Robust)", "문법 준수\n웹 애플리케이션 접근성"],
         ],
@@ -28762,6 +28824,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「유니버설디자인(universal design) 7원칙[공유직인실적적]」의 「사용의 유통성」 → 「사용의 융통성」 · 표 「웹접근성[인운이견 대멀명 키충광쉬 가예콘입 문웹]」의 「Parable」 → 「Operable」. ① 「유통성」: 같은 슬라이드 키워드 칸이 「사용의 융통성」이고 그림 02 가 「Flexibility in Use」다 — 표만 「유통성」으로 인쇄된 오탈자. 다만 두음 [공유직인실적적]의 둘째 글자 「유」는 「융」과 안 맞는다(그림의 「사용상 유연성」의 유, 또는 오탈자 「유통성」의 유",
       "7원칙 그림: 01 공평한 사용(Equitable Use) · 02 사용상 유연성(Flexibility in Use) · 03 간단하고 직관적 사용(Simple and Intuitive Use) · 04 인지할 수 있는 정보(Perceptible Information) · 05 실수에 대한 관대함(Tolerance for Error) · 06 적은 신체적 노력(Low Physical Effort) · 07 적절한 크기와 공간(Size and Space for Approach and Use).",
     ],
   },
@@ -29362,7 +29425,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
       {
-        caption: "규제 대상 주요 의무",
+        caption: "디지털시장법(DMA)의 규제 대상 주요 의무",
         headers: ["구분", "의무"],
         rows: [
           ["필수의무(Art 5)", "최종이용자의 개인정보보호\n이용사업자 최혜 대우 요구 금지\n이용사업자 활동보장\n최종이용자 권리보장"],
@@ -29384,7 +29447,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
       {
-        caption: "디지털네트워크법(DNA)법 주요 내용",
+        caption: "디지털네트워크법(DNA) 주요 내용",
         headers: ["주요 내용", "설명"],
         rows: [
           ["범유럽 인프라 사업자 탄생 촉진", "충분한 자본력과 기술력 지닌\n거대 통신사업자가\n네트워크 슬라이싱과 혁신 기술로\n유럽 전역 사업 가능 법안 마련"],
@@ -29395,6 +29458,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 이름을 교재는 「디지털네트워크법(DNA)법 주요 내용」로 적었다 → 「디지털네트워크법(DNA) 주요 내용」 · 표 이름을 교재는 「규제 대상 주요 의무」로 적었다 → 「디지털시장법(DMA)의 규제 대상 주요 의무」. ① 슬라이드에 「디지털네트워크법(DNA)법 주요 내용」으로 「법」이 두 번 인쇄돼 있다(교재 오탈자). 같은 슬라이드 바로 위 표제가 「디지털네트워크법(DNA)의 정의」라 뒤의 「법」을 뗀다. ② 슬라이드에서는 「게이트 키퍼 대상과 규제 대상 주요 의무」 한 표(3열)가 「디지털시장법(",
       "디지털시장법(DMA)의 정의: EU 단일시장에서 '게이트키퍼' 역할을 하는 온라인 플랫폼 서비스의 반경쟁적/불공정적 행위 규율 위한 법안.",
       "디지털서비스법(DSA)의 정의: 온라인 플랫폼 서비스 제공자의 정보서비스 투명성 강화와 서비스 이용자 개인정보 보호를 위한 법(콘텐츠 검열 의무).",
       "디지털서비스법(DSA)의 규제 대상: ①단순전달 서비스(mere conduit) ②캐싱 서비스(caching), ③호스팅 서비스(hosting), ④온라인 플랫폼, ⑤초대형 온라인 플랫폼, 초대형 온라인 검색 엔진.",
@@ -29649,6 +29713,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 표기 그대로(2026-12-26 슬라이드 대조) — 소각절차(Burn)는 교재에도 B.4 다음이 B.6 이다(B.5 없음). 번호만 건너뛴 것인지 한 단계가 빠진 것인지 알 수 없어 그대로 둠.",
       "발행(Mint)은 '돈을 받고 토큰을 찍는' 흐름, 소각(Burn)은 '토큰을 없애고 돈을 돌려주는' 흐름 — 두 절차가 대칭이라는 점이 답안 구조가 된다.",
       "Terra 사태로 무담보 알고리즘형의 디페깅(가격 이탈) 위험이 드러났고, 준비금 증명(Proof of Reserves)이 규제 쟁점이다.",
     ],
@@ -29676,7 +29741,7 @@ export const SUBNOTES: TextbookSubnote[] = [
         ],
       },
       {
-        caption: "개발 및 활용 단계별 개인정보 침해 방지를 위한 방안",
+        caption: "데이터 스페이스 구성 요소",
         headers: ["구분", "구성 요소", "설명"],
         rows: [
           ["데이터 스페이스 거버넌스", "연합형 및 분산형 구조", "데이터 주권 보장\n합의된 공통 규칙 기반 구성"],
@@ -29705,6 +29770,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 이름을 교재는 「개발 및 활용 단계별 개인정보 침해 방지를 위한 방안」로 적었다 → 「데이터 스페이스 구성 요소」. 슬라이드에도 그 표 이름으로 인쇄돼 있다(딴 토픽 표 이름이 복사된 교재 오기). 표 내용은 왼쪽 그림 「데이터스페이스 참조모델」의 거버넌스 · 비즈니스 계층 · 기술 계층을 푼 것이고 2열 머리글이 「구성 요소」라, 토픽 이름 + 그 머리글로 「데이터 스페이스 구성 요소」로 적는다.",
       "비즈니스 계층(무엇을 거래하나) → 기술 계층(어떻게 거래하나)의 2단 구조 위에 거버넌스가 얹히는 그림이 답안 뼈대다.",
       "유럽 GAIA-X · IDSA 참조 아키텍처의 국내판이 K-Data Space — '데이터 주권'이 중앙집중 플랫폼과 구분되는 핵심어다.",
     ],
@@ -29721,7 +29787,7 @@ export const SUBNOTES: TextbookSubnote[] = [
     tables: [
       {
         caption: "구성요소",
-        headers: ["절차", "핵심 활동", "설명"],
+        headers: ["구분", "구성요소", "설명"],
         rows: [
           ["LLM", "LLMCore", "LLM 인스턴스 추상화 통합"],
           ["LLM", "LLMScheduler", "이기종 GPU 스케줄링 알고리즘"],
@@ -29748,6 +29814,7 @@ export const SUBNOTES: TextbookSubnote[] = [
       },
     ],
     notes: [
+      "교재 오기 바로잡음(2026-12-26 슬라이드 대조) — 표 「구성요소」 머리글을 교재는 「절차 | 핵심 활동 | 설명」로 적었다 → 「구분 | 구성요소 | 설명」. 슬라이드에 머리글이 「절차 | 핵심 활동 | 설명」으로 인쇄돼 있다(옮김은 맞음). 내용은 절차가 아니라 구성도의 구성 묶음(LLM · Data Manager · Tool Manager)과 그 안의 모듈이라 딴 표 머리글이 복사된 것이다. 「구분」은 같은 슬라이드 오른쪽 표(전통적인 O",
       "구성도: Users → User Prompt → Agent Applications(AAPs) → [Tools ←API→ LLM(Context Window) ←Retrieval→ External Storage] = AIOS.",
       "전통 OS의 3요소(프로세스·메모리·파일)가 AI OS에서 에이전트·컨텍스트·벡터 저장소로 치환된다는 대응 관계가 답안의 축이다.",
       "운영체제 과목의 프로세스 관리·컨텍스트 스위칭·가상메모리와 대비시키면 2교시 도입부가 자연스럽게 잡힌다.",

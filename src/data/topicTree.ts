@@ -388,11 +388,11 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
     { name: "일정·원가 관리", groups: [
       { name: "활동기간 산정", items: [
         { t: "활동기간 산정기법", kids: [
-          { t: "3점 산정", rel: "구성·기법", why: "낙관·비관·평균치 산정" },
+          { t: "3점 산정", rel: "구성·기법", why: "낙관·비관·최빈치 산정" },
         ] },
       ] },
       { name: "일정 개발·단축", items: [
-        { t: "CPM (Critical Path Management)", kids: [
+        { t: "CPM (Critical Path Method)", kids: [
           { t: "CCM (Critical Chain Management)", rel: "확장·발전", why: "자원·버퍼 반영한 CPM" },
         ] },
         "일정단축 기법",

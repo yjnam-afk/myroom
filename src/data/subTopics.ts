@@ -287,7 +287,7 @@ export const SUB_TOPICS: SubTopic[] = [
   { name: "협동 로봇(Cobot)", parent: "스마트 팩토리 시스템(Smart Factory System)", aliases: ["협동 로봇", "협동로봇", "Cobot", "Collaborative Robot"] },
   { name: "BMT(Benchmark Test)", parent: "상용소프트웨어 품질성능 평가 시험", aliases: ["BMT", "Benchmark Test", "BenchMarking Test", "Bench Mark Test", "벤치마크 테스트"] },
   { name: "ROI(투자수익률)", parent: "IT 투자성과 평가", aliases: ["ROI", "투자수익률", "Return on Investment", "IT-ROI"] },
-  { name: "여유시간(Total Float·Free Float)", parent: "CPM (Critical Path Management)", aliases: ["Total float", "Free float", "Total Float", "Free Float"] },
+  { name: "여유시간(Total Float·Free Float)", parent: "CPM (Critical Path Method)", aliases: ["Total float", "Free float", "Total Float", "Free Float"] },
   { name: "EMV(금전적 기대값)", parent: "정량적 위험 분석", aliases: ["EMV", "Expected Monetary Value", "금전적 기대값", "기대 화폐 가치", "기대금전가치"] },
   { name: "디지털 트랜스포메이션(Digital Transformation)", parent: "AX(AI Transformation)", aliases: ["Digital Transformation", "디지털 트랜스포메이션", "디지털 변혁"] },
   // 인공지능

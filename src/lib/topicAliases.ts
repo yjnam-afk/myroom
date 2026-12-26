@@ -399,6 +399,8 @@ const SURVEY_ALIASES: Record<string, string[]> = {
 for (const [t, a] of Object.entries(SURVEY_ALIASES)) TOPIC_ALIASES[t] = [...(TOPIC_ALIASES[t] ?? []), ...a];
 // 2차(한 번만 나온 모의 주제) — 같은 기준. 넓어서 뺀 것: 오류제어·라우팅 프로토콜·EVA·RMS·BMI·디지털 전환·인메모리 컴퓨팅·자율주행자동차
 const SURVEY_ALIASES_2: Record<string, string[]> = {
+  // 2026-12-26 — 문항은 「가트너(Gartner)는 2027년 10대 전략 기술 중 하나로 …」로 적는다
+  "가트너 2027년 10대 전략 기술 트렌드": ["2027년 10대 전략 기술"],
   "선점형·비선점형 스케줄링": ["선점형CPU 스케쥴링", "선점형 CPU 스케줄링"],
   "Pipeline Hazard": ["파이프라인 성능을 저해하는 해저드", "파이프라인 해저드"],
   "뉴로모픽 반도체": ["Neuromorphic Chip", "신경모방 칩"],
