@@ -85,6 +85,8 @@ if (noSlide.length) console.log(`교재 슬라이드 없는 서브노트 ${noSli
 // (2026-10-07 — "각자 정의, 특징 … 예전에 부탁했는데"). defPair(대등한 두 개념) 나 subDefs(큰 개념 + 하위 개념)가
 // 없으면 오류로 센다. 제목에 「와」「,」가 있어도 한 개념인 토픽은 아래 ONE_CONCEPT 에 적는다.
 const ONE_CONCEPT = new Set([
+  "대한민국 인공지능(AI) 윤리원칙의 3대 가치와 7대 원칙",
+  "정보보호 및 개인정보보호 관리체계 인증제 실효성 강화방안",
   "정보시스템 운영/유지보수 감리",
   "HTTP/3",
   "C-RAN(Centralized / Cloud RAN)",

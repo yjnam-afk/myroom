@@ -458,6 +458,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         "클래스 불균형(Class Imbalance)",
         "합성 데이터(Synthetic Data)",
         "AI Ready Data",
+        "인공지능 친화적 공공데이터",
       ] },
       { name: "학습 방식", items: [
         { t: "머신러닝 학습방법", kids: [
@@ -520,9 +521,11 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         "GAN(Generative Adversarial Network)",
         "VAE(Variational Autoencoder)",
         "Diffusion 모델",
+        "모델 붕괴(Model Collapse)",
       ] },
       { name: "기반 모델", items: [
         "파운데이션 모델(Foundation Model)",
+        "대규모 정량 모델(LQM, Large Quantitative Models)",
       ] },
     ] },
     { name: "NLP·트랜스포머·LLM", groups: [
@@ -542,6 +545,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
           { t: "검색 증강 생성(RAG, Retrieval Augmented Generation)", rel: "문제·해결", why: "외부 검색으로 환각 완화", kids: [
             { t: "검색 삽입 생성(RIG, Retrieval Interleaved Generation)", rel: "확장·발전", why: "생성 중 반복 검색" },
             { t: "Agentic RAG(Retrieval-Augmented Generation)", rel: "확장·발전", why: "에이전트가 검색 계획" },
+            { t: "온톨로지(Ontology)", rel: "구성·기법", why: "의미·관계 지식 제공" },
           ] },
         ] },
       ] },
@@ -625,7 +629,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       { name: "개발", items: [
         "바이브코딩(Vibe Coding)",
         "하네스 엔지니어링",
-        "루프 엔지니어링",
+        "루프 엔지니어링(Loop Engineering)",
         "AI 네이티브 개발 플랫폼(AI-Native Development Platform)",
       ] },
     ] },
@@ -633,6 +637,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       { name: "인프라", items: [
         "AI 슈퍼컴퓨팅 플랫폼(Supercomputing Platform)",
         "오픈웨이트(Open-weight) 모델",
+        "오픈소스 AI",
         "AI 고속도로",
         "AI풀스택(AI Full Stack)",
         "토큰 경제",
@@ -657,6 +662,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       { name: "신뢰 확보", items: [
         "편향",
         "XAI(eXplainable AI) 방법론",
+        "대한민국 인공지능(AI) 윤리원칙의 3대 가치와 7대 원칙",
       ] },
       { name: "공격·위협", items: [
         { t: "인공지능 적대적 공격", kids: [
@@ -681,6 +687,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         "튜링 테스트",
         { t: "AI 시스템 테스트", kids: [
           { t: "AI 레드팀(Red team) 테스트", rel: "종류", why: "적대적 탐색적 테스트" },
+          { t: "AI 퍼플티밍(Purple Teaming)", rel: "확장·발전", why: "공격·방어 협업 검증" },
         ] },
       ] },
       { name: "테스트 표준", items: [
@@ -701,7 +708,10 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         "AI 신뢰성 인증",
       ] },
       { name: "도입 가이드", items: [
-        "공공부문 초거대AI 도입, 활용 가이드라인 2.0(2025.04)",
+        { t: "공공부문 초거대AI 도입, 활용 가이드라인 2.0(2025.04)", kids: [
+          { t: "범정부 AI 공통기반", rel: "구성·기법", why: "정부 공동 AI 인프라" },
+        ] },
+        "AI 정보시스템 감리 점검 프레임워크",
         "생성형 인공지능 서비스 이용자 보호 가이드라인",
         "생성형 AI 서비스 이용자 보호 가이드라인(2025.02.28)",
         "인공지능(AI) 도입 사업비 산정 절차",
@@ -1095,6 +1105,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       { name: "메타데이터", items: [
         { t: "메타 데이터와 데이터 카탈로그", kids: [
           { t: "ISO/IEC 11179", rel: "구성·기법", why: "메타데이터 레지스트리 표준" },
+          { t: "데이터 카탈로그 표준 가이드 v1.0", rel: "구성·기법", why: "국가 데이터 목록 표준" },
         ] },
       ] },
       { name: "계보", items: [
@@ -1151,7 +1162,9 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       ] },
       { name: "접근·스트림", items: [
         "데이터 가상화(Data Virtualization)",
-        "데이터 레이크하우스(Data Lakehouse)",
+        { t: "데이터 레이크하우스(Data Lakehouse)", kids: [
+          { t: "델타 레이크(Delta Lake)", rel: "구성·기법", why: "트랜잭션 저장 계층" },
+        ] },
         "아파치 카프카(Apache Kafka)",
       ] },
     ] },
@@ -1175,6 +1188,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         { t: "ITSM(Information Technology Service Management)", kids: [
           { t: "ITIL(IT Infrastructure Library) 4.0", rel: "구성·기법", why: "ITSM 대표 프레임워크" },
           { t: "ITIL 5.0", rel: "확장·발전", why: "ITIL 4.0 다음 판" },
+          { t: "표준운영절차(Standard Operating Procedure)", rel: "구성·기법", why: "공공 운영 13개 절차" },
         ] },
       ] },
       { name: "수준 관리", items: [
@@ -1457,7 +1471,9 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
     { name: "보안 관리·개인정보", groups: [
       { name: "관리체계·인증제도", items: [
         "위험분석 방법론 (ISO/IEC 13335-1, 위험분석 전략/평가)",
-        "정보보호 및 개인정보보호 관리체계 인증(ISMS-P)",
+        { t: "정보보호 및 개인정보보호 관리체계 인증(ISMS-P)", kids: [
+          { t: "정보보호 및 개인정보보호 관리체계 인증제 실효성 강화방안", rel: "확장·발전", why: "인증제도 개편안" },
+        ] },
         "정보보호제품 평가·인증(CC 평가·인증) 제도",
         "정보보호 공시제도",
         "사이버 보안 성숙도 모델 인증(CMMC, Cybersecurity Maturity Model Certification)",

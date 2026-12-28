@@ -6650,7 +6650,7 @@
   "family": "AI 에이전트 순환 계열",
   "course": "AI"
  },
- "루프 엔지니어링": {
+ "루프 엔지니어링(Loop Engineering)": {
   "group": "C4",
   "type": "성공 전략",
   "slot": "발견 → 계획 → 실행 → 검증 → 반복 고리, 통과면 완료 / 실패면 다시 루프",
@@ -6673,7 +6673,7 @@
   "type": "성공 전략",
   "slot": "토큰 구매(전기료·LLM개발·Input/Output) → <LLM모델: 토큰효율성·Loop Engineering·Output> → 명(장점)/암(단점)",
   "target": "프롬프트 캐싱·배치처리로 토큰 비용 절감",
-  "pair": "루프 엔지니어링",
+  "pair": "루프 엔지니어링(Loop Engineering)",
   "family": "",
   "course": "AI"
  },
@@ -6712,5 +6712,122 @@
   "pair": "스마트 팩토리 시스템(Smart Factory System)",
   "family": "스마트 제조 계열",
   "course": "DX"
+ },
+ "표준운영절차(Standard Operating Procedure)": {
+  "group": "C6",
+  "type": "연관 비교",
+  "slot": "공통 4 → 인프라 4 → AP 5 절차 묶음, 아래 A1~A3 의무 / A4 권고",
+  "target": "ITSM·ITIL 과의 관계",
+  "pair": "ITSM(Information Technology Service Management)",
+  "family": "",
+  "course": "MG"
+ },
+ "모델 붕괴(Model Collapse)": {
+  "group": "C4",
+  "type": "문제-해결",
+  "slot": "실제 데이터 → 학습 데이터셋 → 생성 모델 → 합성 데이터 → (재사용) 고리 + 세대별 분포 곡선",
+  "target": "실데이터 누적·출처 관리·다양성 감시",
+  "pair": "합성 데이터(Synthetic Data)",
+  "family": "",
+  "course": "AI"
+ },
+ "AI 정보시스템 감리 점검 프레임워크": {
+  "group": "C10",
+  "type": "연관 비교",
+  "slot": "감리영역(세로) × 감리 단계(가로) 직육면체 + 깊이 축 AI 신뢰성 관점 ①~④",
+  "target": "정보시스템 감리 점검프레임워크",
+  "pair": "공공부문 초거대AI 도입, 활용 가이드라인 2.0(2025.04)",
+  "family": "",
+  "course": "AI"
+ },
+ "대한민국 인공지능(AI) 윤리원칙의 3대 가치와 7대 원칙": {
+  "group": "C10",
+  "type": "연관 비교",
+  "slot": "위 3대 가치(존엄성·공공선·지속가능성) → 아래 7대 윤리원칙 일곱 칸",
+  "target": "AI 기본법의 의무 조항",
+  "pair": "AI 신뢰성 인증",
+  "family": "",
+  "course": "AI"
+ },
+ "AI 퍼플티밍(Purple Teaming)": {
+  "group": "C5",
+  "type": "연관 비교",
+  "slot": "Red Team → AI / LLM / Agent → Blue Team, 가운데 Purple Teaming + 아래 지속적 피드백 고리",
+  "target": "AI 레드팀(공격 검증 중심)",
+  "pair": "AI 레드팀(Red team) 테스트",
+  "family": "",
+  "course": "AI"
+ },
+ "델타 레이크(Delta Lake)": {
+  "group": "C1",
+  "type": "연관 비교",
+  "slot": "활용 → 엔진 → 델타 레이크 → 스토리지 네 계층, 가운데 트랜잭션 로그·체크포인트·OCC 강조",
+  "target": "Data Warehouse·Data Lake·Data Lakehouse",
+  "pair": "데이터 레이크하우스(Data Lakehouse)",
+  "family": "데이터 플랫폼 아키텍처 계열",
+  "course": "DB"
+ },
+ "정보보호 및 개인정보보호 관리체계 인증제 실효성 강화방안": {
+  "group": "C5",
+  "type": "문제-해결",
+  "slot": "① 대상·기준 ② 심사방식 ③ 사후관리 ④ 품질확보 네 구역, 왼쪽 문제점 → 오른쪽 추진과제",
+  "target": "의무화·현장실증·인증취소",
+  "pair": "정보보호 및 개인정보보호 관리체계 인증(ISMS-P)",
+  "family": "정보보호 인증·공시 제도 계열",
+  "course": "SC"
+ },
+ "데이터 카탈로그 표준 가이드 v1.0": {
+  "group": "C10",
+  "type": "연관 비교",
+  "slot": "가운데 데이터 카탈로그, 네 귀퉁이 데이터셋·데이터 서비스·데이터 배포·확장 속성",
+  "target": "상품 카탈로그",
+  "pair": "메타 데이터와 데이터 카탈로그",
+  "family": "메타데이터 관리 계열",
+  "course": "DB"
+ },
+ "인공지능 친화적 공공데이터": {
+  "group": "C10",
+  "type": "연관 비교",
+  "slot": "핵심특성 네 칸 + 관리원칙 12칸, 아래 등급 O·S·C 공유범위",
+  "target": "AI Ready Data",
+  "pair": "AI Ready Data",
+  "family": "",
+  "course": "AI"
+ },
+ "오픈소스 AI": {
+  "group": "C2",
+  "type": "연관 비교",
+  "slot": "데이터(입력) → AI 모델(구조·매개변수·실행 코드) → 결과(출력), 공개 대상 빨강",
+  "target": "오픈웨이트(Open-weight) 모델",
+  "pair": "오픈웨이트(Open-weight) 모델",
+  "family": "",
+  "course": "AI"
+ },
+ "범정부 AI 공통기반": {
+  "group": "C1",
+  "type": "로드맵",
+  "slot": "기반 환경 → 모델·데이터 → 플랫폼 → 서비스 계층 → 이용자, 층 사이 공급 화살표",
+  "target": "서비스 컨셉 정의 → 운영 5단계",
+  "pair": "공공부문 초거대AI 도입, 활용 가이드라인 2.0(2025.04)",
+  "family": "",
+  "course": "AI"
+ },
+ "온톨로지(Ontology)": {
+  "group": "C1",
+  "type": "연관 비교",
+  "slot": "Ontology → Knowledge Graph → Reasoning → AI → Decision → Action 여섯 층, 위로 전달 화살표",
+  "target": "RDF 기반 ↔ Property Graph 기반",
+  "pair": "검색 증강 생성(RAG, Retrieval Augmented Generation)",
+  "family": "",
+  "course": "AI"
+ },
+ "대규모 정량 모델(LQM, Large Quantitative Models)": {
+  "group": "C2",
+  "type": "연관 비교",
+  "slot": "데이터 생성 → 모델(LQM) 네 가지 → 추론 및 검증, 아래로 실측 피드백",
+  "target": "LLM(확률적 언어 예측)",
+  "pair": "파운데이션 모델(Foundation Model)",
+  "family": "",
+  "course": "AI"
  }
 }

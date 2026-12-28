@@ -2587,6 +2587,8 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
           cells: [
             [
               { k: "파운데이션 모델", t: "파운데이션 모델(Foundation Model)" },
+              { k: "LQM", t: "대규모 정량 모델(LQM, Large Quantitative Models)" },
+              { k: "모델 붕괴", t: "모델 붕괴(Model Collapse)" },
               "창발성",
               "균일화",
             ],
@@ -2600,6 +2602,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             ],
             [
               { k: "오픈웨이트 모델", t: "오픈웨이트(Open-weight) 모델" },
+              { k: "오픈소스 AI", t: "오픈소스 AI" },
               "수평적 AI(Horizontal AI)",
             ],
           ],
@@ -2761,6 +2764,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
                 k: "RIG",
                 t: "검색 삽입 생성(RIG, Retrieval Interleaved Generation)",
               },
+              { k: "온톨로지", t: "온톨로지(Ontology)" },
               { k: "Agentic RAG", t: "Agentic RAG(Retrieval-Augmented Generation)" },
             ],
             ["Vector DB", "임베딩", "청크", "프롬프트 증강"],
@@ -2900,7 +2904,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
         {
           name: "하네스·제어",
           cells: [
-            [{ k: "하네스 엔지니어링", t: "하네스 엔지니어링" }, { k: "루프 엔지니어링", t: "루프 엔지니어링" }, "지침 파일"],
+            [{ k: "하네스 엔지니어링", t: "하네스 엔지니어링" }, { k: "루프 엔지니어링", t: "루프 엔지니어링(Loop Engineering)" }, "지침 파일"],
             ["가드레일", { k: "폐루프", t: "인공지능에서 폐루프(Closed-Loop AI)" }, "CI/CD·린터"],
             ["제어(Control)", "감시(Monitoring)", "개선(Feedback)"],
           ],
@@ -2971,6 +2975,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             ["적대적 훈련", "Defense-GAN", "쿼리 횟수 제한"],
             [
               { k: "AI 레드팀", t: "AI 레드팀(Red team) 테스트" },
+              { k: "AI 퍼플티밍", t: "AI 퍼플티밍(Purple Teaming)" },
               "견고성 테스트",
             ],
           ],
@@ -3076,6 +3081,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             t: "범용 인공지능 위험관리 프레임워크",
           },
           { k: "AI 신뢰성 인증", t: "AI 신뢰성 인증" },
+          { k: "AI 윤리원칙", t: "대한민국 인공지능(AI) 윤리원칙의 3대 가치와 7대 원칙" },
         ],
       },
       basis:
@@ -3116,6 +3122,8 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
               { k: "소버린 AI", t: "소버린 AI(Artificial Intelligence)" },
               { k: "AI 고속도로", t: "AI 고속도로" },
               { k: "토큰 경제", t: "토큰 경제" },
+              { k: "범정부 AI 공통기반", t: "범정부 AI 공통기반" },
+              { k: "AI 감리 점검", t: "AI 정보시스템 감리 점검 프레임워크" },
             ],
           ],
           en: "Plan",
@@ -3125,6 +3133,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
           cells: [
             [
               { k: "AI Ready Data", t: "AI Ready Data" },
+              { k: "AI 친화적 공공데이터", t: "인공지능 친화적 공공데이터" },
               "데이터 획득",
               "데이터 정제",
             ],
@@ -5097,6 +5106,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             ["의미 파악 어려움", "데이터 파편화"],
             [
               { k: "데이터 카탈로그", t: "메타 데이터와 데이터 카탈로그" },
+              { k: "카탈로그 표준 가이드", t: "데이터 카탈로그 표준 가이드 v1.0" },
               { k: "데이터 리니지", t: "데이터 리니지" },
               "메타정보 관리항목",
             ],
@@ -5320,6 +5330,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
                 k: "데이터 레이크하우스",
                 t: "데이터 레이크하우스(Data Lakehouse)",
               },
+              { k: "델타 레이크", t: "델타 레이크(Delta Lake)" },
               "Batch Processing",
               "Streaming Processing",
               "ACID 트랜잭션",
@@ -5429,6 +5440,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
               },
               { k: "ITIL", t: "ITIL(IT Infrastructure Library) 4.0" },
               { k: "ITIL 5.0", t: "ITIL 5.0" },
+              { k: "표준운영절차", t: "표준운영절차(Standard Operating Procedure)" },
               {
                 k: "SLM",
                 t: "서비스 수준 관리 (SLM, Service Level Management)",
@@ -6760,6 +6772,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
                 t: "개인정보 영향평가(Privacy Impact Assessment)",
               },
               { k: "정보보호 공시제도", t: "정보보호 공시제도" },
+              { k: "ISMS-P 실효성 강화", t: "정보보호 및 개인정보보호 관리체계 인증제 실효성 강화방안" },
               { k: "정보보호 종합대책", t: "범부처 정보보호 종합대책" },
               { k: "정보통신망법 개정", t: "정보통신망법 개정(침해사고 대응)" },
               "개인정보 보호법 제33조",
@@ -7983,7 +7996,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
               },
               "구문적 표준화",
               "의미적 일관성",
-              "온톨로지",
+              { k: "온톨로지", t: "온톨로지(Ontology)" },
             ],
             [
               { k: "개인정보 전송요구권", t: "개인정보 전송요구권" },

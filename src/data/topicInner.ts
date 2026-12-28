@@ -154,7 +154,8 @@ export const TOPIC_INNER: Record<string, Inner[]> = {
     { n: "인터페이스 규격 종류", kids: ["CPRI", "OBSAI", "ORI"] },
   ],
   "O-RAN": [
-    { n: "구성 요소", kids: ["RIC", "O-CU", "O-DU", "O-RU"] },
+    { n: "O-RAN 구성요소", kids: ["Near-RT RIC", "Non-RT RIC", "O-RU", "O-CU", "O-DU"] },
+    { n: "오픈랜 기본원칙", kids: ["개방성(Openness)", "상호운용성(Interoperability)", "경쟁촉진(Competition)"] },
     { n: "아키텍처 인터페이스", kids: ["A1", "E2", "E1", "F1", "Open Front Haul"] },
   ],
   "RAN(Radio Access Network) Sharing": [{ n: "공유 방식", kids: ["MOCN·MORAN", "GWCN(GateWay Core Network)"] }],

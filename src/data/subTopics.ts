@@ -110,7 +110,6 @@ export const SUB_TOPICS: SubTopic[] = [
   { name: "타임스탬프 순서 기법(Timestamp Ordering)", parent: "DB 동시성제어", aliases: ["타임스탬프 순서", "타임스탬프 기법", "Timestamp Ordering", "Timestamp ordering"] },
   { name: "조인 기법(Nested Loop·Sort Merge·Hash Join)", parent: "조인(Join)", aliases: ["Nested Loop", "Sort Merge", "Hash Join", "해시 조인", "중첩 루프 조인"] },
   { name: "CRISP-DM·SEMMA", parent: "데이터 마이닝 방법론", aliases: ["CRISP-DM", "SEMMA"] },
-  { name: "온톨로지(Ontology)", parent: "메타 데이터와 데이터 카탈로그", aliases: ["Ontology", "온톨로지"] },
   { name: "DataOps", parent: "데이터패브릭(Data Fabric)", aliases: ["DataOps", "데이터옵스"] },
   { name: "소버린 클라우드(Sovereign Cloud)", parent: "데이터 파운드리(Data Foundry)", aliases: ["소버린 클라우드", "Sovereign Cloud"] },
   { name: "재공학·역공학", parent: "3R", aliases: ["재공학", "역공학", "Re-Engineering", "Reverse Engineering"] },

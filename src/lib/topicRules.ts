@@ -51,6 +51,9 @@ export const KEYS_FIXED: Record<string, Keys> = {
  *     "개인정보보호"가 되면서 개인정보보호위원회·영향평가 문항까지 자기 이력으로 삼았다.
  */
 export const TRAP: Record<string, RegExp> = {
+  // 온톨로지를 묻는 문항(명품 43회 3교시 6번)의 배경 문장 「생성형 AI, 디지털트윈, 지식그래프 기술이 확산되면서」
+  디지털트윈: /^[\s\S]*디지털트윈지식그래프기술[\s\S]*$/,
+  디지털트윈digitaltwin: /^[\s\S]*디지털트윈지식그래프기술[\s\S]*$/,
   // 「토큰 경제」는 AI 토큰 과금 이야기다 — 블록체인 토큰 경제(합숙 2019.01)는 아니다
   토큰경제: /^[\s\S]*블록체인[\s\S]*$/,
   // 「ACP(Agentic Commerce Protocol)」는 규약 문항이다(2026-12-28 추가 교재 에이전틱 커머스)
@@ -166,7 +169,7 @@ export const TRAP: Record<string, RegExp> = {
   lora: /^[\s\S]*(?:longrange|lorawan|lpwan|nbiot|sigfox|저전력|무선통신|통신기술)[\s\S]*$/,
   tcb: /^[\s\S]*(?:trustedcomputingbase|신뢰컴퓨팅)[\s\S]*$/,
   // 「생성형 인공지능(AI) 개발·활용을 위한 개인정보 처리 안내서」 문항은 안내서를 묻는 것이다 — 생성형 AI 개념·저작권 답안이 앞에 붙었다(2026-12-28).
-  생성형ai: /^[\s\S]*활용을위한개인정보처리안내서[\s\S]*$/,
+  생성형ai: /^[\s\S]*(활용을위한개인정보처리안내서|디지털트윈지식그래프기술)[\s\S]*$/,
   생성형인공지능: /^[\s\S]*활용을위한개인정보처리안내서[\s\S]*$/,
   scm: /^[\s\S]*(?:softwareconfigurationmanagement|storageclassmemory)[\s\S]*$/,
   // 모니터링은 동기화 모니터(Monitor)가 아니고, SSL(Secure Socket Layer)은 소켓 통신이 아니며, JVM 은 가상화의 가상머신이 아니다.

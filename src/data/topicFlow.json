@@ -277,7 +277,7 @@
    "옴니모달(Omni-modal) AI": "공유 잠재공간",
    "정서 인공지능(Affective AI)": "감정 이해",
    "VLA(Vision-Language-Action) 모델": "보고 · 이해 · 행동",
-   "월드 파운데이션 모델(World Foundation Model)": "물리법칙 · 인과",
+   "월드 파운데이션 모델(World Foundation Model)": "시공간 모델링 · 물리 법칙 인지 · 인과관계 인지",
    "Physical AI": "로봇 · 자율주행",
    "온디바이스 AI": "경량화 · 하이브리드",
    "버티컬 AI(Vertical AI)": "특화 데이터 · sLLM",
@@ -341,10 +341,19 @@
    "ISO/IEC 25059:2023(AI 품질모델)": "기능 적응성 · 강건성 · 개입 가능성",
    "AI 오케스트레이션(AI Orchestration)": "오케스트레이터 · Centralized (중앙 집중형) · Hierarchical (계층형)",
    "인공지능에서 폐루프(Closed-Loop AI)": "피드백 루프 · 모델 재학습 · 정책 보정",
-   "루프 엔지니어링": "목표와 완료 기준 · Worktrees · Memory",
+   "루프 엔지니어링(Loop Engineering)": "목표와 완료 기준 · Worktrees · Memory",
    "Agentic RAG(Retrieval-Augmented Generation)": "라우팅 에이전트 · 동적 검색 · 다단계 추론",
    "토큰 경제": "프롬프트 캐싱 · 토큰 맥싱 · 좀비 루프",
-   "AI풀스택(AI Full Stack)": "AI 칩 · 인프라 · 개발도구·SW"
+   "AI풀스택(AI Full Stack)": "AI 칩 · 인프라 · 개발도구·SW",
+   "모델 붕괴(Model Collapse)": "재귀적 학습 · 합성 데이터 · 분포 꼬리(Tail) 소실",
+   "AI 정보시스템 감리 점검 프레임워크": "감리영역 · AI신뢰성 관점 · 생명주기 단계",
+   "대한민국 인공지능(AI) 윤리원칙의 3대 가치와 7대 원칙": "인간 존엄성 · 사회의 공공선 · 인류의 지속가능성",
+   "AI 퍼플티밍(Purple Teaming)": "Red 공격 · Blue 탐지·방어 · 피드백루프",
+   "인공지능 친화적 공공데이터": "접근성 · 상호운용성 · 거버넌스",
+   "오픈소스 AI": "데이터 정보 · 코드 · 매개변수",
+   "범정부 AI 공통기반": "AI 플랫폼 · 공통 RAG · 개발시스템",
+   "온톨로지(Ontology)": "개념 · 속성 · 관계 · 규칙",
+   "대규모 정량 모델(LQM, Large Quantitative Models)": "물리정보 신경망 · 예측·시뮬레이션·최적화"
   }
  },
  "ST": {
@@ -4013,7 +4022,7 @@
    "인텐트 기반 네트워킹(Intent-Based Networking)": "의도 번역 · 자율 네트워크",
    "디지털 트윈 네트워크(Digital Twin Network)": "물리적 네트워크 · 가상 네트워크",
    "C-RAN(Centralized / Cloud RAN)": "DU와 RF 분리 · CPRI",
-   "O-RAN": "O-RU · O-DU · O-CU",
+   "O-RAN": "무선장치(RU) · 분산장치(DU) · 중앙장치(CU)",
    "RAN(Radio Access Network) Sharing": "MOCN · GWCN",
    "네트워크 슬라이싱": "논리적 분리 · NFV",
    "5G 특화망": "전용 주파수 · 자가구축",
@@ -5128,7 +5137,9 @@
    "DaaP(Data as a product)": "데이터 상품",
    "데이터 파운드리(Data Foundry)": "수집 · 라벨링 · 증강",
    "한국형 데이터 스페이스(K-Data Space)": "주권 · 상호운용성",
-   "데이터 상호운용성과 데이터 이동권": "MyData · API"
+   "데이터 상호운용성과 데이터 이동권": "MyData · API",
+   "델타 레이크(Delta Lake)": "트랜잭션 로그 · 체크포인트 · OCC 동시성 제어",
+   "데이터 카탈로그 표준 가이드 v1.0": "데이터셋 · 데이터 서비스 · 배포"
   }
  },
  "MG": {
@@ -5406,7 +5417,8 @@
    "서비타이제이션(Servitization)": "제품 + 서비스",
    "프로토콜 경제(Protocol Economy)": "블록체인 · 탈중앙",
    "의도 경제(Intention Economy)": "의도 인식 · LLM",
-   "ITIL 5.0": "AI-Native · 8단계 생명주기 · AI Governance"
+   "ITIL 5.0": "AI-Native · 8단계 생명주기 · AI Governance",
+   "표준운영절차(Standard Operating Procedure)": "공통(요청, 변경, 장애, 문제) · 인프라(구성, 이벤트, 서비스수준, 백업)"
   }
  },
  "SC": {
@@ -6380,6 +6392,13 @@
          "topics": [
           "사이버 보안 성숙도 모델 인증(CMMC, Cybersecurity Maturity Model Certification)"
          ]
+        },
+        {
+         "t": "ISMS-P 실효성 강화",
+         "s": "인증 차등화 · 인증취소",
+         "topics": [
+          "정보보호 및 개인정보보호 관리체계 인증제 실효성 강화방안"
+         ]
         }
        ]
       },
@@ -6629,7 +6648,8 @@
    "MITRE ATLAS": "전술 · 기법 · AI 모델 접근",
    "AiTM(Adversary-in-the-Middle)": "세션 쿠키 · MFA 우회 · FIDO2",
    "mTLS(Mutual TLS)": "TLS 인증서 · TLS 핸드셰이크 · 상호 인증",
-   "다중벡터 공격(Multi-Vector Attack)": "주의 분산 · 백도어 · 내부 시스템 이동"
+   "다중벡터 공격(Multi-Vector Attack)": "주의 분산 · 백도어 · 내부 시스템 이동",
+   "정보보호 및 개인정보보호 관리체계 인증제 실효성 강화방안": "ISMS-P 의무화 · 현장실증 심사 · 인증취소"
   }
  },
  "DX": {

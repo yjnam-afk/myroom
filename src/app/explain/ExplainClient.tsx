@@ -390,13 +390,21 @@ export default function ExplainClient({ data, loading }: { data: ExplainTopicDat
               </div>
             ) : null}
 
-            {/* 슬라이드 이미지가 없는 토픽만 교재 원문 정의를 여기서 보여준다(유실 방지) */}
-            {!extra?.image && (
-              <div className="mx-5 mb-3 rounded-lg bg-slate-50 p-3">
-                <div className="text-xs font-bold text-slate-500">■ 교재 원문 정의</div>
-                <p className="mt-1 text-[13px] leading-relaxed text-slate-700">{textbook.definition}</p>
-              </div>
-            )}
+            {/* 답안지에는 줄인 정의(27~30칸)만 들어간다 — 교재 원문은 여기서 늘 보인다(2026-12-28 — 슬라이드 그림을 열어야만 보였다). 색 = 교재 강조어 */}
+            <div className="mx-5 mb-3 rounded-lg bg-slate-50 p-3">
+              <div className="text-xs font-bold text-slate-500">■ 교재 원문 정의</div>
+              <p className="mt-1 text-[13px] leading-relaxed text-slate-700">
+                {textbook.definition.split(/(\*\*.+?\*\*)/g).map((t, i) =>
+                  t.startsWith("**") ? (
+                    <b key={i} className="text-red-700">
+                      {t.slice(2, -2)}
+                    </b>
+                  ) : (
+                    t
+                  ),
+                )}
+              </p>
+            </div>
 
             {/* 채점 근거 — 답안에 키워드가 들어갔는지 마지막에 확인 */}
             {textbook.keywords.length > 0 && (
