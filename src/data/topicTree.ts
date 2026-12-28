@@ -541,6 +541,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         { t: "할루시네이션(Hallucination)", kids: [
           { t: "검색 증강 생성(RAG, Retrieval Augmented Generation)", rel: "문제·해결", why: "외부 검색으로 환각 완화", kids: [
             { t: "검색 삽입 생성(RIG, Retrieval Interleaved Generation)", rel: "확장·발전", why: "생성 중 반복 검색" },
+            { t: "Agentic RAG(Retrieval-Augmented Generation)", rel: "확장·발전", why: "에이전트가 검색 계획" },
           ] },
         ] },
       ] },
@@ -607,7 +608,10 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
           { t: "BrainBody LLM", rel: "종류", why: "계층형 LLM 에이전트" },
           { t: "컴퓨터 활용형 에이전트(CUA, Computer-Using Agent)", rel: "종류", why: "화면을 보고 조작" },
         ] },
-        "MAS(Multi Agent System)",
+        { t: "MAS(Multi Agent System)", kids: [
+          { t: "AI 오케스트레이션(AI Orchestration)", rel: "구성·기법", why: "여러 에이전트 조율" },
+        ] },
+        "인공지능에서 폐루프(Closed-Loop AI)",
       ] },
       { name: "연동 표준", items: [
         { t: "MCP(Model Context Protocol)", kids: [
@@ -621,6 +625,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       { name: "개발", items: [
         "바이브코딩(Vibe Coding)",
         "하네스 엔지니어링",
+        "루프 엔지니어링",
         "AI 네이티브 개발 플랫폼(AI-Native Development Platform)",
       ] },
     ] },
@@ -629,6 +634,8 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         "AI 슈퍼컴퓨팅 플랫폼(Supercomputing Platform)",
         "오픈웨이트(Open-weight) 모델",
         "AI 고속도로",
+        "AI풀스택(AI Full Stack)",
+        "토큰 경제",
       ] },
       { name: "운영 자동화", items: [
         "AutoML",
@@ -1550,7 +1557,10 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
           { t: "라이트닝 네트워크(Lightning Network)", rel: "문제·해결", why: "오프체인 확장성" },
         ] },
         "블록체인 오라클 문제(Oracle Problem)",
+      ] },
+      { name: "차세대 웹", items: [
         "웹3.0(Web 3.0)",
+        "오픈 에이전틱 웹(Open Agentic Web)",
       ] },
       { name: "디지털 화폐·자산", items: [
         "중앙은행 디지털화폐(CBDC: Central Bank Digital Currency)",
@@ -1574,7 +1584,9 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
     ] },
     { name: "제조·IoT·로봇", groups: [
       { name: "스마트 제조", items: [
-        "스마트 팩토리 시스템(Smart Factory System)",
+        { t: "스마트 팩토리 시스템(Smart Factory System)", kids: [
+          { t: "다크 팩토리(Dark Factory)", rel: "확장·발전", why: "사람 없는 자율 공장" },
+        ] },
         "소프트웨어 정의 제조(SDM, Software Defined Manufacturing)",
         "AI 예지 보전(Predictive Maintenance, PdM)",
       ] },
@@ -1601,6 +1613,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         "위치 측위(Positioning)",
         "클라우드 로봇 지능(Cloud Robot Intelligence)",
         "휴머노이드 로봇",
+        "소프트웨어 정의 로봇(SDR, Software Defined Robot)",
         "Robot-as-a-Service(RaaS)",
         "RPA(Robotic Process Automation)",
       ] },

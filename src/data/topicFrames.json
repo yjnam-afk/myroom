@@ -6631,5 +6631,86 @@
   "pair": "APT(Advanced Persistent Threat) 공격",
   "family": "단계형 사이버 공격 계열",
   "course": "SC"
+ },
+ "AI 오케스트레이션(AI Orchestration)": {
+  "group": "C2",
+  "type": "연관 비교",
+  "slot": "앱/서비스 → <AI 오케스트레이션: 에이전트 1~6> → 내부 데이터·외부 API, 요청·할당·수집 화살표",
+  "target": "단일 AI Agent",
+  "pair": "MAS(Multi Agent System)",
+  "family": "",
+  "course": "AI"
+ },
+ "인공지능에서 폐루프(Closed-Loop AI)": {
+  "group": "C4",
+  "type": "적용 분야",
+  "slot": "관찰 → 분석 → 판단 → 실행 → 피드백 고리, 왼쪽 입력·오른쪽 출력",
+  "target": "자율주행·AIOps 등 여섯 분야",
+  "pair": "에이전틱 AI(Agentic AI)",
+  "family": "AI 에이전트 순환 계열",
+  "course": "AI"
+ },
+ "루프 엔지니어링": {
+  "group": "C4",
+  "type": "성공 전략",
+  "slot": "발견 → 계획 → 실행 → 검증 → 반복 고리, 통과면 완료 / 실패면 다시 루프",
+  "target": "종료 조건·예산 상한·실행과 검증 분리 원칙",
+  "pair": "하네스 엔지니어링",
+  "family": "",
+  "course": "AI"
+ },
+ "Agentic RAG(Retrieval-Augmented Generation)": {
+  "group": "C2",
+  "type": "연관 비교",
+  "slot": "USER ↔ <AI AGENT(LLM)> → RAG(Query·Embedding·Vector Store)·Web Search·External API·Other Service",
+  "target": "전통적인 RAG(한 번 검색·단일 소스)",
+  "pair": "검색 증강 생성(RAG, Retrieval Augmented Generation)",
+  "family": "",
+  "course": "AI"
+ },
+ "토큰 경제": {
+  "group": "C2",
+  "type": "성공 전략",
+  "slot": "토큰 구매(전기료·LLM개발·Input/Output) → <LLM모델: 토큰효율성·Loop Engineering·Output> → 명(장점)/암(단점)",
+  "target": "프롬프트 캐싱·배치처리로 토큰 비용 절감",
+  "pair": "루프 엔지니어링",
+  "family": "",
+  "course": "AI"
+ },
+ "AI풀스택(AI Full Stack)": {
+  "group": "C1",
+  "type": "성공 전략",
+  "slot": "아래부터 ① AI 칩 → ② 인프라 → ③ 모델 → ④ 응용 네 층, 층 사이 양방향 화살표",
+  "target": "추론 효율·개발자 생태계 확보",
+  "pair": "AI 네이티브 개발 플랫폼(AI-Native Development Platform)",
+  "family": "AI 풀스택 플랫폼 계열",
+  "course": "AI"
+ },
+ "오픈 에이전틱 웹(Open Agentic Web)": {
+  "group": "C1",
+  "type": "연관 비교",
+  "slot": "위부터 Agents(Memory·Entitlements·Actions·Reasoning) → Protocols(MCP·A2A) → 웹 표준(NLWeb) → The Web",
+  "target": "기존 웹(Web 2.0)",
+  "pair": "웹3.0(Web 3.0)",
+  "family": "",
+  "course": "DX"
+ },
+ "소프트웨어 정의 로봇(SDR, Software Defined Robot)": {
+  "group": "C1",
+  "type": "연관 비교",
+  "slot": "위부터 서비스·응용(Soft) → 지능화(Soft) → 플랫폼·연결(Link) → 하드웨어(Hard) 네 층 + 오른쪽 공통(안전·보안, 클라우드·OTA)",
+  "target": "하드웨어 중심 로봇",
+  "pair": "휴머노이드 로봇",
+  "family": "",
+  "course": "DX"
+ },
+ "다크 팩토리(Dark Factory)": {
+  "group": "C1",
+  "type": "연관 비교",
+  "slot": "위부터 서비스 레이어 → 지능화 플랫폼 → 통신·연결·제어 → 물리/자율기기 네 층 + CPS 루프",
+  "target": "스마트팩토리(자동화·HRC)",
+  "pair": "스마트 팩토리 시스템(Smart Factory System)",
+  "family": "스마트 제조 계열",
+  "course": "DX"
  }
 }

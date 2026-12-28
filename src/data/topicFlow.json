@@ -291,7 +291,7 @@
    "UCP와 ACP": "탐색 · 주문 · 결제",
    "바이브코딩(Vibe Coding)": "자연어 → 코드",
    "하네스 엔지니어링": "가드레일",
-   "AI 네이티브 개발 플랫폼(AI-Native Development Platform)": "AI Gateway",
+   "AI 네이티브 개발 플랫폼(AI-Native Development Platform)": "AI Gateway · Model Studio · MCP",
    "AI 슈퍼컴퓨팅 플랫폼(Supercomputing Platform)": "GPU · NPU · 병렬",
    "오픈웨이트(Open-weight) 모델": "가중치 공개",
    "AutoML": "피처 · 하이퍼파라미터",
@@ -338,7 +338,13 @@
    "컴퓨터 활용형 에이전트(CUA, Computer-Using Agent)": "GUI 인식 · 샌드박스 · 프롬프트 인젝션",
    "리워드 해킹(Reward Hacking)": "보상함수 · Goodhart 법칙 · Tripwire",
    "Human-in-the-Loop와 Human-on-the-Loop": "사전 승인 · 실시간 감독 · Kill Switch",
-   "ISO/IEC 25059:2023(AI 품질모델)": "기능 적응성 · 강건성 · 개입 가능성"
+   "ISO/IEC 25059:2023(AI 품질모델)": "기능 적응성 · 강건성 · 개입 가능성",
+   "AI 오케스트레이션(AI Orchestration)": "오케스트레이터 · Centralized (중앙 집중형) · Hierarchical (계층형)",
+   "인공지능에서 폐루프(Closed-Loop AI)": "피드백 루프 · 모델 재학습 · 정책 보정",
+   "루프 엔지니어링": "목표와 완료 기준 · Worktrees · Memory",
+   "Agentic RAG(Retrieval-Augmented Generation)": "라우팅 에이전트 · 동적 검색 · 다단계 추론",
+   "토큰 경제": "프롬프트 캐싱 · 토큰 맥싱 · 좀비 루프",
+   "AI풀스택(AI Full Stack)": "AI 칩 · 인프라 · 개발도구·SW"
   }
  },
  "ST": {
@@ -7050,13 +7056,20 @@
        ]
       },
       {
-       "arrow": "탈중앙 웹",
+       "arrow": "차세대 웹",
        "boxes": [
         {
          "t": "웹3.0",
          "s": "데이터 소유권 · 탈중앙화 · 개인 맞춤형",
          "topics": [
           "웹3.0(Web 3.0)"
+         ]
+        },
+        {
+         "t": "오픈 에이전틱 웹",
+         "s": "개방형 인터페이스 · NLWeb",
+         "topics": [
+          "오픈 에이전틱 웹(Open Agentic Web)"
          ]
         }
        ]
@@ -7189,6 +7202,13 @@
          "topics": [
           "AI 예지 보전(Predictive Maintenance, PdM)"
          ]
+        },
+        {
+         "t": "다크 팩토리",
+         "s": "Digital Twin · AMR/AGV",
+         "topics": [
+          "다크 팩토리(Dark Factory)"
+         ]
         }
        ]
       },
@@ -7304,6 +7324,13 @@
          "s": "VLA · 액추에이터",
          "topics": [
           "휴머노이드 로봇"
+         ]
+        },
+        {
+         "t": "소프트웨어 정의 로봇",
+         "s": "HW·SW 분리 · OTA",
+         "topics": [
+          "소프트웨어 정의 로봇(SDR, Software Defined Robot)"
          ]
         }
        ]
@@ -7762,7 +7789,10 @@
    "GPUaaS(GPU as a Service)": "GPU 가상화 · 자원 풀링 · 테넌트 격리",
    "스마트글라스(AI 스마트안경)": "웨이브가이드 · 하이브리드 추론 · 촬영 표시등",
    "휴머노이드 로봇": "VLA · 액추에이터 · Sim2Real",
-   "에이전틱 커머스(Agentic Commerce)": "ReAct & LangGraph · Universal Commerce Protocol · Payment Tokenization"
+   "에이전틱 커머스(Agentic Commerce)": "ReAct & LangGraph · Universal Commerce Protocol · Payment Tokenization",
+   "오픈 에이전틱 웹(Open Agentic Web)": "개방형 인터페이스 · NLWeb · MCP",
+   "소프트웨어 정의 로봇(SDR, Software Defined Robot)": "HW·SW 분리 · 하드웨어 추상화 계층(HAL) · OTA",
+   "다크 팩토리(Dark Factory)": "Digital Twin · Private 5G · AMR/AGV"
   }
  }
 }

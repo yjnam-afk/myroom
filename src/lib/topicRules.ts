@@ -18,6 +18,8 @@ export type Keys = { all: string[]; any: string[]; gap?: Record<string, RegExp> 
 
 /** 제목 괄호 속 영문 가운데 열쇠로 쓰지 않을 것(넓은 분야 이름) — keysOf 참고. */
 export const DROP_ANY: Record<string, string[]> = {
+  // SDR 은 Software Defined Radio 와 겹친다(2026-12-28 추가 교재)
+  "소프트웨어 정의 로봇(SDR, Software Defined Robot)": ["sdr"],
   "소버린 AI(Artificial Intelligence)": ["artificialintelligence"],
   "RAN(Radio Access Network) Sharing": ["radioaccessnetwork"],
   "디지털 트윈(Digital Twin)의 보안 취약점 및 대응방안": ["digitaltwin"],
@@ -49,6 +51,8 @@ export const KEYS_FIXED: Record<string, Keys> = {
  *     "개인정보보호"가 되면서 개인정보보호위원회·영향평가 문항까지 자기 이력으로 삼았다.
  */
 export const TRAP: Record<string, RegExp> = {
+  // 「토큰 경제」는 AI 토큰 과금 이야기다 — 블록체인 토큰 경제(합숙 2019.01)는 아니다
+  토큰경제: /^[\s\S]*블록체인[\s\S]*$/,
   // 「ACP(Agentic Commerce Protocol)」는 규약 문항이다(2026-12-28 추가 교재 에이전틱 커머스)
   agenticcommerce: /agenticcommerceprotocol/g,
   // 병원정보시스템 정보공유센터(ISAC : Information Sharing Analysis Center) ↔ 6G ISAC

@@ -2,7 +2,7 @@
 "3R": {"역공학(Reverse Engineering)":["논리 역공학","자료 역공학","재문서화","설계 복구"],"재사용(Re-Use)":["Library","Design Pattern","CBD"],"재공학(Re-Engineering)":["CASE Tools","재구조화","재모듈화","의미론 정보 추출"]},
 "3점 산정": {"3점 산정기법과 모수 산정, 유사 산정의 비교":["3점 추정","모수 산정","유사 산정"]},
 "5G 특화망": {"5G 특화망 유형":["자가구축[On-Premise 형]","이음 5G 사업자[On-Premise 형, 5G Core CP 공유형, 5G Core 전체 공유형]"]},
-"AI 네이티브 개발 플랫폼(AI-Native Development Platform)": {"AI 네이티브 개발 플랫폼 구성요소":["AI 개발[AI Developer Tools, Framework]","AI 테스트[AI Agent·AI Gateway, Model Studio]","플랫폼[LLM·MCP·Database, AI Infra]"],"AI 네이티브 개발 플랫폼 개발절차":["요구 분석","코드 생성","테스트","배포","개선"]},
+"AI 네이티브 개발 플랫폼(AI-Native Development Platform)": {"AI 네이티브 개발 플랫폼 구성요소": ["AI 개발[AI Developer Tools, Framework]", "AI 테스트[AI Agent, AI Gateway, Model Studio]", "플랫폼[LLM, MCP, Database, AI Infra]"], "AI 네이티브 개발 플랫폼 개발절차": ["요구 분석", "코드 생성", "테스트", "배포", "개선"], "등장배경": null},
 "AI 레드팀(Red team) 테스트": {"상세설명 — 팀":["팀 유형[내부/외부 레드팀, 클라우드 소싱 레드팀, 전문가/유저 중심 레드팀, 전문가/유저 혼합 레드팀]","팀 역할[잠재 위협 노출, 편향, 유해성 검출, 공격 시나리오 도출, 보안 취약점 발견]"],"테스트 기법과 절차":["모델 테스트 기법[프롬프트 인젝션, 탈옥 공격, 적대적 입력, 편향, 유해성 유도 공격, Agent 오동작 유도, 데이터 포이즈닝]","시스템 테스트 기법[데이터 유출, 권한 탈취, 가드레일 무력화, 보안 경계 테스트, 공격 대응 능력 테스트]","테스트 절차[범위, 환경 정의, 레드팀 구성, 레드팀 공격 테스트, 블루팀 방어/분석, 리포트/대책 마련]"]},
 "AI 프라이버시 리스크 관리": {"리스크 관리 절차":["AI의 유형·용례 파악","리스크 식별","리스크 측정","리스크 경감"]},
 "AI-DLC(AI-Driven SDLC)": {"AI-DLC 특징":["AI 역량과의 정렬","고속 반복 (Bolt)","단계 최소화, 흐름 극대화","설계 기법 내재화"]},

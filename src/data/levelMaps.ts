@@ -2761,6 +2761,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
                 k: "RIG",
                 t: "검색 삽입 생성(RIG, Retrieval Interleaved Generation)",
               },
+              { k: "Agentic RAG", t: "Agentic RAG(Retrieval-Augmented Generation)" },
             ],
             ["Vector DB", "임베딩", "청크", "프롬프트 증강"],
           ],
@@ -2876,6 +2877,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             [
               { k: "MAS", t: "MAS(Multi Agent System)" },
               { k: "A2A", t: "A2A(Agent2Agent) 프로토콜" },
+              { k: "AI 오케스트레이션", t: "AI 오케스트레이션(AI Orchestration)" },
               { k: "UCP와 ACP", t: "UCP와 ACP" },
             ],
             ["에이전트 카드", "Pub-Sub", "Crew AI"],
@@ -2898,8 +2900,8 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
         {
           name: "하네스·제어",
           cells: [
-            [{ k: "하네스 엔지니어링", t: "하네스 엔지니어링" }, "지침 파일"],
-            ["가드레일", "피드백 루프", "CI/CD·린터"],
+            [{ k: "하네스 엔지니어링", t: "하네스 엔지니어링" }, { k: "루프 엔지니어링", t: "루프 엔지니어링" }, "지침 파일"],
+            ["가드레일", { k: "폐루프", t: "인공지능에서 폐루프(Closed-Loop AI)" }, "CI/CD·린터"],
             ["제어(Control)", "감시(Monitoring)", "개선(Feedback)"],
           ],
           en: "Harness",
@@ -3104,7 +3106,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
                 t: "인공지능(AI) 도입 사업비 산정 절차",
               },
               "파일럿 프로젝트",
-              "AI Full Stack",
+              { k: "AI풀스택", t: "AI풀스택(AI Full Stack)" },
             ],
             [
               {
@@ -3113,6 +3115,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
               },
               { k: "소버린 AI", t: "소버린 AI(Artificial Intelligence)" },
               { k: "AI 고속도로", t: "AI 고속도로" },
+              { k: "토큰 경제", t: "토큰 경제" },
             ],
           ],
           en: "Plan",
@@ -7662,7 +7665,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
           name: "탈중앙 웹",
           en: "Web 3.0",
           cells: [
-            [{ k: "웹3.0", t: "웹3.0(Web 3.0)" }, "데이터 주권", "데이터 소유권"],
+            [{ k: "웹3.0", t: "웹3.0(Web 3.0)" }, { k: "오픈 에이전틱 웹", t: "오픈 에이전틱 웹(Open Agentic Web)" }, "데이터 주권", "데이터 소유권"],
             ["DAO", "NFT", "Dapp", "시맨틱 웹"],
             ["Web 1.0", "Web 2.0", "MyData 모델"],
           ],
@@ -7731,6 +7734,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
                 k: "스마트 팩토리",
                 t: "스마트 팩토리 시스템(Smart Factory System)",
               },
+              { k: "다크 팩토리", t: "다크 팩토리(Dark Factory)" },
               "4M+1E",
               "MES",
               "PLM",
@@ -7790,6 +7794,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             [
               { k: "AMR", t: "AMR(Autonomous Mobile Robot)" },
               { k: "휴머노이드 로봇", t: "휴머노이드 로봇" },
+              { k: "소프트웨어 정의 로봇", t: "소프트웨어 정의 로봇(SDR, Software Defined Robot)" },
               "AGV",
               "액추에이터(Actuator)",
               "매니퓰레이터(Manipulator)",
