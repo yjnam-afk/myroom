@@ -145,7 +145,7 @@ export const TOPIC_ALIASES: Record<string, string[]> = {
   "스마트 팩토리 시스템(Smart Factory System)": ["스마트팩토리", "스마트 팩토리", "스마트공장", "스마트 공장", "Smart Factory"],
   "클라우드 컴퓨팅 취약점, 대응기술": ["클라우드 취약점", "클라우드 컴퓨팅 취약점", "클라우드 컴퓨팅 보안", "클라우드 보안 위협", "클라우드 보안위협"],
   "ISO/IEC 25059:2023(AI 품질모델)": ["25059"],
-  "AP2(Agent Payment Protocol)": ["AP2", "Agent Payment", "Agent Payments"],
+  "AP2(Agent Payments Protocol)": ["AP2", "Agent Payment", "Agent Payments"],
   "UCP(Universal Commerce Protocol)": ["Universal Commerce"],
   "ACP(Agentic Commerce Protocol)": ["Agentic Commerce"],
   "데이터 스페이스(Data Space)": ["데이터 스페이스", "데이터스페이스", "Data Space", "Dataspace"],
@@ -269,6 +269,10 @@ export const TOPIC_ALIASES: Record<string, string[]> = {
   "ANOVA(Analysis of variance)": ["분산분석", "일원분산분석"],
   "MCTS(Monte Carlo Tree Search)": ["몬테카를로 트리 탐색", "몬테카를로 트리탐색"],
   "메모리 월(Memory Wall)": ["메모리 벽", "메모리 장벽"],
+  // 2026-12-28 추가 교재
+  "엣지 AI(Edge AI)": ["엣지 AI", "에지 AI", "엣지 인공지능", "Edge AI"],
+  "생성형 AI 개발·활용을 위한 개인정보 처리 안내서": ["생성형 인공지능(AI) 개발·활용을 위한 개인정보 처리 안내서", "개발 및 활용을 위한 개인정보 처리 안내서", "개발·활용을 위한 개인정보 처리 안내서"],
+  "고정밀 지도 국외 반출": ["고정밀 지도", "지도 국외 반출", "지도 해외 반출", "지도의 해외 반출"],
   // ── 2026-11-15 "토픽이 더 숨어있는거 같다" — 어느 토픽에도 안 걸리는 문항(7,302개)의 주제를 세어 보니(scripts/find-hidden-topics.ts)
   // 토픽이 있는데 표기 차이로 못 찾던 것들. 6자 이하 영문 열쇠는 낱말로만 맞춰서 「Web 3.0」「Wi-Fi 7」처럼 띄어 쓴 표기를 놓쳤다.
   "웹3.0(Web 3.0)": ["Web 3.0", "Web3.0", "Web3", "웹 3.0"],

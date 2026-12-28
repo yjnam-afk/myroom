@@ -189,6 +189,9 @@ const TITLE_SLUG: Record<string, string> = {
   "버티컬 AI(Vertical AI)": "vertical-ai",
   "Physical AI": "physical-ai",
   "온디바이스 AI": "on-device-ai",
+  "엣지 AI(Edge AI)": "ai-edge-ai",
+  "생성형 AI 개발·활용을 위한 개인정보 처리 안내서": "sc-genai-privacy-guide",
+  "고정밀 지도 국외 반출": "dx-map-export",
   "AEI(Artificial Emotional Intelligence)": "aei",
   "CXL(Compute Express Link) 3.0": "cxl-3",
   "이벤트 스토밍(Event Storming)과 헥사고날(Hexagonal) 아키텍처": "event-storming-hexagonal",
@@ -682,7 +685,7 @@ const TITLE_SLUG: Record<string, string> = {
   "민간투자형 SW 사업": "dx-private-invest-sw",
   "디지털서비스 전문 계약제도": "dx-digital-service-contract",
   "유럽 디지털 3법": "dx-eu-digital-3acts",
-  "AP2(Agent Payment Protocol)": "dx-ap2",
+  "AP2(Agent Payments Protocol)": "dx-ap2",
   "UCP(Universal Commerce Protocol)": "dx-ucp",
   "ACP(Agentic Commerce Protocol)": "dx-acp",
   "스테이블 코인(Stable coin)": "dx-stablecoin",
@@ -9830,9 +9833,9 @@ export const EXTRAS: Record<string, SubnoteExtra> = {
     }, image: "/concept/book/AI/ai-iso-25059.png", images: ["/concept/diagram/ai-iso-25059.webp"], imagesLabel: "개념도", easy: "기존 소프트웨어 품질 표준(ISO/IEC 25010, SQuaRE)만으로는 AI를 평가할 수 없습니다. 같은 입력에도 답이 달라지는 비결정성, 학습 데이터에 성능이 좌우되는 데이터 의존성 때문입니다. 그래서 25010의 8대 특성을 AI용으로 확장한 것이 25059입니다. 8특성 두음은 [기신사효유이호보] — 기능 적합성, 신뢰성, 사용성, 성능 효율성, 유지보수성, 이식성, 호환성, 보안성. AI 때문에 새로 붙거나 확장된 하위 속성이 시험 포인트입니다: 신뢰성의 강건성(다양한 조건에서 안정적으로 작동하는가), 사용성의 사용자 제어성·투명성(동작을 제어할 수 있고 작동 원리를 이해할 수 있는가), 보안성의 개입 가능성·책임성(사용자가 개입해 조치할 수 있고, 행동을 추적해 책임을 물을 수 있는가), 기능 적합성의 기능 정확성·적응성. AI 표준 계보로 묶어 외우세요 — 22989(용어·개념), 23053(ML 프레임워크), 23894(위험관리), 42001(AI 경영시스템), 25059(품질모델)." },
 "dx-ap2": {
     guide: {
-      hook: "AI 에이전트가 내 대신 결제할 때 '정말 내가 시켰나'를 위임장 3장으로 증명합니다(구글).",
+      hook: "AI 에이전트가 내 대신 결제할 때 '정말 내가 시켰나'를 서명된 위임장으로 증명합니다.",
       scene: "비서에게 심부름을 시킬 때 위임장 3장에 매번 서명을 받아 두는 것처럼, '무엇을 사라(Intent)', '이걸 담았다(Cart)', '이렇게 결제한다(Payment)'에 내 서명을 남깁니다. 나중에 문제가 나면 어디까지 승인했는지 되짚을 수 있습니다.",
-      why: "에이전트 커머스에서 '검증 가능한 위임'을 어떻게 구현하나가 핵심입니다. 위임장 3종과 역할 6주체, ACP·UCP와의 비교가 출제 포인트입니다.",
+      why: "에이전트 커머스에서 '검증 가능한 위임'을 어떻게 구현하나가 핵심입니다. 필요성(권한·진정성·책임성)·5가지 원칙·역할 기반 아키텍처, ACP·UCP와의 비교가 출제 포인트입니다. 위임장은 v0.1(2025.9.)의 Intent·Cart·Payment에서 v0.2(2026.4.)의 Checkout·Payment로 바뀌었습니다.",
       mechanism: "위임장(Mandate) 3종: Intent(구매 의도), Cart(장바구니 확정), Payment(결제 방식) — 각 단계에 사용자 서명 + 검증 가능한 디지털 자격증명(VDC). 역할 6주체: 사용자-사용자 에이전트-자격증명 제공자-판매자 엔드포인트-판매자 결제프로세스-네트워크/발급사. 기술축: 보안(VC)·연동(A2A·MCP·x402)·거래(스마트계약·EVM)·결제(스테이블코인·카드).",
       map: [
         { as: "무엇을 사라는 위임장", real: "Intent Mandate", note: "" },
@@ -9845,8 +9848,8 @@ export const EXTRAS: Record<string, SubnoteExtra> = {
         { topic: "ACP(Agentic Commerce Protocol)", how: "OpenAI 주도의 경쟁 상거래 프로토콜입니다." },
         { topic: "UCP(Universal Commerce Protocol)", how: "결제는 AP2에 위임하는 상거래 데이터 규격입니다." },
       ],
-      exam: "AP2는 AI 에이전트 결제에서 Intent·Cart·Payment 위임장 3종에 사용자 서명과 검증 가능 자격증명을 붙여 '누가 승인했는지'를 증명하는 구글 주도 결제 프로토콜이다.",
-    }, image: "/concept/book/DX/dx-ap2.png", images: ["/concept/diagram/dx-ap2.webp"], imagesLabel: "구성도", easy: "AI 에이전트가 내 대신 물건을 살 때, '정말 이 사람이 시킨 게 맞나'를 증명하는 결제 규약입니다(구글 주도). 핵심은 위임장(Mandate) 3장 — Intent(무엇을 사라는 의도), Cart(무엇을 담았는지), Payment(어떻게 결제하는지). 각 장에 사용자의 서명이 붙어서, 나중에 문제가 생기면 '어디까지 내가 승인했는지'를 되짚을 수 있습니다. 역할은 6개로 나뉩니다: 사용자 → 사용자 에이전트(쇼핑 담당) → 자격증명 제공자(결제 수단 관리) → 판매자 엔드포인트 → 판매자 결제프로세스 → 네트워크·발급사. 기술 축은 보안(Verifiable Credential), 연동(A2A·MCP·x402), 거래(스마트계약·EVM·Solana), 결제(스테이블코인·카드·계좌이체) 4가지입니다." },
+      exam: "AP2는 AI 에이전트의 대리 결제 권한을 서명된 위임장(Mandate)으로 증명·검증하는 개방형 결제 프로토콜이다.",
+    }, image: "/concept/book/DX/dx-ap2-2026.png", images: ["/concept/diagram/dx-ap2-2026.webp"], imagesLabel: "아키텍처", easy: "AI 에이전트가 내 대신 물건을 살 때, '정말 이 사람이 시킨 게 맞나'를 증명하는 결제 규약입니다(구글 주도). 핵심은 위임장(Mandate) 3장 — Intent(무엇을 사라는 의도), Cart(무엇을 담았는지), Payment(어떻게 결제하는지). 각 장에 사용자의 서명이 붙어서, 나중에 문제가 생기면 '어디까지 내가 승인했는지'를 되짚을 수 있습니다. 역할은 6개로 나뉩니다: 사용자 → 사용자 에이전트(쇼핑 담당) → 자격증명 제공자(결제 수단 관리) → 판매자 엔드포인트 → 판매자 결제프로세스 → 네트워크·발급사. 기술 축은 보안(Verifiable Credential), 연동(A2A·MCP·x402), 거래(스마트계약·EVM·Solana), 결제(스테이블코인·카드·계좌이체) 4가지입니다." },
 "dx-ucp": {
     guide: {
       hook: "AI 에이전트가 여러 쇼핑몰을 하나의 규격으로 상대하게 만드는 상거래 규약(프로토콜)입니다(구글).",
@@ -9861,7 +9864,7 @@ export const EXTRAS: Record<string, SubnoteExtra> = {
       ],
       usage: "AI 커머스 생태계의 데이터 표준입니다. 시험은 계층 구조, AP2와의 역할 분담, 전송 방식입니다.",
       links: [
-        { topic: "AP2(Agent Payment Protocol)", how: "UCP가 결제 실행을 위임하는 프로토콜입니다." },
+        { topic: "AP2(Agent Payments Protocol)", how: "UCP가 결제 실행을 위임하는 프로토콜입니다." },
         { topic: "ACP(Agentic Commerce Protocol)", how: "OpenAI 주도의 경쟁 상거래 프로토콜입니다." },
       ],
       exam: "UCP는 AI 에이전트가 여러 쇼핑몰과 상품 탐색·결제·주문 데이터를 표준 교환하게 하는 구글 주도 프로토콜로, 결제 실행은 AP2에 위임한다.",
@@ -9880,7 +9883,7 @@ export const EXTRAS: Record<string, SubnoteExtra> = {
       ],
       usage: "ChatGPT 인앱 커머스의 기반입니다. 시험은 SPT·4엔드포인트, AP2(위임장)와 ACP(범위 토큰)의 안전장치 차이입니다.",
       links: [
-        { topic: "AP2(Agent Payment Protocol)", how: "위임장 기반 대비 범위 토큰 기반의 차이입니다." },
+        { topic: "AP2(Agent Payments Protocol)", how: "위임장 기반 대비 범위 토큰 기반의 차이입니다." },
         { topic: "UCP(Universal Commerce Protocol)", how: "구글 주도의 상거래 데이터 규격입니다." },
       ],
       exam: "ACP는 구매자가 AI 에이전트로 안전하게 쇼핑하도록 범위 제한 결제 토큰(SPT)과 REST 4엔드포인트로 구현한 OpenAI 주도 상거래 프로토콜이다.",
@@ -9899,7 +9902,7 @@ export const EXTRAS: Record<string, SubnoteExtra> = {
       ],
       usage: "블록체인 결제·정산·에이전트 커머스 수단입니다. 시험은 담보 3유형, 발행·소각 절차, Terra 사태·준비금 증명입니다.",
       links: [
-        { topic: "AP2(Agent Payment Protocol)", how: "에이전트 결제의 정산 수단으로 쓰입니다." },
+        { topic: "AP2(Agent Payments Protocol)", how: "에이전트 결제의 정산 수단으로 쓰입니다." },
         { topic: "블록체인 암호기술 가이드라인", how: "발행·소각이 블록체인 위에서 동작합니다." },
       ],
       exam: "스테이블 코인은 법정화폐·실물·알고리즘으로 가치를 고정한 암호화폐로 발행(Mint)·소각(Burn)이 대칭이며, 무담보형은 디페깅 위험 때문에 준비금 증명이 쟁점이다.",
@@ -12365,7 +12368,11 @@ export const EXTRAS: Record<string, SubnoteExtra> = {
   },
   // 2026-09-29 나중에 받은 교재 슬라이드 4장 — 서브노트는 먼저 옮겼는데 그림 저장을 빠뜨렸던 것.
   // 2026-11-15 교재에 쪽이 없는 토픽 — 그림은 NS 19기 9주차 해설집에서 잘랐다(교재 슬라이드가 아니라 image 는 비운다)
-  "ca-57": { images: ["/concept/extra/memory-wall.png"], imagesLabel: "개념도" },
+  "ca-57": { image: "/concept/book/CA/ca-memory-wall.png", images: ["/concept/diagram/ca-memory-wall.webp", "/concept/diagram/ca-memory-wall-hbm4.webp"], imagesLabel: "발생 구조·HBM4 구조도" },
+  // 2026-12-28 추가 교재(22쪽 묶음)
+  "ai-edge-ai": { image: "/concept/book/AI/ai-edge-ai.png", images: ["/concept/diagram/ai-edge-ai.webp"], imagesLabel: "개념도" },
+  "sc-genai-privacy-guide": { image: "/concept/book/SC/sc-genai-privacy-guide.png", images: ["/concept/diagram/sc-genai-privacy-guide.webp"], imagesLabel: "개발·활용 단계" },
+  "dx-map-export": { image: "/concept/book/DX/dx-map-export.png", images: ["/concept/diagram/dx-map-export.webp"], imagesLabel: "처리 흐름" },
   "ca-207": { images: ["/concept/extra/pim-structure.png", "/concept/extra/pim-types.png"], imagesLabel: "구조·구현 분류" },
   "cxl-3": { image: "/concept/book/CA/cxl-3.png", images: ["/concept/diagram/cxl-3.webp"], imagesLabel: "개념도" },
   "event-storming-hexagonal": {

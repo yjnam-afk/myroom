@@ -331,7 +331,8 @@
    "인공지능 투명성 확보 가이드라인": "제31조 · 고지 · 표시",
    "고영향 인공지능(AI) 판단 가이드라인": "생명 · 안전 · 기본권",
    "인공지능 영향평가 가이드라인": "사전 · 본평가 · 사후",
-   "인공지능 생성물 워터마크 적용 기술": "공간 · 변환 · 학습"
+   "인공지능 생성물 워터마크 적용 기술": "공간 · 변환 · 학습",
+   "엣지 AI(Edge AI)": "모델 경량화 · 하이브리드 AI"
   }
  },
  "ST": {
@@ -621,7 +622,7 @@
        "boxes": [
         {
          "t": "메모리 월",
-         "s": "Bottleneck · HBM · CXL",
+         "s": "폰 노이만 병목 · HBM4 · CXL",
          "topics": [
           "메모리 월(Memory Wall)"
          ]
@@ -916,7 +917,7 @@
    "캐시 플러시(Cache Flush)": "invalidate · dirty bit",
    "캐시 일관성(Cache Coherence)": "디렉토리 프로토콜 · 스누피 프로토콜",
    "MESI": "Modify · Exclusive · Shared",
-   "메모리 월(Memory Wall)": "HBM · PIM · CXL",
+   "메모리 월(Memory Wall)": "폰 노이만 병목 · HBM4 · CXL",
    "DMA(Direct Memory Access)": "Burst Mode · Cycle Stealing",
    "I2C(Inter Integrated Circuit)와 SPI(Serial Peripheral Interface)": "SCL · SDA · MOSI",
    "CXL(Compute Express Link) 3.0": "PCIe 6.0 기반 · Fabric 구조",
@@ -6358,6 +6359,13 @@
          "topics": [
           "AI 프라이버시 리스크 관리"
          ]
+        },
+        {
+         "t": "생성형 AI 개인정보 안내서",
+         "s": "PbD · CPO · 레드티밍",
+         "topics": [
+          "생성형 AI 개발·활용을 위한 개인정보 처리 안내서"
+         ]
         }
        ]
       },
@@ -6501,7 +6509,8 @@
    "PEC(Privacy-Enhancing Computation)": "재현 데이터 · 차분 프라이버시",
    "동형 암호(Homomorphic Encryption)": "완전 동형 · 부트스트래핑",
    "영지식증명(Zero Knowledge Proof)": "완전성 · 건전성 · 영지식성",
-   "기밀컴퓨팅(Confidential Computing)": "신뢰 실행 환경(TEE) · 실행증명"
+   "기밀컴퓨팅(Confidential Computing)": "신뢰 실행 환경(TEE) · 실행증명",
+   "생성형 AI 개발·활용을 위한 개인정보 처리 안내서": "목적 설정 · PbD · CPO"
   }
  },
  "DX": {
@@ -6984,9 +6993,9 @@
         },
         {
          "t": "AP2",
-         "s": "위임장(Mandate) · x402 · MCP",
+         "s": "Mandate · Checkout · x402",
          "topics": [
-          "AP2(Agent Payment Protocol)"
+          "AP2(Agent Payments Protocol)"
          ]
         }
        ]
@@ -7275,6 +7284,13 @@
          "topics": [
           "웹 어셈블리(Web Assembly; WASM)"
          ]
+        },
+        {
+         "t": "고정밀 지도 국외 반출",
+         "s": "영상 보안처리 · 데이터 주권",
+         "topics": [
+          "고정밀 지도 국외 반출"
+         ]
         }
        ]
       },
@@ -7547,7 +7563,7 @@
    "증권형 토큰(STO, Security Token Offering)": "토큰 증권 · 자본시장법",
    "디지털 지갑(Digital Wallet)": "신원 인증 · 전자서명 생성",
    "암호화폐 지갑(Cryptocurrency Wallet)": "핫월렛 · 콜드월렛 · Private Key",
-   "AP2(Agent Payment Protocol)": "위임장(Mandate) · x402",
+   "AP2(Agent Payments Protocol)": "Mandate · Checkout · Payment",
    "UCP(Universal Commerce Protocol)": "Checkout · Order",
    "ACP(Agentic Commerce Protocol)": "SPT · 보안 요구사항",
    "헤드리스 커머스(Headless Commerce)": "프론트엔드 & 백엔드 분리 · 옴니 채널",
@@ -7600,7 +7616,8 @@
    "민간투자형 SW 사업": "구매형 · 개발형 · 수익형",
    "디지털서비스 전문 계약제도": "수의계약 · 카탈로그 계약",
    "유럽 디지털 3법": "게이트 키퍼 · 디지털 시장법",
-   "가트너(Gartner) 2026": "피지컬 AI · 다중 에이전트 시스템"
+   "가트너(Gartner) 2026": "피지컬 AI · 다중 에이전트 시스템",
+   "고정밀 지도 국외 반출": "영상 보안처리 · 데이터 주권"
   }
  }
 }

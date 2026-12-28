@@ -2606,7 +2606,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
         {
           name: "경량·온디바이스",
           cells: [
-            [{ k: "온디바이스 AI", t: "온디바이스 AI" }, "sLLM", "NPU"],
+            [{ k: "온디바이스 AI", t: "온디바이스 AI" }, { k: "엣지 AI", t: "엣지 AI(Edge AI)" }, "sLLM", "NPU"],
             ["모델 경량화", "양자화", "프루닝"],
             ["TensorFlow Lite", "MobileNet 계열", "TinyML 모델"],
             ["모델 성능 제한", "업데이트 복잡성"],
@@ -6595,6 +6595,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             ],
             [
               { k: "생체정보 보호 안내서", t: "생체정보 보호 안내서(24.12)" },
+              { k: "생성형 AI 개인정보 안내서", t: "생성형 AI 개발·활용을 위한 개인정보 처리 안내서" },
               "개인정보보호법 제3조",
               { k: "ISO 27018", t: "ISO 27018" },
             ],
@@ -7111,7 +7112,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
           name: "에이전트 연동",
           en: "Transport",
           cells: [
-            [{ k: "AP2", t: "AP2(Agent Payment Protocol)" }, "A2A", "MCP"],
+            [{ k: "AP2", t: "AP2(Agent Payments Protocol)" }, "A2A", "MCP"],
             ["사용자 에이전트", "REST API", "JSON RPC"],
             ["Intent Mandate", "Verifiable Credential"],
           ],
@@ -7133,7 +7134,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
           en: "Payment",
           cells: [
             [
-              { k: "AP2", t: "AP2(Agent Payment Protocol)" },
+              { k: "AP2", t: "AP2(Agent Payments Protocol)" },
               "x402 Protocol",
               "A2A",
             ],
@@ -7892,6 +7893,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             [
               { k: "공간 컴퓨팅", t: "공간 컴퓨팅(Spatial Computing)" },
               { k: "디지털 휴먼", t: "디지털 휴먼(Digital Human)" },
+              { k: "고정밀 지도", t: "고정밀 지도 국외 반출" },
               "XR",
             ],
             ["6DoF", "시선 추적", "모션 캡처(Motion Capture)", "리얼타임 렌더링 엔진"],

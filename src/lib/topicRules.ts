@@ -146,6 +146,9 @@ export const TRAP: Record<string, RegExp> = {
   // TCB 는 Trusted Computing Base 이기도 하고, SCM 은 형상관리(Software Configuration Management)·Storage Class Memory 이기도 하다.
   lora: /^[\s\S]*(?:longrange|lorawan|lpwan|nbiot|sigfox|저전력|무선통신|통신기술)[\s\S]*$/,
   tcb: /^[\s\S]*(?:trustedcomputingbase|신뢰컴퓨팅)[\s\S]*$/,
+  // 「생성형 인공지능(AI) 개발·활용을 위한 개인정보 처리 안내서」 문항은 안내서를 묻는 것이다 — 생성형 AI 개념·저작권 답안이 앞에 붙었다(2026-12-28).
+  생성형ai: /^[\s\S]*활용을위한개인정보처리안내서[\s\S]*$/,
+  생성형인공지능: /^[\s\S]*활용을위한개인정보처리안내서[\s\S]*$/,
   scm: /^[\s\S]*(?:softwareconfigurationmanagement|storageclassmemory)[\s\S]*$/,
   // 모니터링은 동기화 모니터(Monitor)가 아니고, SSL(Secure Socket Layer)은 소켓 통신이 아니며, JVM 은 가상화의 가상머신이 아니다.
   // MDM 은 Mobile Device Management 이기도 하고, DaaS 는 Data as a Service 이기도 하고, SIL 은 Software-in-the-Loop 이기도 하다.

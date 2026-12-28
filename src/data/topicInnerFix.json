@@ -8,7 +8,7 @@
 "AI-DLC(AI-Driven SDLC)": {"AI-DLC 특징":["AI 역량과의 정렬","고속 반복 (Bolt)","단계 최소화, 흐름 극대화","설계 기법 내재화"]},
 "AIC(Akaike information Criterion) & BIC(Bayesian information Criterion)": {"AIC — 수식 AIC = −2log(likelihood) + 2p":null,"BIC — 수식 BIC = −2log(likelihood) + log(n)p":null},
 "ANN(Approximate Nearest Neighbor) 알고리즘": {"ANN(Approximate Nearest Neighbor) 동작 절차":["벡터DB, 인덱스 구축","쿼리 벡터 입력","근사 탐색","후보집합 구성","거리계산 및 정렬","K개 이웃 반환"],"ANN 검색을 위한 인덱싱 기법 유형":["공간 구조 기반 인덱싱 기법[HNSW, IVF]","압축/해시 기반 인덱싱 기법[PQ, LSH]","벡터 간 유사도 측정 기법[유클리디안 거리, 코사인 유사도]"]},
-"AP2(Agent Payment Protocol)": {"AP2의 주요 기술요소 구성도":["보안 측면[Cart Mandate, Intent Mandate, Payment Mandate, Verifiable Credential]","연동 측면[Agent to Agent Protocol, Model Context Protocol, A2A x402 Extension, Python Language]","거래 측면[X402 Protocol, Smart Contract, EVM Network, Solana Network, Distributed Ledger]","결제 측면[Stablecoin, Credit Card, 계좌이체]"]},
+"AP2(Agent Payments Protocol)": {"버전별 변화":["v0.1 (2025.9.)","v0.2 (2026.4.)"],"자율 결제 흐름 (사용자 부재 시, v0.2)":["Open Mandate","Checkout","Closed Mandate","결제 자격증명","영수증"],"AP2의 주요 기술요소 구성도":["보안 측면[Cart Mandate, Intent Mandate, Payment Mandate, Verifiable Credential]","연동 측면[Agent to Agent Protocol, Model Context Protocol, A2A x402 Extension, Python Language]","거래 측면[X402 Protocol, Smart Contract, EVM Network, Solana Network, Distributed Ledger]","결제 측면[Stablecoin, Credit Card, 계좌이체]"]},
 "APT(Advanced Persistent Threat) 공격": {"APT 공격 절차와 기법":["침투(Incursion)[관찰(Reconnaissance), 사회공학, 제로데이 취약점, 수동공격]","탐색(Discovery)[다중벡터(Multiple Vector), 은밀한 활동, 연구 및 분석]","수집(Capture)[은닉(Covert), 권한상승]","제어(Control)[유출(Exfiltration), 중단(Disruption)]"]},
 "AX(AI Transformation)": {"기술요소 [서인거]":["AI 서비스[자연어 처리(NLP), 영상 분석, 기계학습(ML), 자율 주행]","AI 인프라[GPU, TPU, 분산 컴퓨팅, 클라우드 서비스, AI 개발 플랫폼, 배포 플랫폼]","AI 거버넌스[데이터 거버넌스, 모델 거버넌스, 규정 준수]"]},
 "Agile 선언문과 12개 원칙": {"Agile 12가지 원칙 (고요배의 동대지소 좋단자효)":["고객만족 추구","요구사항 변경 수용","짧은 배포 간격","현업-개발자간 일일 의사소통","동기부여된 사람들 중용/지원","면대면 대화","지속 가능한 개발 장려","작동하는 소프트웨어","좋은 기술, 설계 관심","단순성 추구","자기 조직적 팀","정기적 효율성 제고"]},
@@ -321,5 +321,7 @@
 "혼동행렬(Confusion Matrix)": {"개념도 — 실제 정답 × 예측 결과":["TP 진양성","FN 위음성","FP 위양성","TN 진음성"],"평가 지표":["Precision","Accuracy","Recall","Specificity","FP Rate","F1 Score","Cohen's Kappa Coefficient"]},
 "화이트박스 테스트": {"블랙박스, 그레이박스, 화이트박스 비교":["블랙박스","그레이박스","화이트박스"]},
 "환경분석": {"외부환경분석 [기회/위협]":["PEST 분석","5 Force 모델 분석","3C 분석"],"내부환경분석 [강점/약점]":["Value Chain 분석","균형 지표 성과 분석(BSC)","7S 모형 분석","가능역량 자원분석"]},
-"회귀분석(Regression Analysis)": {"회귀분석의 유형 [단다일다선로공분 리라엘]":["독립변수 기준[단순 회귀분석, 다중 회귀분석]","종속변수 기준[일변량 회귀분석, 다변량 회귀분석]","종속변수 형태[선형 회귀분석, 로지스틱 회귀분석]","분산 형태[공분산 분석, 분산분석]","정규화[리지 회귀분석, 라쏘 회귀분석, 엘라스틱넷 회귀분석]"],"회귀분석의 가정 [선정독등공] — 1~4 모두 만족해야 함":["선형성(Linearity)","잔차 정규성(Normality)","잔차 독립성(Independence)","잔차 등분산성(Homoscedasticity)","다중 공선성(Multicollinearity)"]}
+"회귀분석(Regression Analysis)": {"회귀분석의 유형 [단다일다선로공분 리라엘]":["독립변수 기준[단순 회귀분석, 다중 회귀분석]","종속변수 기준[일변량 회귀분석, 다변량 회귀분석]","종속변수 형태[선형 회귀분석, 로지스틱 회귀분석]","분산 형태[공분산 분석, 분산분석]","정규화[리지 회귀분석, 라쏘 회귀분석, 엘라스틱넷 회귀분석]"],"회귀분석의 가정 [선정독등공] — 1~4 모두 만족해야 함":["선형성(Linearity)","잔차 정규성(Normality)","잔차 독립성(Independence)","잔차 등분산성(Homoscedasticity)","다중 공선성(Multicollinearity)"]},
+"생성형 AI 개발·활용을 위한 개인정보 처리 안내서": {"AI 프라이버시 거버넌스":["CPO","레드팀 점검"]},
+"고정밀 지도 국외 반출": {"대응 방향":["상시 점검","상생 협력"]}
 }

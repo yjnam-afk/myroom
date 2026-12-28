@@ -112,6 +112,10 @@ const SYNONYM: Record<string, string[]> = {
   "퍼징 테스트 (Fuzzing Test)": ["퍼즈 테스팅", "퍼즈 테스트", "Fuzz Testing", "Fuzz Test", "Fuzz테스팅", "그레이박스 퍼징", "퍼징 자동화"],
   // 문항은 「AI 학습용 데이터 품질관리」「AI 데이터 품질관리 가이드라인 v3.5」(같은 가이드라인의 뒤 판)로 적는다 — 「데이터 품질관리(ISO 8000)」 템플릿으로 갔다.
   "인공지능 학습용 데이터 품질관리 가이드라인 v3.1": ["AI 학습용 데이터 품질관리", "인공지능 학습용 데이터 품질관리", "AI 데이터 품질관리 가이드라인"],
+  // 문항은 「'생성형 인공지능(AI) 개발·활용을 위한 개인정보 처리 안내서(2025.8.)'」「…개발 및 활용을 위한 …」로 적는다(2026-12-28 추가 교재).
+  "생성형 AI 개발·활용을 위한 개인정보 처리 안내서": ["활용을 위한 개인정보 처리 안내서"],
+  "고정밀 지도 국외 반출": ["고정밀 지도의 해외 반출", "고정밀 지도"],
+  "데이터 품질인증 가이드라인 - DQ인증 (2025.02.26)": ["데이터 품질인증 가이드라인"],
   // 교재 제목은 "회전", 기출은 "순환"으로 적는다.
   "McCabe 회전 복잡도": ["순환 복잡도", "Cyclomatic Complexity"],
   // 별칭 "regression" 을 막았으니 테스트 쪽 표기를 따로 건다.
@@ -148,6 +152,8 @@ const CANDS: Cand[] = (() => {
     const push = (key: string, alias: boolean, sub = false) => {
       if (key.length < 3 || seen.has(key)) return;
       if (STOP.has(bare) || (alias && (STOP_EN.has(key) || STOP_KO_ALIAS.has(key)))) return;
+      // 괄호 속이 연도·날짜뿐인 제목(「OWASP LLM Top 10 (2025)」)은 그 숫자로 찾지 않는다 — 「2025.10」이 적힌 문항마다 이 칩이 붙었다(2026-12-28)
+      if (alias && /^\d+$/.test(key)) return;
       seen.add(key);
       list.push({ key, title, book, alias, sub });
     };

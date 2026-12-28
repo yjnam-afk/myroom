@@ -588,7 +588,9 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         ] },
       ] },
       { name: "배포·특화", items: [
-        "온디바이스 AI",
+        { t: "엣지 AI(Edge AI)", kids: [
+          { t: "온디바이스 AI", rel: "종류", why: "기기 안에서만 추론" },
+        ] },
         { t: "버티컬 AI(Vertical AI)", kids: [
           { t: "도메인 특화 언어 모델(Domain-Specific Language Model)", rel: "구성·기법", why: "버티컬 AI 구현 언어 모델" },
         ] },
@@ -1444,6 +1446,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         ] },
         "ISO/IEC 20889",
         "생체정보 보호 안내서(24.12)",
+        "생성형 AI 개발·활용을 위한 개인정보 처리 안내서",
         "AI 프라이버시 리스크 관리",
       ] },
       { name: "프라이버시 강화 기술", items: [
@@ -1535,7 +1538,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         { t: "디지털 지갑(Digital Wallet)", kids: [
           { t: "암호화폐 지갑(Cryptocurrency Wallet)", rel: "종류", why: "암호화폐 보관 지갑" },
         ] },
-        "AP2(Agent Payment Protocol)",
+        "AP2(Agent Payments Protocol)",
       ] },
       { name: "커머스", items: [
         "UCP(Universal Commerce Protocol)",
@@ -1590,6 +1593,9 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         "공간 컴퓨팅(Spatial Computing)",
         "디지털 휴먼(Digital Human)",
         "웹 어셈블리(Web Assembly; WASM)",
+      ] },
+      { name: "공간정보", items: [
+        "고정밀 지도 국외 반출",
       ] },
       { name: "양자", items: [
         "양자컴퓨터(Quantum Computer)",

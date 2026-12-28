@@ -630,6 +630,17 @@ AI 신기술 토픽은 대개 거기에만 나온다. 남은 답안 0건 토픽(
   두 교시 목록은 서버가 그려 넘긴다(화면 묶음에 자료 없음 — First Load 100kB). 교시마다 「기출문제 화면에서 ○교시 50문제 이어 보기」 링크 — `/exam` 이 주소의 `period` 도 읽는다.
   확인: 빌드 뒤 `next start` + Playwright(PC · 휴대폰) — 처음 1~50번 · 2교시 누르면 51~100번 · 풀이 보기 → 뒤로 = 2교시 그대로 · 이어 보기 링크가 2교시만 고른 채 열림 · 가로 넘침 없음 · 오류 0.
 
+## 추가 교재 22쪽 묶음 (2026-12-28 "교재로 올려줘" — 1~5쪽 받음)
+
+단합 교재 꼴의 새 쪽(「n / 22」 번호가 있다)이다. **100제 2교시 문제와 바로 맞는다**(87번 메모리 벽 · 81번 개인정보 안내서 · 64번 AP2). 나머지 6~22쪽은 아직 안 받았다 — 받으면 같은 차례로 넣는다.
+- 새 토픽 셋: 「엣지 AI(Edge AI)」(온디바이스 AI 의 상위) · 「생성형 AI 개발·활용을 위한 개인정보 처리 안내서」 · 「고정밀 지도 국외 반출」(지도에 분류 「공간정보」를 새로 두었다 — 교재 밖 공간정보 토픽이 그 아래로 모인다).
+- 갱신 둘: 「메모리 월(Memory Wall)」(교재 제목은 「메모리 벽」 — 이름은 그대로 두고 별칭으로 건다. 해설집에서 옮긴 표 셋은 뒤에 남겼다) · AP2(v0.2 기준으로 정의·키워드·표를 바꾸고 앞 교재(v0.1) 표 둘은 뒤에 남겼다).
+  AP2 이름을 새 교재 표기 **「AP2(Agent Payments Protocol)」**로 바꿨다(예전 「Payment」 — 지도·틀·플로우·답안 2편 `topicTitles` 까지).
+- 한 토픽을 넣을 때 고치는 파일: `textbookSubnotes` · `topicTree` · `topicFrames` · `topicWhy` · `topicBasics` · `gloss` · `topicFlow`(chart·keys) · `levelMaps` · `defClass` · `subnoteExtras`(제목 슬러그 + 그림) · `topicAliases` · 필요하면 `relatedTopics` 의 `SYNONYM`(템플릿이 안 붙을 때 — 별칭만으로는 템플릿이 안 걸린다) · `topicInnerFix`.
+  표 머리글이 「핵심 내용」「내용」처럼 「설명」이 아니면 칸 너비 검사에 걸리므로 `nameCol: [1, 2]` 를 단다. CONTENTS 가 없는 묶음이라 `curriculum.ts` 에는 안 넣었다(중요도는 「CONTENTS 밖」).
+- 문항마다 붙는 것을 뽑아 보다가 고친 것: **괄호 속이 연도·날짜뿐인 제목은 그 숫자로 찾지 않는다**(「OWASP LLM Top 10 (2025)」 칩이 「2025.10」이 적힌 문항마다 붙었다 — 연도가 든 726문항에서 16개가 바뀜) ·
+  「…활용을 위한 개인정보 처리 안내서」 문항에 붙던 생성형 AI 개념·저작권 답안 18편을 덫으로 뺐다(이 안내서의 해설·답안은 아직 0편).
+
 ## 전체 검수 (2026-12-26 "전체 검수")
 
 돌린 것: 검사 스크립트 8개(`check-topic-tree` · `check-sub-topics` · `check-subnote-tables` · `check-exam-topics` · `check-topic-why` · `check-topic-inner-fix` · `test-question-text` · `audit-links`) + `answers.ts check` — 전부 통과.

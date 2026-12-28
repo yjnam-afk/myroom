@@ -7270,7 +7270,7 @@
 "(교재) 사업자(3rd 파티) → 데이터 주체: 데이터분석 App"
 ]
 },
-"AP2(Agent Payment Protocol)": {
+"AP2(Agent Payments Protocol)": {
 "none": false,
 "lines": [
 "(교재) (그림 1: 역할기반 아키텍처) 구매지시 ↔ Shopping Agent: Intent 위임장 파악(구매 조건 분석)",

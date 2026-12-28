@@ -400,7 +400,7 @@
   "데이터 상호 운용성 & 데이터 이동권": "권리",
   "데이터 상호 운용성 & 데이터 이동권 ▸ 데이터 상호 운용성": "능력",
   "데이터 상호 운용성 & 데이터 이동권 ▸ 데이터 이동권": "권리",
-  "AP2(Agent Payment Protocol)": "프로토콜",
+  "AP2(Agent Payments Protocol)": "프로토콜",
   "UCP(Universal Commerce Protocol)": "프로토콜",
   "ACP(Agentic Commerce Protocol)": "프로토콜",
   "스테이블 코인(Stable coin)": "암호 화폐",
@@ -905,7 +905,10 @@
   "AIC(Akaike information Criterion) & BIC(Bayesian information Criterion) ▸ AIC": "지표",
   "AIC(Akaike information Criterion) & BIC(Bayesian information Criterion) ▸ BIC": "지표",
   "통계적 가설검정(Hypothesis Testing)": "방법",
-  "ANOVA(Analysis of variance)": "통계 기법"
+  "ANOVA(Analysis of variance)": "통계 기법",
+  "엣지 AI(Edge AI)": "처리 방식",
+  "생성형 AI 개발·활용을 위한 개인정보 처리 안내서": "안내서",
+  "고정밀 지도 국외 반출": "결정"
  },
  "todo": {
   "디지털 면역 시스템(DIS, Digital Immune System)": "이름은 시스템인데 교재 정의는 「…보호하도록 설계된 프로토콜·기술」로 끝난다 — 끝말만 바꾸면 문장이 어색해 다시 써야 한다",

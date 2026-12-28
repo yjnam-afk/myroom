@@ -269,10 +269,10 @@
   "family": "",
   "course": "SE"
  },
- "AP2(Agent Payment Protocol)": {
+ "AP2(Agent Payments Protocol)": {
   "group": "C8",
   "type": "연계 강화",
-  "slot": "① 사용자 지시 → ② 에이전트 위임장(Mandate) → ③ 판매자 → ④ 결제 제공자 검증",
+  "slot": "① 사용자 동의·서명(신뢰 화면) → ② 쇼핑 에이전트(Mandate) → ③ 판매자(Checkout) → ④ 자격증명 제공자·PSP 검증",
   "target": "스테이블 코인·CBDC 결제",
   "pair": "UCP(Universal Commerce Protocol)",
   "family": "에이전틱 커머스 프로토콜 계열",
@@ -6390,10 +6390,10 @@
   "course": "DS"
  },
  "메모리 월(Memory Wall)": {
-  "group": "C11",
+  "group": "C9",
   "type": "문제-해결",
-  "slot": "축 연도 × 연산, CPU 곡선·Memory 곡선 사이 GAP 발생",
-  "target": "대역폭·아키텍처·인터페이스·패키징 → HBM·PIM·CXL·Chiplet",
+  "slot": "프로세서(CPU·GPU·NPU) ↔ 데이터 이동 병목 ↔ 메모리(DRAM), 경계에 파라미터·KV 캐시 반복 이동 라벨",
+  "target": "통로 확대·용량 공유·연산 위치·구조 전환 → HBM·CXL·PIM·뉴로모픽",
   "pair": "PIM(Processing in Memory)",
   "family": "",
   "course": "CA"
@@ -6406,5 +6406,32 @@
   "pair": "메모리 월(Memory Wall)",
   "family": "",
   "course": "CA"
+ },
+ "엣지 AI(Edge AI)": {
+  "group": "C5",
+  "type": "연관 비교",
+  "slot": "데이터 발생(센서·카메라·IoT) → 엣지 기기·서버(실시간 추론) → 즉시 제어, 위에 클라우드(모델 배포 OTA·선별 데이터)",
+  "target": "클라우드 AI·하이브리드 AI",
+  "pair": "온디바이스 AI",
+  "family": "",
+  "course": "AI"
+ },
+ "생성형 AI 개발·활용을 위한 개인정보 처리 안내서": {
+  "group": "C6",
+  "type": "성공 전략",
+  "slot": "목적 설정 → 전략 수립 → 학습·개발 → 적용·관리 쉐브론 + 아래 AI 프라이버시 거버넌스(CPO)",
+  "target": "CPO 중심 거버넌스·레드팀 점검·반복 고도화",
+  "pair": "AI 프라이버시 리스크 관리",
+  "family": "프라이버시 리스크 평가 계열",
+  "course": "SC"
+ },
+ "고정밀 지도 국외 반출": {
+  "group": "C6",
+  "type": "문제-해결",
+  "slot": "원본 데이터 → 국내 서버 가공 → 정부 확인 → 제한 반출 (아래 담당: 국토지리정보원·국내 제휴기업·협의체·구글 지도)",
+  "target": "데이터 주권 침해·플랫폼 종속 → 상시 점검·상생 협력",
+  "pair": "LDM(Local Dynamic Map)",
+  "family": "",
+  "course": "DX"
  }
 }
