@@ -20,6 +20,8 @@ const COURSES = [...new Set(SUBNOTES.map((s) => s.course))].filter((c) => !only 
 
 /** 비유·장면·시험 요령 — 쓰지 않기로 한 말 */
 const BAN = /마치 |비유(?!형)|빗대|~?라고 생각하면|같다고 보면|식당|요리사|주방|택배|우체국|도서관 사서|교통경찰|신호등|사장님|비서|이삿짐|출제|시험에|답안|채점|암기(?:하|용|법)|외우|두음/;
+// LLM-as-a-Judge 는 토픽 자체가 채점이다 — 교재 정의에 「채점」「모범 답안」이 있다
+const JUDGE = (k: string, w: string) => k === "LLM-as-a-Judge" && (w === "채점" || w === "답안");
 
 if (dump) {
   const D = details as Record<string, { detail?: string }>;
@@ -56,7 +58,7 @@ for (const c of COURSES) {
     if (sent < 2 || sent > 3) issues.push(`  문장 ${sent}개: ${k}`);
     if (!/[다)]\.$/.test(v)) issues.push(`  끝맺음: ${k}`);
     const m = BAN.exec(v);
-    if (m) issues.push(`  금지어 「${m[0]}」: ${k}`);
+    if (m && !JUDGE(k, m[0])) issues.push(`  금지어 「${m[0]}」: ${k}`);
     if (/[—–→]/.test(v)) issues.push(`  기호(— →): ${k}`);
   }
   console.log(`${c}: ${Object.keys(o).length}/${titles.length}` + (miss.length ? ` · 빠짐 ${miss.length}` : "") + (unknown.length ? ` · 없는 제목 ${unknown.length}` : "") + (issues.length ? ` · 지적 ${issues.length}` : ""));
@@ -87,7 +89,7 @@ for (const c of COURSES) {
     if (v.ex !== undefined && (v.ex.length < 30 || v.ex.length > 260)) issues.push(`  ex 길이 ${v.ex.length}: ${k}`);
     for (const x of all) {
       const m = BAN.exec(x);
-      if (m) issues.push(`  금지어 「${m[0]}」: ${k}`);
+      if (m && !JUDGE(k, m[0])) issues.push(`  금지어 「${m[0]}」: ${k}`);
       if (/[—–→]/.test(x)) issues.push(`  기호(— →): ${k}`);
     }
   }

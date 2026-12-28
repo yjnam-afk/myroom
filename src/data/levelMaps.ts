@@ -1150,6 +1150,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             ["데이터 정합성 보장", "원자성"],
             [
               { k: "SAGA 패턴", t: "SAGA패턴" },
+              { k: "서킷 브레이커", t: "서킷 브레이커(Circuit Breaker) 패턴" },
               "Choreography",
               "Orchestration Based SAGA",
             ],
@@ -1183,6 +1184,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
           cells: [
             ["운영 오류 최소화", "시스템 취약 부분"],
             [
+              { k: "옵저버빌리티", t: "옵저버빌리티(Observability)" },
               { k: "SRE", t: "SRE (Site Reliability Engineering)" },
               {
                 k: "카오스 엔지니어링",
@@ -2650,7 +2652,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             ["LWM", "Tokenizer", "디지털 트윈", "Closed-loop Feedback"],
             [
               "자율주행차",
-              "휴머노이드 로봇",
+              { k: "휴머노이드 로봇", t: "휴머노이드 로봇" },
               { k: "BrainBody LLM", t: "BrainBody LLM" },
             ],
             ["방대한 연산량", "물리 감각 없음"],
@@ -2829,6 +2831,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             [
               { k: "AI Agent", t: "AI Agent" },
               { k: "에이전틱 AI", t: "에이전틱 AI(Agentic AI)" },
+              { k: "CUA", t: "컴퓨터 활용형 에이전트(CUA, Computer-Using Agent)" },
               "Knowledge Base",
             ],
             ["LLM 기반 추론", "계층적 작업분해", "의도 분류"],
@@ -2922,7 +2925,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
         name: "에이전트 보안 공통",
         chips: [
           { k: "AI 레드팀", t: "AI 레드팀(Red team) 테스트" },
-          "HITL",
+          { k: "HITL·HOTL", t: "Human-in-the-Loop와 Human-on-the-Loop" },
           "최소권한 승인",
           "감사로그",
         ],
@@ -2976,6 +2979,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
           cells: [
             [
               { k: "프롬프트 인젝션", t: "프롬프트 인젝션(Prompt Injection)" },
+              { k: "리워드 해킹", t: "리워드 해킹(Reward Hacking)" },
               "탈옥",
               "간접(Indirect) 인젝션",
             ],
@@ -3108,6 +3112,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
                 t: "공공부문 초거대AI 도입, 활용 가이드라인 2.0(2025.04)",
               },
               { k: "소버린 AI", t: "소버린 AI(Artificial Intelligence)" },
+              { k: "AI 고속도로", t: "AI 고속도로" },
             ],
           ],
           en: "Plan",
@@ -3163,7 +3168,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
         {
           name: "평가·벤치마크",
           cells: [
-            ["모델 평가", { k: "MLPerf", t: "MLPerf" }],
+            ["모델 평가", { k: "MLPerf", t: "MLPerf" }, { k: "LLM-as-a-Judge", t: "LLM-as-a-Judge" }],
             [
               { k: "혼동행렬", t: "혼동행렬(Confusion Matrix)" },
               {
@@ -6372,6 +6377,8 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             [
               { k: "APT 공격", t: "APT(Advanced Persistent Threat) 공격" },
               { k: "공급망 공격", t: "공급망 공격(Supply Chain Attack)" },
+              { k: "SLSA", t: "SLSA(Supply-chain Levels for Software Artifacts)" },
+              { k: "AiTM", t: "AiTM(Adversary-in-the-Middle)" },
               {
                 k: "드라이브 바이 다운로드",
                 t: "드라이브 바이 다운로드(Drive By Download)",
@@ -6379,6 +6386,8 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
               "제로데이 취약점",
               "사회공학",
               { k: "오펜시브 AI", t: "오펜시브 AI(Offensive AI)" },
+              { k: "AI-SPM", t: "AI-SPM(AI Security Posture Management)" },
+              { k: "MITRE ATLAS", t: "MITRE ATLAS" },
             ],
             [
               {
@@ -6745,6 +6754,8 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
                 t: "개인정보 영향평가(Privacy Impact Assessment)",
               },
               { k: "정보보호 공시제도", t: "정보보호 공시제도" },
+              { k: "정보보호 종합대책", t: "범부처 정보보호 종합대책" },
+              { k: "정보통신망법 개정", t: "정보통신망법 개정(침해사고 대응)" },
               "개인정보 보호법 제33조",
             ],
             ["5만·50만·100만", "투자 현황·인력 현황", "CISO/CPO 지정 현황"],
@@ -7196,6 +7207,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
           cells: [
             [
               { k: "하이퍼바이저", t: "하이퍼바이저(Hypervisor)" },
+              { k: "GPUaaS", t: "GPUaaS(GPU as a Service)" },
               { k: "LXC", t: "리눅스 컨테이너(Linux Container, LXC)" },
               { k: "도커", t: "도커(Docker)" },
               "Cgroup",
@@ -7773,6 +7785,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
           cells: [
             [
               { k: "AMR", t: "AMR(Autonomous Mobile Robot)" },
+              { k: "휴머노이드 로봇", t: "휴머노이드 로봇" },
               "AGV",
               "액추에이터(Actuator)",
               "매니퓰레이터(Manipulator)",
@@ -7894,6 +7907,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
               { k: "공간 컴퓨팅", t: "공간 컴퓨팅(Spatial Computing)" },
               { k: "디지털 휴먼", t: "디지털 휴먼(Digital Human)" },
               { k: "고정밀 지도", t: "고정밀 지도 국외 반출" },
+              { k: "스마트글라스", t: "스마트글라스(AI 스마트안경)" },
               "XR",
             ],
             ["6DoF", "시선 추적", "모션 캡처(Motion Capture)", "리얼타임 렌더링 엔진"],

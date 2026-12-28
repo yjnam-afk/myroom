@@ -332,7 +332,13 @@
    "고영향 인공지능(AI) 판단 가이드라인": "생명 · 안전 · 기본권",
    "인공지능 영향평가 가이드라인": "사전 · 본평가 · 사후",
    "인공지능 생성물 워터마크 적용 기술": "공간 · 변환 · 학습",
-   "엣지 AI(Edge AI)": "모델 경량화 · 하이브리드 AI"
+   "엣지 AI(Edge AI)": "모델 경량화 · 하이브리드 AI",
+   "AI 고속도로": "AI 컴퓨팅센터 · AI-RAN · N2SF",
+   "LLM-as-a-Judge": "평가 기준표 · Pairwise · 위치 편향",
+   "컴퓨터 활용형 에이전트(CUA, Computer-Using Agent)": "GUI 인식 · 샌드박스 · 프롬프트 인젝션",
+   "리워드 해킹(Reward Hacking)": "보상함수 · Goodhart 법칙 · Tripwire",
+   "Human-in-the-Loop와 Human-on-the-Loop": "사전 승인 · 실시간 감독 · Kill Switch",
+   "ISO/IEC 25059:2023(AI 품질모델)": "기능 적응성 · 강건성 · 개입 가능성"
   }
  },
  "ST": {
@@ -1606,6 +1612,13 @@
          "topics": [
           "카오스 테스트 (Chaos Test)"
          ]
+        },
+        {
+         "t": "옵저버빌리티",
+         "s": "MELT · OpenTelemetry",
+         "topics": [
+          "옵저버빌리티(Observability)"
+         ]
         }
        ]
       }
@@ -1885,6 +1898,13 @@
          "s": "Choreography · Orchestration",
          "topics": [
           "SAGA패턴"
+         ]
+        },
+        {
+         "t": "서킷 브레이커",
+         "s": "Half-Open · Fallback",
+         "topics": [
+          "서킷 브레이커(Circuit Breaker) 패턴"
          ]
         }
        ]
@@ -2592,7 +2612,9 @@
    "정보시스템 운영/유지보수 감리": "장애관리 · 배포관리",
    "지능정보기술 감리 실무 가이드 - 클라우드 감리": "클라우드 전환사업 · 점검단계",
    "지능정보기술 감리 실무 가이드 - 빅데이터 감리": "설계 단계 · 운영 단계",
-   "정보시스템 운영 성과관리": "운영의 적정성 · 기능 활용도"
+   "정보시스템 운영 성과관리": "운영의 적정성 · 기능 활용도",
+   "서킷 브레이커(Circuit Breaker) 패턴": "연쇄장애 · Half-Open · Fallback",
+   "옵저버빌리티(Observability)": "MELT · OpenTelemetry · RCA"
   }
  },
  "PM": {
@@ -5689,6 +5711,13 @@
          "topics": [
           "공급망 공격(Supply Chain Attack)"
          ]
+        },
+        {
+         "t": "SLSA",
+         "s": "Provenance · 격리 빌드",
+         "topics": [
+          "SLSA(Supply-chain Levels for Software Artifacts)"
+         ]
         }
        ]
       },
@@ -5740,6 +5769,13 @@
          "s": "비대칭 전력 · 사이버전 방어 기술",
          "topics": [
           "사이버전(Cyber Warfare)"
+         ]
+        },
+        {
+         "t": "AiTM",
+         "s": "세션 쿠키 · MFA 우회",
+         "topics": [
+          "AiTM(Adversary-in-the-Middle)"
          ]
         }
        ]
@@ -5894,6 +5930,25 @@
          "s": "Memory Poisoning · Tool Misuse",
          "topics": [
           "OWASP Agentic AI 위협 및 대응방안(Agentic AI Threats and Mitigations)"
+         ]
+        }
+       ]
+      },
+      {
+       "arrow": "태세 관리·위협 지식",
+       "boxes": [
+        {
+         "t": "AI-SPM",
+         "s": "AI-BOM · 섀도 AI",
+         "topics": [
+          "AI-SPM(AI Security Posture Management)"
+         ]
+        },
+        {
+         "t": "MITRE ATLAS",
+         "s": "전술 · 기법",
+         "topics": [
+          "MITRE ATLAS"
          ]
         }
        ]
@@ -6212,6 +6267,25 @@
          ]
         }
        ]
+      },
+      {
+       "arrow": "제도화",
+       "boxes": [
+        {
+         "t": "⑤ 범부처 정보보호 종합대책",
+         "s": "직권조사 · 징벌적 과징금",
+         "topics": [
+          "범부처 정보보호 종합대책"
+         ]
+        },
+        {
+         "t": "정보통신망법 개정",
+         "s": "CISO 임원화 · 24시간 신고",
+         "topics": [
+          "정보통신망법 개정(침해사고 대응)"
+         ]
+        }
+       ]
       }
      ]
     },
@@ -6510,7 +6584,13 @@
    "동형 암호(Homomorphic Encryption)": "완전 동형 · 부트스트래핑",
    "영지식증명(Zero Knowledge Proof)": "완전성 · 건전성 · 영지식성",
    "기밀컴퓨팅(Confidential Computing)": "신뢰 실행 환경(TEE) · 실행증명",
-   "생성형 AI 개발·활용을 위한 개인정보 처리 안내서": "목적 설정 · PbD · CPO"
+   "생성형 AI 개발·활용을 위한 개인정보 처리 안내서": "목적 설정 · PbD · CPO",
+   "범부처 정보보호 종합대책": "직권조사 · 징벌적 과징금 · 정보보호 공시",
+   "정보통신망법 개정(침해사고 대응)": "CISO 임원화 · 24시간 신고 · 이행강제금",
+   "SLSA(Supply-chain Levels for Software Artifacts)": "Provenance · 격리 빌드 · 서명",
+   "AI-SPM(AI Security Posture Management)": "AI-BOM · 섀도 AI · 공격 경로 분석",
+   "MITRE ATLAS": "전술 · 기법 · AI 모델 접근",
+   "AiTM(Adversary-in-the-Middle)": "세션 쿠키 · MFA 우회 · FIDO2"
   }
  },
  "DX": {
@@ -6584,6 +6664,13 @@
          "s": "Control Plane · Pod · Kubelet",
          "topics": [
           "쿠버네티스(Kubernetes)"
+         ]
+        },
+        {
+         "t": "GPUaaS",
+         "s": "GPU 가상화 · 자원 풀링",
+         "topics": [
+          "GPUaaS(GPU as a Service)"
          ]
         }
        ]
@@ -7171,6 +7258,13 @@
          "topics": [
           "위치 측위(Positioning)"
          ]
+        },
+        {
+         "t": "휴머노이드 로봇",
+         "s": "VLA · 액추에이터",
+         "topics": [
+          "휴머노이드 로봇"
+         ]
         }
        ]
       },
@@ -7290,6 +7384,13 @@
          "s": "영상 보안처리 · 데이터 주권",
          "topics": [
           "고정밀 지도 국외 반출"
+         ]
+        },
+        {
+         "t": "스마트글라스",
+         "s": "웨이브가이드 · 하이브리드 추론",
+         "topics": [
+          "스마트글라스(AI 스마트안경)"
          ]
         }
        ]
@@ -7617,7 +7718,10 @@
    "디지털서비스 전문 계약제도": "수의계약 · 카탈로그 계약",
    "유럽 디지털 3법": "게이트 키퍼 · 디지털 시장법",
    "가트너(Gartner) 2026": "피지컬 AI · 다중 에이전트 시스템",
-   "고정밀 지도 국외 반출": "영상 보안처리 · 데이터 주권"
+   "고정밀 지도 국외 반출": "영상 보안처리 · 데이터 주권",
+   "GPUaaS(GPU as a Service)": "GPU 가상화 · 자원 풀링 · 테넌트 격리",
+   "스마트글라스(AI 스마트안경)": "웨이브가이드 · 하이브리드 추론 · 촬영 표시등",
+   "휴머노이드 로봇": "VLA · 액추에이터 · Sim2Real"
   }
  }
 }

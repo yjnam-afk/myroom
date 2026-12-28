@@ -186,6 +186,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         { t: "카오스 엔지니어링 (Chaos Engineering)", kids: [
           { t: "카오스 테스트 (Chaos Test)", rel: "구성·기법", why: "혼돈 주입 실험 수행" },
         ] },
+        "옵저버빌리티(Observability)",
       ] },
       { name: "릴리즈·배포", items: [
         { t: "릴리즈 엔지니어링", kids: [
@@ -244,6 +245,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         { t: "MSA (Micro Service Architecture)", kids: [
           { t: "API Gateway", rel: "구성·기법", why: "MSA 진입점 구성요소" },
           { t: "SAGA패턴", rel: "구성·기법", why: "MSA 분산 트랜잭션 처리" },
+          { t: "서킷 브레이커(Circuit Breaker) 패턴", rel: "구성·기법", why: "MSA 연쇄장애 차단" },
         ] },
       ] },
       { name: "아키텍처 평가", items: [
@@ -601,6 +603,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         { t: "AI Agent", kids: [
           { t: "에이전틱 AI(Agentic AI)", rel: "확장·발전", why: "메모리·계획·도구로 자율" },
           { t: "BrainBody LLM", rel: "종류", why: "계층형 LLM 에이전트" },
+          { t: "컴퓨터 활용형 에이전트(CUA, Computer-Using Agent)", rel: "종류", why: "화면을 보고 조작" },
         ] },
         "MAS(Multi Agent System)",
       ] },
@@ -623,6 +626,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       { name: "인프라", items: [
         "AI 슈퍼컴퓨팅 플랫폼(Supercomputing Platform)",
         "오픈웨이트(Open-weight) 모델",
+        "AI 고속도로",
       ] },
       { name: "운영 자동화", items: [
         "AutoML",
@@ -634,6 +638,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         "혼동행렬(Confusion Matrix)",
         "멀티모달 데이터의 품질검증 방법",
         "MLPerf",
+        "LLM-as-a-Judge",
       ] },
       { name: "감시", items: [
         "모델 드리프트(Model Drift) — 컨셉 드리프트 & 데이터 드리프트",
@@ -649,6 +654,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
           { t: "프롬프트 인젝션(Prompt Injection)", rel: "종류", why: "LLM 대상 입력 조작 공격" },
         ] },
         "딥페이크(Deepfake)",
+        "리워드 해킹(Reward Hacking)",
       ] },
       { name: "공급망", items: [
         "AI BOM(Artificial Intelligence Bill of Materials)",
@@ -660,6 +666,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         "범용 인공지능 위험관리 프레임워크",
         "ISO/IEC 23894",
         "AI RMF(AI Risk Management Framework)",
+        "Human-in-the-Loop와 Human-on-the-Loop",
       ] },
       { name: "테스트", items: [
         "튜링 테스트",
@@ -1330,11 +1337,14 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       ] },
       { name: "유포·침투 경로", items: [
         "드라이브 바이 다운로드(Drive By Download)",
-        "공급망 공격(Supply Chain Attack)",
+        { t: "공급망 공격(Supply Chain Attack)", kids: [
+          { t: "SLSA(Supply-chain Levels for Software Artifacts)", rel: "문제·해결", why: "출처 증명으로 변조 방지" },
+        ] },
       ] },
       { name: "지능형·사회공학 공격", items: [
         "사이버전(Cyber Warfare)",
         "APT(Advanced Persistent Threat) 공격",
+        "AiTM(Adversary-in-the-Middle)",
         "딥보이스(Deep Voice) 피싱",
       ] },
     ] },
@@ -1364,6 +1374,8 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         "오펜시브 AI(Offensive AI)",
         "AI Agent 보안위협",
         "OWASP Agentic AI 위협 및 대응방안(Agentic AI Threats and Mitigations)",
+        "AI-SPM(AI Security Posture Management)",
+        "MITRE ATLAS",
       ] },
     ] },
     { name: "인프라·융합 보안", groups: [
@@ -1423,6 +1435,11 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         "디지털 면역 시스템(DIS, Digital Immune System)",
         "사이버 레질리언스(Cyber Resilience)",
       ] },
+      { name: "침해사고 대응 제도", items: [
+        { t: "범부처 정보보호 종합대책", kids: [
+          { t: "정보통신망법 개정(침해사고 대응)", rel: "확장·발전", why: "종합대책 과제의 법제화" },
+        ] },
+      ] },
     ] },
     { name: "보안 관리·개인정보", groups: [
       { name: "관리체계·인증제도", items: [
@@ -1468,6 +1485,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
           { t: "도커(Docker)", rel: "확장·발전", why: "LXC 기반 컨테이너 플랫폼" },
         ] },
         "쿠버네티스(Kubernetes)",
+        "GPUaaS(GPU as a Service)",
       ] },
       { name: "클라우드 배치", items: [
         "멀티 클라우드(Multi-Cloud)",
@@ -1574,6 +1592,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         ] },
         "위치 측위(Positioning)",
         "클라우드 로봇 지능(Cloud Robot Intelligence)",
+        "휴머노이드 로봇",
         "Robot-as-a-Service(RaaS)",
         "RPA(Robotic Process Automation)",
       ] },
@@ -1592,6 +1611,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       { name: "공간·몰입·웹", items: [
         "공간 컴퓨팅(Spatial Computing)",
         "디지털 휴먼(Digital Human)",
+        "스마트글라스(AI 스마트안경)",
         "웹 어셈블리(Web Assembly; WASM)",
       ] },
       { name: "공간정보", items: [

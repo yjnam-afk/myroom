@@ -6433,5 +6433,149 @@
   "pair": "LDM(Local Dynamic Map)",
   "family": "",
   "course": "DX"
+ },
+ "범부처 정보보호 종합대책": {
+  "group": "C10",
+  "type": "로드맵",
+  "slot": "목표(국가 해킹 예방·대응력 강화) 아래 네 갈래: 점검·탐지 / 소비자 중심 / 기반 강화 / 협력 강화",
+  "target": "정보통신망법 개정 → 공공 SBOM 제출 → PQC 전환",
+  "pair": "정보통신망법 개정(침해사고 대응)",
+  "family": "침해사고 대응 제도 계열",
+  "course": "SC"
+ },
+ "정보통신망법 개정(침해사고 대응)": {
+  "group": "C5",
+  "type": "성공 전략",
+  "slot": "CISO(임원) 중심: 이사회·CEO(보고) / 과기정통부·KISA(24시간 내 신고) / 민관합동조사단(조사 협조) / 이용자(통지·구제)",
+  "target": "대응 매뉴얼·모의훈련·정보보호위원회 운영",
+  "pair": "범부처 정보보호 종합대책",
+  "family": "침해사고 대응 제도 계열",
+  "course": "SC"
+ },
+ "GPUaaS(GPU as a Service)": {
+  "group": "C1",
+  "type": "연계 강화",
+  "slot": "셀프서비스 포털·API → 오케스트레이션 → GPU 가상화 → GPU 서버 풀·고속망 층, 옆에 보안·모니터링",
+  "target": "하이브리드(평시 Private·급증 시 Public)·FinOps",
+  "pair": "FinOps(Financial Operations)",
+  "family": "",
+  "course": "DX"
+ },
+ "서킷 브레이커(Circuit Breaker) 패턴": {
+  "group": "C4",
+  "type": "연계 강화",
+  "slot": "CLOSED(정상 호출) → OPEN(호출 차단) → HALF-OPEN(시험 호출) → CLOSED 순환, 화살표에 임계값·대기 시간·시험 결과",
+  "target": "벌크헤드·서비스 메시·Resilience4j",
+  "pair": "SAGA패턴",
+  "family": "",
+  "course": "SE"
+ },
+ "AI 고속도로": {
+  "group": "C1",
+  "type": "로드맵",
+  "slot": "서비스(산업 AX·공공 AI·독자 모델) → 4대 기반(컴퓨팅·네트워크·데이터·보안) → 거버넌스·재생에너지 층",
+  "target": "GPU 5만 장(2028) → 26만 장(2030)",
+  "pair": "소버린 AI(Artificial Intelligence)",
+  "family": "",
+  "course": "AI"
+ },
+ "스마트글라스(AI 스마트안경)": {
+  "group": "C5",
+  "type": "문제-해결",
+  "slot": "스마트글라스(입력·센서·처리·출력) ↔ 스마트폰(연산 분담) ↔ 클라우드(멀티모달 LLM), 구간 라벨 BT·Wi-Fi / 5G",
+  "target": "무단 촬영·얼굴 인식 → 촬영 표시등·블러·종단 간 암호화",
+  "pair": "디지털 휴먼(Digital Human)",
+  "family": "",
+  "course": "DX"
+ },
+ "휴머노이드 로봇": {
+  "group": "C10",
+  "type": "문제-해결",
+  "slot": "Physical AI ⊃ Embodied AI 로봇 ⊃ 휴머노이드·사족보행 로봇·자율주행차·드론 포함 관계",
+  "target": "Sim2Real 격차·안전 인증·센서 위조 대응",
+  "pair": "Physical AI",
+  "family": "",
+  "course": "DX"
+ },
+ "LLM-as-a-Judge": {
+  "group": "C2",
+  "type": "문제-해결",
+  "slot": "입력(질문·모델 답변·모범 답안·평가 기준표) → Judge LLM(기준별 추론) → 출력(점수·순위 + 판단 근거), 사람 검증 되먹임",
+  "target": "위치·장황함·자기 선호 편향 → 자리 바꾸기·간결성 기준·교차 심사",
+  "pair": "혼동행렬(Confusion Matrix)",
+  "family": "",
+  "course": "AI"
+ },
+ "컴퓨터 활용형 에이전트(CUA, Computer-Using Agent)": {
+  "group": "C4",
+  "type": "문제-해결",
+  "slot": "① 지각(화면 캡처) → ② 추론(CoT 계획) → ③ 행동(클릭·입력) → 결과 화면 피드백 고리, 아래 샌드박스·위 사용자 확인(HITL)",
+  "target": "프롬프트 인젝션·크리덴셜 스터핑 → 샌드박스·FIDO2·사용자 확인",
+  "pair": "RPA(Robotic Process Automation)",
+  "family": "",
+  "course": "AI"
+ },
+ "리워드 해킹(Reward Hacking)": {
+  "group": "C3",
+  "type": "문제-해결",
+  "slot": "원래 목표 → 보상함수 → AI 에이전트 → 정상 행동 흐름 + 편법 행동(테스트 삭제·조작) → 높은 보상(목표 미달성) 되먹임",
+  "target": "다중 보상·보상 상한·Tripwire·인간 감독",
+  "pair": "편향",
+  "family": "",
+  "course": "AI"
+ },
+ "SLSA(Supply-chain Levels for Software Artifacts)": {
+  "group": "C3",
+  "type": "연관 비교",
+  "slot": "소스 → 빌드 → 패키지 → 사용자 흐름 + 코드 변조·빌드 서버 침해·패키지 바꿔치기 위협, 아래 Provenance 생성·서명 → 검증",
+  "target": "SBOM(무엇으로 구성) ↔ SLSA(어떻게 제작)",
+  "pair": "SBOM",
+  "family": "",
+  "course": "SC"
+ },
+ "AI-SPM(AI Security Posture Management)": {
+  "group": "C6",
+  "type": "연관 비교",
+  "slot": "① 발견 → ② 분석 → ③ 개선 → ④ 검증 쉐브론 + 아래 「새 모델·에이전트가 추가될 때마다 반복 수행」",
+  "target": "CSPM·DSPM·런타임 가드레일",
+  "pair": "CWPP(Cloud Workload Protection Platform) & CSPM(Cloud Security Posture Management)",
+  "family": "",
+  "course": "SC"
+ },
+ "MITRE ATLAS": {
+  "group": "C10",
+  "type": "연관 비교",
+  "slot": "전술(공격 목적) →구현→ 기법(공격 방법) ←완화← 대응방안, 아래에서 실제 사례가 받침",
+  "target": "ATT&CK(기업 IT·모바일·ICS)",
+  "pair": "위협 모델링(Threat Modeling)",
+  "family": "",
+  "course": "SC"
+ },
+ "AiTM(Adversary-in-the-Middle)": {
+  "group": "C8",
+  "type": "문제-해결",
+  "slot": "사용자 ⇄ 중계 서버(Reverse Proxy) ⇄ 정상 서비스, 번호 화살표 ①ID·PW·MFA ②실시간 중계 ③세션 쿠키 ④쿠키 탈취 ⑤MFA 없이 로그인",
+  "target": "FIDO2·패스키·기기 인증서·토큰 바인딩",
+  "pair": "패스키(Passkey)",
+  "family": "",
+  "course": "SC"
+ },
+ "Human-in-the-Loop와 Human-on-the-Loop": {
+  "group": "C5",
+  "type": "성공 전략",
+  "slot": "HITL: AI → 사람 승인 → 실행 / HOTL: AI → 자동 실행, 위에서 사람 감독(모니터링·개입·중단)",
+  "target": "위험한 단계만 HITL, 나머지는 HOTL + Kill Switch",
+  "pair": "AI TRiSM(AI Trust, Risk and Security Management)",
+  "family": "",
+  "course": "AI"
+ },
+ "옵저버빌리티(Observability)": {
+  "group": "C2",
+  "type": "연계 강화",
+  "slot": "입력(Metrics·Events·Logs·Traces) → OpenTelemetry(표준 수집·전송) → 상관관계 분석 → 근본 원인 파악(RCA)·예방",
+  "target": "AIOps·SRE의 SLO",
+  "pair": "SRE (Site Reliability Engineering)",
+  "family": "",
+  "course": "SE"
  }
 }

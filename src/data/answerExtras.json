@@ -26694,15 +26694,6 @@
   "apply": [],
   "plus": []
  },
- "se-131": {
-  "features": [],
-  "conceptMap": "",
-  "comp": [],
-  "conceptMapLabel": "",
-  "defKeywords": [],
-  "apply": [],
-  "plus": []
- },
  "se-132": {
   "features": [
    "남용",
@@ -68097,65 +68088,6 @@
    "문턱값 정리(Threshold Theorem)",
    "복제 불가 정리 우회",
    "내결함성 양자컴퓨팅"
-  ]
- },
- "ds-448": {
-  "features": [
-   "Metrics(지표)",
-   "Events(이벤트)",
-   "Logs(로그)"
-  ],
-  "conceptMap": "graph TD\n  A[\"MSA·클라우드 네이티브\"] -->|\"복잡도 증가\"| B[\"Observability\"]\n  B -->|\"수치 신호\"| C[\"Metrics\"]\n  B -->|\"상태 변화\"| D[\"Events\"]\n  B -->|\"상세 기록\"| E[\"Logs\"]\n  B -->|\"호출 경로\"| F[\"Traces\"]\n  B -->|\"표준 계측\"| G[\"OpenTelemetry\"]",
-  "comp": [
-   {
-    "group": "구성요소",
-    "mnemonic": "MELT",
-    "rows": [
-     [
-      "Metrics(지표)",
-      "수치 시계열로 자원 사용률·오류율·지연 집계"
-     ],
-     [
-      "Events(이벤트)",
-      "배포·설정 변경 등 상태 변화 기록"
-     ],
-     [
-      "Logs(로그)",
-      "시점별 상세 컨텍스트"
-     ],
-     [
-      "구조화 로깅 권장",
-      ""
-     ],
-     [
-      "Traces(추적)",
-      "분산 트랜잭션의 서비스 간 호출 경로와 구간 지연"
-     ]
-    ],
-    "notes": []
-   }
-  ],
-  "conceptMapLabel": "",
-  "defKeywords": [
-   "외부 출력 기반 내부 상태 추론",
-   "로그·지표·추적",
-   "미정의 패턴 탐색",
-   "능동적 디버깅"
-  ],
-  "apply": [
-   "OpenTelemetry",
-   "Prometheus",
-   "Grafana",
-   "Jaeger·Zipkin",
-   "APM",
-   "ELK 스택",
-   "eBPF",
-   "SLI/SLO"
-  ],
-  "plus": [
-   "Known-Unknown vs Unknown-Unknown",
-   "카디널리티 폭증 비용 문제",
-   "AIOps 이상탐지 연계"
   ]
  },
  "ds-449": {

@@ -356,15 +356,15 @@ export default function ExplainClient({ data, loading }: { data: ExplainTopicDat
               </div>
             )}
 
-            {/* 답안용 표를 쓴 토픽 — 교재 표 전체는 접어 둔다(2교시 서술형·암기용) */}
-            {period === 1 && !!sheet?.tables?.length && textbook.tables.length > 0 && (
+            {/* 답안지에는 표 한두 장만 들어간다 — 교재 표 전체는 어느 교시에서나 접어 둔 채로 보인다(2026-12-28 — 표가 6장이면 5장이 글자로는 안 보였다) */}
+            {(sheet?.tables?.length ? textbook.tables.length > 0 : textbook.tables.length > 1) && (
               <details className="mx-5 mb-3 rounded-lg border border-slate-200 bg-white px-4 py-2.5">
                 <summary className="cursor-pointer text-xs font-bold text-slate-600">
-                  📚 교재 표 전체 보기 ({textbook.tables.length}개) — 2~4교시 서술형·암기용
+                  📚 교재 표 전체 보기 ({textbook.tables.length}개) — 답안지에 안 들어간 표까지
                 </summary>
                 <div className="mt-2 space-y-3">
                   {textbook.tables.map((tb, i) => (
-                    <div key={tb.caption}>
+                    <div key={i}>
                       <p className="text-[12.5px] font-bold text-slate-700">
                         {HANGUL_NO[i] ?? "·"}. {tb.caption}
                       </p>

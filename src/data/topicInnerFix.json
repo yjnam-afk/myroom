@@ -323,5 +323,20 @@
 "환경분석": {"외부환경분석 [기회/위협]":["PEST 분석","5 Force 모델 분석","3C 분석"],"내부환경분석 [강점/약점]":["Value Chain 분석","균형 지표 성과 분석(BSC)","7S 모형 분석","가능역량 자원분석"]},
 "회귀분석(Regression Analysis)": {"회귀분석의 유형 [단다일다선로공분 리라엘]":["독립변수 기준[단순 회귀분석, 다중 회귀분석]","종속변수 기준[일변량 회귀분석, 다변량 회귀분석]","종속변수 형태[선형 회귀분석, 로지스틱 회귀분석]","분산 형태[공분산 분석, 분산분석]","정규화[리지 회귀분석, 라쏘 회귀분석, 엘라스틱넷 회귀분석]"],"회귀분석의 가정 [선정독등공] — 1~4 모두 만족해야 함":["선형성(Linearity)","잔차 정규성(Normality)","잔차 독립성(Independence)","잔차 등분산성(Homoscedasticity)","다중 공선성(Multicollinearity)"]},
 "생성형 AI 개발·활용을 위한 개인정보 처리 안내서": {"AI 프라이버시 거버넌스":["CPO","레드팀 점검"]},
-"고정밀 지도 국외 반출": {"대응 방향":["상시 점검","상생 협력"]}
+"고정밀 지도 국외 반출": {"대응 방향":["상시 점검","상생 협력"]},
+"범부처 정보보호 종합대책": {"추진 배경":null,"추진 주체":null,"후속 조치":null},
+"GPUaaS(GPU as a Service)": {"고려사항":null},
+"서킷 브레이커(Circuit Breaker) 패턴": {"벌크헤드(Bulkhead) 패턴":null,"서킷 브레이커와 벌크헤드":null},
+"AI 고속도로": {"추진 근거":null,"고려사항":null},
+"스마트글라스(AI 스마트안경)": {"스마트 글래스 개인정보 보호 안내서 (2026.12.18.)":null,"발전 방향":null},
+"휴머노이드 로봇": {"고려사항":null},
+"LLM-as-a-Judge": {"신뢰성 확보 방안":null},
+"리워드 해킹(Reward Hacking)": {"핵심":null,"시사점":null},
+"SLSA(Supply-chain Levels for Software Artifacts)": {"적용 절차":null},
+"AI-SPM(AI Security Posture Management)": {"도입 시 고려사항":null},
+"MITRE ATLAS": {"활용 방안":null},
+"AiTM(Adversary-in-the-Middle)": {"확대 배경":null,"FIDO2가 효과적인 이유":null},
+"Human-in-the-Loop와 Human-on-the-Loop": {"통합 운영 방안":null},
+"ISO/IEC 25059:2023(AI 품질모델)": {"제정 배경":null},
+"옵저버빌리티(Observability)": {"부각 배경":null,"고려사항":null}
 }

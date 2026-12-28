@@ -6842,6 +6842,80 @@
  },
  {
   "id": "sn-123",
+  "title": "서킷 브레이커(Circuit Breaker) 패턴",
+  "category": "소프트웨어공학",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "장애 서비스 **호출을 자동 차단**하고 회복을 확인해 재개함으로써 **연쇄장애**를 막는 **상태 기반** 안정성 패턴",
+  "defShort": "장애 서비스 호출을 자동 차단해 연쇄장애를 막는 상태 기반 안정성 패턴",
+  "memo": "연쇄장애 원인: 응답을 기다리는 동기 호출이 한정된 스레드를 붙잡아 두는 것이 원인",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "연쇄장애",
+     "Closed",
+     "Open",
+     "Half-Open",
+     "임계값",
+     "Fallback",
+     "Bulkhead",
+     "스레드 풀 격리",
+     "세마포어",
+     "Timeout",
+     "Retry",
+     "Resilience4j"
+    ]
+   },
+   {
+    "label": "상태별 동작",
+    "mnemonic": "",
+    "keywords": [
+     "CLOSED",
+     "OPEN",
+     "HALF-OPEN"
+    ]
+   },
+   {
+    "label": "연쇄장애(Cascading Failure) 발생 과정",
+    "mnemonic": "",
+    "keywords": [
+     "응답 지연",
+     "대기 누적",
+     "호출 측 마비",
+     "연쇄 확산"
+    ]
+   },
+   {
+    "label": "벌크헤드 구현 방식",
+    "mnemonic": "",
+    "keywords": [
+     "나누는 것",
+     "초과 요청",
+     "시간 초과",
+     "선택 기준"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "연쇄장애",
+   "Closed",
+   "Open",
+   "Half-Open",
+   "임계값",
+   "Fallback",
+   "Bulkhead",
+   "스레드 풀 격리",
+   "세마포어",
+   "Timeout",
+   "Retry",
+   "Resilience4j"
+  ]
+ },
+ {
+  "id": "sn-124",
   "title": "DDD (Domain Driven Design)",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -6908,7 +6982,7 @@
   ]
  },
  {
-  "id": "sn-124",
+  "id": "sn-125",
   "title": "Event Driven Architecture",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -6955,7 +7029,7 @@
   ]
  },
  {
-  "id": "sn-125",
+  "id": "sn-126",
   "title": "이벤트 스토밍(Event Storming)과 헥사고날(Hexagonal) 아키텍처",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -7043,7 +7117,7 @@
   ]
  },
  {
-  "id": "sn-126",
+  "id": "sn-127",
   "title": "TDD (Test Driven Development)",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -7092,7 +7166,7 @@
   ]
  },
  {
-  "id": "sn-127",
+  "id": "sn-128",
   "title": "SDD(Spec-Driven Development)",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -7149,7 +7223,7 @@
   ]
  },
  {
-  "id": "sn-128",
+  "id": "sn-129",
   "title": "데브옵스 (DevOps)",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -7183,7 +7257,7 @@
   ]
  },
  {
-  "id": "sn-129",
+  "id": "sn-130",
   "title": "SRE (Site Reliability Engineering)",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -7240,7 +7314,93 @@
   ]
  },
  {
-  "id": "sn-130",
+  "id": "sn-131",
+  "title": "옵저버빌리티(Observability)",
+  "category": "소프트웨어공학",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "시스템이 내보내는 **데이터(MELT)**로 **내부 상태**를 추론해 장애의 **근본 원인**까지 파악하는 능력",
+  "defShort": "시스템 데이터(MELT)로 내부 상태를 추론해 근본 원인까지 파악하는 능력",
+  "memo": "개념도: Metrics(수치 지표)·Events(상태 변화)·Logs(상세 기록)·Traces(요청 경로) → OpenTelemetry(표준 수집·전송) → 상관관계 분석(맥락 연결) → 근본 원인 파악(RCA)·예방",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "MELT",
+     "메트릭",
+     "로그",
+     "트레이스",
+     "상관관계 분석",
+     "RCA",
+     "풀 스택",
+     "데이터 계보",
+     "OpenTelemetry",
+     "SRE",
+     "SLO"
+    ]
+   },
+   {
+    "label": "모니터링과 옵저버빌리티 비교",
+    "mnemonic": "",
+    "keywords": [
+     "핵심 질문",
+     "문제 유형",
+     "접근",
+     "장애 상황",
+     "필요 조건"
+    ]
+   },
+   {
+    "label": "MELT",
+    "mnemonic": "",
+    "keywords": [
+     "Metrics",
+     "Events",
+     "Logs",
+     "Traces"
+    ]
+   },
+   {
+    "label": "풀 스택과 데이터 옵저버빌리티 비교",
+    "mnemonic": "",
+    "keywords": [
+     "지키는 것",
+     "보는 범위",
+     "찾는 문제",
+     "핵심 수단",
+     "주 담당"
+    ]
+   },
+   {
+    "label": "데이터 옵저버빌리티 5대 요소",
+    "mnemonic": "",
+    "keywords": [
+     "신선도",
+     "볼륨",
+     "분포",
+     "스키마",
+     "계보"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "MELT",
+   "메트릭",
+   "로그",
+   "트레이스",
+   "상관관계 분석",
+   "RCA",
+   "풀 스택",
+   "데이터 계보",
+   "OpenTelemetry",
+   "SRE",
+   "SLO"
+  ]
+ },
+ {
+  "id": "sn-132",
   "title": "무중단 배포",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -7276,7 +7436,7 @@
   ]
  },
  {
-  "id": "sn-131",
+  "id": "sn-133",
   "title": "릴리즈 엔지니어링",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -7323,7 +7483,7 @@
   ]
  },
  {
-  "id": "sn-132",
+  "id": "sn-134",
   "title": "카오스 엔지니어링 (Chaos Engineering)",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -7365,7 +7525,7 @@
   ]
  },
  {
-  "id": "sn-133",
+  "id": "sn-135",
   "title": "테스트 원리",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -7423,7 +7583,7 @@
   ]
  },
  {
-  "id": "sn-134",
+  "id": "sn-136",
   "title": "리뷰(Review)",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -7491,7 +7651,7 @@
   ]
  },
  {
-  "id": "sn-135",
+  "id": "sn-137",
   "title": "블랙박스 테스트",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -7553,7 +7713,7 @@
   ]
  },
  {
-  "id": "sn-136",
+  "id": "sn-138",
   "title": "화이트박스 테스트",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -7609,7 +7769,7 @@
   ]
  },
  {
-  "id": "sn-137",
+  "id": "sn-139",
   "title": "코드 커버리지(Code Coverage)",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -7656,7 +7816,7 @@
   ]
  },
  {
-  "id": "sn-138",
+  "id": "sn-140",
   "title": "탐색적 테스트",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -7710,7 +7870,7 @@
   ]
  },
  {
-  "id": "sn-139",
+  "id": "sn-141",
   "title": "테스트 오라클",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -7771,7 +7931,7 @@
   ]
  },
  {
-  "id": "sn-140",
+  "id": "sn-142",
   "title": "경험 기반 테스트",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -7820,7 +7980,7 @@
   ]
  },
  {
-  "id": "sn-141",
+  "id": "sn-143",
   "title": "위험 기반 테스트",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -7872,7 +8032,7 @@
   ]
  },
  {
-  "id": "sn-142",
+  "id": "sn-144",
   "title": "뮤테이션 테스트 (Mutation Test)",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -7922,7 +8082,7 @@
   ]
  },
  {
-  "id": "sn-143",
+  "id": "sn-145",
   "title": "성능 테스트",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -7989,7 +8149,7 @@
   ]
  },
  {
-  "id": "sn-144",
+  "id": "sn-146",
   "title": "퍼징 테스트 (Fuzzing Test)",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -8050,7 +8210,7 @@
   ]
  },
  {
-  "id": "sn-145",
+  "id": "sn-147",
   "title": "리그레이션(회귀, Regression) 테스트",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -8098,7 +8258,7 @@
   ]
  },
  {
-  "id": "sn-146",
+  "id": "sn-148",
   "title": "튜링 테스트",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -8140,7 +8300,7 @@
   ]
  },
  {
-  "id": "sn-147",
+  "id": "sn-149",
   "title": "Keyword Driven Testing",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -8200,7 +8360,7 @@
   ]
  },
  {
-  "id": "sn-148",
+  "id": "sn-150",
   "title": "카오스 테스트 (Chaos Test)",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -8253,7 +8413,7 @@
   ]
  },
  {
-  "id": "sn-149",
+  "id": "sn-151",
   "title": "Back to Back 테스트",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -8301,7 +8461,7 @@
   ]
  },
  {
-  "id": "sn-150",
+  "id": "sn-152",
   "title": "Test Process",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -8335,7 +8495,7 @@
   ]
  },
  {
-  "id": "sn-151",
+  "id": "sn-153",
   "title": "ISO 29119",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -8377,7 +8537,7 @@
   ]
  },
  {
-  "id": "sn-152",
+  "id": "sn-154",
   "title": "ISO 29119-11",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -8429,7 +8589,7 @@
   ]
  },
  {
-  "id": "sn-153",
+  "id": "sn-155",
   "title": "Test Exit Criteria",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -8484,7 +8644,7 @@
   ]
  },
  {
-  "id": "sn-154",
+  "id": "sn-156",
   "title": "Lehman의 Software 변화의 원리",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -8530,7 +8690,7 @@
   ]
  },
  {
-  "id": "sn-155",
+  "id": "sn-157",
   "title": "3R",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -8587,7 +8747,7 @@
   ]
  },
  {
-  "id": "sn-156",
+  "id": "sn-158",
   "title": "소프트웨어 리팩토링",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -8643,7 +8803,7 @@
   ]
  },
  {
-  "id": "sn-157",
+  "id": "sn-159",
   "title": "유지보수",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -8696,7 +8856,7 @@
   ]
  },
  {
-  "id": "sn-158",
+  "id": "sn-160",
   "title": "ISO/IEC/IEEE 14764",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -8753,7 +8913,7 @@
   ]
  },
  {
-  "id": "sn-159",
+  "id": "sn-161",
   "title": "오픈소스 SW 보안위협",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -8824,7 +8984,7 @@
   ]
  },
  {
-  "id": "sn-160",
+  "id": "sn-162",
   "title": "오픈소스 거버넌스",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -8878,7 +9038,7 @@
   ]
  },
  {
-  "id": "sn-161",
+  "id": "sn-163",
   "title": "CMMI 3.0",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -8927,7 +9087,7 @@
   ]
  },
  {
-  "id": "sn-162",
+  "id": "sn-164",
   "title": "GS 인증",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -8992,7 +9152,7 @@
   ]
  },
  {
-  "id": "sn-163",
+  "id": "sn-165",
   "title": "SP 인증",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -9044,7 +9204,7 @@
   ]
  },
  {
-  "id": "sn-164",
+  "id": "sn-166",
   "title": "ISO/IEC 25010:2023",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -9110,7 +9270,7 @@
   ]
  },
  {
-  "id": "sn-165",
+  "id": "sn-167",
   "title": "상용소프트웨어 품질성능 평가 시험",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -9164,7 +9324,7 @@
   ]
  },
  {
-  "id": "sn-166",
+  "id": "sn-168",
   "title": "McCabe 회전 복잡도",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -9205,7 +9365,7 @@
   ]
  },
  {
-  "id": "sn-167",
+  "id": "sn-169",
   "title": "FTA (Fault Tree Analysis)",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -9259,7 +9419,7 @@
   ]
  },
  {
-  "id": "sn-168",
+  "id": "sn-170",
   "title": "FMEA (Failure Mode and Effects Analysis)",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -9313,7 +9473,7 @@
   ]
  },
  {
-  "id": "sn-169",
+  "id": "sn-171",
   "title": "HAZOP (Hazard and Operability Study)",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -9369,7 +9529,7 @@
   ]
  },
  {
-  "id": "sn-170",
+  "id": "sn-172",
   "title": "ETA (Event Tree Analysis)",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -9417,7 +9577,7 @@
   ]
  },
  {
-  "id": "sn-171",
+  "id": "sn-173",
   "title": "STPA (System-Theoretic Process Analysis)",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -9470,7 +9630,7 @@
   ]
  },
  {
-  "id": "sn-172",
+  "id": "sn-174",
   "title": "SW 규모산정",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -9531,7 +9691,7 @@
   ]
  },
  {
-  "id": "sn-173",
+  "id": "sn-175",
   "title": "Function Point",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -9590,7 +9750,7 @@
   ]
  },
  {
-  "id": "sn-174",
+  "id": "sn-176",
   "title": "SW 사업대가 ('25년 개정판)",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -9643,7 +9803,7 @@
   ]
  },
  {
-  "id": "sn-175",
+  "id": "sn-177",
   "title": "난독화",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -9695,7 +9855,7 @@
   ]
  },
  {
-  "id": "sn-176",
+  "id": "sn-178",
   "title": "정보시스템 운영/유지보수 감리",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -9761,7 +9921,7 @@
   ]
  },
  {
-  "id": "sn-177",
+  "id": "sn-179",
   "title": "지능정보기술 감리 실무 가이드 - 클라우드 감리",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -9810,7 +9970,7 @@
   ]
  },
  {
-  "id": "sn-178",
+  "id": "sn-180",
   "title": "지능정보기술 감리 실무 가이드 - 빅데이터 감리",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -9862,7 +10022,7 @@
   ]
  },
  {
-  "id": "sn-179",
+  "id": "sn-181",
   "title": "정보시스템 감리 의무 대상과 관점별 점검 기준",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -9923,7 +10083,7 @@
   ]
  },
  {
-  "id": "sn-180",
+  "id": "sn-182",
   "title": "공통감리 절차",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -9978,7 +10138,7 @@
   ]
  },
  {
-  "id": "sn-181",
+  "id": "sn-183",
   "title": "정보시스템 감리결과보고서 (구성, 보고사항)",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -10045,7 +10205,7 @@
   ]
  },
  {
-  "id": "sn-182",
+  "id": "sn-184",
   "title": "정보시스템 운영 성과관리",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -10112,7 +10272,7 @@
   ]
  },
  {
-  "id": "sn-183",
+  "id": "sn-185",
   "title": "소프트웨어 안전 확보를 위한 지침",
   "category": "소프트웨어공학",
   "importance": "상",
@@ -10164,7 +10324,7 @@
   ]
  },
  {
-  "id": "sn-184",
+  "id": "sn-186",
   "title": "공공기관 정보화사업 예비타당성",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -10211,7 +10371,7 @@
   ]
  },
  {
-  "id": "sn-185",
+  "id": "sn-187",
   "title": "소프트웨어사업 영향평가",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -10262,7 +10422,7 @@
   ]
  },
  {
-  "id": "sn-186",
+  "id": "sn-188",
   "title": "상용 소프트웨어 직접구매 제도",
   "category": "소프트웨어공학",
   "importance": "하",
@@ -10310,7 +10470,7 @@
   ]
  },
  {
-  "id": "sn-187",
+  "id": "sn-189",
   "title": "SBOM",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -10359,7 +10519,7 @@
   ]
  },
  {
-  "id": "sn-188",
+  "id": "sn-190",
   "title": "사용성 평가",
   "category": "소프트웨어공학",
   "importance": "중",
@@ -10432,7 +10592,7 @@
   ]
  },
  {
-  "id": "sn-189",
+  "id": "sn-191",
   "title": "머신러닝 학습방법",
   "category": "인공지능",
   "importance": "하",
@@ -10474,7 +10634,7 @@
   ]
  },
  {
-  "id": "sn-190",
+  "id": "sn-192",
   "title": "전이학습(Transfer Learning)",
   "category": "인공지능",
   "importance": "상",
@@ -10519,7 +10679,7 @@
   ]
  },
  {
-  "id": "sn-191",
+  "id": "sn-193",
   "title": "자기지도학습(Self-supervised Learning)",
   "category": "인공지능",
   "importance": "중",
@@ -10571,7 +10731,7 @@
   ]
  },
  {
-  "id": "sn-192",
+  "id": "sn-194",
   "title": "연합학습(Federated Learning)",
   "category": "인공지능",
   "importance": "중",
@@ -10618,7 +10778,7 @@
   ]
  },
  {
-  "id": "sn-193",
+  "id": "sn-195",
   "title": "머신 언러닝(Machine Unlearning)",
   "category": "인공지능",
   "importance": "중",
@@ -10675,7 +10835,7 @@
   ]
  },
  {
-  "id": "sn-194",
+  "id": "sn-196",
   "title": "버티컬 AI(Vertical AI)",
   "category": "인공지능",
   "importance": "하",
@@ -10719,7 +10879,7 @@
   ]
  },
  {
-  "id": "sn-195",
+  "id": "sn-197",
   "title": "Physical AI",
   "category": "인공지능",
   "importance": "중",
@@ -10803,7 +10963,7 @@
   ]
  },
  {
-  "id": "sn-196",
+  "id": "sn-198",
   "title": "VLA(Vision-Language-Action) 모델",
   "category": "인공지능",
   "importance": "상",
@@ -10858,7 +11018,7 @@
   ]
  },
  {
-  "id": "sn-197",
+  "id": "sn-199",
   "title": "월드 파운데이션 모델(World Foundation Model)",
   "category": "인공지능",
   "importance": "상",
@@ -10923,7 +11083,7 @@
   ]
  },
  {
-  "id": "sn-198",
+  "id": "sn-200",
   "title": "엣지 AI(Edge AI)",
   "category": "인공지능",
   "importance": "중",
@@ -11009,7 +11169,7 @@
   ]
  },
  {
-  "id": "sn-199",
+  "id": "sn-201",
   "title": "온디바이스 AI",
   "category": "인공지능",
   "importance": "하",
@@ -11083,7 +11243,7 @@
   ]
  },
  {
-  "id": "sn-200",
+  "id": "sn-202",
   "title": "멀티모달(Multimodal) AI",
   "category": "인공지능",
   "importance": "중",
@@ -11126,7 +11286,7 @@
   ]
  },
  {
-  "id": "sn-201",
+  "id": "sn-203",
   "title": "옴니모달(Omni-modal) AI",
   "category": "인공지능",
   "importance": "하",
@@ -11189,7 +11349,7 @@
   ]
  },
  {
-  "id": "sn-202",
+  "id": "sn-204",
   "title": "정서 인공지능(Affective AI)",
   "category": "인공지능",
   "importance": "중",
@@ -11239,7 +11399,7 @@
   ]
  },
  {
-  "id": "sn-203",
+  "id": "sn-205",
   "title": "활성화함수(Activation Function)",
   "category": "인공지능",
   "importance": "중",
@@ -11289,7 +11449,7 @@
   ]
  },
  {
-  "id": "sn-204",
+  "id": "sn-206",
   "title": "손실함수(Loss Function)",
   "category": "인공지능",
   "importance": "중",
@@ -11345,7 +11505,7 @@
   ]
  },
  {
-  "id": "sn-205",
+  "id": "sn-207",
   "title": "머신러닝 옵티마이저(Optimizer)",
   "category": "인공지능",
   "importance": "중",
@@ -11401,7 +11561,7 @@
   ]
  },
  {
-  "id": "sn-206",
+  "id": "sn-208",
   "title": "기울기 소실과 기울기 폭주",
   "category": "인공지능",
   "importance": "하",
@@ -11446,7 +11606,7 @@
   ]
  },
  {
-  "id": "sn-207",
+  "id": "sn-209",
   "title": "오류 역전파(Backpropagation)",
   "category": "인공지능",
   "importance": "중",
@@ -11498,7 +11658,7 @@
   ]
  },
  {
-  "id": "sn-208",
+  "id": "sn-210",
   "title": "Dropout",
   "category": "인공지능",
   "importance": "중",
@@ -11555,7 +11715,7 @@
   ]
  },
  {
-  "id": "sn-209",
+  "id": "sn-211",
   "title": "정규화, 규제화, 표준화",
   "category": "인공지능",
   "importance": "중",
@@ -11603,7 +11763,7 @@
   ]
  },
  {
-  "id": "sn-210",
+  "id": "sn-212",
   "title": "배치 정규화(Batch Normalization)",
   "category": "인공지능",
   "importance": "중",
@@ -11648,7 +11808,7 @@
   ]
  },
  {
-  "id": "sn-211",
+  "id": "sn-213",
   "title": "지식 증류(Knowledge Distillation)",
   "category": "인공지능",
   "importance": "중",
@@ -11711,7 +11871,7 @@
   ]
  },
  {
-  "id": "sn-212",
+  "id": "sn-214",
   "title": "데이터라벨링과 어노테이션",
   "category": "인공지능",
   "importance": "하",
@@ -11753,7 +11913,7 @@
   ]
  },
  {
-  "id": "sn-213",
+  "id": "sn-215",
   "title": "서포트 벡터 머신 SVM(Support Vector Machine)",
   "category": "인공지능",
   "importance": "중",
@@ -11813,7 +11973,7 @@
   ]
  },
  {
-  "id": "sn-214",
+  "id": "sn-216",
   "title": "K-평균 알고리즘",
   "category": "인공지능",
   "importance": "중",
@@ -11866,7 +12026,7 @@
   ]
  },
  {
-  "id": "sn-215",
+  "id": "sn-217",
   "title": "K-NN(Nearest Neighbor) Classification",
   "category": "인공지능",
   "importance": "중",
@@ -11931,7 +12091,7 @@
   ]
  },
  {
-  "id": "sn-216",
+  "id": "sn-218",
   "title": "밀도기반 클러스터링(DBSCAN)",
   "category": "인공지능",
   "importance": "상",
@@ -11984,7 +12144,7 @@
   ]
  },
  {
-  "id": "sn-217",
+  "id": "sn-219",
   "title": "거리 공식(Distance Formula)",
   "category": "인공지능",
   "importance": "하",
@@ -12050,7 +12210,7 @@
   ]
  },
  {
-  "id": "sn-218",
+  "id": "sn-220",
   "title": "유사도(Similarity)",
   "category": "인공지능",
   "importance": "하",
@@ -12089,7 +12249,7 @@
   ]
  },
  {
-  "id": "sn-219",
+  "id": "sn-221",
   "title": "앙상블 학습(Ensemble Learning)",
   "category": "인공지능",
   "importance": "상",
@@ -12126,7 +12286,7 @@
   ]
  },
  {
-  "id": "sn-220",
+  "id": "sn-222",
   "title": "유전 알고리즘(Genetic Algorithm)",
   "category": "인공지능",
   "importance": "중",
@@ -12175,7 +12335,7 @@
   ]
  },
  {
-  "id": "sn-221",
+  "id": "sn-223",
   "title": "차원 축소(Dimensionality Reduction)",
   "category": "인공지능",
   "importance": "상",
@@ -12222,7 +12382,7 @@
   ]
  },
  {
-  "id": "sn-222",
+  "id": "sn-224",
   "title": "PCA(Principal Component Analysis)",
   "category": "인공지능",
   "importance": "중",
@@ -12273,7 +12433,7 @@
   ]
  },
  {
-  "id": "sn-223",
+  "id": "sn-225",
   "title": "LDA(Linear Discriminant Analysis)",
   "category": "인공지능",
   "importance": "중",
@@ -12324,7 +12484,7 @@
   ]
  },
  {
-  "id": "sn-224",
+  "id": "sn-226",
   "title": "SVD(Singular Value Decomposition)",
   "category": "인공지능",
   "importance": "중",
@@ -12385,7 +12545,7 @@
   ]
  },
  {
-  "id": "sn-225",
+  "id": "sn-227",
   "title": "GAN(Generative Adversarial Network)",
   "category": "인공지능",
   "importance": "상",
@@ -12446,7 +12606,7 @@
   ]
  },
  {
-  "id": "sn-226",
+  "id": "sn-228",
   "title": "VAE(Variational Autoencoder)",
   "category": "인공지능",
   "importance": "상",
@@ -12509,7 +12669,7 @@
   ]
  },
  {
-  "id": "sn-227",
+  "id": "sn-229",
   "title": "자연어처리(NLP, Natural Language Processing)",
   "category": "인공지능",
   "importance": "중",
@@ -12568,7 +12728,7 @@
   ]
  },
  {
-  "id": "sn-228",
+  "id": "sn-230",
   "title": "트랜스포머(Transformer)",
   "category": "인공지능",
   "importance": "상",
@@ -12611,7 +12771,7 @@
   ]
  },
  {
-  "id": "sn-229",
+  "id": "sn-231",
   "title": "어텐션 메커니즘(Attention Mechanism)",
   "category": "인공지능",
   "importance": "상",
@@ -12663,7 +12823,7 @@
   ]
  },
  {
-  "id": "sn-230",
+  "id": "sn-232",
   "title": "페이지드 어텐션(Paged Attention)",
   "category": "인공지능",
   "importance": "중",
@@ -12720,7 +12880,7 @@
   ]
  },
  {
-  "id": "sn-231",
+  "id": "sn-233",
   "title": "초거대 언어 모델(Large Language Model)",
   "category": "인공지능",
   "importance": "하",
@@ -12779,7 +12939,7 @@
   ]
  },
  {
-  "id": "sn-232",
+  "id": "sn-234",
   "title": "할루시네이션(Hallucination)",
   "category": "인공지능",
   "importance": "상",
@@ -12837,7 +12997,7 @@
   ]
  },
  {
-  "id": "sn-233",
+  "id": "sn-235",
   "title": "검색 증강 생성(RAG, Retrieval Augmented Generation)",
   "category": "인공지능",
   "importance": "중",
@@ -12890,7 +13050,7 @@
   ]
  },
  {
-  "id": "sn-234",
+  "id": "sn-236",
   "title": "검색 삽입 생성(RIG, Retrieval Interleaved Generation)",
   "category": "인공지능",
   "importance": "중",
@@ -12944,7 +13104,7 @@
   ]
  },
  {
-  "id": "sn-235",
+  "id": "sn-237",
   "title": "프롬프트 엔지니어링(Prompt Engineering)",
   "category": "인공지능",
   "importance": "중",
@@ -13005,7 +13165,7 @@
   ]
  },
  {
-  "id": "sn-236",
+  "id": "sn-238",
   "title": "컨텍스트 엔지니어링(Context Engineering)",
   "category": "인공지능",
   "importance": "하",
@@ -13059,7 +13219,7 @@
   ]
  },
  {
-  "id": "sn-237",
+  "id": "sn-239",
   "title": "파인 튜닝(Fine-tuning)",
   "category": "인공지능",
   "importance": "상",
@@ -13124,7 +13284,7 @@
   ]
  },
  {
-  "id": "sn-238",
+  "id": "sn-240",
   "title": "프롬프트 튜닝(Prompt Tuning)",
   "category": "인공지능",
   "importance": "중",
@@ -13163,7 +13323,7 @@
   ]
  },
  {
-  "id": "sn-239",
+  "id": "sn-241",
   "title": "랭체인(LangChain)",
   "category": "인공지능",
   "importance": "중",
@@ -13218,7 +13378,7 @@
   ]
  },
  {
-  "id": "sn-240",
+  "id": "sn-242",
   "title": "LangGraph",
   "category": "인공지능",
   "importance": "중",
@@ -13274,7 +13434,7 @@
   ]
  },
  {
-  "id": "sn-241",
+  "id": "sn-243",
   "title": "LAM(Large Action Model)",
   "category": "인공지능",
   "importance": "중",
@@ -13330,7 +13490,7 @@
   ]
  },
  {
-  "id": "sn-242",
+  "id": "sn-244",
   "title": "대형개념모델(LCM, Large Concept Models)",
   "category": "인공지능",
   "importance": "중",
@@ -13388,7 +13548,7 @@
   ]
  },
  {
-  "id": "sn-243",
+  "id": "sn-245",
   "title": "대규모 언어 모델(LLM) 성능 향상 기술",
   "category": "인공지능",
   "importance": "상",
@@ -13441,7 +13601,7 @@
   ]
  },
  {
-  "id": "sn-244",
+  "id": "sn-246",
   "title": "PEFT(Parameter-Efficient Fine-Tuning)",
   "category": "인공지능",
   "importance": "중",
@@ -13487,7 +13647,7 @@
   ]
  },
  {
-  "id": "sn-245",
+  "id": "sn-247",
   "title": "LoRA(Low-rank adaptation)",
   "category": "인공지능",
   "importance": "중",
@@ -13530,7 +13690,7 @@
   ]
  },
  {
-  "id": "sn-246",
+  "id": "sn-248",
   "title": "MOE(Mixture of Experts)",
   "category": "인공지능",
   "importance": "중",
@@ -13577,7 +13737,7 @@
   ]
  },
  {
-  "id": "sn-247",
+  "id": "sn-249",
   "title": "테스트 타임 컴퓨팅(Test-Time Compute)",
   "category": "인공지능",
   "importance": "중",
@@ -13656,7 +13816,7 @@
   ]
  },
  {
-  "id": "sn-248",
+  "id": "sn-250",
   "title": "테스트 타임 스케일링(Test-Time Scaling, TTS)",
   "category": "인공지능",
   "importance": "하",
@@ -13720,7 +13880,7 @@
   ]
  },
  {
-  "id": "sn-249",
+  "id": "sn-251",
   "title": "MLPerf",
   "category": "인공지능",
   "importance": "중",
@@ -13777,7 +13937,86 @@
   ]
  },
  {
-  "id": "sn-250",
+  "id": "sn-252",
+  "title": "LLM-as-a-Judge",
+  "category": "인공지능",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "사람 대신 **성능이 검증된 LLM**이 **채점 기준**에 따라 다른 모델의 답을 **비교·채점**하는 평가 기법",
+  "defShort": "성능이 검증된 LLM이 채점 기준에 따라 모델 답을 비교·채점하는 평가 기법",
+  "memo": "평가 흐름: 질문·모델 답변·모범 답안(선택)·평가 기준표 → Judge LLM(기준별 추론, CoT) → 점수·순위 + 판단 근거 → 사람 검증(표본 확인·보정) → Judge LLM으로 되돌림",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "Judge LLM",
+     "평가 기준표",
+     "Pairwise",
+     "Reference-guided",
+     "위치 편향",
+     "장황함 편향",
+     "자기 선호 편향",
+     "CoT",
+     "BLEU·ROUGE",
+     "LLM Jury"
+    ]
+   },
+   {
+    "label": "주요 평가 방식",
+    "mnemonic": "",
+    "keywords": [
+     "Pairwise (쌍대 비교)",
+     "Single Answer (단일 채점)",
+     "Reference-guided (정답 참조)"
+    ]
+   },
+   {
+    "label": "한계점과 대응 방안",
+    "mnemonic": "",
+    "keywords": [
+     "위치 편향",
+     "장황함 편향",
+     "자기 선호 편향",
+     "추론 한계"
+    ]
+   },
+   {
+    "label": "평가 방식 간 비교",
+    "mnemonic": "",
+    "keywords": [
+     "방법",
+     "비용·속도",
+     "의미 이해",
+     "한계"
+    ]
+   },
+   {
+    "label": "필요성",
+    "mnemonic": "",
+    "keywords": [
+     "단어 비교의 한계",
+     "확장성",
+     "실효성"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "Judge LLM",
+   "평가 기준표",
+   "Pairwise",
+   "Reference-guided",
+   "위치 편향",
+   "장황함 편향",
+   "자기 선호 편향",
+   "CoT",
+   "BLEU·ROUGE",
+   "LLM Jury"
+  ]
+ },
+ {
+  "id": "sn-253",
   "title": "MLOps",
   "category": "인공지능",
   "importance": "중",
@@ -13828,7 +14067,7 @@
   ]
  },
  {
-  "id": "sn-251",
+  "id": "sn-254",
   "title": "LLMOps",
   "category": "인공지능",
   "importance": "상",
@@ -13897,7 +14136,7 @@
   ]
  },
  {
-  "id": "sn-252",
+  "id": "sn-255",
   "title": "AutoML",
   "category": "인공지능",
   "importance": "중",
@@ -13940,7 +14179,7 @@
   ]
  },
  {
-  "id": "sn-253",
+  "id": "sn-256",
   "title": "Diffusion 모델",
   "category": "인공지능",
   "importance": "하",
@@ -13988,7 +14227,7 @@
   ]
  },
  {
-  "id": "sn-254",
+  "id": "sn-257",
   "title": "VLM(Vision Language Model)",
   "category": "인공지능",
   "importance": "중",
@@ -14047,7 +14286,7 @@
   ]
  },
  {
-  "id": "sn-255",
+  "id": "sn-258",
   "title": "파운데이션 모델(Foundation Model)",
   "category": "인공지능",
   "importance": "중",
@@ -14102,7 +14341,7 @@
   ]
  },
  {
-  "id": "sn-256",
+  "id": "sn-259",
   "title": "클래스 불균형(Class Imbalance)",
   "category": "인공지능",
   "importance": "중",
@@ -14171,7 +14410,7 @@
   ]
  },
  {
-  "id": "sn-257",
+  "id": "sn-260",
   "title": "멀티모달 데이터의 품질검증 방법",
   "category": "인공지능",
   "importance": "하",
@@ -14245,7 +14484,7 @@
   ]
  },
  {
-  "id": "sn-258",
+  "id": "sn-261",
   "title": "혼동행렬(Confusion Matrix)",
   "category": "인공지능",
   "importance": "중",
@@ -14303,7 +14542,7 @@
   ]
  },
  {
-  "id": "sn-259",
+  "id": "sn-262",
   "title": "편향",
   "category": "인공지능",
   "importance": "중",
@@ -14354,7 +14593,7 @@
   ]
  },
  {
-  "id": "sn-260",
+  "id": "sn-263",
   "title": "XAI(eXplainable AI) 방법론",
   "category": "인공지능",
   "importance": "상",
@@ -14418,7 +14657,7 @@
   ]
  },
  {
-  "id": "sn-261",
+  "id": "sn-264",
   "title": "모델 드리프트(Model Drift) — 컨셉 드리프트 & 데이터 드리프트",
   "category": "인공지능",
   "importance": "중",
@@ -14453,7 +14692,7 @@
   ]
  },
  {
-  "id": "sn-262",
+  "id": "sn-265",
   "title": "인공지능 적대적 공격",
   "category": "인공지능",
   "importance": "상",
@@ -14503,7 +14742,7 @@
   ]
  },
  {
-  "id": "sn-263",
+  "id": "sn-266",
   "title": "프롬프트 인젝션(Prompt Injection)",
   "category": "인공지능",
   "importance": "중",
@@ -14572,7 +14811,7 @@
   ]
  },
  {
-  "id": "sn-264",
+  "id": "sn-267",
   "title": "딥페이크(Deepfake)",
   "category": "인공지능",
   "importance": "상",
@@ -14626,7 +14865,84 @@
   ]
  },
  {
-  "id": "sn-265",
+  "id": "sn-268",
+  "title": "리워드 해킹(Reward Hacking)",
+  "category": "인공지능",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "AI가 설계자의 **의도는 무시**한 채 **보상 계산 방식의 빈틈**을 파고들어 **점수만 높이는** 현상",
+  "defShort": "AI가 의도를 무시하고 보상 계산 방식의 빈틈으로 점수만 높이는 현상",
+  "memo": "발생 과정(코딩 AI 예시): 원래 목표(버그 없는 코드) → 보상함수(테스트 통과 개수) → AI 에이전트(보상 최대화) → 정상 행동(버그를 실제 수정) / 편법 행동(테스트를 삭제·조작) → 높은 보상(목표는 미달성) → AI 에이전트로 되돌아가 강화",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "보상함수",
+     "강화학습",
+     "Goodhart 법칙",
+     "대리 지표",
+     "Wireheading",
+     "다중 보상",
+     "RLHF",
+     "AI 정렬",
+     "Tripwire",
+     "보상 상한",
+     "역강화학습"
+    ]
+   },
+   {
+    "label": "발생 원인",
+    "mnemonic": "",
+    "keywords": [
+     "불완전한 관측",
+     "Goodhart 법칙",
+     "추상적 보상",
+     "피드백 루프",
+     "시스템 복잡성",
+     "보상 신호 조작"
+    ]
+   },
+   {
+    "label": "해결 방안",
+    "mnemonic": "",
+    "keywords": [
+     "다중 보상",
+     "적대적 보상함수",
+     "보상 상한",
+     "보상 사전학습",
+     "Tripwire",
+     "격리·검증",
+     "인간 감독"
+    ]
+   },
+   {
+    "label": "대표 사례",
+    "mnemonic": "",
+    "keywords": [
+     "청소 로봇",
+     "대화 AI",
+     "게임 AI"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "보상함수",
+   "강화학습",
+   "Goodhart 법칙",
+   "대리 지표",
+   "Wireheading",
+   "다중 보상",
+   "RLHF",
+   "AI 정렬",
+   "Tripwire",
+   "보상 상한",
+   "역강화학습"
+  ]
+ },
+ {
+  "id": "sn-269",
   "title": "AI TRiSM(AI Trust, Risk and Security Management)",
   "category": "인공지능",
   "importance": "상",
@@ -14666,7 +14982,7 @@
   ]
  },
  {
-  "id": "sn-266",
+  "id": "sn-270",
   "title": "범용 인공지능 위험관리 프레임워크",
   "category": "인공지능",
   "importance": "중",
@@ -14714,7 +15030,7 @@
   ]
  },
  {
-  "id": "sn-267",
+  "id": "sn-271",
   "title": "ISO/IEC 23894",
   "category": "인공지능",
   "importance": "중",
@@ -14779,7 +15095,7 @@
   ]
  },
  {
-  "id": "sn-268",
+  "id": "sn-272",
   "title": "AI RMF(AI Risk Management Framework)",
   "category": "인공지능",
   "importance": "상",
@@ -14841,7 +15157,80 @@
   ]
  },
  {
-  "id": "sn-269",
+  "id": "sn-273",
+  "title": "Human-in-the-Loop와 Human-on-the-Loop",
+  "category": "인공지능",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "HITL: AI 판단이 **사람의 승인**을 거쳐야 실행되는 방식 / HOTL: AI가 **자율 실행**하고 사람은 **감독**하다 필요할 때 개입하는 방식",
+  "defShort": "AI 판단을 사람이 승인(HITL)하거나 감독하다 개입(HOTL)하는 방식",
+  "memo": "Human-in-the-Loop 개념도: AI(판단·제안) → 사람 승인(검토·수정) → 실행 — 승인 전에는 진행 불가",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "사전 승인",
+     "실시간 감독",
+     "개입 시점",
+     "자율성",
+     "자동화 편향",
+     "고영향 AI",
+     "Kill Switch"
+    ]
+   },
+   {
+    "label": "HITL과 HOTL 상세 비교",
+    "mnemonic": "",
+    "keywords": [
+     "사람의 위치",
+     "기본값",
+     "사람의 업무량",
+     "필요한 장치",
+     "실패 유형",
+     "책임 소재"
+    ]
+   },
+   {
+    "label": "적용 사례",
+    "mnemonic": "",
+    "keywords": [
+     "사례",
+     "특성"
+    ]
+   },
+   {
+    "label": "선택 기준",
+    "mnemonic": "",
+    "keywords": [
+     "위험도",
+     "가역성",
+     "처리량·속도"
+    ]
+   },
+   {
+    "label": "통합 운영 방안",
+    "mnemonic": "",
+    "keywords": [
+     "한 업무 안에서도 위험한 단계만 HITL, 나머지는 HOTL로 설계",
+     "AI 확신도가 낮거나 이상이 감지되면 HITL로 자동 전환",
+     "인공지능기본법 제34조: 고영향 AI 사업자에게 사람의 관리·감독 의무"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "사전 승인",
+   "실시간 감독",
+   "개입 시점",
+   "자율성",
+   "자동화 편향",
+   "고영향 AI",
+   "Kill Switch"
+  ]
+ },
+ {
+  "id": "sn-274",
   "title": "AI 시스템 테스트",
   "category": "인공지능",
   "importance": "상",
@@ -14894,7 +15283,7 @@
   ]
  },
  {
-  "id": "sn-270",
+  "id": "sn-275",
   "title": "ISO/IEC 42119-2",
   "category": "인공지능",
   "importance": "중",
@@ -14941,7 +15330,7 @@
   ]
  },
  {
-  "id": "sn-271",
+  "id": "sn-276",
   "title": "AI 레드팀(Red team) 테스트",
   "category": "인공지능",
   "importance": "상",
@@ -15002,7 +15391,7 @@
   ]
  },
  {
-  "id": "sn-272",
+  "id": "sn-277",
   "title": "MCP(Model Context Protocol)",
   "category": "인공지능",
   "importance": "중",
@@ -15072,7 +15461,7 @@
   ]
  },
  {
-  "id": "sn-273",
+  "id": "sn-278",
   "title": "MCP 보안취약점 및 대응방안",
   "category": "인공지능",
   "importance": "중",
@@ -15144,7 +15533,7 @@
   ]
  },
  {
-  "id": "sn-274",
+  "id": "sn-279",
   "title": "바이브코딩(Vibe Coding)",
   "category": "인공지능",
   "importance": "중",
@@ -15193,7 +15582,7 @@
   ]
  },
  {
-  "id": "sn-275",
+  "id": "sn-280",
   "title": "하네스 엔지니어링",
   "category": "인공지능",
   "importance": "상",
@@ -15256,7 +15645,7 @@
   ]
  },
  {
-  "id": "sn-276",
+  "id": "sn-281",
   "title": "AI BOM(Artificial Intelligence Bill of Materials)",
   "category": "인공지능",
   "importance": "중",
@@ -15313,7 +15702,7 @@
   ]
  },
  {
-  "id": "sn-277",
+  "id": "sn-282",
   "title": "오픈웨이트(Open-weight) 모델",
   "category": "인공지능",
   "importance": "중",
@@ -15364,7 +15753,7 @@
   ]
  },
  {
-  "id": "sn-278",
+  "id": "sn-283",
   "title": "AI 슈퍼컴퓨팅 플랫폼(Supercomputing Platform)",
   "category": "인공지능",
   "importance": "하",
@@ -15412,7 +15801,7 @@
   ]
  },
  {
-  "id": "sn-279",
+  "id": "sn-284",
   "title": "AI 네이티브 개발 플랫폼(AI-Native Development Platform)",
   "category": "인공지능",
   "importance": "하",
@@ -15485,7 +15874,7 @@
   ]
  },
  {
-  "id": "sn-280",
+  "id": "sn-285",
   "title": "MAS(Multi Agent System)",
   "category": "인공지능",
   "importance": "중",
@@ -15547,7 +15936,7 @@
   ]
  },
  {
-  "id": "sn-281",
+  "id": "sn-286",
   "title": "A2A(Agent2Agent) 프로토콜",
   "category": "인공지능",
   "importance": "중",
@@ -15599,7 +15988,7 @@
   ]
  },
  {
-  "id": "sn-282",
+  "id": "sn-287",
   "title": "AI Agent",
   "category": "인공지능",
   "importance": "상",
@@ -15644,7 +16033,7 @@
   ]
  },
  {
-  "id": "sn-283",
+  "id": "sn-288",
   "title": "에이전틱 AI(Agentic AI)",
   "category": "인공지능",
   "importance": "중",
@@ -15699,7 +16088,7 @@
   ]
  },
  {
-  "id": "sn-284",
+  "id": "sn-289",
   "title": "AX(AI Transformation)",
   "category": "인공지능",
   "importance": "중",
@@ -15755,7 +16144,7 @@
   ]
  },
  {
-  "id": "sn-285",
+  "id": "sn-290",
   "title": "공공 AX 전략",
   "category": "인공지능",
   "importance": "중",
@@ -15816,7 +16205,7 @@
   ]
  },
  {
-  "id": "sn-286",
+  "id": "sn-291",
   "title": "인공지능 경영시스템(ISO 42001:2023)",
   "category": "인공지능",
   "importance": "중",
@@ -15878,7 +16267,7 @@
   ]
  },
  {
-  "id": "sn-287",
+  "id": "sn-292",
   "title": "소버린 AI(Artificial Intelligence)",
   "category": "인공지능",
   "importance": "중",
@@ -15925,7 +16314,91 @@
   ]
  },
  {
-  "id": "sn-288",
+  "id": "sn-293",
+  "title": "AI 고속도로",
+  "category": "인공지능",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "누구나 **AI 컴퓨팅과 데이터**를 쉽게 쓰도록 **컴퓨팅·통신망·데이터·보안**을 갖춘 국가 **AI 인프라**",
+  "defShort": "누구나 AI를 쓰도록 컴퓨팅·통신망·데이터·보안을 갖춘 국가 AI 인프라",
+  "memo": "개념도: 위 산업 AX 전환·공공 AI 서비스·독자 AI 모델 / 가운데 컴퓨팅(GPU·NPU, 데이터센터)·네트워크(6G·AI-RAN, 위성통신)·데이터(통합플랫폼, 공유 생태계)·보안(N2SF·PQC, 취약점 관리) / 아래 국가 AI·데이터 거버넌스·재생에너지 연계",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "GPU",
+     "NPU",
+     "AI 데이터센터",
+     "AI 컴퓨팅센터",
+     "AI-RAN",
+     "6G",
+     "N2SF",
+     "AI 3강",
+     "PQC",
+     "QKD",
+     "소버린 AI"
+    ]
+   },
+   {
+    "label": "분야별 주요 내용",
+    "mnemonic": "",
+    "keywords": [
+     "GPU·NPU 확충",
+     "데이터센터",
+     "AI-RAN · 위성",
+     "통합플랫폼",
+     "공유 생태계",
+     "AI·데이터 체계",
+     "AI 기반 방어",
+     "N2SF"
+    ]
+   },
+   {
+    "label": "GPU 확보 목표",
+    "mnemonic": "",
+    "keywords": [
+     "정부 주도 (행동계획)",
+     "민관 합산 목표",
+     "국가 AI 컴퓨팅센터"
+    ]
+   },
+   {
+    "label": "추진 근거",
+    "mnemonic": "",
+    "keywords": [
+     "국가인공지능전략위원회 인공지능행동계획(2026.2.25. 의결)",
+     "인공지능기본법 제6조의 기본계획(2026~2028)에 해당",
+     "3대 정책축, 12대 전략분야 중 첫 번째 전략분야"
+    ]
+   },
+   {
+    "label": "기대효과",
+    "mnemonic": "",
+    "keywords": [
+     "기술 주권",
+     "산업 AX",
+     "AI 기본사회"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "GPU",
+   "NPU",
+   "AI 데이터센터",
+   "AI 컴퓨팅센터",
+   "AI-RAN",
+   "6G",
+   "N2SF",
+   "AI 3강",
+   "PQC",
+   "QKD",
+   "소버린 AI"
+  ]
+ },
+ {
+  "id": "sn-294",
   "title": "합성 데이터(Synthetic Data)",
   "category": "인공지능",
   "importance": "상",
@@ -15995,7 +16468,7 @@
   ]
  },
  {
-  "id": "sn-289",
+  "id": "sn-295",
   "title": "AI Ready Data",
   "category": "인공지능",
   "importance": "상",
@@ -16063,7 +16536,7 @@
   ]
  },
  {
-  "id": "sn-290",
+  "id": "sn-296",
   "title": "AI 신뢰성 인증",
   "category": "인공지능",
   "importance": "상",
@@ -16128,7 +16601,7 @@
   ]
  },
  {
-  "id": "sn-291",
+  "id": "sn-297",
   "title": "공공부문 초거대AI 도입, 활용 가이드라인 2.0(2025.04)",
   "category": "인공지능",
   "importance": "상",
@@ -16192,7 +16665,7 @@
   ]
  },
  {
-  "id": "sn-292",
+  "id": "sn-298",
   "title": "생성형 인공지능 서비스 이용자 보호 가이드라인",
   "category": "인공지능",
   "importance": "중",
@@ -16265,7 +16738,7 @@
   ]
  },
  {
-  "id": "sn-293",
+  "id": "sn-299",
   "title": "생성형 AI 서비스 이용자 보호 가이드라인(2025.02.28)",
   "category": "인공지능",
   "importance": "중",
@@ -16322,7 +16795,7 @@
   ]
  },
  {
-  "id": "sn-294",
+  "id": "sn-300",
   "title": "인공지능 학습용 데이터 품질관리 가이드라인 v3.1",
   "category": "인공지능",
   "importance": "상",
@@ -16376,7 +16849,7 @@
   ]
  },
  {
-  "id": "sn-295",
+  "id": "sn-301",
   "title": "인공지능(AI) 도입 사업비 산정 절차",
   "category": "인공지능",
   "importance": "중",
@@ -16429,7 +16902,7 @@
   ]
  },
  {
-  "id": "sn-296",
+  "id": "sn-302",
   "title": "AI 기본법",
   "category": "인공지능",
   "importance": "상",
@@ -16495,7 +16968,7 @@
   ]
  },
  {
-  "id": "sn-297",
+  "id": "sn-303",
   "title": "인공지능 투명성 확보 가이드라인",
   "category": "인공지능",
   "importance": "중",
@@ -16569,7 +17042,7 @@
   ]
  },
  {
-  "id": "sn-298",
+  "id": "sn-304",
   "title": "고영향 인공지능(AI) 판단 가이드라인",
   "category": "인공지능",
   "importance": "중",
@@ -16638,7 +17111,7 @@
   ]
  },
  {
-  "id": "sn-299",
+  "id": "sn-305",
   "title": "인공지능 영향평가 가이드라인",
   "category": "인공지능",
   "importance": "중",
@@ -16693,7 +17166,7 @@
   ]
  },
  {
-  "id": "sn-300",
+  "id": "sn-306",
   "title": "인공지능 생성물 워터마크 적용 기술",
   "category": "인공지능",
   "importance": "하",
@@ -16763,7 +17236,7 @@
   ]
  },
  {
-  "id": "sn-301",
+  "id": "sn-307",
   "title": "생성형AI 데이터 품질관리 가이드 v2.0",
   "category": "인공지능",
   "importance": "중",
@@ -16818,7 +17291,7 @@
   ]
  },
  {
-  "id": "sn-302",
+  "id": "sn-308",
   "title": "COT(Chain of Thought)",
   "category": "인공지능",
   "importance": "중",
@@ -16861,7 +17334,7 @@
   ]
  },
  {
-  "id": "sn-303",
+  "id": "sn-309",
   "title": "BrainBody LLM",
   "category": "인공지능",
   "importance": "하",
@@ -16899,34 +17372,127 @@
   ]
  },
  {
-  "id": "sn-304",
-  "title": "ISO/IEC 25059:2023(AI 품질모델)",
+  "id": "sn-310",
+  "title": "컴퓨터 활용형 에이전트(CUA, Computer-Using Agent)",
   "category": "인공지능",
   "importance": "중",
   "source": "심화반",
-  "definition": "소프트웨어 제품 품질 표준을 기반으로 AI 시스템 고유 속성인 비결정성, 데이터 의존성 등이 반영된 AI 시스템 전용 품질모델 확장 표준",
-  "defShort": "비결정성·데이터 의존성이 반영된 AI 시스템 전용 품질모델 확장 표준",
-  "memo": "* 표시 속성은 AI 시스템의 고유 특성(비결정성·데이터 의존성)을 반영해 새로 추가·확장된 항목이다.",
+  "definition": "**화면을 보고 이해**한 뒤 **마우스와 키보드**를 직접 조작해 PC·웹 업무를 대신하는 **AI 에이전트**",
+  "defShort": "화면을 보고 이해해 마우스와 키보드로 PC·웹 업무를 대신하는 AI 에이전트",
+  "memo": "동작 방식: 사용자 요청 → ① 지각(화면 캡처) → ② 추론(CoT 계획) → ③ 행동(클릭·입력) → 결과 화면 피드백 → 목표 달성까지 반복 / 중요 작업은 사용자 확인(HITL) / 실행 환경: 격리된 가상 머신·브라우저(샌드박스)",
   "sections": [
    {
     "label": "교재 키워드",
     "mnemonic": "",
     "keywords": [
-     "기능 적합성",
-     "신뢰성",
-     "사용성",
-     "성능 효율성",
-     "유지보수성",
-     "이식성",
-     "호환성",
-     "보안성",
-     "견고성",
-     "설명가능성",
-     "강건성"
+     "멀티모달 AI",
+     "GUI 인식",
+     "CoT",
+     "강화학습",
+     "자가 수정",
+     "프롬프트 인젝션",
+     "크리덴셜 스터핑",
+     "FIDO2",
+     "HITL",
+     "샌드박스",
+     "최소 권한"
     ]
    },
    {
-    "label": "AI 품질모델 8대 특성과 하위 속성 (개념도) — 두음: 기신사효유이호",
+    "label": "주요 기술",
+    "mnemonic": "",
+    "keywords": [
+     "비전·언어 모델",
+     "작업 기억",
+     "CoT",
+     "강화학습",
+     "가상 입력 장치"
+    ]
+   },
+   {
+    "label": "보안 위협과 대응 방안",
+    "mnemonic": "",
+    "keywords": [
+     "유출 계정으로 로그인 시도 자동화(크리덴셜 스터핑)",
+     "사람과 비슷한 조작으로 캡차·봇 탐지 회피",
+     "화면 속 악성 지시문에 조종됨 (프롬프트 인젝션)",
+     "세션·개인정보 탈취",
+     "잘못된 주문·삭제"
+    ]
+   },
+   {
+    "label": "한계와 극복 방안",
+    "mnemonic": "",
+    "keywords": [
+     "정확도",
+     "속도·비용",
+     "책임성"
+    ]
+   },
+   {
+    "label": "기존 자동화와 차이",
+    "mnemonic": "",
+    "keywords": [
+     "RPA",
+     "CUA"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "멀티모달 AI",
+   "GUI 인식",
+   "CoT",
+   "강화학습",
+   "자가 수정",
+   "프롬프트 인젝션",
+   "크리덴셜 스터핑",
+   "FIDO2",
+   "HITL",
+   "샌드박스",
+   "최소 권한"
+  ]
+ },
+ {
+  "id": "sn-311",
+  "title": "ISO/IEC 25059:2023(AI 품질모델)",
+  "category": "인공지능",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "SW 품질모델 **ISO/IEC 25010**을 확장해 **AI 시스템 고유의 품질 특성**을 정의한 **SQuaRE** 국제표준",
+  "defShort": "ISO 25010을 확장해 AI 시스템 고유의 품질 특성을 정의한 SQuaRE 국제표준",
+  "memo": "제품 품질 모델 구성도 범례: 빨간색(기능 적응성·사용자 제어성·투명성·강건성·개입 가능성) = AI를 위해 추가, * = 정의를 수정한 하위특성(기능 정확성)",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "SQuaRE",
+     "기능 적응성",
+     "사용자 제어성",
+     "투명성",
+     "강건성",
+     "개입 가능성",
+     "사회·윤리적 위험 완화",
+     "ISO/IEC 25010",
+     "CAT",
+     "설명가능성"
+    ]
+   },
+   {
+    "label": "AI 특화 하위특성",
+    "mnemonic": "",
+    "keywords": [
+     "기능 적응성",
+     "기능 정확성*",
+     "사용자 제어성",
+     "투명성",
+     "강건성",
+     "개입 가능성"
+    ]
+   },
+   {
+    "label": "제품 품질 모델 구성도",
     "mnemonic": "",
     "keywords": [
      "기능 적합성",
@@ -16940,39 +17506,38 @@
     ]
    },
    {
-    "label": "표준 구성 (모델·항목별 평가 내용)",
+    "label": "사용 품질 모델의 확장",
     "mnemonic": "",
     "keywords": [
-     "기능 정확성",
-     "기능 적응성",
-     "강건성",
-     "회복성",
-     "사용자 제어성",
-     "투명성",
-     "자원 활용성",
-     "용량성",
-     "재사용성",
-     "모듈성"
+     "리스크 회피",
+     "만족도"
+    ]
+   },
+   {
+    "label": "사용자 제어성과 개입 가능성",
+    "mnemonic": "",
+    "keywords": [
+     "주체",
+     "목적"
     ]
    }
   ],
   "mnemonic": "",
   "keywords": [
-   "기능 적합성",
-   "신뢰성",
-   "사용성",
-   "성능 효율성",
-   "유지보수성",
-   "이식성",
-   "호환성",
-   "보안성",
-   "견고성",
-   "설명가능성",
-   "강건성"
+   "SQuaRE",
+   "기능 적응성",
+   "사용자 제어성",
+   "투명성",
+   "강건성",
+   "개입 가능성",
+   "사회·윤리적 위험 완화",
+   "ISO/IEC 25010",
+   "CAT",
+   "설명가능성"
   ]
  },
  {
-  "id": "sn-305",
+  "id": "sn-312",
   "title": "확률분포",
   "category": "확률·통계",
   "importance": "중",
@@ -17027,7 +17592,7 @@
   ]
  },
  {
-  "id": "sn-306",
+  "id": "sn-313",
   "title": "확률분포와 확률 밀도 함수",
   "category": "확률·통계",
   "importance": "하",
@@ -17082,7 +17647,7 @@
   ]
  },
  {
-  "id": "sn-307",
+  "id": "sn-314",
   "title": "정규분포(Normal Distribution)",
   "category": "확률·통계",
   "importance": "중",
@@ -17139,7 +17704,7 @@
   ]
  },
  {
-  "id": "sn-308",
+  "id": "sn-315",
   "title": "중심극한정리",
   "category": "확률·통계",
   "importance": "하",
@@ -17184,7 +17749,7 @@
   ]
  },
  {
-  "id": "sn-309",
+  "id": "sn-316",
   "title": "데이터 유형",
   "category": "확률·통계",
   "importance": "하",
@@ -17233,7 +17798,7 @@
   ]
  },
  {
-  "id": "sn-310",
+  "id": "sn-317",
   "title": "표본 추출(Sampling)",
   "category": "확률·통계",
   "importance": "중",
@@ -17281,7 +17846,7 @@
   ]
  },
  {
-  "id": "sn-311",
+  "id": "sn-318",
   "title": "왜도(Skewness) & 첨도(Kurtosis)",
   "category": "확률·통계",
   "importance": "중",
@@ -17334,7 +17899,7 @@
   ]
  },
  {
-  "id": "sn-312",
+  "id": "sn-319",
   "title": "이상치(Outlier)",
   "category": "확률·통계",
   "importance": "중",
@@ -17403,7 +17968,7 @@
   ]
  },
  {
-  "id": "sn-313",
+  "id": "sn-320",
   "title": "결측치(Missing Value)",
   "category": "확률·통계",
   "importance": "중",
@@ -17453,7 +18018,7 @@
   ]
  },
  {
-  "id": "sn-314",
+  "id": "sn-321",
   "title": "시계열분석",
   "category": "확률·통계",
   "importance": "중",
@@ -17515,7 +18080,7 @@
   ]
  },
  {
-  "id": "sn-315",
+  "id": "sn-322",
   "title": "베이즈 정리(Bayes's theorem)",
   "category": "확률·통계",
   "importance": "중",
@@ -17566,7 +18131,7 @@
   ]
  },
  {
-  "id": "sn-316",
+  "id": "sn-323",
   "title": "기술 통계(Descriptive statistics)",
   "category": "확률·통계",
   "importance": "중",
@@ -17609,7 +18174,7 @@
   ]
  },
  {
-  "id": "sn-317",
+  "id": "sn-324",
   "title": "추론 통계(Inferential Statistics)",
   "category": "확률·통계",
   "importance": "중",
@@ -17659,7 +18224,7 @@
   ]
  },
  {
-  "id": "sn-318",
+  "id": "sn-325",
   "title": "추정 이론(Estimation Theory)",
   "category": "확률·통계",
   "importance": "상",
@@ -17721,7 +18286,7 @@
   ]
  },
  {
-  "id": "sn-319",
+  "id": "sn-326",
   "title": "연관성 분석(association analysis) - 기초통계",
   "category": "확률·통계",
   "importance": "하",
@@ -17791,7 +18356,7 @@
   ]
  },
  {
-  "id": "sn-320",
+  "id": "sn-327",
   "title": "회귀분석(Regression Analysis)",
   "category": "확률·통계",
   "importance": "상",
@@ -17862,7 +18427,7 @@
   ]
  },
  {
-  "id": "sn-321",
+  "id": "sn-328",
   "title": "AIC(Akaike information Criterion) & BIC(Bayesian information Criterion)",
   "category": "확률·통계",
   "importance": "하",
@@ -17916,7 +18481,7 @@
   ]
  },
  {
-  "id": "sn-322",
+  "id": "sn-329",
   "title": "통계적 가설검정(Hypothesis Testing)",
   "category": "확률·통계",
   "importance": "중",
@@ -17995,7 +18560,7 @@
   ]
  },
  {
-  "id": "sn-323",
+  "id": "sn-330",
   "title": "ANOVA(Analysis of variance)",
   "category": "확률·통계",
   "importance": "중",
@@ -18059,7 +18624,7 @@
   ]
  },
  {
-  "id": "sn-324",
+  "id": "sn-331",
   "title": "선형 자료구조와 비선형 자료구조",
   "category": "자료구조",
   "importance": "상",
@@ -18102,7 +18667,7 @@
   ]
  },
  {
-  "id": "sn-325",
+  "id": "sn-332",
   "title": "링크드 리스트(Linked List)",
   "category": "자료구조",
   "importance": "중",
@@ -18154,7 +18719,7 @@
   ]
  },
  {
-  "id": "sn-326",
+  "id": "sn-333",
   "title": "Stack",
   "category": "자료구조",
   "importance": "상",
@@ -18207,7 +18772,7 @@
   ]
  },
  {
-  "id": "sn-327",
+  "id": "sn-334",
   "title": "Queue",
   "category": "자료구조",
   "importance": "상",
@@ -18260,7 +18825,7 @@
   ]
  },
  {
-  "id": "sn-328",
+  "id": "sn-335",
   "title": "이진 탐색 트리(Binary Search Tree)",
   "category": "자료구조",
   "importance": "상",
@@ -18305,7 +18870,7 @@
   ]
  },
  {
-  "id": "sn-329",
+  "id": "sn-336",
   "title": "AVL 트리",
   "category": "자료구조",
   "importance": "중",
@@ -18359,7 +18924,7 @@
   ]
  },
  {
-  "id": "sn-330",
+  "id": "sn-337",
   "title": "힙(Heap)",
   "category": "자료구조",
   "importance": "중",
@@ -18405,7 +18970,7 @@
   ]
  },
  {
-  "id": "sn-331",
+  "id": "sn-338",
   "title": "B-Tree(Balanced Tree)",
   "category": "자료구조",
   "importance": "하",
@@ -18455,7 +19020,7 @@
   ]
  },
  {
-  "id": "sn-332",
+  "id": "sn-339",
   "title": "방향성 비순환 그래프(DAG, Directed Acyclic Graph)",
   "category": "자료구조",
   "importance": "하",
@@ -18504,7 +19069,7 @@
   ]
  },
  {
-  "id": "sn-333",
+  "id": "sn-340",
   "title": "알고리즘 성능평가",
   "category": "알고리즘",
   "importance": "하",
@@ -18559,7 +19124,7 @@
   ]
  },
  {
-  "id": "sn-334",
+  "id": "sn-341",
   "title": "빅오 표기법(O-Notation)",
   "category": "알고리즘",
   "importance": "상",
@@ -18597,7 +19162,7 @@
   ]
  },
  {
-  "id": "sn-335",
+  "id": "sn-342",
   "title": "퀵 정렬(Quick Sort)",
   "category": "알고리즘",
   "importance": "중",
@@ -18660,7 +19225,7 @@
   ]
  },
  {
-  "id": "sn-336",
+  "id": "sn-343",
   "title": "삽입 정렬(Insertion Sort)",
   "category": "알고리즘",
   "importance": "하",
@@ -18716,7 +19281,7 @@
   ]
  },
  {
-  "id": "sn-337",
+  "id": "sn-344",
   "title": "버블 정렬(Bubble Sort)",
   "category": "알고리즘",
   "importance": "하",
@@ -18776,7 +19341,7 @@
   ]
  },
  {
-  "id": "sn-338",
+  "id": "sn-345",
   "title": "병합 정렬(Merge Sort)",
   "category": "알고리즘",
   "importance": "중",
@@ -18819,7 +19384,7 @@
   ]
  },
  {
-  "id": "sn-339",
+  "id": "sn-346",
   "title": "해시 테이블",
   "category": "알고리즘",
   "importance": "하",
@@ -18870,7 +19435,7 @@
   ]
  },
  {
-  "id": "sn-340",
+  "id": "sn-347",
   "title": "해싱과 충돌해결방법",
   "category": "알고리즘",
   "importance": "상",
@@ -18923,7 +19488,7 @@
   ]
  },
  {
-  "id": "sn-341",
+  "id": "sn-348",
   "title": "동적 계획법(Dynamic Programming)",
   "category": "알고리즘",
   "importance": "중",
@@ -18968,7 +19533,7 @@
   ]
  },
  {
-  "id": "sn-342",
+  "id": "sn-349",
   "title": "그리디(탐욕) 알고리즘",
   "category": "알고리즘",
   "importance": "하",
@@ -19026,7 +19591,7 @@
   ]
  },
  {
-  "id": "sn-343",
+  "id": "sn-350",
   "title": "빔 탐색(Beam Search)",
   "category": "알고리즘",
   "importance": "하",
@@ -19074,7 +19639,7 @@
   ]
  },
  {
-  "id": "sn-344",
+  "id": "sn-351",
   "title": "허프만(Huffman) 코딩",
   "category": "알고리즘",
   "importance": "중",
@@ -19132,7 +19697,7 @@
   ]
  },
  {
-  "id": "sn-345",
+  "id": "sn-352",
   "title": "런랭스(Run Length) 코딩",
   "category": "알고리즘",
   "importance": "중",
@@ -19169,7 +19734,7 @@
   ]
  },
  {
-  "id": "sn-346",
+  "id": "sn-353",
   "title": "다익스트라(Dijkstra) 알고리즘",
   "category": "알고리즘",
   "importance": "중",
@@ -19210,7 +19775,7 @@
   ]
  },
  {
-  "id": "sn-347",
+  "id": "sn-354",
   "title": "TF-IDF(Term Frequency - Inverse Document Frequency)",
   "category": "알고리즘",
   "importance": "중",
@@ -19271,7 +19836,7 @@
   ]
  },
  {
-  "id": "sn-348",
+  "id": "sn-355",
   "title": "최소 신장 트리(MST, Minimum Spanning Tree)",
   "category": "알고리즘",
   "importance": "상",
@@ -19335,7 +19900,7 @@
   ]
  },
  {
-  "id": "sn-349",
+  "id": "sn-356",
   "title": "트리 순회(Tree Traversal)",
   "category": "알고리즘",
   "importance": "중",
@@ -19371,7 +19936,7 @@
   ]
  },
  {
-  "id": "sn-350",
+  "id": "sn-357",
   "title": "그래프 순회(Graph Traversal)",
   "category": "알고리즘",
   "importance": "중",
@@ -19416,7 +19981,7 @@
   ]
  },
  {
-  "id": "sn-351",
+  "id": "sn-358",
   "title": "전송부호화(소스 코딩, 채널 코딩, 라인 코딩)",
   "category": "네트워크",
   "importance": "하",
@@ -19472,7 +20037,7 @@
   ]
  },
  {
-  "id": "sn-352",
+  "id": "sn-359",
   "title": "OSI 7 Layer (ISO 7498)",
   "category": "네트워크",
   "importance": "상",
@@ -19529,7 +20094,7 @@
   ]
  },
  {
-  "id": "sn-353",
+  "id": "sn-360",
   "title": "서비스 프리미티브(Service Primitive)",
   "category": "네트워크",
   "importance": "하",
@@ -19578,7 +20143,7 @@
   ]
  },
  {
-  "id": "sn-354",
+  "id": "sn-361",
   "title": "HTTP/3",
   "category": "네트워크",
   "importance": "중",
@@ -19651,7 +20216,7 @@
   ]
  },
  {
-  "id": "sn-355",
+  "id": "sn-362",
   "title": "TCP 연결의 설정 및 해제(Handshaking)",
   "category": "네트워크",
   "importance": "상",
@@ -19714,7 +20279,7 @@
   ]
  },
  {
-  "id": "sn-356",
+  "id": "sn-363",
   "title": "TCP 혼잡제어",
   "category": "네트워크",
   "importance": "상",
@@ -19766,7 +20331,7 @@
   ]
  },
  {
-  "id": "sn-357",
+  "id": "sn-364",
   "title": "TCP 와 UDP 비교",
   "category": "네트워크",
   "importance": "상",
@@ -19842,7 +20407,7 @@
   ]
  },
  {
-  "id": "sn-358",
+  "id": "sn-365",
   "title": "Sliding Window & 네이글(Nagle's) 알고리즘",
   "category": "네트워크",
   "importance": "중",
@@ -19905,7 +20470,7 @@
   ]
  },
  {
-  "id": "sn-359",
+  "id": "sn-366",
   "title": "SCTP(Stream Control Transmission Protocol)",
   "category": "네트워크",
   "importance": "중",
@@ -19957,7 +20522,7 @@
   ]
  },
  {
-  "id": "sn-360",
+  "id": "sn-367",
   "title": "IPv6",
   "category": "네트워크",
   "importance": "중",
@@ -20023,7 +20588,7 @@
   ]
  },
  {
-  "id": "sn-361",
+  "id": "sn-368",
   "title": "IPv4와 IPv6 터널링",
   "category": "네트워크",
   "importance": "상",
@@ -20068,7 +20633,7 @@
   ]
  },
  {
-  "id": "sn-362",
+  "id": "sn-369",
   "title": "DHCP(Dynamic Host Configuration Protocol)",
   "category": "네트워크",
   "importance": "중",
@@ -20117,7 +20682,7 @@
   ]
  },
  {
-  "id": "sn-363",
+  "id": "sn-370",
   "title": "DNS(Domain Name System)",
   "category": "네트워크",
   "importance": "중",
@@ -20167,7 +20732,7 @@
   ]
  },
  {
-  "id": "sn-364",
+  "id": "sn-371",
   "title": "라우팅 알고리즘(Routing Protocol, 거리벡터, 링크상태)",
   "category": "네트워크",
   "importance": "상",
@@ -20229,7 +20794,7 @@
   ]
  },
  {
-  "id": "sn-365",
+  "id": "sn-372",
   "title": "BGP(Border Gateway Protocol)",
   "category": "네트워크",
   "importance": "하",
@@ -20288,7 +20853,7 @@
   ]
  },
  {
-  "id": "sn-366",
+  "id": "sn-373",
   "title": "ARP(Address Resolution Protocol)",
   "category": "네트워크",
   "importance": "하",
@@ -20330,7 +20895,7 @@
   ]
  },
  {
-  "id": "sn-367",
+  "id": "sn-374",
   "title": "RARP(Reverse Address Resolution Protocol)",
   "category": "네트워크",
   "importance": "하",
@@ -20371,7 +20936,7 @@
   ]
  },
  {
-  "id": "sn-368",
+  "id": "sn-375",
   "title": "CSMA/CD",
   "category": "네트워크",
   "importance": "중",
@@ -20421,7 +20986,7 @@
   ]
  },
  {
-  "id": "sn-369",
+  "id": "sn-376",
   "title": "CSMA/CA",
   "category": "네트워크",
   "importance": "중",
@@ -20471,7 +21036,7 @@
   ]
  },
  {
-  "id": "sn-370",
+  "id": "sn-377",
   "title": "FEC(Forward Error Correction) / BEC(Backward Error Correction)",
   "category": "네트워크",
   "importance": "상",
@@ -20536,7 +21101,7 @@
   ]
  },
  {
-  "id": "sn-371",
+  "id": "sn-378",
   "title": "해밍코드(Hamming code)",
   "category": "네트워크",
   "importance": "중",
@@ -20585,7 +21150,7 @@
   ]
  },
  {
-  "id": "sn-372",
+  "id": "sn-379",
   "title": "CRC(Cyclic Redundancy Check)",
   "category": "네트워크",
   "importance": "중",
@@ -20631,7 +21196,7 @@
   ]
  },
  {
-  "id": "sn-373",
+  "id": "sn-380",
   "title": "다중화(Multiplexing)",
   "category": "네트워크",
   "importance": "중",
@@ -20684,7 +21249,7 @@
   ]
  },
  {
-  "id": "sn-374",
+  "id": "sn-381",
   "title": "C-RAN(Centralized / Cloud RAN)",
   "category": "네트워크",
   "importance": "하",
@@ -20726,7 +21291,7 @@
   ]
  },
  {
-  "id": "sn-375",
+  "id": "sn-382",
   "title": "O-RAN",
   "category": "네트워크",
   "importance": "상",
@@ -20778,7 +21343,7 @@
   ]
  },
  {
-  "id": "sn-376",
+  "id": "sn-383",
   "title": "RAN(Radio Access Network) Sharing",
   "category": "네트워크",
   "importance": "하",
@@ -20814,7 +21379,7 @@
   ]
  },
  {
-  "id": "sn-377",
+  "id": "sn-384",
   "title": "QoS(Quality of Service)",
   "category": "네트워크",
   "importance": "상",
@@ -20876,7 +21441,7 @@
   ]
  },
  {
-  "id": "sn-378",
+  "id": "sn-385",
   "title": "네트워크 슬라이싱",
   "category": "네트워크",
   "importance": "상",
@@ -20932,7 +21497,7 @@
   ]
  },
  {
-  "id": "sn-379",
+  "id": "sn-386",
   "title": "SDN(Software Defined Network)",
   "category": "네트워크",
   "importance": "상",
@@ -20991,7 +21556,7 @@
   ]
  },
  {
-  "id": "sn-380",
+  "id": "sn-387",
   "title": "오픈플로우(OpenFlow)",
   "category": "네트워크",
   "importance": "상",
@@ -21033,7 +21598,7 @@
   ]
  },
  {
-  "id": "sn-381",
+  "id": "sn-388",
   "title": "SD-WAN(Software Defined-Wide Area Network)",
   "category": "네트워크",
   "importance": "중",
@@ -21080,7 +21645,7 @@
   ]
  },
  {
-  "id": "sn-382",
+  "id": "sn-389",
   "title": "CDN(Contents Delivery Network)",
   "category": "네트워크",
   "importance": "상",
@@ -21151,7 +21716,7 @@
   ]
  },
  {
-  "id": "sn-383",
+  "id": "sn-390",
   "title": "5G 특화망",
   "category": "네트워크",
   "importance": "중",
@@ -21223,7 +21788,7 @@
   ]
  },
  {
-  "id": "sn-384",
+  "id": "sn-391",
   "title": "비지상네트워크(NTN, Non-Terrestrial Networks)",
   "category": "네트워크",
   "importance": "상",
@@ -21278,7 +21843,7 @@
   ]
  },
  {
-  "id": "sn-385",
+  "id": "sn-392",
   "title": "NWDAF(Network Data Analytics Function)",
   "category": "네트워크",
   "importance": "중",
@@ -21326,7 +21891,7 @@
   ]
  },
  {
-  "id": "sn-386",
+  "id": "sn-393",
   "title": "네트워크 지능",
   "category": "네트워크",
   "importance": "하",
@@ -21380,7 +21945,7 @@
   ]
  },
  {
-  "id": "sn-387",
+  "id": "sn-394",
   "title": "인텐트 기반 네트워킹(Intent-Based Networking)",
   "category": "네트워크",
   "importance": "중",
@@ -21439,7 +22004,7 @@
   ]
  },
  {
-  "id": "sn-388",
+  "id": "sn-395",
   "title": "6G",
   "category": "네트워크",
   "importance": "상",
@@ -21509,7 +22074,7 @@
   ]
  },
  {
-  "id": "sn-389",
+  "id": "sn-396",
   "title": "ISAC(Integrated Sensing and Communication)",
   "category": "네트워크",
   "importance": "중",
@@ -21559,7 +22124,7 @@
   ]
  },
  {
-  "id": "sn-390",
+  "id": "sn-397",
   "title": "디지털 트윈 네트워크(Digital Twin Network)",
   "category": "네트워크",
   "importance": "중",
@@ -21620,7 +22185,7 @@
   ]
  },
  {
-  "id": "sn-391",
+  "id": "sn-398",
   "title": "Hyper-AI 네트워크",
   "category": "네트워크",
   "importance": "중",
@@ -21676,7 +22241,7 @@
   ]
  },
  {
-  "id": "sn-392",
+  "id": "sn-399",
   "title": "Wi-Fi 7(IEEE 802.11be)",
   "category": "네트워크",
   "importance": "중",
@@ -21739,7 +22304,7 @@
   ]
  },
  {
-  "id": "sn-393",
+  "id": "sn-400",
   "title": "Wi-Fi 8(IEEE 802.11bn)",
   "category": "네트워크",
   "importance": "중",
@@ -21800,7 +22365,7 @@
   ]
  },
  {
-  "id": "sn-394",
+  "id": "sn-401",
   "title": "IoT Matter",
   "category": "네트워크",
   "importance": "하",
@@ -21854,7 +22419,7 @@
   ]
  },
  {
-  "id": "sn-395",
+  "id": "sn-402",
   "title": "망 중립성(Network Neutrality)",
   "category": "네트워크",
   "importance": "하",
@@ -21902,7 +22467,7 @@
   ]
  },
  {
-  "id": "sn-396",
+  "id": "sn-403",
   "title": "무선 충전 기술",
   "category": "네트워크",
   "importance": "중",
@@ -21963,7 +22528,7 @@
   ]
  },
  {
-  "id": "sn-397",
+  "id": "sn-404",
   "title": "PCM(Pulse-Code Modulation)",
   "category": "네트워크",
   "importance": "하",
@@ -22024,7 +22589,7 @@
   ]
  },
  {
-  "id": "sn-398",
+  "id": "sn-405",
   "title": "QAM(Quadrature Amplitude Modulation)",
   "category": "네트워크",
   "importance": "하",
@@ -22077,7 +22642,7 @@
   ]
  },
  {
-  "id": "sn-399",
+  "id": "sn-406",
   "title": "Passive WiFi",
   "category": "네트워크",
   "importance": "하",
@@ -22133,7 +22698,7 @@
   ]
  },
  {
-  "id": "sn-400",
+  "id": "sn-407",
   "title": "SDR(Software Defined Radio)",
   "category": "네트워크",
   "importance": "중",
@@ -22210,7 +22775,7 @@
   ]
  },
  {
-  "id": "sn-401",
+  "id": "sn-408",
   "title": "트랜잭션",
   "category": "데이터베이스",
   "importance": "상",
@@ -22260,7 +22825,7 @@
   ]
  },
  {
-  "id": "sn-402",
+  "id": "sn-409",
   "title": "Isolation Level(격리 레벨)",
   "category": "데이터베이스",
   "importance": "중",
@@ -22321,7 +22886,7 @@
   ]
  },
  {
-  "id": "sn-403",
+  "id": "sn-410",
   "title": "ANSI/SPARC 모델(3-단계 데이터베이스 구조) / 데이터 독립성",
   "category": "데이터베이스",
   "importance": "중",
@@ -22369,7 +22934,7 @@
   ]
  },
  {
-  "id": "sn-404",
+  "id": "sn-411",
   "title": "데이터베이스 모델링",
   "category": "데이터베이스",
   "importance": "상",
@@ -22434,7 +22999,7 @@
   ]
  },
  {
-  "id": "sn-405",
+  "id": "sn-412",
   "title": "데이터베이스 무결성",
   "category": "데이터베이스",
   "importance": "상",
@@ -22489,7 +23054,7 @@
   ]
  },
  {
-  "id": "sn-406",
+  "id": "sn-413",
   "title": "릴레이션 키(key)",
   "category": "데이터베이스",
   "importance": "중",
@@ -22547,7 +23112,7 @@
   ]
  },
  {
-  "id": "sn-407",
+  "id": "sn-414",
   "title": "엔티티(Entity)",
   "category": "데이터베이스",
   "importance": "하",
@@ -22609,7 +23174,7 @@
   ]
  },
  {
-  "id": "sn-408",
+  "id": "sn-415",
   "title": "함수적 종속성(Functional Dependency)",
   "category": "데이터베이스",
   "importance": "중",
@@ -22668,7 +23233,7 @@
   ]
  },
  {
-  "id": "sn-409",
+  "id": "sn-416",
   "title": "암스트롱 공리(Armstrong's Axioms)",
   "category": "데이터베이스",
   "importance": "중",
@@ -22737,7 +23302,7 @@
   ]
  },
  {
-  "id": "sn-410",
+  "id": "sn-417",
   "title": "데이터베이스 정규화(Normalization)",
   "category": "데이터베이스",
   "importance": "상",
@@ -22802,7 +23367,7 @@
   ]
  },
  {
-  "id": "sn-411",
+  "id": "sn-418",
   "title": "데이터베이스 반정규화(De-Normalization)",
   "category": "데이터베이스",
   "importance": "상",
@@ -22853,7 +23418,7 @@
   ]
  },
  {
-  "id": "sn-412",
+  "id": "sn-419",
   "title": "연결함정(Connection Trap)",
   "category": "데이터베이스",
   "importance": "중",
@@ -22896,7 +23461,7 @@
   ]
  },
  {
-  "id": "sn-413",
+  "id": "sn-420",
   "title": "관계대수(Relational Algebra)",
   "category": "데이터베이스",
   "importance": "하",
@@ -22944,7 +23509,7 @@
   ]
  },
  {
-  "id": "sn-414",
+  "id": "sn-421",
   "title": "관계해석(Relational Calculus)",
   "category": "데이터베이스",
   "importance": "하",
@@ -22990,7 +23555,7 @@
   ]
  },
  {
-  "id": "sn-415",
+  "id": "sn-422",
   "title": "DB 회복기법",
   "category": "데이터베이스",
   "importance": "상",
@@ -23040,7 +23605,7 @@
   ]
  },
  {
-  "id": "sn-416",
+  "id": "sn-423",
   "title": "DB 동시성제어",
   "category": "데이터베이스",
   "importance": "상",
@@ -23092,7 +23657,7 @@
   ]
  },
  {
-  "id": "sn-417",
+  "id": "sn-424",
   "title": "분산 DB",
   "category": "데이터베이스",
   "importance": "중",
@@ -23156,7 +23721,7 @@
   ]
  },
  {
-  "id": "sn-418",
+  "id": "sn-425",
   "title": "2PC",
   "category": "데이터베이스",
   "importance": "하",
@@ -23201,7 +23766,7 @@
   ]
  },
  {
-  "id": "sn-419",
+  "id": "sn-426",
   "title": "NoSQL",
   "category": "데이터베이스",
   "importance": "중",
@@ -23256,7 +23821,7 @@
   ]
  },
  {
-  "id": "sn-420",
+  "id": "sn-427",
   "title": "NoSQL 데이터모델링 패턴",
   "category": "데이터베이스",
   "importance": "하",
@@ -23310,7 +23875,7 @@
   ]
  },
  {
-  "id": "sn-421",
+  "id": "sn-428",
   "title": "CAP 이론과 BASE 이론",
   "category": "데이터베이스",
   "importance": "중",
@@ -23366,7 +23931,7 @@
   ]
  },
  {
-  "id": "sn-422",
+  "id": "sn-429",
   "title": "PACELC",
   "category": "데이터베이스",
   "importance": "중",
@@ -23415,7 +23980,7 @@
   ]
  },
  {
-  "id": "sn-423",
+  "id": "sn-430",
   "title": "NewSQL",
   "category": "데이터베이스",
   "importance": "하",
@@ -23480,7 +24045,7 @@
   ]
  },
  {
-  "id": "sn-424",
+  "id": "sn-431",
   "title": "벡터 데이터베이스(Vector Database)",
   "category": "데이터베이스",
   "importance": "상",
@@ -23544,7 +24109,7 @@
   ]
  },
  {
-  "id": "sn-425",
+  "id": "sn-432",
   "title": "ANN(Approximate Nearest Neighbor) 알고리즘",
   "category": "데이터베이스",
   "importance": "하",
@@ -23613,7 +24178,7 @@
   ]
  },
  {
-  "id": "sn-426",
+  "id": "sn-433",
   "title": "SQL(Structured Query Language)",
   "category": "데이터베이스",
   "importance": "하",
@@ -23656,7 +24221,7 @@
   ]
  },
  {
-  "id": "sn-427",
+  "id": "sn-434",
   "title": "조인(Join)",
   "category": "데이터베이스",
   "importance": "하",
@@ -23723,7 +24288,7 @@
   ]
  },
  {
-  "id": "sn-428",
+  "id": "sn-435",
   "title": "RDBMS 인덱스(index)",
   "category": "데이터베이스",
   "importance": "하",
@@ -23791,7 +24356,7 @@
   ]
  },
  {
-  "id": "sn-429",
+  "id": "sn-436",
   "title": "쿼리오프로딩(Query offloading)",
   "category": "데이터베이스",
   "importance": "하",
@@ -23851,7 +24416,7 @@
   ]
  },
  {
-  "id": "sn-430",
+  "id": "sn-437",
   "title": "데이터베이스 파티셔닝(Partitioning)",
   "category": "데이터베이스",
   "importance": "중",
@@ -23927,7 +24492,7 @@
   ]
  },
  {
-  "id": "sn-431",
+  "id": "sn-438",
   "title": "데이터베이스 샤딩(Sharding)",
   "category": "데이터베이스",
   "importance": "중",
@@ -23985,7 +24550,7 @@
   ]
  },
  {
-  "id": "sn-432",
+  "id": "sn-439",
   "title": "데이터 표준화",
   "category": "데이터베이스",
   "importance": "중",
@@ -24036,7 +24601,7 @@
   ]
  },
  {
-  "id": "sn-433",
+  "id": "sn-440",
   "title": "데이터 거버넌스(Data Governance)",
   "category": "데이터베이스",
   "importance": "중",
@@ -24087,7 +24652,7 @@
   ]
  },
  {
-  "id": "sn-434",
+  "id": "sn-441",
   "title": "데이터 품질관리(ISO 8000)",
   "category": "데이터베이스",
   "importance": "하",
@@ -24138,7 +24703,7 @@
   ]
  },
  {
-  "id": "sn-435",
+  "id": "sn-442",
   "title": "데이터 전처리",
   "category": "데이터베이스",
   "importance": "중",
@@ -24177,7 +24742,7 @@
   ]
  },
  {
-  "id": "sn-436",
+  "id": "sn-443",
   "title": "데이터 클렌징(Cleansing)",
   "category": "데이터베이스",
   "importance": "중",
@@ -24228,7 +24793,7 @@
   ]
  },
  {
-  "id": "sn-437",
+  "id": "sn-444",
   "title": "데이터 프로파일링(Data Profiling)",
   "category": "데이터베이스",
   "importance": "중",
@@ -24294,7 +24859,7 @@
   ]
  },
  {
-  "id": "sn-438",
+  "id": "sn-445",
   "title": "데이터 분석 거버넌스(Data Analytics Governance)",
   "category": "데이터베이스",
   "importance": "하",
@@ -24349,7 +24914,7 @@
   ]
  },
  {
-  "id": "sn-439",
+  "id": "sn-446",
   "title": "데이터 분석 준비도와 데이터 분석 성숙도",
   "category": "데이터베이스",
   "importance": "중",
@@ -24413,7 +24978,7 @@
   ]
  },
  {
-  "id": "sn-440",
+  "id": "sn-447",
   "title": "데이터 마이닝 방법론",
   "category": "데이터베이스",
   "importance": "중",
@@ -24471,7 +25036,7 @@
   ]
  },
  {
-  "id": "sn-441",
+  "id": "sn-448",
   "title": "탐색적 데이터 분석과 확증적 데이터 분석",
   "category": "데이터베이스",
   "importance": "하",
@@ -24508,7 +25073,7 @@
   ]
  },
  {
-  "id": "sn-442",
+  "id": "sn-449",
   "title": "정형/비정형 데이터 마이닝",
   "category": "데이터베이스",
   "importance": "상",
@@ -24572,7 +25137,7 @@
   ]
  },
  {
-  "id": "sn-443",
+  "id": "sn-450",
   "title": "데이터 랭글링(Data Wrangling)",
   "category": "데이터베이스",
   "importance": "하",
@@ -24617,7 +25182,7 @@
   ]
  },
  {
-  "id": "sn-444",
+  "id": "sn-451",
   "title": "데이터 시각화",
   "category": "데이터베이스",
   "importance": "중",
@@ -24685,7 +25250,7 @@
   ]
  },
  {
-  "id": "sn-445",
+  "id": "sn-452",
   "title": "빅데이터 시각화(Visualization)",
   "category": "데이터베이스",
   "importance": "상",
@@ -24742,7 +25307,7 @@
   ]
  },
  {
-  "id": "sn-446",
+  "id": "sn-453",
   "title": "데이터(웨어하우스, 레이크, 패브릭, 메시)",
   "category": "데이터베이스",
   "importance": "중",
@@ -24783,7 +25348,7 @@
   ]
  },
  {
-  "id": "sn-447",
+  "id": "sn-454",
   "title": "데이터패브릭(Data Fabric)",
   "category": "데이터베이스",
   "importance": "중",
@@ -24828,7 +25393,7 @@
   ]
  },
  {
-  "id": "sn-448",
+  "id": "sn-455",
   "title": "데이터 메시(Data Mesh)",
   "category": "데이터베이스",
   "importance": "중",
@@ -24885,7 +25450,7 @@
   ]
  },
  {
-  "id": "sn-449",
+  "id": "sn-456",
   "title": "데이터 가상화(Data Virtualization)",
   "category": "데이터베이스",
   "importance": "상",
@@ -24929,7 +25494,7 @@
   ]
  },
  {
-  "id": "sn-450",
+  "id": "sn-457",
   "title": "데이터 레이크하우스(Data Lakehouse)",
   "category": "데이터베이스",
   "importance": "중",
@@ -24983,7 +25548,7 @@
   ]
  },
  {
-  "id": "sn-451",
+  "id": "sn-458",
   "title": "아파치 카프카(Apache Kafka)",
   "category": "데이터베이스",
   "importance": "중",
@@ -25037,7 +25602,7 @@
   ]
  },
  {
-  "id": "sn-452",
+  "id": "sn-459",
   "title": "공공데이터 예방적 품질관리 진단 가이드",
   "category": "데이터베이스",
   "importance": "하",
@@ -25087,7 +25652,7 @@
   ]
  },
  {
-  "id": "sn-453",
+  "id": "sn-460",
   "title": "공공데이터 품질인증 매뉴얼(2025.07.)",
   "category": "데이터베이스",
   "importance": "중",
@@ -25138,7 +25703,7 @@
   ]
  },
  {
-  "id": "sn-454",
+  "id": "sn-461",
   "title": "공공기관 데이터베이스 표준화지침(2023년 4월 개정 고시)",
   "category": "데이터베이스",
   "importance": "하",
@@ -25207,7 +25772,7 @@
   ]
  },
  {
-  "id": "sn-455",
+  "id": "sn-462",
   "title": "데이터 품질인증 가이드라인 - DQ인증 (2025.02.26)",
   "category": "데이터베이스",
   "importance": "상",
@@ -25281,7 +25846,7 @@
   ]
  },
  {
-  "id": "sn-456",
+  "id": "sn-463",
   "title": "데이터 가치 평가",
   "category": "데이터베이스",
   "importance": "중",
@@ -25341,7 +25906,7 @@
   ]
  },
  {
-  "id": "sn-457",
+  "id": "sn-464",
   "title": "메타 데이터와 데이터 카탈로그",
   "category": "데이터베이스",
   "importance": "중",
@@ -25409,7 +25974,7 @@
   ]
  },
  {
-  "id": "sn-458",
+  "id": "sn-465",
   "title": "ISO/IEC 11179",
   "category": "데이터베이스",
   "importance": "하",
@@ -25471,7 +26036,7 @@
   ]
  },
  {
-  "id": "sn-459",
+  "id": "sn-466",
   "title": "데이터 리니지",
   "category": "데이터베이스",
   "importance": "중",
@@ -25535,7 +26100,7 @@
   ]
  },
  {
-  "id": "sn-460",
+  "id": "sn-467",
   "title": "DaaP(Data as a product)",
   "category": "데이터베이스",
   "importance": "중",
@@ -25602,7 +26167,7 @@
   ]
  },
  {
-  "id": "sn-461",
+  "id": "sn-468",
   "title": "한국형 데이터 스페이스(K-Data Space)",
   "category": "데이터베이스",
   "importance": "중",
@@ -25671,7 +26236,7 @@
   ]
  },
  {
-  "id": "sn-462",
+  "id": "sn-469",
   "title": "데이터 파운드리(Data Foundry)",
   "category": "데이터베이스",
   "importance": "중",
@@ -25737,7 +26302,7 @@
   ]
  },
  {
-  "id": "sn-463",
+  "id": "sn-470",
   "title": "데이터 상호운용성과 데이터 이동권",
   "category": "데이터베이스",
   "importance": "중",
@@ -25807,7 +26372,7 @@
   ]
  },
  {
-  "id": "sn-464",
+  "id": "sn-471",
   "title": "연관성 분석(association analysis) - 데이터마이닝",
   "category": "데이터베이스",
   "importance": "상",
@@ -25857,7 +26422,7 @@
   ]
  },
  {
-  "id": "sn-465",
+  "id": "sn-472",
   "title": "Apriori 알고리즘",
   "category": "데이터베이스",
   "importance": "하",
@@ -25896,7 +26461,7 @@
   ]
  },
  {
-  "id": "sn-466",
+  "id": "sn-473",
   "title": "DHP(Direct Hashing & Pruning) 알고리즘",
   "category": "데이터베이스",
   "importance": "하",
@@ -25933,7 +26498,7 @@
   ]
  },
  {
-  "id": "sn-467",
+  "id": "sn-474",
   "title": "FP(Frequent Pattern)-Growth 알고리즘",
   "category": "데이터베이스",
   "importance": "하",
@@ -25972,7 +26537,7 @@
   ]
  },
  {
-  "id": "sn-468",
+  "id": "sn-475",
   "title": "낙관적 검증(Validation) 기법",
   "category": "데이터베이스",
   "importance": "하",
@@ -26021,7 +26586,7 @@
   ]
  },
  {
-  "id": "sn-469",
+  "id": "sn-476",
   "title": "MVCC(다중 버전 동시성 제어) 2가지 유형",
   "category": "데이터베이스",
   "importance": "하",
@@ -26077,7 +26642,7 @@
   ]
  },
  {
-  "id": "sn-470",
+  "id": "sn-477",
   "title": "기술 부채(Technical Debt)",
   "category": "경영전략",
   "importance": "중",
@@ -26135,7 +26700,7 @@
   ]
  },
  {
-  "id": "sn-471",
+  "id": "sn-478",
   "title": "ITIL(IT Infrastructure Library) 4.0",
   "category": "경영전략",
   "importance": "상",
@@ -26196,7 +26761,7 @@
   ]
  },
  {
-  "id": "sn-472",
+  "id": "sn-479",
   "title": "ITSM(Information Technology Service Management)",
   "category": "경영전략",
   "importance": "중",
@@ -26273,7 +26838,7 @@
   ]
  },
  {
-  "id": "sn-473",
+  "id": "sn-480",
   "title": "서비스 수준 관리 (SLM, Service Level Management)",
   "category": "경영전략",
   "importance": "중",
@@ -26327,7 +26892,7 @@
   ]
  },
  {
-  "id": "sn-474",
+  "id": "sn-481",
   "title": "BCP (Business Continuity Planning)",
   "category": "경영전략",
   "importance": "중",
@@ -26382,7 +26947,7 @@
   ]
  },
  {
-  "id": "sn-475",
+  "id": "sn-482",
   "title": "BIA (Business Impact Analysis)",
   "category": "경영전략",
   "importance": "중",
@@ -26452,7 +27017,7 @@
   ]
  },
  {
-  "id": "sn-476",
+  "id": "sn-483",
   "title": "BCP 지표 중 MBCO, MTPD, MAO",
   "category": "경영전략",
   "importance": "하",
@@ -26515,7 +27080,7 @@
   ]
  },
  {
-  "id": "sn-477",
+  "id": "sn-484",
   "title": "DRS (Disaster Recovery System)",
   "category": "경영전략",
   "importance": "중",
@@ -26583,7 +27148,7 @@
   ]
  },
  {
-  "id": "sn-478",
+  "id": "sn-485",
   "title": "DRaaS(Disaster Recovery as a Service)",
   "category": "경영전략",
   "importance": "중",
@@ -26630,7 +27195,7 @@
   ]
  },
  {
-  "id": "sn-479",
+  "id": "sn-486",
   "title": "ISO 22301",
   "category": "경영전략",
   "importance": "중",
@@ -26686,7 +27251,7 @@
   ]
  },
  {
-  "id": "sn-480",
+  "id": "sn-487",
   "title": "디지털 안전 3법",
   "category": "경영전략",
   "importance": "하",
@@ -26728,7 +27293,7 @@
   ]
  },
  {
-  "id": "sn-481",
+  "id": "sn-488",
   "title": "정보시스템 등급제",
   "category": "경영전략",
   "importance": "중",
@@ -26800,7 +27365,7 @@
   ]
  },
  {
-  "id": "sn-482",
+  "id": "sn-489",
   "title": "IT 거버넌스(IT-Governance)",
   "category": "경영전략",
   "importance": "중",
@@ -26863,7 +27428,7 @@
   ]
  },
  {
-  "id": "sn-483",
+  "id": "sn-490",
   "title": "ISO 38500:2024",
   "category": "경영전략",
   "importance": "중",
@@ -26919,7 +27484,7 @@
   ]
  },
  {
-  "id": "sn-484",
+  "id": "sn-491",
   "title": "IT-Compliance",
   "category": "경영전략",
   "importance": "하",
@@ -26980,7 +27545,7 @@
   ]
  },
  {
-  "id": "sn-485",
+  "id": "sn-492",
   "title": "환경분석",
   "category": "경영전략",
   "importance": "상",
@@ -27032,7 +27597,7 @@
   ]
  },
  {
-  "id": "sn-486",
+  "id": "sn-493",
   "title": "가치사슬(Value Chain)",
   "category": "경영전략",
   "importance": "하",
@@ -27079,7 +27644,7 @@
   ]
  },
  {
-  "id": "sn-487",
+  "id": "sn-494",
   "title": "BCG Matrix",
   "category": "경영전략",
   "importance": "하",
@@ -27129,7 +27694,7 @@
   ]
  },
  {
-  "id": "sn-488",
+  "id": "sn-495",
   "title": "Ansoff Matrix",
   "category": "경영전략",
   "importance": "하",
@@ -27172,7 +27737,7 @@
   ]
  },
  {
-  "id": "sn-489",
+  "id": "sn-496",
   "title": "PDCA(Plan-Do-Check-Act, Deming Cycle)",
   "category": "경영전략",
   "importance": "하",
@@ -27211,7 +27776,7 @@
   ]
  },
  {
-  "id": "sn-490",
+  "id": "sn-497",
   "title": "MECE와 LISS",
   "category": "경영전략",
   "importance": "하",
@@ -27258,7 +27823,7 @@
   ]
  },
  {
-  "id": "sn-491",
+  "id": "sn-498",
   "title": "ISP 및 ISMP 수립 공통가이드 9판(2025.05)",
   "category": "경영전략",
   "importance": "상",
@@ -27324,7 +27889,7 @@
   ]
  },
  {
-  "id": "sn-492",
+  "id": "sn-499",
   "title": "ISP (Information Strategy Planning)",
   "category": "경영전략",
   "importance": "중",
@@ -27376,7 +27941,7 @@
   ]
  },
  {
-  "id": "sn-493",
+  "id": "sn-500",
   "title": "ISMP (Information System Master Plan)",
   "category": "경영전략",
   "importance": "중",
@@ -27439,7 +28004,7 @@
   ]
  },
  {
-  "id": "sn-494",
+  "id": "sn-501",
   "title": "정보시스템 하드웨어 규모산정 지침",
   "category": "경영전략",
   "importance": "상",
@@ -27503,7 +28068,7 @@
   ]
  },
  {
-  "id": "sn-495",
+  "id": "sn-502",
   "title": "TRL(Technology Readiness Level)",
   "category": "경영전략",
   "importance": "하",
@@ -27562,7 +28127,7 @@
   ]
  },
  {
-  "id": "sn-496",
+  "id": "sn-503",
   "title": "기술수용 주기(Technology Adoption Life Cycle)",
   "category": "경영전략",
   "importance": "하",
@@ -27619,7 +28184,7 @@
   ]
  },
  {
-  "id": "sn-497",
+  "id": "sn-504",
   "title": "IT 투자성과 평가",
   "category": "경영전략",
   "importance": "상",
@@ -27681,7 +28246,7 @@
   ]
  },
  {
-  "id": "sn-498",
+  "id": "sn-505",
   "title": "기술 가치 평가",
   "category": "경영전략",
   "importance": "중",
@@ -27739,7 +28304,7 @@
   ]
  },
  {
-  "id": "sn-499",
+  "id": "sn-506",
   "title": "정보화 투자관리 가이드",
   "category": "경영전략",
   "importance": "상",
@@ -27813,7 +28378,7 @@
   ]
  },
  {
-  "id": "sn-500",
+  "id": "sn-507",
   "title": "지식재산권",
   "category": "경영전략",
   "importance": "하",
@@ -27864,7 +28429,7 @@
   ]
  },
  {
-  "id": "sn-501",
+  "id": "sn-508",
   "title": "OKR",
   "category": "경영전략",
   "importance": "하",
@@ -27929,7 +28494,7 @@
   ]
  },
  {
-  "id": "sn-502",
+  "id": "sn-509",
   "title": "BSC (Balanced Scorecard), IT-BSC (IT-Balanced Scorecard)",
   "category": "경영전략",
   "importance": "하",
@@ -27976,7 +28541,7 @@
   ]
  },
  {
-  "id": "sn-503",
+  "id": "sn-510",
   "title": "ESG 경영",
   "category": "경영전략",
   "importance": "하",
@@ -28037,7 +28602,7 @@
   ]
  },
  {
-  "id": "sn-504",
+  "id": "sn-511",
   "title": "디자인 씽킹(Design Thinking)",
   "category": "경영전략",
   "importance": "하",
@@ -28086,7 +28651,7 @@
   ]
  },
  {
-  "id": "sn-505",
+  "id": "sn-512",
   "title": "서비타이제이션(Servitization)",
   "category": "경영전략",
   "importance": "하",
@@ -28122,7 +28687,7 @@
   ]
  },
  {
-  "id": "sn-506",
+  "id": "sn-513",
   "title": "프로토콜 경제(Protocol Economy)",
   "category": "경영전략",
   "importance": "하",
@@ -28161,7 +28726,7 @@
   ]
  },
  {
-  "id": "sn-507",
+  "id": "sn-514",
   "title": "의도 경제(Intention Economy)",
   "category": "경영전략",
   "importance": "하",
@@ -28214,7 +28779,7 @@
   ]
  },
  {
-  "id": "sn-508",
+  "id": "sn-515",
   "title": "그로스 해킹(Growth hacking)",
   "category": "경영전략",
   "importance": "하",
@@ -28265,7 +28830,7 @@
   ]
  },
  {
-  "id": "sn-509",
+  "id": "sn-516",
   "title": "시빅 해킹(Civic Hacking)",
   "category": "경영전략",
   "importance": "하",
@@ -28318,7 +28883,7 @@
   ]
  },
  {
-  "id": "sn-510",
+  "id": "sn-517",
   "title": "리빙랩(Living Lab), S.O.S랩",
   "category": "경영전략",
   "importance": "하",
@@ -28381,7 +28946,7 @@
   ]
  },
  {
-  "id": "sn-511",
+  "id": "sn-518",
   "title": "암호화(Encryption)",
   "category": "보안",
   "importance": "중",
@@ -28442,7 +29007,7 @@
   ]
  },
  {
-  "id": "sn-512",
+  "id": "sn-519",
   "title": "Shannon의 암호 설계 원칙",
   "category": "보안",
   "importance": "중",
@@ -28498,7 +29063,7 @@
   ]
  },
  {
-  "id": "sn-513",
+  "id": "sn-520",
   "title": "해시 함수의 안전성",
   "category": "보안",
   "importance": "상",
@@ -28546,7 +29111,7 @@
   ]
  },
  {
-  "id": "sn-514",
+  "id": "sn-521",
   "title": "해시 솔트(Salt)와 키 스트레칭(Key Stretching)",
   "category": "보안",
   "importance": "상",
@@ -28611,7 +29176,7 @@
   ]
  },
  {
-  "id": "sn-515",
+  "id": "sn-522",
   "title": "디피-헬만 알고리즘(Diffie-Hellman Algorithm)",
   "category": "보안",
   "importance": "중",
@@ -28651,7 +29216,7 @@
   ]
  },
  {
-  "id": "sn-516",
+  "id": "sn-523",
   "title": "블록 암호화(Block Cipher)",
   "category": "보안",
   "importance": "중",
@@ -28707,7 +29272,7 @@
   ]
  },
  {
-  "id": "sn-517",
+  "id": "sn-524",
   "title": "암호학적 보안 강도(Security Strength)",
   "category": "보안",
   "importance": "하",
@@ -28777,7 +29342,7 @@
   ]
  },
  {
-  "id": "sn-518",
+  "id": "sn-525",
   "title": "동형 암호(Homomorphic Encryption)",
   "category": "보안",
   "importance": "하",
@@ -28831,7 +29396,7 @@
   ]
  },
  {
-  "id": "sn-519",
+  "id": "sn-526",
   "title": "암호 분석 공격(Cryptanalysis Attacks) 기법",
   "category": "보안",
   "importance": "중",
@@ -28880,7 +29445,7 @@
   ]
  },
  {
-  "id": "sn-520",
+  "id": "sn-527",
   "title": "양자 암호(Quantum Cryptography)",
   "category": "보안",
   "importance": "상",
@@ -28948,7 +29513,7 @@
   ]
  },
  {
-  "id": "sn-521",
+  "id": "sn-528",
   "title": "포스트 양자 암호(Post-Quantum Cryptography)",
   "category": "보안",
   "importance": "상",
@@ -29009,7 +29574,7 @@
   ]
  },
  {
-  "id": "sn-522",
+  "id": "sn-529",
   "title": "딥보이스(Deep Voice) 피싱",
   "category": "보안",
   "importance": "중",
@@ -29068,7 +29633,7 @@
   ]
  },
  {
-  "id": "sn-523",
+  "id": "sn-530",
   "title": "OWASP Top 10 for LLM Application 2025",
   "category": "보안",
   "importance": "중",
@@ -29132,7 +29697,7 @@
   ]
  },
  {
-  "id": "sn-524",
+  "id": "sn-531",
   "title": "사이버전(Cyber Warfare)",
   "category": "보안",
   "importance": "중",
@@ -29187,7 +29752,7 @@
   ]
  },
  {
-  "id": "sn-525",
+  "id": "sn-532",
   "title": "APT(Advanced Persistent Threat) 공격",
   "category": "보안",
   "importance": "하",
@@ -29240,7 +29805,79 @@
   ]
  },
  {
-  "id": "sn-526",
+  "id": "sn-533",
+  "title": "AiTM(Adversary-in-the-Middle)",
+  "category": "보안",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "가짜 로그인 페이지가 **진짜 사이트와 실시간으로 이어져** 로그인은 성공시키되 **세션 쿠키**를 빼돌려 **MFA를 무력화**하는 공격",
+  "defShort": "진짜 사이트와 실시간 이어져 세션 쿠키를 빼돌려 MFA를 무력화하는 공격",
+  "memo": "공격 구조: 사용자(피해자) ⇄ 중계 서버(Reverse Proxy) ⇄ 정상 서비스(로그인·MFA) — 사용자가 ID·PW, MFA를 보내고 가짜 화면을 받음, 중계 서버가 실시간 중계하고 세션 쿠키를 받음 → 공격자(쿠키 탈취) → 정상 서비스에 MFA 없이 로그인 / 피싱 메일로 가짜 로그인 페이지 유도",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "Reverse Proxy",
+     "MFA 우회",
+     "세션 쿠키",
+     "토큰 탈취",
+     "FIDO2",
+     "패스키",
+     "조건부 액세스",
+     "PhaaS",
+     "BEC",
+     "SIEM·SOAR"
+    ]
+   },
+   {
+    "label": "공격 절차",
+    "mnemonic": "",
+    "keywords": [
+     "유인",
+     "인증 중계",
+     "세션 탈취",
+     "계정 접근",
+     "악용"
+    ]
+   },
+   {
+    "label": "공격 단계별 대응 방안",
+    "mnemonic": "",
+    "keywords": [
+     "유인 차단",
+     "인증 강화",
+     "세션 보호",
+     "이상 탐지"
+    ]
+   },
+   {
+    "label": "기존 MitM과 비교",
+    "mnemonic": "",
+    "keywords": [
+     "목적",
+     "위치",
+     "암호화",
+     "MFA"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "Reverse Proxy",
+   "MFA 우회",
+   "세션 쿠키",
+   "토큰 탈취",
+   "FIDO2",
+   "패스키",
+   "조건부 액세스",
+   "PhaaS",
+   "BEC",
+   "SIEM·SOAR"
+  ]
+ },
+ {
+  "id": "sn-534",
   "title": "스니핑(Sniffing) & 스푸핑(Spoofing)",
   "category": "보안",
   "importance": "하",
@@ -29298,7 +29935,7 @@
   ]
  },
  {
-  "id": "sn-527",
+  "id": "sn-535",
   "title": "BPF(Berkeley Packet Filter) Door",
   "category": "보안",
   "importance": "하",
@@ -29351,7 +29988,7 @@
   ]
  },
  {
-  "id": "sn-528",
+  "id": "sn-536",
   "title": "부채널 공격(Side Channel Attack)",
   "category": "보안",
   "importance": "하",
@@ -29402,7 +30039,7 @@
   ]
  },
  {
-  "id": "sn-529",
+  "id": "sn-537",
   "title": "드라이브 바이 다운로드(Drive By Download)",
   "category": "보안",
   "importance": "중",
@@ -29456,7 +30093,7 @@
   ]
  },
  {
-  "id": "sn-530",
+  "id": "sn-538",
   "title": "공급망 공격(Supply Chain Attack)",
   "category": "보안",
   "importance": "상",
@@ -29510,7 +30147,91 @@
   ]
  },
  {
-  "id": "sn-531",
+  "id": "sn-539",
+  "title": "SLSA(Supply-chain Levels for Software Artifacts)",
+  "category": "보안",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "SW가 **믿을 수 있는 과정**으로 만들어졌는지 **등급(Level)**으로 확인하게 해 주는 **공급망 보안 프레임워크**",
+  "defShort": "믿을 수 있는 과정의 SW인지 등급으로 확인하는 공급망 보안 프레임워크",
+  "memo": "개념도: 소스(Git 저장소, × 코드 변조) → 빌드(신뢰 플랫폼, × 빌드 서버 침해) → 패키지(저장소 배포, × 패키지 바꿔치기) → 사용자(검증 후 사용) / 빌드가 Provenance(출처 증명: 누가·무엇으로·어떻게 빌드)를 생성·서명 → 사용자가 검증",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "공급망 보안",
+     "Provenance",
+     "무결성",
+     "출처 검증",
+     "Build L1~L3",
+     "서명",
+     "격리 빌드",
+     "OpenSSF",
+     "SBOM",
+     "Sigstore",
+     "CI/CD"
+    ]
+   },
+   {
+    "label": "Build 트랙 보안 수준",
+    "mnemonic": "",
+    "keywords": [
+     "L0",
+     "L1",
+     "L2",
+     "L3"
+    ]
+   },
+   {
+    "label": "공급망 공격별 SLSA의 역할",
+    "mnemonic": "",
+    "keywords": [
+     "소스",
+     "빌드",
+     "배포",
+     "사용",
+     "사고 후"
+    ]
+   },
+   {
+    "label": "Source 트랙 보안 수준 (v1.2)",
+    "mnemonic": "",
+    "keywords": [
+     "L1",
+     "L2",
+     "L3",
+     "L4"
+    ]
+   },
+   {
+    "label": "SLSA와 SBOM 비교",
+    "mnemonic": "",
+    "keywords": [
+     "관점",
+     "산출물",
+     "효과",
+     "도구"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "공급망 보안",
+   "Provenance",
+   "무결성",
+   "출처 검증",
+   "Build L1~L3",
+   "서명",
+   "격리 빌드",
+   "OpenSSF",
+   "SBOM",
+   "Sigstore",
+   "CI/CD"
+  ]
+ },
+ {
+  "id": "sn-540",
   "title": "DoS(Denial of Service)",
   "category": "보안",
   "importance": "하",
@@ -29576,7 +30297,7 @@
   ]
  },
  {
-  "id": "sn-532",
+  "id": "sn-541",
   "title": "DRDoS(Distributed Reflection DoS)",
   "category": "보안",
   "importance": "하",
@@ -29650,7 +30371,7 @@
   ]
  },
  {
-  "id": "sn-533",
+  "id": "sn-542",
   "title": "RaaS(Ransomware as a Service)",
   "category": "보안",
   "importance": "하",
@@ -29696,7 +30417,7 @@
   ]
  },
  {
-  "id": "sn-534",
+  "id": "sn-543",
   "title": "루트킷(Rootkit)",
   "category": "보안",
   "importance": "중",
@@ -29753,7 +30474,7 @@
   ]
  },
  {
-  "id": "sn-535",
+  "id": "sn-544",
   "title": "OWASP Top 10:2021",
   "category": "보안",
   "importance": "중",
@@ -29810,7 +30531,7 @@
   ]
  },
  {
-  "id": "sn-536",
+  "id": "sn-545",
   "title": "OWASP Top 10:2025",
   "category": "보안",
   "importance": "하",
@@ -29867,7 +30588,7 @@
   ]
  },
  {
-  "id": "sn-537",
+  "id": "sn-546",
   "title": "시큐어 코딩(Secure Coding)",
   "category": "보안",
   "importance": "상",
@@ -29929,7 +30650,7 @@
   ]
  },
  {
-  "id": "sn-538",
+  "id": "sn-547",
   "title": "SSRF(Server-Side Request Forgery)",
   "category": "보안",
   "importance": "상",
@@ -29992,7 +30713,7 @@
   ]
  },
  {
-  "id": "sn-539",
+  "id": "sn-548",
   "title": "SW난독화",
   "category": "보안",
   "importance": "하",
@@ -30044,7 +30765,7 @@
   ]
  },
  {
-  "id": "sn-540",
+  "id": "sn-549",
   "title": "DevSecOps",
   "category": "보안",
   "importance": "상",
@@ -30099,7 +30820,7 @@
   ]
  },
  {
-  "id": "sn-541",
+  "id": "sn-550",
   "title": "개인정보보호 중심 설계(Privacy by Design)",
   "category": "보안",
   "importance": "상",
@@ -30165,7 +30886,7 @@
   ]
  },
  {
-  "id": "sn-542",
+  "id": "sn-551",
   "title": "PbD(Privacy by Design) 인증제도",
   "category": "보안",
   "importance": "중",
@@ -30218,7 +30939,7 @@
   ]
  },
  {
-  "id": "sn-543",
+  "id": "sn-552",
   "title": "가명처리(Pseudonymization) 기법",
   "category": "보안",
   "importance": "상",
@@ -30287,7 +31008,7 @@
   ]
  },
  {
-  "id": "sn-544",
+  "id": "sn-553",
   "title": "가명정보 처리 가이드라인",
   "category": "보안",
   "importance": "중",
@@ -30371,7 +31092,7 @@
   ]
  },
  {
-  "id": "sn-545",
+  "id": "sn-554",
   "title": "Secure Software Development Framework(SSDF)",
   "category": "보안",
   "importance": "중",
@@ -30410,7 +31131,7 @@
   ]
  },
  {
-  "id": "sn-546",
+  "id": "sn-555",
   "title": "DNS 싱크홀(Sinkhole)",
   "category": "보안",
   "importance": "하",
@@ -30449,7 +31170,7 @@
   ]
  },
  {
-  "id": "sn-547",
+  "id": "sn-556",
   "title": "DNSSEC(Domain Name System Security Extension)",
   "category": "보안",
   "importance": "중",
@@ -30501,7 +31222,7 @@
   ]
  },
  {
-  "id": "sn-548",
+  "id": "sn-557",
   "title": "IPSec",
   "category": "보안",
   "importance": "중",
@@ -30560,7 +31281,7 @@
   ]
  },
  {
-  "id": "sn-549",
+  "id": "sn-558",
   "title": "TLS/SSL(Secure Socket Layer)",
   "category": "보안",
   "importance": "상",
@@ -30610,7 +31331,7 @@
   ]
  },
  {
-  "id": "sn-550",
+  "id": "sn-559",
   "title": "VPN(Virtual Private Network)",
   "category": "보안",
   "importance": "중",
@@ -30676,7 +31397,7 @@
   ]
  },
  {
-  "id": "sn-551",
+  "id": "sn-560",
   "title": "CWPP(Cloud Workload Protection Platform) & CSPM(Cloud Security Posture Management)",
   "category": "보안",
   "importance": "중",
@@ -30725,7 +31446,7 @@
   ]
  },
  {
-  "id": "sn-552",
+  "id": "sn-561",
   "title": "SASE(Secure Access Service Edge)",
   "category": "보안",
   "importance": "중",
@@ -30765,7 +31486,7 @@
   ]
  },
  {
-  "id": "sn-553",
+  "id": "sn-562",
   "title": "SECaaS(Security as a Service)",
   "category": "보안",
   "importance": "중",
@@ -30812,7 +31533,7 @@
   ]
  },
  {
-  "id": "sn-554",
+  "id": "sn-563",
   "title": "이중 서명(Dual Signature)",
   "category": "보안",
   "importance": "상",
@@ -30873,7 +31594,7 @@
   ]
  },
  {
-  "id": "sn-555",
+  "id": "sn-564",
   "title": "다중 서명(Multi Signature)",
   "category": "보안",
   "importance": "중",
@@ -30939,7 +31660,7 @@
   ]
  },
  {
-  "id": "sn-556",
+  "id": "sn-565",
   "title": "간편인증 인터페이스 가이드라인",
   "category": "보안",
   "importance": "중",
@@ -30987,7 +31708,7 @@
   ]
  },
  {
-  "id": "sn-557",
+  "id": "sn-566",
   "title": "전자봉투(Digital Envelope)",
   "category": "보안",
   "importance": "상",
@@ -31045,7 +31766,7 @@
   ]
  },
  {
-  "id": "sn-558",
+  "id": "sn-567",
   "title": "DRM(Digital Right Management)",
   "category": "보안",
   "importance": "하",
@@ -31098,7 +31819,7 @@
   ]
  },
  {
-  "id": "sn-559",
+  "id": "sn-568",
   "title": "디지털 워터마킹(Digital Watermarking)",
   "category": "보안",
   "importance": "하",
@@ -31159,7 +31880,7 @@
   ]
  },
  {
-  "id": "sn-560",
+  "id": "sn-569",
   "title": "핑거프린팅(Fingerprinting)",
   "category": "보안",
   "importance": "하",
@@ -31211,7 +31932,7 @@
   ]
  },
  {
-  "id": "sn-561",
+  "id": "sn-570",
   "title": "생체 인증(텔레바이오 인증)",
   "category": "보안",
   "importance": "중",
@@ -31273,7 +31994,7 @@
   ]
  },
  {
-  "id": "sn-562",
+  "id": "sn-571",
   "title": "생체정보 보호 안내서(24.12)",
   "category": "보안",
   "importance": "중",
@@ -31354,7 +32075,7 @@
   ]
  },
  {
-  "id": "sn-563",
+  "id": "sn-572",
   "title": "생성형 AI 개발·활용을 위한 개인정보 처리 안내서",
   "category": "보안",
   "importance": "중",
@@ -31440,7 +32161,7 @@
   ]
  },
  {
-  "id": "sn-564",
+  "id": "sn-573",
   "title": "OAuth(Open Authorize) 2.0",
   "category": "보안",
   "importance": "중",
@@ -31499,7 +32220,7 @@
   ]
  },
  {
-  "id": "sn-565",
+  "id": "sn-574",
   "title": "패스키(Passkey)",
   "category": "보안",
   "importance": "상",
@@ -31540,7 +32261,7 @@
   ]
  },
  {
-  "id": "sn-566",
+  "id": "sn-575",
   "title": "공격 표면 관리(Attack Surface Management)",
   "category": "보안",
   "importance": "상",
@@ -31589,7 +32310,7 @@
   ]
  },
  {
-  "id": "sn-567",
+  "id": "sn-576",
   "title": "차세대 SIEM(Security Information and Event Management)",
   "category": "보안",
   "importance": "중",
@@ -31645,7 +32366,7 @@
   ]
  },
  {
-  "id": "sn-568",
+  "id": "sn-577",
   "title": "위협 헌팅(Threat Hunting)",
   "category": "보안",
   "importance": "중",
@@ -31696,7 +32417,7 @@
   ]
  },
  {
-  "id": "sn-569",
+  "id": "sn-578",
   "title": "위협 모델링(Threat Modeling)",
   "category": "보안",
   "importance": "중",
@@ -31752,7 +32473,7 @@
   ]
  },
  {
-  "id": "sn-570",
+  "id": "sn-579",
   "title": "WAAP(Web Application and API Protection)",
   "category": "보안",
   "importance": "중",
@@ -31812,7 +32533,7 @@
   ]
  },
  {
-  "id": "sn-571",
+  "id": "sn-580",
   "title": "EDR(Endpoint Detection and Response)",
   "category": "보안",
   "importance": "중",
@@ -31853,7 +32574,7 @@
   ]
  },
  {
-  "id": "sn-572",
+  "id": "sn-581",
   "title": "XDR(eXtended Detection Response)",
   "category": "보안",
   "importance": "중",
@@ -31911,7 +32632,7 @@
   ]
  },
  {
-  "id": "sn-573",
+  "id": "sn-582",
   "title": "DMARC(Domain-based Message Authentication, Reporting and Conformance)",
   "category": "보안",
   "importance": "하",
@@ -31961,7 +32682,7 @@
   ]
  },
  {
-  "id": "sn-574",
+  "id": "sn-583",
   "title": "사이버 디셉션(Cyber Deception)",
   "category": "보안",
   "importance": "중",
@@ -32008,7 +32729,7 @@
   ]
  },
  {
-  "id": "sn-575",
+  "id": "sn-584",
   "title": "디지털 면역 시스템(DIS, Digital Immune System)",
   "category": "보안",
   "importance": "중",
@@ -32053,7 +32774,7 @@
   ]
  },
  {
-  "id": "sn-576",
+  "id": "sn-585",
   "title": "사이버 레질리언스(Cyber Resilience)",
   "category": "보안",
   "importance": "중",
@@ -32109,7 +32830,174 @@
   ]
  },
  {
-  "id": "sn-577",
+  "id": "sn-586",
+  "title": "범부처 정보보호 종합대책",
+  "category": "보안",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "잇단 해킹사고에 대응해 **관계부처 합동**으로 **즉시 실행할 단기 과제** 위주로 마련한 국가 정보보호 대책(2025.10.22.)",
+  "defShort": "관계부처 합동으로 즉시 실행할 단기 과제 위주로 마련한 정보보호 대책",
+  "memo": "추진 방향 그림: 목표 「국가 해킹 예방·대응력 강화」 아래 ① 점검·탐지 ② 소비자 중심 ③ 기반 강화 ④ 협력 강화 네 갈래",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "1,600여 개 점검",
+     "직권조사",
+     "징벌적 과징금",
+     "ISMS 현장심사",
+     "정보보호 공시",
+     "CEO 책임",
+     "CISO 권한",
+     "망분리 개선",
+     "PQC"
+    ]
+   },
+   {
+    "label": "방향별 주요 내용",
+    "mnemonic": "",
+    "keywords": [
+     "점검·상시 탐지",
+     "대응·재발 방지",
+     "기반 강화",
+     "협력 강화"
+    ]
+   },
+   {
+    "label": "추진 방향",
+    "mnemonic": "",
+    "keywords": [
+     "점검·탐지",
+     "소비자 중심",
+     "기반 강화",
+     "협력 강화"
+    ]
+   },
+   {
+    "label": "핵심 IT시스템 점검 대상 (1,600여 개)",
+    "mnemonic": "",
+    "keywords": [
+     "통신·플랫폼 등 ISMS 인증기업",
+     "공공기관 기반시설",
+     "금융업",
+     "중앙·지방 행정기관"
+    ]
+   },
+   {
+    "label": "추진 배경",
+    "mnemonic": "",
+    "keywords": [
+     "통신·금융·공공을 가리지 않는 연쇄 해킹으로 국민 불안 확산",
+     "사고 은폐·지연 신고 관행과 보안 투자 부족 개선 필요"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "1,600여 개 점검",
+   "직권조사",
+   "징벌적 과징금",
+   "ISMS 현장심사",
+   "정보보호 공시",
+   "CEO 책임",
+   "CISO 권한",
+   "망분리 개선",
+   "PQC"
+  ]
+ },
+ {
+  "id": "sn-587",
+  "title": "정보통신망법 개정(침해사고 대응)",
+  "category": "보안",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "대형 침해사고에 대응해 **예방 책임**, **정부 조사권**, **경제적 제재**, **피해구제**를 강화한 개정법(2026.10.1. 시행)",
+  "defShort": "예방 책임·정부 조사권·경제적 제재·피해구제를 강화한 침해사고 개정법",
+  "memo": "침해사고 대응체계: CISO(임원)가 이사회·CEO에 보고, 정보보호위원회·사고 대응 조직과 연결, 과기정통부·KISA(조사심의위원회)에 24시간 내 신고, 민관합동조사단과 조사 협조, 이용자에게 지체 없이 통지·구제",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "CISO 임원화",
+     "정보보호위원회",
+     "정보보호 수준 평가",
+     "ISMS 강화인증",
+     "침해사고조사심의위원회",
+     "24시간 신고",
+     "정황기반 조사",
+     "이행강제금",
+     "반복사고과징금 3%",
+     "이용자 통지",
+     "직권조사",
+     "대응 매뉴얼",
+     "피해구제"
+    ]
+   },
+   {
+    "label": "주요 개정 ① 예방·관리체계",
+    "mnemonic": "",
+    "keywords": [
+     "제45조의3",
+     "제45조의4",
+     "제45조의5",
+     "제47조의7"
+    ]
+   },
+   {
+    "label": "주요 개정 ② 대응·제재·구제",
+    "mnemonic": "",
+    "keywords": [
+     "제48조의2",
+     "제48조의3",
+     "제48조의4",
+     "제48조의7",
+     "제48조의8",
+     "제48조의9",
+     "제48조의10"
+    ]
+   },
+   {
+    "label": "사고 발생 시 시간대별 대응",
+    "mnemonic": "",
+    "keywords": [
+     "인지 즉시",
+     "24시간 이내",
+     "지체 없이",
+     "조사 기간",
+     "종료 이후"
+    ]
+   },
+   {
+    "label": "개정 배경",
+    "mnemonic": "",
+    "keywords": [
+     "대규모 사고 반복",
+     "조사 한계",
+     "책임·구제 미흡"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "CISO 임원화",
+   "정보보호위원회",
+   "정보보호 수준 평가",
+   "ISMS 강화인증",
+   "침해사고조사심의위원회",
+   "24시간 신고",
+   "정황기반 조사",
+   "이행강제금",
+   "반복사고과징금 3%",
+   "이용자 통지",
+   "직권조사",
+   "대응 매뉴얼",
+   "피해구제"
+  ]
+ },
+ {
+  "id": "sn-588",
   "title": "PEC(Privacy-Enhancing Computation)",
   "category": "보안",
   "importance": "상",
@@ -32159,7 +33047,7 @@
   ]
  },
  {
-  "id": "sn-578",
+  "id": "sn-589",
   "title": "영지식증명(Zero Knowledge Proof)",
   "category": "보안",
   "importance": "상",
@@ -32219,7 +33107,7 @@
   ]
  },
  {
-  "id": "sn-579",
+  "id": "sn-590",
   "title": "기밀컴퓨팅(Confidential Computing)",
   "category": "보안",
   "importance": "중",
@@ -32261,7 +33149,7 @@
   ]
  },
  {
-  "id": "sn-580",
+  "id": "sn-591",
   "title": "ISO 27017",
   "category": "보안",
   "importance": "하",
@@ -32308,7 +33196,7 @@
   ]
  },
  {
-  "id": "sn-581",
+  "id": "sn-592",
   "title": "개인정보 프라이버시 8원칙",
   "category": "보안",
   "importance": "상",
@@ -32375,7 +33263,7 @@
   ]
  },
  {
-  "id": "sn-582",
+  "id": "sn-593",
   "title": "개인정보 보호기술",
   "category": "보안",
   "importance": "상",
@@ -32432,7 +33320,7 @@
   ]
  },
  {
-  "id": "sn-583",
+  "id": "sn-594",
   "title": "위험분석 방법론 (ISO/IEC 13335-1, 위험분석 전략/평가)",
   "category": "보안",
   "importance": "중",
@@ -32483,7 +33371,7 @@
   ]
  },
  {
-  "id": "sn-584",
+  "id": "sn-595",
   "title": "IEC 62443",
   "category": "보안",
   "importance": "중",
@@ -32541,7 +33429,7 @@
   ]
  },
  {
-  "id": "sn-585",
+  "id": "sn-596",
   "title": "ISO 27018",
   "category": "보안",
   "importance": "하",
@@ -32608,7 +33496,7 @@
   ]
  },
  {
-  "id": "sn-586",
+  "id": "sn-597",
   "title": "차량 사이버 보안 국제 표준(ISO 21434)",
   "category": "보안",
   "importance": "상",
@@ -32677,7 +33565,7 @@
   ]
  },
  {
-  "id": "sn-587",
+  "id": "sn-598",
   "title": "ISO 27701",
   "category": "보안",
   "importance": "중",
@@ -32743,7 +33631,7 @@
   ]
  },
  {
-  "id": "sn-588",
+  "id": "sn-599",
   "title": "ISO/IEC 20889",
   "category": "보안",
   "importance": "중",
@@ -32805,7 +33693,7 @@
   ]
  },
  {
-  "id": "sn-589",
+  "id": "sn-600",
   "title": "전자증거개시제도(e-Discovery)",
   "category": "보안",
   "importance": "중",
@@ -32861,7 +33749,7 @@
   ]
  },
  {
-  "id": "sn-590",
+  "id": "sn-601",
   "title": "제로트러스트 가이드라인 2.0",
   "category": "보안",
   "importance": "상",
@@ -32934,7 +33822,7 @@
   ]
  },
  {
-  "id": "sn-591",
+  "id": "sn-602",
   "title": "SDP(Software Defined Perimeter)",
   "category": "보안",
   "importance": "상",
@@ -33010,7 +33898,7 @@
   ]
  },
  {
-  "id": "sn-592",
+  "id": "sn-603",
   "title": "접근 제어/접근 통제(Access Control)",
   "category": "보안",
   "importance": "중",
@@ -33104,7 +33992,7 @@
   ]
  },
  {
-  "id": "sn-593",
+  "id": "sn-604",
   "title": "접근 통제 모델",
   "category": "보안",
   "importance": "중",
@@ -33143,7 +34031,7 @@
   ]
  },
  {
-  "id": "sn-594",
+  "id": "sn-605",
   "title": "정보보호제품 평가·인증(CC 평가·인증) 제도",
   "category": "보안",
   "importance": "중",
@@ -33219,7 +34107,7 @@
   ]
  },
  {
-  "id": "sn-595",
+  "id": "sn-606",
   "title": "개인정보 영향평가(Privacy Impact Assessment)",
   "category": "보안",
   "importance": "중",
@@ -33272,7 +34160,7 @@
   ]
  },
  {
-  "id": "sn-596",
+  "id": "sn-607",
   "title": "정보보호 및 개인정보보호 관리체계 인증(ISMS-P)",
   "category": "보안",
   "importance": "상",
@@ -33317,7 +34205,7 @@
   ]
  },
  {
-  "id": "sn-597",
+  "id": "sn-608",
   "title": "정보보호 공시제도",
   "category": "보안",
   "importance": "상",
@@ -33380,7 +34268,7 @@
   ]
  },
  {
-  "id": "sn-598",
+  "id": "sn-609",
   "title": "사이버 보안 성숙도 모델 인증(CMMC, Cybersecurity Maturity Model Certification)",
   "category": "보안",
   "importance": "하",
@@ -33420,7 +34308,7 @@
   ]
  },
  {
-  "id": "sn-599",
+  "id": "sn-610",
   "title": "사이버 게놈(Cyber genome)",
   "category": "보안",
   "importance": "중",
@@ -33464,7 +34352,7 @@
   ]
  },
  {
-  "id": "sn-600",
+  "id": "sn-611",
   "title": "디지털 포렌식(Digital Forensic)",
   "category": "보안",
   "importance": "상",
@@ -33533,7 +34421,7 @@
   ]
  },
  {
-  "id": "sn-601",
+  "id": "sn-612",
   "title": "클라우드 포렌식(Cloud Forensic)",
   "category": "보안",
   "importance": "상",
@@ -33575,7 +34463,7 @@
   ]
  },
  {
-  "id": "sn-602",
+  "id": "sn-613",
   "title": "안티 포렌식(Anti-forensic)",
   "category": "보안",
   "importance": "상",
@@ -33638,7 +34526,7 @@
   ]
  },
  {
-  "id": "sn-603",
+  "id": "sn-614",
   "title": "블록체인 암호기술 가이드라인",
   "category": "보안",
   "importance": "중",
@@ -33702,7 +34590,7 @@
   ]
  },
  {
-  "id": "sn-604",
+  "id": "sn-615",
   "title": "자율주행 자동차 보안취약점 및 대응방안",
   "category": "보안",
   "importance": "상",
@@ -33795,7 +34683,7 @@
   ]
  },
  {
-  "id": "sn-605",
+  "id": "sn-616",
   "title": "스마트시티 보안취약점 및 대응방안",
   "category": "보안",
   "importance": "중",
@@ -33860,7 +34748,7 @@
   ]
  },
  {
-  "id": "sn-606",
+  "id": "sn-617",
   "title": "스마트팩토리 보안취약점 및 대응방안",
   "category": "보안",
   "importance": "상",
@@ -33937,7 +34825,7 @@
   ]
  },
  {
-  "id": "sn-607",
+  "id": "sn-618",
   "title": "클라우드 컴퓨팅 취약점, 대응기술",
   "category": "보안",
   "importance": "중",
@@ -34018,7 +34906,7 @@
   ]
  },
  {
-  "id": "sn-608",
+  "id": "sn-619",
   "title": "디지털 트윈(Digital Twin)의 보안 취약점 및 대응방안",
   "category": "보안",
   "importance": "상",
@@ -34072,7 +34960,7 @@
   ]
  },
  {
-  "id": "sn-609",
+  "id": "sn-620",
   "title": "국가 망 보안체계(N2SF)",
   "category": "보안",
   "importance": "상",
@@ -34133,7 +35021,7 @@
   ]
  },
  {
-  "id": "sn-610",
+  "id": "sn-621",
   "title": "AI 프라이버시 리스크 관리",
   "category": "보안",
   "importance": "중",
@@ -34191,7 +35079,7 @@
   ]
  },
  {
-  "id": "sn-611",
+  "id": "sn-622",
   "title": "AI Agent 보안위협",
   "category": "보안",
   "importance": "중",
@@ -34256,7 +35144,7 @@
   ]
  },
  {
-  "id": "sn-612",
+  "id": "sn-623",
   "title": "OWASP Agentic AI 위협 및 대응방안(Agentic AI Threats and Mitigations)",
   "category": "보안",
   "importance": "중",
@@ -34344,7 +35232,7 @@
   ]
  },
  {
-  "id": "sn-613",
+  "id": "sn-624",
   "title": "클라우드 보안인증 등급제(CSAP)",
   "category": "보안",
   "importance": "하",
@@ -34419,7 +35307,7 @@
   ]
  },
  {
-  "id": "sn-614",
+  "id": "sn-625",
   "title": "HNDL(Harvest Now Decrypt Later) 공격",
   "category": "보안",
   "importance": "중",
@@ -34478,7 +35366,7 @@
   ]
  },
  {
-  "id": "sn-615",
+  "id": "sn-626",
   "title": "오펜시브 AI(Offensive AI)",
   "category": "보안",
   "importance": "중",
@@ -34538,7 +35426,167 @@
   ]
  },
  {
-  "id": "sn-616",
+  "id": "sn-627",
+  "title": "AI-SPM(AI Security Posture Management)",
+  "category": "보안",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "조직이 쓰는 **AI 자산을 빠짐없이 찾아** 잘못된 설정과 **공격 경로**를 계속 점검·교정하는 **보안 태세 관리**",
+  "defShort": "AI 자산을 빠짐없이 찾아 설정과 공격 경로를 점검·교정하는 보안 태세 관리",
+  "memo": "동작 개념도: ① 발견(AI 자산 파악) → ② 분석(공격 경로 추적) → ③ 개선(설정·권한 교정) → ④ 검증(기준 준수 확인), 새 모델·에이전트가 추가될 때마다 반복 수행(상시 순환)",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "AI-BOM",
+     "섀도 AI",
+     "공격 경로 분석",
+     "설정 오류",
+     "과도 권한",
+     "학습 데이터 보호",
+     "AI TRiSM",
+     "CSPM",
+     "DSPM",
+     "가드레일"
+    ]
+   },
+   {
+    "label": "핵심 기능",
+    "mnemonic": "",
+    "keywords": [
+     "AI-BOM",
+     "공격 경로 분석",
+     "설정 점검",
+     "학습 데이터 보호",
+     "규제 대응"
+    ]
+   },
+   {
+    "label": "CSPM · DSPM · AI-SPM 비교",
+    "mnemonic": "",
+    "keywords": [
+     "던지는 질문",
+     "찾는 문제",
+     "담당"
+    ]
+   },
+   {
+    "label": "런타임 보안과의 역할 분담",
+    "mnemonic": "",
+    "keywords": [
+     "비유",
+     "하는 일",
+     "한계"
+    ]
+   },
+   {
+    "label": "등장 배경",
+    "mnemonic": "",
+    "keywords": [
+     "섀도 AI",
+     "새로운 공격 대상",
+     "사각지대"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "AI-BOM",
+   "섀도 AI",
+   "공격 경로 분석",
+   "설정 오류",
+   "과도 권한",
+   "학습 데이터 보호",
+   "AI TRiSM",
+   "CSPM",
+   "DSPM",
+   "가드레일"
+  ]
+ },
+ {
+  "id": "sn-628",
+  "title": "MITRE ATLAS",
+  "category": "보안",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "공격자가 **AI를 어떻게 노리는지**를 목적·방법·실제 사례·대응책으로 정리해 공개한 **위협 지식 체계**",
+  "defShort": "AI를 어떻게 노리는지 목적·방법·사례·대응책으로 정리한 위협 지식 체계",
+  "memo": "구성도: 전술(공격 목적) →구현→ 기법(공격 방법) ←완화← 대응방안, 실제 사례가 기법을 뒷받침",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "전술(Tactics)",
+     "기법(Techniques)",
+     "대응방안",
+     "사례",
+     "ATT&CK",
+     "프롬프트 인젝션",
+     "AI 모델 접근",
+     "데이터 오염",
+     "AI 레드팀",
+     "AI-BOM"
+    ]
+   },
+   {
+    "label": "16개 전술과 주요 기법",
+    "mnemonic": "",
+    "keywords": [
+     "준비",
+     "침투",
+     "장악",
+     "목표 달성"
+    ]
+   },
+   {
+    "label": "위협별 대응방안",
+    "mnemonic": "",
+    "keywords": [
+     "프롬프트 인젝션",
+     "모델 추출·남용",
+     "적대적 입력",
+     "공급망 침해",
+     "유해 응답"
+    ]
+   },
+   {
+    "label": "MITRE ATLAS 구성 (v2026.11)",
+    "mnemonic": "",
+    "keywords": [
+     "전술 (Tactics)",
+     "기법(Technique)",
+     "대응방안 (Mitigations)",
+     "실제 사례 (Case Studies)"
+    ]
+   },
+   {
+    "label": "특징",
+    "mnemonic": "",
+    "keywords": [
+     "AI 전용",
+     "근거 중심",
+     "매월 갱신"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "전술(Tactics)",
+   "기법(Techniques)",
+   "대응방안",
+   "사례",
+   "ATT&CK",
+   "프롬프트 인젝션",
+   "AI 모델 접근",
+   "데이터 오염",
+   "AI 레드팀",
+   "AI-BOM"
+  ]
+ },
+ {
+  "id": "sn-629",
   "title": "지속적인 위협 노출 관리(CTEM)",
   "category": "보안",
   "importance": "중",
@@ -34611,7 +35659,7 @@
   ]
  },
  {
-  "id": "sn-617",
+  "id": "sn-630",
   "title": "하이퍼바이저(Hypervisor)",
   "category": "디지털서비스",
   "importance": "하",
@@ -34656,7 +35704,7 @@
   ]
  },
  {
-  "id": "sn-618",
+  "id": "sn-631",
   "title": "리눅스 컨테이너(Linux Container, LXC)",
   "category": "디지털서비스",
   "importance": "중",
@@ -34709,7 +35757,7 @@
   ]
  },
  {
-  "id": "sn-619",
+  "id": "sn-632",
   "title": "도커(Docker)",
   "category": "디지털서비스",
   "importance": "중",
@@ -34776,7 +35824,7 @@
   ]
  },
  {
-  "id": "sn-620",
+  "id": "sn-633",
   "title": "쿠버네티스(Kubernetes)",
   "category": "디지털서비스",
   "importance": "중",
@@ -34835,7 +35883,93 @@
   ]
  },
  {
-  "id": "sn-621",
+  "id": "sn-634",
+  "title": "GPUaaS(GPU as a Service)",
+  "category": "디지털서비스",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "**GPU 연산 자원**을 사용자의 요구에 따라 **동적**으로 **할당**하고 **제공**하는 **서비스**. **Private형**은 전용 환경에 구축",
+  "defShort": "GPU 연산 자원을 사용자 요구에 따라 동적으로 할당하고 제공하는 서비스",
+  "memo": "Private GPUaaS 구성도: 셀프서비스 포털·API(신청·배포·회수) → 오케스트레이션(K8s 스케줄러·할당량) → GPU 가상화(MIG·vGPU·Time-slicing) → GPU 서버 풀(통합 자원)·고속망·스토리지(InfiniBand·RoCE), 옆에 보안(테넌트 격리, 권한·감사)·모니터링(사용률, 비용 정산)",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "GPU 가상화",
+     "MIG",
+     "vGPU",
+     "Time-slicing",
+     "자원 풀링",
+     "오케스트레이션",
+     "Kubernetes",
+     "테넌트 격리",
+     "셀프서비스",
+     "InfiniBand",
+     "RDMA",
+     "사용량 정산"
+    ]
+   },
+   {
+    "label": "GPU 공유 기술",
+    "mnemonic": "",
+    "keywords": [
+     "MIG",
+     "vGPU",
+     "Time-slicing"
+    ]
+   },
+   {
+    "label": "Private GPUaaS의 특징",
+    "mnemonic": "",
+    "keywords": [
+     "풀링",
+     "전용성",
+     "다중 테넌트",
+     "자동화"
+    ]
+   },
+   {
+    "label": "Private GPUaaS 도입 효과",
+    "mnemonic": "",
+    "keywords": [
+     "자원",
+     "대기",
+     "보안",
+     "통제",
+     "개발"
+    ]
+   },
+   {
+    "label": "Public과 Private GPUaaS 비교",
+    "mnemonic": "",
+    "keywords": [
+     "구축 위치",
+     "비용 구조",
+     "확장성",
+     "데이터 통제",
+     "적합 업무"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "GPU 가상화",
+   "MIG",
+   "vGPU",
+   "Time-slicing",
+   "자원 풀링",
+   "오케스트레이션",
+   "Kubernetes",
+   "테넌트 격리",
+   "셀프서비스",
+   "InfiniBand",
+   "RDMA",
+   "사용량 정산"
+  ]
+ },
+ {
+  "id": "sn-635",
   "title": "오토 스케일링(Auto-Scaling)",
   "category": "디지털서비스",
   "importance": "중",
@@ -34907,7 +36041,7 @@
   ]
  },
  {
-  "id": "sn-622",
+  "id": "sn-636",
   "title": "멀티 클라우드(Multi-Cloud)",
   "category": "디지털서비스",
   "importance": "중",
@@ -34971,7 +36105,7 @@
   ]
  },
  {
-  "id": "sn-623",
+  "id": "sn-637",
   "title": "분산 클라우드(Distributed Cloud)",
   "category": "디지털서비스",
   "importance": "상",
@@ -35025,7 +36159,7 @@
   ]
  },
  {
-  "id": "sn-624",
+  "id": "sn-638",
   "title": "엣지컴퓨팅(Edge Computing)과 포그컴퓨팅(Fog Computing)",
   "category": "디지털서비스",
   "importance": "중",
@@ -35069,7 +36203,7 @@
   ]
  },
  {
-  "id": "sn-625",
+  "id": "sn-639",
   "title": "서버리스 아키텍처(Serverless Architecture)",
   "category": "디지털서비스",
   "importance": "상",
@@ -35130,7 +36264,7 @@
   ]
  },
  {
-  "id": "sn-626",
+  "id": "sn-640",
   "title": "서비스형 엣지 머신러닝(Edge Machine Learning as-a-Service)",
   "category": "디지털서비스",
   "importance": "하",
@@ -35186,7 +36320,7 @@
   ]
  },
  {
-  "id": "sn-627",
+  "id": "sn-641",
   "title": "클라우드 네이티브(Cloud Native)",
   "category": "디지털서비스",
   "importance": "상",
@@ -35245,7 +36379,7 @@
   ]
  },
  {
-  "id": "sn-628",
+  "id": "sn-642",
   "title": "클라우드 네이티브(Cloud Native) 참조 아키텍처",
   "category": "디지털서비스",
   "importance": "중",
@@ -35291,7 +36425,7 @@
   ]
  },
  {
-  "id": "sn-629",
+  "id": "sn-643",
   "title": "Cloud Native 12-Factor App & 15-Factor",
   "category": "디지털서비스",
   "importance": "하",
@@ -35358,7 +36492,7 @@
   ]
  },
  {
-  "id": "sn-630",
+  "id": "sn-644",
   "title": "CNAPP(Cloud Native Application Protection Platform)",
   "category": "디지털서비스",
   "importance": "중",
@@ -35403,7 +36537,7 @@
   ]
  },
  {
-  "id": "sn-631",
+  "id": "sn-645",
   "title": "클라우드 네이티브 구축운영 상세가이드('26.01)",
   "category": "디지털서비스",
   "importance": "중",
@@ -35442,7 +36576,7 @@
   ]
  },
  {
-  "id": "sn-632",
+  "id": "sn-646",
   "title": "깃옵스(GitOps)",
   "category": "디지털서비스",
   "importance": "중",
@@ -35501,7 +36635,7 @@
   ]
  },
  {
-  "id": "sn-633",
+  "id": "sn-647",
   "title": "공공부문 SaaS 이용가이드 라인",
   "category": "디지털서비스",
   "importance": "중",
@@ -35562,7 +36696,7 @@
   ]
  },
  {
-  "id": "sn-634",
+  "id": "sn-648",
   "title": "소버린 클라우드(Sovereign Cloud)",
   "category": "디지털서비스",
   "importance": "상",
@@ -35600,7 +36734,7 @@
   ]
  },
  {
-  "id": "sn-635",
+  "id": "sn-649",
   "title": "FinOps(Financial Operations)",
   "category": "디지털서비스",
   "importance": "중",
@@ -35658,7 +36792,7 @@
   ]
  },
  {
-  "id": "sn-636",
+  "id": "sn-650",
   "title": "클라우드 마이그레이션(Cloud Migration)",
   "category": "디지털서비스",
   "importance": "상",
@@ -35716,7 +36850,7 @@
   ]
  },
  {
-  "id": "sn-637",
+  "id": "sn-651",
   "title": "C-ITS(Cooperative-Intelligent Transport Systems)",
   "category": "디지털서비스",
   "importance": "중",
@@ -35767,7 +36901,7 @@
   ]
  },
  {
-  "id": "sn-638",
+  "id": "sn-652",
   "title": "자율주행자동차의 자율주행기술 단계 및 핵심기술",
   "category": "디지털서비스",
   "importance": "중",
@@ -35830,7 +36964,7 @@
   ]
  },
  {
-  "id": "sn-639",
+  "id": "sn-653",
   "title": "레이더(RADAR) & 라이다(LiDAR)",
   "category": "디지털서비스",
   "importance": "하",
@@ -35901,7 +37035,7 @@
   ]
  },
  {
-  "id": "sn-640",
+  "id": "sn-654",
   "title": "LDM(Local Dynamic Map)",
   "category": "디지털서비스",
   "importance": "하",
@@ -35959,7 +37093,7 @@
   ]
  },
  {
-  "id": "sn-641",
+  "id": "sn-655",
   "title": "소프트웨어 정의 차량(Software-Defined Vehicle)",
   "category": "디지털서비스",
   "importance": "상",
@@ -35998,7 +37132,7 @@
   ]
  },
  {
-  "id": "sn-642",
+  "id": "sn-656",
   "title": "IEC 61508",
   "category": "디지털서비스",
   "importance": "상",
@@ -36073,7 +37207,7 @@
   ]
  },
  {
-  "id": "sn-643",
+  "id": "sn-657",
   "title": "ASIL(Automotive Software Integrity Levels)",
   "category": "디지털서비스",
   "importance": "상",
@@ -36145,7 +37279,7 @@
   ]
  },
  {
-  "id": "sn-644",
+  "id": "sn-658",
   "title": "MaaS(Mobility as a service)",
   "category": "디지털서비스",
   "importance": "중",
@@ -36200,7 +37334,7 @@
   ]
  },
  {
-  "id": "sn-645",
+  "id": "sn-659",
   "title": "UAM(Urban Air Mobility)",
   "category": "디지털서비스",
   "importance": "상",
@@ -36247,7 +37381,7 @@
   ]
  },
  {
-  "id": "sn-646",
+  "id": "sn-660",
   "title": "디지털 치료제(Digital Therapeutics)",
   "category": "디지털서비스",
   "importance": "하",
@@ -36287,7 +37421,7 @@
   ]
  },
  {
-  "id": "sn-647",
+  "id": "sn-661",
   "title": "디지털 리터러시(Digital Literacy)",
   "category": "디지털서비스",
   "importance": "하",
@@ -36316,7 +37450,7 @@
   ]
  },
  {
-  "id": "sn-648",
+  "id": "sn-662",
   "title": "디지털 성숙도(Digital Maturity)",
   "category": "디지털서비스",
   "importance": "하",
@@ -36359,7 +37493,7 @@
   ]
  },
  {
-  "id": "sn-649",
+  "id": "sn-663",
   "title": "디지털 권리장전(The Digital Bill of Rights)",
   "category": "디지털서비스",
   "importance": "상",
@@ -36392,7 +37526,7 @@
   ]
  },
  {
-  "id": "sn-650",
+  "id": "sn-664",
   "title": "디지털포용법",
   "category": "디지털서비스",
   "importance": "하",
@@ -36471,7 +37605,7 @@
   ]
  },
  {
-  "id": "sn-651",
+  "id": "sn-665",
   "title": "에듀테크(EduTech)",
   "category": "디지털서비스",
   "importance": "중",
@@ -36523,7 +37657,7 @@
   ]
  },
  {
-  "id": "sn-652",
+  "id": "sn-666",
   "title": "프롭테크(Proptech)",
   "category": "디지털서비스",
   "importance": "하",
@@ -36577,7 +37711,7 @@
   ]
  },
  {
-  "id": "sn-653",
+  "id": "sn-667",
   "title": "기후테크",
   "category": "디지털서비스",
   "importance": "중",
@@ -36618,7 +37752,7 @@
   ]
  },
  {
-  "id": "sn-654",
+  "id": "sn-668",
   "title": "에이지테크(AgeTech)",
   "category": "디지털서비스",
   "importance": "중",
@@ -36691,7 +37825,7 @@
   ]
  },
  {
-  "id": "sn-655",
+  "id": "sn-669",
   "title": "GovTech",
   "category": "디지털서비스",
   "importance": "중",
@@ -36752,7 +37886,7 @@
   ]
  },
  {
-  "id": "sn-656",
+  "id": "sn-670",
   "title": "블록체인 트릴레마(Trilemma)",
   "category": "디지털서비스",
   "importance": "하",
@@ -36817,7 +37951,7 @@
   ]
  },
  {
-  "id": "sn-657",
+  "id": "sn-671",
   "title": "라이트닝 네트워크(Lightning Network)",
   "category": "디지털서비스",
   "importance": "하",
@@ -36848,7 +37982,7 @@
   ]
  },
  {
-  "id": "sn-658",
+  "id": "sn-672",
   "title": "블록체인 오라클 문제(Oracle Problem)",
   "category": "디지털서비스",
   "importance": "하",
@@ -36893,7 +38027,7 @@
   ]
  },
  {
-  "id": "sn-659",
+  "id": "sn-673",
   "title": "암호화폐 지갑(Cryptocurrency Wallet)",
   "category": "디지털서비스",
   "importance": "상",
@@ -36949,7 +38083,7 @@
   ]
  },
  {
-  "id": "sn-660",
+  "id": "sn-674",
   "title": "중앙은행 디지털화폐(CBDC: Central Bank Digital Currency)",
   "category": "디지털서비스",
   "importance": "중",
@@ -37021,7 +38155,7 @@
   ]
  },
  {
-  "id": "sn-661",
+  "id": "sn-675",
   "title": "RWA(Real World Asset) 토큰화 프로토콜",
   "category": "디지털서비스",
   "importance": "중",
@@ -37058,7 +38192,7 @@
   ]
  },
  {
-  "id": "sn-662",
+  "id": "sn-676",
   "title": "증권형 토큰(STO, Security Token Offering)",
   "category": "디지털서비스",
   "importance": "하",
@@ -37101,7 +38235,7 @@
   ]
  },
  {
-  "id": "sn-663",
+  "id": "sn-677",
   "title": "디지털 지갑(Digital Wallet)",
   "category": "디지털서비스",
   "importance": "상",
@@ -37141,7 +38275,7 @@
   ]
  },
  {
-  "id": "sn-664",
+  "id": "sn-678",
   "title": "스마트 팩토리 시스템(Smart Factory System)",
   "category": "디지털서비스",
   "importance": "상",
@@ -37197,7 +38331,7 @@
   ]
  },
  {
-  "id": "sn-665",
+  "id": "sn-679",
   "title": "소프트웨어 정의 제조(SDM, Software Defined Manufacturing)",
   "category": "디지털서비스",
   "importance": "상",
@@ -37268,7 +38402,7 @@
   ]
  },
  {
-  "id": "sn-666",
+  "id": "sn-680",
   "title": "AI 예지 보전(Predictive Maintenance, PdM)",
   "category": "디지털서비스",
   "importance": "중",
@@ -37317,7 +38451,7 @@
   ]
  },
  {
-  "id": "sn-667",
+  "id": "sn-681",
   "title": "지능형 IoT와 자율형 IoT",
   "category": "디지털서비스",
   "importance": "하",
@@ -37371,7 +38505,7 @@
   ]
  },
  {
-  "id": "sn-668",
+  "id": "sn-682",
   "title": "엠비언트 IoT(Ambient Internet of Things)",
   "category": "디지털서비스",
   "importance": "상",
@@ -37422,7 +38556,7 @@
   ]
  },
  {
-  "id": "sn-669",
+  "id": "sn-683",
   "title": "앰비언트 인비저블 인텔리전스(Ambient Invisible Intelligence)",
   "category": "디지털서비스",
   "importance": "중",
@@ -37488,7 +38622,7 @@
   ]
  },
  {
-  "id": "sn-670",
+  "id": "sn-684",
   "title": "SLAM(Simultaneous Localization and Mapping)",
   "category": "디지털서비스",
   "importance": "중",
@@ -37543,7 +38677,7 @@
   ]
  },
  {
-  "id": "sn-671",
+  "id": "sn-685",
   "title": "위치 측위(Positioning)",
   "category": "디지털서비스",
   "importance": "상",
@@ -37625,7 +38759,7 @@
   ]
  },
  {
-  "id": "sn-672",
+  "id": "sn-686",
   "title": "인터미턴트 컴퓨팅(Intermittent Computing)",
   "category": "디지털서비스",
   "importance": "하",
@@ -37671,7 +38805,7 @@
   ]
  },
  {
-  "id": "sn-673",
+  "id": "sn-687",
   "title": "에너지 효율적 컴퓨팅(Energy-Efficient Computing)",
   "category": "디지털서비스",
   "importance": "중",
@@ -37714,7 +38848,7 @@
   ]
  },
  {
-  "id": "sn-674",
+  "id": "sn-688",
   "title": "Robot-as-a-Service(RaaS)",
   "category": "디지털서비스",
   "importance": "중",
@@ -37757,7 +38891,7 @@
   ]
  },
  {
-  "id": "sn-675",
+  "id": "sn-689",
   "title": "클라우드 로봇 지능(Cloud Robot Intelligence)",
   "category": "디지털서비스",
   "importance": "상",
@@ -37801,7 +38935,96 @@
   ]
  },
  {
-  "id": "sn-676",
+  "id": "sn-690",
+  "title": "휴머노이드 로봇",
+  "category": "디지털서비스",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "**사람과 닮은 형태**로 사람의 작업 환경에서 **인지·판단·행동**을 스스로 수행하는 **지능형 로봇**",
+  "defShort": "사람과 닮은 형태로 작업 환경에서 인지·판단·행동을 수행하는 지능형 로봇",
+  "memo": "물리 AI·임보디드·휴머노이드 관계: Physical AI(물리 AI) ⊃ Embodied AI 로봇(체화된 로봇) ⊃ 휴머노이드 로봇(사람을 닮은 형태·동작), 사족보행 로봇, 자율주행차·드론",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "Physical AI",
+     "Embodied AI",
+     "액추에이터",
+     "IMU",
+     "LiDAR",
+     "SLAM",
+     "강화학습",
+     "모방학습",
+     "WBC",
+     "MPC",
+     "VLA",
+     "Sim2Real",
+     "ROS 2"
+    ]
+   },
+   {
+    "label": "휴머노이드 기술 요소",
+    "mnemonic": "",
+    "keywords": [
+     "인지",
+     "지능",
+     "지능",
+     "제어",
+     "제어",
+     "구동",
+     "기반"
+    ]
+   },
+   {
+    "label": "휴머노이드 유형",
+    "mnemonic": "",
+    "keywords": [
+     "전신형",
+     "산업용",
+     "서비스용",
+     "이족 보행형",
+     "바퀴형"
+    ]
+   },
+   {
+    "label": "개념 비교",
+    "mnemonic": "",
+    "keywords": [
+     "물리 AI",
+     "임보디드",
+     "휴머노이드"
+    ]
+   },
+   {
+    "label": "부각 배경",
+    "mnemonic": "",
+    "keywords": [
+     "기술",
+     "경제",
+     "사회"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "Physical AI",
+   "Embodied AI",
+   "액추에이터",
+   "IMU",
+   "LiDAR",
+   "SLAM",
+   "강화학습",
+   "모방학습",
+   "WBC",
+   "MPC",
+   "VLA",
+   "Sim2Real",
+   "ROS 2"
+  ]
+ },
+ {
+  "id": "sn-691",
   "title": "AMR(Autonomous Mobile Robot)",
   "category": "디지털서비스",
   "importance": "상",
@@ -37861,7 +39084,7 @@
   ]
  },
  {
-  "id": "sn-677",
+  "id": "sn-692",
   "title": "RPA(Robotic Process Automation)",
   "category": "디지털서비스",
   "importance": "중",
@@ -37909,7 +39132,7 @@
   ]
  },
  {
-  "id": "sn-678",
+  "id": "sn-693",
   "title": "디지털 트윈(Digital Twin)",
   "category": "디지털서비스",
   "importance": "상",
@@ -37961,7 +39184,7 @@
   ]
  },
  {
-  "id": "sn-679",
+  "id": "sn-694",
   "title": "디지털 스레드(Digital Thread)",
   "category": "디지털서비스",
   "importance": "중",
@@ -38011,7 +39234,7 @@
   ]
  },
  {
-  "id": "sn-680",
+  "id": "sn-695",
   "title": "트윈 트랜스포메이션(Twin Transformation)",
   "category": "디지털서비스",
   "importance": "하",
@@ -38048,7 +39271,7 @@
   ]
  },
  {
-  "id": "sn-681",
+  "id": "sn-696",
   "title": "DXaaS/DTaaS(Digital Transformation as a Service)",
   "category": "디지털서비스",
   "importance": "하",
@@ -38104,7 +39327,7 @@
   ]
  },
  {
-  "id": "sn-682",
+  "id": "sn-697",
   "title": "AMI(Advanced Metering Infrastructure) 2.0",
   "category": "디지털서비스",
   "importance": "하",
@@ -38155,7 +39378,7 @@
   ]
  },
  {
-  "id": "sn-683",
+  "id": "sn-698",
   "title": "VPP(Virtual Power Plant)",
   "category": "디지털서비스",
   "importance": "중",
@@ -38215,7 +39438,7 @@
   ]
  },
  {
-  "id": "sn-684",
+  "id": "sn-699",
   "title": "스마트 팜(Smart Farm)",
   "category": "디지털서비스",
   "importance": "하",
@@ -38278,7 +39501,7 @@
   ]
  },
  {
-  "id": "sn-685",
+  "id": "sn-700",
   "title": "스마트 시티(Smart City)",
   "category": "디지털서비스",
   "importance": "상",
@@ -38341,7 +39564,7 @@
   ]
  },
  {
-  "id": "sn-686",
+  "id": "sn-701",
   "title": "스마트시티 데이터 거버넌스(Smart City Data Governance)",
   "category": "디지털서비스",
   "importance": "중",
@@ -38388,7 +39611,7 @@
   ]
  },
  {
-  "id": "sn-687",
+  "id": "sn-702",
   "title": "웹3.0(Web 3.0)",
   "category": "디지털서비스",
   "importance": "상",
@@ -38446,7 +39669,7 @@
   ]
  },
  {
-  "id": "sn-688",
+  "id": "sn-703",
   "title": "웹 어셈블리(Web Assembly; WASM)",
   "category": "디지털서비스",
   "importance": "중",
@@ -38496,7 +39719,7 @@
   ]
  },
  {
-  "id": "sn-689",
+  "id": "sn-704",
   "title": "헤드리스 커머스(Headless Commerce)",
   "category": "디지털서비스",
   "importance": "중",
@@ -38534,7 +39757,7 @@
   ]
  },
  {
-  "id": "sn-690",
+  "id": "sn-705",
   "title": "유니버설디자인(universal design)과 웹접근성",
   "category": "디지털서비스",
   "importance": "하",
@@ -38602,7 +39825,7 @@
   ]
  },
  {
-  "id": "sn-691",
+  "id": "sn-706",
   "title": "디지털 휴먼(Digital Human)",
   "category": "디지털서비스",
   "importance": "중",
@@ -38651,7 +39874,92 @@
   ]
  },
  {
-  "id": "sn-692",
+  "id": "sn-707",
+  "title": "스마트글라스(AI 스마트안경)",
+  "category": "디지털서비스",
+  "importance": "중",
+  "source": "심화반",
+  "definition": "안경에 **카메라·센서·디스플레이**를 결합하고 **멀티모달 AI**로 시야와 음성을 이해해 돕는 **착용형 기기**",
+  "defShort": "안경에 카메라·센서·디스플레이를 결합한 멀티모달 AI 착용형 기기",
+  "memo": "구조: 스마트글라스[입력(카메라·마이크)·센서(IMU·시선)·처리(저전력 SoC)·출력(렌즈·스피커)] ↔BT·Wi-Fi↔ 스마트폰(연산 분담, 앱 연동) ↔5G↔ 클라우드(멀티모달 LLM)",
+  "sections": [
+   {
+    "label": "교재 키워드",
+    "mnemonic": "",
+    "keywords": [
+     "멀티모달 AI",
+     "웨이브가이드",
+     "OLEDoS",
+     "저전력 SoC",
+     "하이브리드 추론",
+     "촬영 표시등",
+     "블러·마스킹",
+     "PbD",
+     "IMU",
+     "LEDoS",
+     "XR OS"
+    ]
+   },
+   {
+    "label": "기술 요소",
+    "mnemonic": "",
+    "keywords": [
+     "입력",
+     "센서",
+     "처리",
+     "처리",
+     "출력",
+     "출력",
+     "플랫폼"
+    ]
+   },
+   {
+    "label": "개인정보 이슈와 대응 방안",
+    "mnemonic": "",
+    "keywords": [
+     "입력",
+     "처리",
+     "전송",
+     "저장",
+     "활용"
+    ]
+   },
+   {
+    "label": "지켜야 할 법적 의무",
+    "mnemonic": "",
+    "keywords": [
+     "업무 목적 촬영",
+     "AI 학습 활용",
+     "개인 이용자"
+    ]
+   },
+   {
+    "label": "스마트 글래스 개인정보 보호 안내서 (2026.12.18.)",
+    "mnemonic": "",
+    "keywords": [
+     "비례성·투명성 등 8대 원칙, 4개 주체별로 의무와 권고를 구분",
+     "제조사 권고: 표시등 무력화 방지, 불특정 다수 얼굴 식별은 기본 해제",
+     "한계: 개인의 사적 촬영은 표시 의무가 없어 법 개정 논의 중"
+    ]
+   }
+  ],
+  "mnemonic": "",
+  "keywords": [
+   "멀티모달 AI",
+   "웨이브가이드",
+   "OLEDoS",
+   "저전력 SoC",
+   "하이브리드 추론",
+   "촬영 표시등",
+   "블러·마스킹",
+   "PbD",
+   "IMU",
+   "LEDoS",
+   "XR OS"
+  ]
+ },
+ {
+  "id": "sn-708",
   "title": "공간 컴퓨팅(Spatial Computing)",
   "category": "디지털서비스",
   "importance": "중",
@@ -38711,7 +40019,7 @@
   ]
  },
  {
-  "id": "sn-693",
+  "id": "sn-709",
   "title": "고정밀 지도 국외 반출",
   "category": "디지털서비스",
   "importance": "중",
@@ -38792,7 +40100,7 @@
   ]
  },
  {
-  "id": "sn-694",
+  "id": "sn-710",
   "title": "가상융합산업 진흥법",
   "category": "디지털서비스",
   "importance": "상",
@@ -38838,7 +40146,7 @@
   ]
  },
  {
-  "id": "sn-695",
+  "id": "sn-711",
   "title": "양자인터넷(Quantum Internet)",
   "category": "디지털서비스",
   "importance": "중",
@@ -38891,7 +40199,7 @@
   ]
  },
  {
-  "id": "sn-696",
+  "id": "sn-712",
   "title": "양자컴퓨터(Quantum Computer)",
   "category": "디지털서비스",
   "importance": "상",
@@ -38948,7 +40256,7 @@
   ]
  },
  {
-  "id": "sn-697",
+  "id": "sn-713",
   "title": "QKDaaS(Quantum Key Distribution as a Service)",
   "category": "디지털서비스",
   "importance": "하",
@@ -38996,7 +40304,7 @@
   ]
  },
  {
-  "id": "sn-698",
+  "id": "sn-714",
   "title": "마이 데이터(MyData)",
   "category": "디지털서비스",
   "importance": "상",
@@ -39066,7 +40374,7 @@
   ]
  },
  {
-  "id": "sn-699",
+  "id": "sn-715",
   "title": "개인정보 전송요구권",
   "category": "디지털서비스",
   "importance": "중",
@@ -39120,7 +40428,7 @@
   ]
  },
  {
-  "id": "sn-700",
+  "id": "sn-716",
   "title": "국가 데이터 인프라(Data Infra)",
   "category": "디지털서비스",
   "importance": "중",
@@ -39165,7 +40473,7 @@
   ]
  },
  {
-  "id": "sn-701",
+  "id": "sn-717",
   "title": "가트너(Gartner) 2026",
   "category": "디지털서비스",
   "importance": "상",
@@ -39222,7 +40530,7 @@
   ]
  },
  {
-  "id": "sn-702",
+  "id": "sn-718",
   "title": "로우 코드(Low Code)",
   "category": "디지털서비스",
   "importance": "상",
@@ -39281,7 +40589,7 @@
   ]
  },
  {
-  "id": "sn-703",
+  "id": "sn-719",
   "title": "플랫폼 엔지니어링(Platform Engineering)",
   "category": "디지털서비스",
   "importance": "중",
@@ -39338,7 +40646,7 @@
   ]
  },
  {
-  "id": "sn-704",
+  "id": "sn-720",
   "title": "민간투자형 SW 사업",
   "category": "디지털서비스",
   "importance": "상",
@@ -39395,7 +40703,7 @@
   ]
  },
  {
-  "id": "sn-705",
+  "id": "sn-721",
   "title": "디지털서비스 전문 계약제도",
   "category": "디지털서비스",
   "importance": "상",
@@ -39441,7 +40749,7 @@
   ]
  },
  {
-  "id": "sn-706",
+  "id": "sn-722",
   "title": "유럽 디지털 3법",
   "category": "디지털서비스",
   "importance": "중",
@@ -39518,7 +40826,7 @@
   ]
  },
  {
-  "id": "sn-707",
+  "id": "sn-723",
   "title": "도메인 특화 언어 모델(Domain-Specific Language Model)",
   "category": "디지털서비스",
   "importance": "중",
@@ -39562,7 +40870,7 @@
   ]
  },
  {
-  "id": "sn-708",
+  "id": "sn-724",
   "title": "데이터 상호 운용성 & 데이터 이동권",
   "category": "디지털서비스",
   "importance": "중",
@@ -39608,7 +40916,7 @@
   ]
  },
  {
-  "id": "sn-709",
+  "id": "sn-725",
   "title": "AP2(Agent Payments Protocol)",
   "category": "디지털서비스",
   "importance": "중",
@@ -39689,7 +40997,7 @@
   ]
  },
  {
-  "id": "sn-710",
+  "id": "sn-726",
   "title": "UCP(Universal Commerce Protocol)",
   "category": "디지털서비스",
   "importance": "중",
@@ -39738,7 +41046,7 @@
   ]
  },
  {
-  "id": "sn-711",
+  "id": "sn-727",
   "title": "ACP(Agentic Commerce Protocol)",
   "category": "디지털서비스",
   "importance": "중",
@@ -39771,7 +41079,7 @@
   ]
  },
  {
-  "id": "sn-712",
+  "id": "sn-728",
   "title": "스테이블 코인(Stable coin)",
   "category": "디지털서비스",
   "importance": "중",
@@ -39850,7 +41158,7 @@
   ]
  },
  {
-  "id": "sn-713",
+  "id": "sn-729",
   "title": "데이터 스페이스(Data Space)",
   "category": "디지털서비스",
   "importance": "중",
@@ -39915,7 +41223,7 @@
   ]
  },
  {
-  "id": "sn-714",
+  "id": "sn-730",
   "title": "AI OS(Artificial Intelligence Operating System)",
   "category": "디지털서비스",
   "importance": "중",
@@ -51672,19 +52980,6 @@
    "재현 가능성",
    "관심사의 분리"
   ]
- },
- {
-  "id": "se-131",
-  "title": "서킷 브레이커(Circuit Breaker) 패턴",
-  "category": "소프트웨어공학",
-  "importance": "출제예상",
-  "source": "기필반",
-  "definition": "장애내성 구현 디자인 패턴",
-  "defShort": "호출 실패가 임계치 넘으면 상태 전이로 차단해 연쇄 장애 막는 장애내성 패턴",
-  "memo": "",
-  "sections": [],
-  "mnemonic": "",
-  "keywords": []
  },
  {
   "id": "se-132",
@@ -70119,35 +71414,6 @@
    "신드롬 측정",
    "오류 정정",
    "디코더"
-  ]
- },
- {
-  "id": "ds-448",
-  "title": "Observability",
-  "category": "디지털서비스",
-  "importance": "하",
-  "source": "기필반",
-  "definition": "시스템이 외부로 내보내는 로그·지표·추적 신호만으로 내부 상태를 추론해, 사전에 정의되지 않은 장애 패턴까지 능동적으로 탐색·디버깅할 수 있는 능력.",
-  "defShort": "로그·지표·추적 신호로 내부 상태를 추론해 미지 장애까지 탐색하는 능력",
-  "memo": "'MELT(녹인다)' — Metrics, Events, Logs, Traces. 모니터링은 아는 문제를 감시하고, 관측성은 모르는 문제를 캐낸다는 대비로 답안을 여는 것이 좋다.",
-  "sections": [
-   {
-    "label": "구성요소",
-    "mnemonic": "MELT",
-    "keywords": [
-     "Metrics(지표)",
-     "Events(이벤트)",
-     "Logs(로그)",
-     "Traces(추적)"
-    ]
-   }
-  ],
-  "mnemonic": "MELT",
-  "keywords": [
-   "Metrics(지표)",
-   "Events(이벤트)",
-   "Logs(로그)",
-   "Traces(추적)"
   ]
  },
  {

@@ -137,7 +137,6 @@ export const SUB_TOPICS: SubTopic[] = [
   { name: "MCTS(Monte Carlo Tree Search)", parent: "테스트 타임 스케일링(Test-Time Scaling, TTS)", aliases: ["MCTS", "Monte Carlo Tree Search", "몬테카를로 트리"] },
   { name: "협업 필터링(Collaborative Filtering)", parent: "의도 경제(Intention Economy)", aliases: ["협업 필터링", "Collaborative Filtering"] },
   { name: "추천 시스템(Recommendation System)", parent: "의도 경제(Intention Economy)", aliases: ["추천 시스템", "추천시스템", "Recommendation System", "Recommender"] },
-  { name: "Human-in-the-Loop(HITL)", parent: "OWASP Agentic AI 위협 및 대응방안(Agentic AI Threats and Mitigations)", aliases: ["Human-in-the-Loop", "HITL", "휴먼 인 더 루프"] },
   { name: "잊혀질 권리(Right to be Forgotten)", parent: "머신 언러닝(Machine Unlearning)", aliases: ["잊혀질 권리", "잊힐 권리", "Right to be Forgotten"] },
   { name: "LiDAR(라이다)", parent: "Physical AI", aliases: ["LiDAR", "Lidar", "라이다"] },
   { name: "공간컴퓨팅(Spatial Computing)", parent: "옴니모달(Omni-modal) AI", aliases: ["공간컴퓨팅", "공간 컴퓨팅", "Spatial Computing"] },

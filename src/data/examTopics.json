@@ -237,7 +237,6 @@
 {"name": "Node.js", "code": "SE", "area": "SW 아키텍처", "group": "프레임워크·런타임", "n": 2, "past": 0, "legacy": true},
 {"name": "비트코인(Bitcoin)", "code": "DX", "area": "블록체인·디지털 자산", "group": "디지털 화폐·자산", "n": 2, "past": 0, "legacy": true},
 {"name": "XML", "code": "DB", "area": "메타데이터·계보", "group": "데이터 교환 형식", "n": 2, "past": 0, "legacy": true},
-{"name": "Observability", "code": "SE", "area": "방법론·DevOps", "group": "DevOps·SRE", "n": 2, "past": 0, "under": "SRE (Site Reliability Engineering)", "rel": "구성·기법", "legacy": true},
 {"name": "클라우드 게임", "code": "DX", "area": "스마트 시티·공간·양자", "group": "게임", "n": 2, "past": 0, "legacy": true},
 {"name": "스마트러닝", "code": "DX", "area": "데이터·디지털 사회·제도", "group": "산업별 디지털 서비스", "n": 2, "past": 0, "under": "에듀테크(EduTech)", "rel": "종류", "legacy": true},
 {"name": "LTE-R", "code": "NW", "area": "5G·6G 이동통신", "group": "이동통신 망·서비스", "n": 2, "past": 0, "legacy": true},
@@ -641,7 +640,6 @@
 {"name": "음성인식(Speech-to-Text)", "code": "AI", "area": "NLP·트랜스포머·LLM", "group": "언어 처리", "n": 5, "past": 0, "under": "자연어처리(NLP, Natural Language Processing)", "rel": "구성·기법"},
 {"name": "Retail 4.0", "code": "DX", "area": "블록체인·디지털 자산", "group": "커머스", "n": 2, "past": 0},
 {"name": "뉴로심볼릭 AI(Neuro-Symbolic AI)", "code": "AI", "area": "머신러닝 알고리즘", "group": "지식 표현·추론", "n": 2, "past": 0},
-{"name": "HOTL(Human On The Loop)", "code": "AI", "area": "위험관리·AI 테스트", "group": "위험관리", "n": 2, "past": 0},
 {"name": "AI Inference와 AI Reasoning", "code": "AI", "area": "LLM 튜닝·활용", "group": "구조·추론", "n": 2, "past": 0, "legacy": true},
 {"name": "AI Alignment", "code": "AI", "area": "위험관리·AI 테스트", "group": "위험관리", "n": 2, "past": 0},
 {"name": "NMT(Neural Machine Translation)", "code": "AI", "area": "NLP·트랜스포머·LLM", "group": "언어 처리", "n": 2, "past": 0, "under": "자연어처리(NLP, Natural Language Processing)", "rel": "구성·기법"},
@@ -719,7 +717,6 @@
 {"name": "확장성 해싱(Extendible Hashing)", "code": "AL", "area": "해싱", "group": "해시 탐색", "n": 3, "past": 0, "under": "해싱과 충돌해결방법", "rel": "확장·발전"},
 {"name": "토탈 경험(Total Experience)", "code": "MG", "area": "혁신 방법론", "group": "고객 경험", "n": 3, "past": 0},
 {"name": "넷플릭스(Netflix)법", "code": "DX", "area": "데이터·디지털 사회·제도", "group": "법·제도·동향", "n": 2, "past": 0},
-{"name": "Circuit Breaker 패턴", "code": "SE", "area": "SW 아키텍처", "group": "MSA", "n": 3, "past": 0, "under": "MSA (Micro Service Architecture)", "rel": "구성·기법"},
 {"name": "디지털 집현전", "code": "DX", "area": "데이터·디지털 사회·제도", "group": "데이터 주권·이동", "n": 2, "past": 0},
 {"name": "데이터 완전성(Data Integrity)", "code": "DB", "area": "거버넌스·표준·품질", "group": "관리 활동", "n": 2, "past": 0},
 {"name": "Value Driver Tree", "code": "MG", "area": "전략 실행·성과 관리", "group": "성과 관리", "n": 2, "past": 0},
@@ -1765,7 +1762,6 @@
 {"name": "CSMS(Cyber Security Management System)", "code": "SC", "area": "인프라·융합 보안", "group": "차량·산업제어 보안", "n": 1, "past": 0, "under": "차량 사이버 보안 국제 표준(ISO 21434)", "rel": "종류"},
 {"name": "SSH(Secure Shell)", "code": "SC", "area": "인프라·융합 보안", "group": "통신 보안 프로토콜", "n": 2, "past": 0},
 {"name": "선제적 사이버 보안(Preemptive Cybersecurity)", "code": "SC", "area": "관제·침해 대응", "group": "선제적 위협 대응", "n": 2, "past": 0},
-{"name": "MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems) 매트릭스", "code": "SC", "area": "애플리케이션 보안", "group": "AI 보안", "n": 2, "past": 0, "alias": ["MITRE ATLAS"]},
 {"name": "메모리 안전 언어", "code": "SC", "area": "애플리케이션 보안", "group": "보안 설계·개발", "n": 1, "past": 0, "under": "시큐어 코딩(Secure Coding)", "rel": "구성·기법"},
 {"name": "로봇 서비스", "code": "DX", "area": "제조·IoT·로봇", "group": "로봇·자동화", "n": 1, "past": 0},
 {"name": "개인정보보호위원회 사전적정성 검토제", "code": "SC", "area": "보안 관리·개인정보", "group": "개인정보 법제", "n": 1, "past": 0},
@@ -2216,7 +2212,6 @@
 {"name": "KV Cache(Key-Value Cache)", "code": "AI", "area": "NLP·트랜스포머·LLM", "group": "언어 처리", "n": 1, "past": 0, "under": "트랜스포머(Transformer)", "rel": "구성·기법"},
 {"name": "할루스쿼팅(HalluSquatting)", "code": "SC", "area": "애플리케이션 보안", "group": "AI 보안", "n": 1, "past": 0},
 {"name": "데이터주권", "code": "DX", "area": "데이터·디지털 사회·제도", "group": "데이터 주권·이동", "n": 1, "past": 0},
-{"name": "휴머노이드 로봇(Humanoid Robot)", "code": "DX", "area": "제조·IoT·로봇", "group": "로봇·자동화", "n": 1, "past": 0},
 {"name": "경성 실시간 태스크(Hard real-time task)와 연성 실시간 태스크(Soft real time task)", "code": "OS", "area": "프로세스 관리", "group": "CPU 스케줄링", "n": 1, "past": 0, "under": "기한부(Deadline) 스케줄링", "rel": "구성·기법"},
 {"name": "DB Smell", "code": "DB", "area": "데이터 모델링·구조", "group": "구조·모델링", "n": 1, "past": 0},
 {"name": "타우-벤치마크(τ-bench, Tool-Agent-User Interaction Benchmark)", "code": "AI", "area": "AI 인프라·MLOps·평가", "group": "평가", "n": 1, "past": 0},
@@ -2622,6 +2617,5 @@
 {"name": "소버린테크(SovTech)", "code": "DX", "area": "데이터·디지털 사회·제도", "group": "법·제도·동향", "n": 1, "past": 0, "alias": ["소버린 테크", "SovereignTech"]},
 {"name": "DPU(Data Processing Unit)", "code": "CA", "area": "AI 반도체", "group": "AI 연산 칩", "n": 1, "past": 0, "alias": ["Data Processing Unit"]},
 {"name": "대규모 정량 모델(LQM, Large Quantitative Model)", "code": "AI", "area": "생성 모델·파운데이션 모델", "group": "기반 모델", "n": 1, "past": 0, "alias": ["Large Quantitative Model"]},
-{"name": "모델 붕괴(Model Collapse)", "code": "AI", "area": "생성 모델·파운데이션 모델", "group": "생성 모델", "n": 1, "past": 0},
-{"name": "리워드 해킹(Reward Hacking)", "code": "AI", "area": "AI 위협·신뢰", "group": "공격·위협", "n": 1, "past": 0}
+{"name": "모델 붕괴(Model Collapse)", "code": "AI", "area": "생성 모델·파운데이션 모델", "group": "생성 모델", "n": 1, "past": 0}
 ]
