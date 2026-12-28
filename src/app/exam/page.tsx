@@ -231,6 +231,9 @@ export default function ExamPage() {
     const r = sp.get("round");
     if (r) setRound(r);
     setOnly(sp.get("id"));
+    // 교시도 주소로 받는다(…&period=2교시) — 100제 화면의 「1교시 / 2교시만 이어 보기」
+    const p = sp.get("period") as (typeof PERIODS)[number] | null;
+    if (p && PERIODS.includes(p)) setPeriod(p);
   }, []);
   const [period, setPeriod] = useState<(typeof PERIODS)[number]>("전체");
   // 과목(도메인) — 2026-11-09 "기출문제를 도메인별로도 분류해줘". 구분·회차·교시와 함께 거른다. 과목이 비어 있는 문항은 「미분류」.

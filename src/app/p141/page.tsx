@@ -6,11 +6,13 @@ import { answersForQuestion, isSameQuestion, topicChips } from "@/lib/questionAn
 import { matchSubnoteTitle } from "@/lib/matchSubnote";
 import { isCommentary } from "@/lib/answerKind";
 import { explainHref } from "@/lib/links";
+import { PeriodTabs } from "./PeriodTabs";
 
 /**
  * 🎯 141회 대비 예상 100제 — 사용자가 올린 「141회 대비 토픽 문제 목록」 엑셀(1교시 50 · 2교시 50)을 따로 보는 화면.
  * 2026-12-26 "엑셀파일 문제은행으로 간겨? 따로 볼수가 없네" — 문제은행·기출문제의 모의고사 회차로만 넣어 두었더니 찾을 수가 없었다.
  * 문항은 questions.json 의 `p141-001`~`100`, 엑셀의 도메인·토픽 칸은 p141.json. 풀이(해설·모범답안)는 기출문제 화면에서 그 문제 하나만 열어 본다.
+ * 1교시 · 2교시는 탭으로 따로 본다(PeriodTabs — 2026-12-28).
  */
 type Q = { id: string; period: string; category: string; text: string; round?: string };
 const ROUND = "141회 대비 예상 100제 (2026.12)";
@@ -33,7 +35,8 @@ export default function P141Page() {
     };
   });
   const withSame = rows.filter((r) => r.sameHaesul + r.sameHand > 0).length;
-  const examHref = (id: string) => `/exam?kind=${encodeURIComponent("모의고사")}&round=${encodeURIComponent(ROUND)}&id=${id}`;
+  const roundHref = `/exam?kind=${encodeURIComponent("모의고사")}&round=${encodeURIComponent(ROUND)}`;
+  const examHref = (id: string) => `${roundHref}&id=${id}`;
   return (
     <div>
       <PageHeader
@@ -44,21 +47,25 @@ export default function P141Page() {
       <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[12px] leading-relaxed text-slate-700">
         <p>
           100문제 가운데 <b>{withSame}문제</b>는 이 문제 그대로의 해설·모범답안이 있다(🎯). 나머지는 같은 토픽의 답안이 붙는다. 「풀이 보기」를 누르면
-          그 문제의 해설집·모범답안·답안지 템플릿이 열린다.
-        </p>
-        <p className="mt-1">
-          <Link href={`/exam?kind=${encodeURIComponent("모의고사")}&round=${encodeURIComponent(ROUND)}`} className="font-semibold text-brand-700 hover:underline">
-            기출문제 화면에서 100문제를 답안과 함께 이어 보기 →
-          </Link>
+          그 문제의 해설집·모범답안·답안지 템플릿이 열린다. 아래에서 교시를 골라 따로 본다.
         </p>
       </div>
-      {["1교시", "2교시"].map((per) => {
+      <PeriodTabs
+        tabs={["1교시", "2교시"].map((per) => {
         const part = rows.filter((r) => r.q.period === per);
-        return (
-          <section key={per} className="mb-8" data-jump={per}>
-            <h2 className="mb-2 text-base font-bold text-slate-900">
-              {per} <span className="text-[12px] font-normal text-slate-400">{part.length}문제 · {per === "1교시" ? "10점 · 1쪽" : "25점 · 3쪽"}</span>
-            </h2>
+        return {
+          key: per,
+          label: per,
+          count: part.length,
+          same: part.filter((r) => r.sameHaesul + r.sameHand > 0).length,
+          note: per === "1교시" ? "10점 · 1쪽 · 10분" : "25점 · 3쪽 · 25분",
+          body: (
+          <section className="mb-8">
+            <p className="mb-2 text-[12px]">
+              <Link href={`${roundHref}&period=${encodeURIComponent(per)}`} className="font-semibold text-brand-700 hover:underline">
+                기출문제 화면에서 {per} {part.length}문제를 답안과 함께 이어 보기 →
+              </Link>
+            </p>
             <ol className="space-y-2">
               {part.map(({ q, m, chips, template, total, sameHaesul, sameHand }) => (
                 <li key={q.id} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5">
@@ -99,8 +106,10 @@ export default function P141Page() {
               ))}
             </ol>
           </section>
-        );
-      })}
+          ),
+        };
+        })}
+      />
     </div>
   );
 }
