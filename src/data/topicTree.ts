@@ -198,6 +198,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       { name: "요구공학", items: [
         { t: "요구공학 (Requirements Engineering)", kids: [
           { t: "페르소나 (Persona)", rel: "구성·기법", why: "사용자 유형 분석 모형" },
+          { t: "요구사항 추적표", rel: "구성·기법", why: "요구사항·산출물 연결 관리" },
         ] },
       ] },
       { name: "설계 원리·객체지향", items: [
@@ -259,6 +260,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       { name: "테스트 기초", items: [
         "테스트 원리",
         "테스트 오라클",
+        "테스트 하네스",
       ] },
       { name: "프로세스·표준", items: [
         { t: "Test Process", kids: [
@@ -1165,6 +1167,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
       { name: "프레임워크", items: [
         { t: "ITSM(Information Technology Service Management)", kids: [
           { t: "ITIL(IT Infrastructure Library) 4.0", rel: "구성·기법", why: "ITSM 대표 프레임워크" },
+          { t: "ITIL 5.0", rel: "확장·발전", why: "ITIL 4.0 다음 판" },
         ] },
       ] },
       { name: "수준 관리", items: [
@@ -1329,6 +1332,7 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         { t: "DoS(Denial of Service)", kids: [
           { t: "DRDoS(Distributed Reflection DoS)", rel: "종류", why: "반사·증폭형 분산 DoS" },
         ] },
+        "다중벡터 공격(Multi-Vector Attack)",
       ] },
       { name: "악성코드", items: [
         "루트킷(Rootkit)",
@@ -1381,7 +1385,9 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
     { name: "인프라·융합 보안", groups: [
       { name: "통신 보안 프로토콜", items: [
         "IPSec",
-        "TLS/SSL(Secure Socket Layer)",
+        { t: "TLS/SSL(Secure Socket Layer)", kids: [
+          { t: "mTLS(Mutual TLS)", rel: "확장·발전", why: "클라이언트까지 상호 인증" },
+        ] },
         "VPN(Virtual Private Network)",
       ] },
       { name: "DNS·메일 보안", items: [
@@ -1559,8 +1565,10 @@ export const TOPIC_TREE: Record<string, TreeArea[]> = {
         "AP2(Agent Payments Protocol)",
       ] },
       { name: "커머스", items: [
-        "UCP(Universal Commerce Protocol)",
-        "ACP(Agentic Commerce Protocol)",
+        { t: "에이전틱 커머스(Agentic Commerce)", kids: [
+          { t: "UCP(Universal Commerce Protocol)", rel: "구성·기법", why: "범용 커머스 상호 운용" },
+          { t: "ACP(Agentic Commerce Protocol)", rel: "구성·기법", why: "에이전트 체크아웃 규약" },
+        ] },
         "헤드리스 커머스(Headless Commerce)",
       ] },
     ] },

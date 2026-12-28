@@ -851,7 +851,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
               { k: "페르소나", t: "페르소나 (Persona)" },
               { k: "유즈케이스", t: "유즈케이스 다이어그램" },
             ],
-            ["요구사항 명세서", "요구사항 기준선", "추적성"],
+            ["요구사항 명세서", "요구사항 기준선", { k: "추적표", t: "요구사항 추적표" }],
           ],
           en: "Requirements",
         },
@@ -1402,7 +1402,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
           name: "결과 분석·보고",
           cells: [
             ["측정결과 분석", "결과 보고"],
-            [{ k: "테스트 오라클", t: "테스트 오라클" }, "요약 보고", "PROOF"],
+            [{ k: "테스트 오라클", t: "테스트 오라클" }, { k: "테스트 하네스", t: "테스트 하네스" }, "요약 보고", "PROOF"],
             ["테스트 결과서", "보고서 작성"],
           ],
           en: "Report",
@@ -5425,6 +5425,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
                 t: "ITSM(Information Technology Service Management)",
               },
               { k: "ITIL", t: "ITIL(IT Infrastructure Library) 4.0" },
+              { k: "ITIL 5.0", t: "ITIL 5.0" },
               {
                 k: "SLM",
                 t: "서비스 수준 관리 (SLM, Service Level Management)",
@@ -6019,6 +6020,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
             [
               { k: "DDoS", t: "DoS(Denial of Service)" },
               { k: "DRDoS", t: "DRDoS(Distributed Reflection DoS)" },
+              { k: "다중벡터 공격", t: "다중벡터 공격(Multi-Vector Attack)" },
               { k: "스니핑·스푸핑", t: "스니핑(Sniffing) & 스푸핑(Spoofing)" },
               {
                 k: "DNS 캐시 포이즈닝",
@@ -6030,6 +6032,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
               { k: "IPSec", t: "IPSec" },
               { k: "VPN", t: "VPN(Virtual Private Network)" },
               { k: "TLS/SSL", t: "TLS/SSL(Secure Socket Layer)" },
+              { k: "mTLS", t: "mTLS(Mutual TLS)" },
               { k: "DNS 싱크홀", t: "DNS 싱크홀(Sinkhole)" },
               "IDS·IPS",
               "NAC",
@@ -7112,6 +7115,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
           cells: [
             [
               { k: "UCP", t: "UCP(Universal Commerce Protocol)" },
+              { k: "에이전틱 커머스", t: "에이전틱 커머스(Agentic Commerce)" },
               "AI Mode",
               "Gemini",
             ],
@@ -7412,7 +7416,7 @@ export const LEVEL_MAPS: Record<string, LevelMap[]> = {
               "CWPP",
             ],
             ["CIEM", "KSPM", "IaC 스캐닝", "아티팩트 스캐닝"],
-            ["DevSecOps", "mTLS 암호화", "인증과 권한", "감사 로그"],
+            ["DevSecOps", { k: "mTLS", t: "mTLS(Mutual TLS)" }, "인증과 권한", "감사 로그"],
           ],
         },
         {

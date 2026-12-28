@@ -6577,5 +6577,59 @@
   "pair": "SRE (Site Reliability Engineering)",
   "family": "",
   "course": "SE"
+ },
+ "요구사항 추적표": {
+  "group": "C6",
+  "type": "실무 도구",
+  "slot": "메인: 요구사항(RQ) → 설계(DS) → 구현(PGM) → 시험(TC) / 정방향은 왼쪽→오른쪽, 역방향은 되돌아오는 화살표",
+  "target": "형상관리·이슈 관리 도구와 추적표 연동",
+  "pair": "요구공학 (Requirements Engineering)",
+  "family": "요구공학 계열",
+  "course": "SE"
+ },
+ "테스트 하네스": {
+  "group": "C2",
+  "type": "연관 비교",
+  "slot": "입력 테스트 Script → 하네스(Driver → Target ↔ Stub) → 출력 테스트 Report",
+  "target": "하네스 엔지니어링(AI 실행환경)",
+  "pair": "테스트 오라클",
+  "family": "",
+  "course": "SE"
+ },
+ "ITIL 5.0": {
+  "group": "C4",
+  "type": "연관 비교",
+  "slot": "Discover → Design → Acquire → Build → Transition → Operate → Deliver → Support가 ∞ 모양으로 도는 고리, 되돌아가기 가능",
+  "target": "ITIL 4.0(6개 활동 가치사슬)·AI Governance",
+  "pair": "ITIL(IT Infrastructure Library) 4.0",
+  "family": "",
+  "course": "MG"
+ },
+ "에이전틱 커머스(Agentic Commerce)": {
+  "group": "C2",
+  "type": "적용 분야",
+  "slot": "입력(텍스트·음성·이미지) → 추론(프로파일링·메모리·정보·계획 모듈) → 행동(자연어·검색·데이터 분석 툴)",
+  "target": "ACP·UCP·AP2 결제 프로토콜",
+  "pair": "헤드리스 커머스(Headless Commerce)",
+  "family": "",
+  "course": "DX"
+ },
+ "mTLS(Mutual TLS)": {
+  "group": "C8",
+  "type": "적용 분야",
+  "slot": "Client ⇄ Server 시퀀스, ①연결 ②서버 인증서 ③검증 ④클라이언트 인증서 ⑤검증 ⑥권한 부여 ⑦암호 통신",
+  "target": "서비스 메시·제로 트러스트의 서비스 간 인증",
+  "pair": "TLS/SSL(Secure Socket Layer)",
+  "family": "인증 프로토콜 계열",
+  "course": "SC"
+ },
+ "다중벡터 공격(Multi-Vector Attack)": {
+  "group": "C6",
+  "type": "연계 강화",
+  "slot": "메인: 탐색 → 공격 실행 → 은밀한 접근 → 권한 유지 → 목표 수행 / 하위: 피싱 + DDoS 주의 분산, 백도어·RAT, 내부 이동, 데이터 탈취",
+  "target": "XDR·SOAR·제로 트러스트 통합 방어",
+  "pair": "APT(Advanced Persistent Threat) 공격",
+  "family": "단계형 사이버 공격 계열",
+  "course": "SC"
  }
 }

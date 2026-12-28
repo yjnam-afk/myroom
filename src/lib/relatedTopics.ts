@@ -115,6 +115,9 @@ const SYNONYM: Record<string, string[]> = {
   // 문항은 「'생성형 인공지능(AI) 개발·활용을 위한 개인정보 처리 안내서(2025.8.)'」「…개발 및 활용을 위한 …」로 적는다(2026-12-28 추가 교재).
   "생성형 AI 개발·활용을 위한 개인정보 처리 안내서": ["활용을 위한 개인정보 처리 안내서"],
   "고정밀 지도 국외 반출": ["고정밀 지도의 해외 반출", "고정밀 지도"],
+  "요구사항 추적표": ["추적매트릭스", "Traceability Matrix", "요구사항 추적성", "정방향 추적성"],
+  "테스트 하네스": ["Test Harness", "테스트 스텁", "테스트 드라이버", "Test Driver", "Test Stub"],
+  "에이전틱 커머스(Agentic Commerce)": ["Agentic Commerce"],
   "Human-in-the-Loop와 Human-on-the-Loop": ["Human In The Loop", "Human On The Loop", "HITL", "HOTL", "휴먼 인 더 루프"],
   "옵저버빌리티(Observability)": ["관찰 가능성", "관측 가능성"],
   "서킷 브레이커(Circuit Breaker) 패턴": ["벌크헤드", "Bulkhead"],

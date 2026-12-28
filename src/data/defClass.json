@@ -517,7 +517,7 @@
   "네트워크 지능": "네트워크",
   "인텐트 기반 네트워킹(Intent-Based Networking)": "기술",
   "6G": "통신 기술",
-  "ISAC(Integrated Sensing and Communication)": "프레임워크",
+  "ISAC(Integrated Sensing and Communication)": "기술",
   "디지털 트윈 네트워크(Digital Twin Network)": "네트워크",
   "Hyper-AI 네트워크": "구축 전략",
   "Wi-Fi 7(IEEE 802.11be)": "표준",
@@ -926,7 +926,13 @@
   "Human-in-the-Loop와 Human-on-the-Loop ▸ HITL(Human-in-the-Loop)": "방식",
   "Human-in-the-Loop와 Human-on-the-Loop ▸ HOTL(Human-on-the-Loop)": "방식",
   "Human-in-the-Loop와 Human-on-the-Loop": "방식",
-  "옵저버빌리티(Observability)": "능력"
+  "옵저버빌리티(Observability)": "능력",
+  "요구사항 추적표": "표",
+  "테스트 하네스": "환경",
+  "ITIL 5.0": "프레임워크",
+  "에이전틱 커머스(Agentic Commerce)": "커머스",
+  "mTLS(Mutual TLS)": "프로토콜",
+  "다중벡터 공격(Multi-Vector Attack)": "공격기법"
  },
  "todo": {
   "디지털 면역 시스템(DIS, Digital Immune System)": "이름은 시스템인데 교재 정의는 「…보호하도록 설계된 프로토콜·기술」로 끝난다 — 끝말만 바꾸면 문장이 어색해 다시 써야 한다",

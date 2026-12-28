@@ -934,7 +934,7 @@
    "이레이저 코딩(erasure coding)": "인코딩 · 디코딩",
    "지능형 반도체": "지능화 · 저전력화",
    "TPU (Tensor Processing Unit)": "MXU · 행렬처리",
-   "PIM(Processing in Memory)": "Logic DIE · Processor DIE"
+   "PIM(Processing in Memory)": "Logic DIE · Processor DIE · PIM Core"
   }
  },
  "OS": {
@@ -1654,6 +1654,13 @@
          "topics": [
           "페르소나 (Persona)"
          ]
+        },
+        {
+         "t": "요구사항 추적표",
+         "s": "요구사항 ID · 정방향 추적성",
+         "topics": [
+          "요구사항 추적표"
+         ]
         }
        ]
       },
@@ -1961,6 +1968,13 @@
          "s": "참 오라클 · 샘플링 오라클",
          "topics": [
           "테스트 오라클"
+         ]
+        },
+        {
+         "t": "테스트 하네스",
+         "s": "테스트 Driver · 테스트 Stub",
+         "topics": [
+          "테스트 하네스"
          ]
         }
        ]
@@ -2614,7 +2628,9 @@
    "지능정보기술 감리 실무 가이드 - 빅데이터 감리": "설계 단계 · 운영 단계",
    "정보시스템 운영 성과관리": "운영의 적정성 · 기능 활용도",
    "서킷 브레이커(Circuit Breaker) 패턴": "연쇄장애 · Half-Open · Fallback",
-   "옵저버빌리티(Observability)": "MELT · OpenTelemetry · RCA"
+   "옵저버빌리티(Observability)": "MELT · OpenTelemetry · RCA",
+   "요구사항 추적표": "요구사항 ID · 정방향 추적성 · 역방향 추적성",
+   "테스트 하네스": "테스트 Driver · 테스트 Stub · 테스트 Target"
   }
  },
  "PM": {
@@ -3861,7 +3877,7 @@
         },
         {
          "t": "ISAC",
-         "s": "RIS · 초정밀 SLAM",
+         "s": "RIS · XL-MIMO",
          "topics": [
           "ISAC(Integrated Sensing and Communication)"
          ]
@@ -3997,7 +4013,7 @@
    "5G 특화망": "전용 주파수 · 자가구축",
    "비지상네트워크(NTN, Non-Terrestrial Networks)": "LEO · 서비스 링크",
    "6G": "초대역 · 테라 헤르츠 대역",
-   "ISAC(Integrated Sensing and Communication)": "RIS · 초정밀 SLAM",
+   "ISAC(Integrated Sensing and Communication)": "RIS · XL-MIMO · Joint Waveform design",
    "Hyper-AI 네트워크": "AI기지국 · 6G 표준",
    "Wi-Fi 7(IEEE 802.11be)": "4096-QAM · HARQ",
    "Wi-Fi 8(IEEE 802.11bn)": "UHR · 멀티 AP 협력",
@@ -5383,7 +5399,8 @@
    "리빙랩(Living Lab), S.O.S랩": "운영 기획 · 사업화",
    "서비타이제이션(Servitization)": "제품 + 서비스",
    "프로토콜 경제(Protocol Economy)": "블록체인 · 탈중앙",
-   "의도 경제(Intention Economy)": "의도 인식 · LLM"
+   "의도 경제(Intention Economy)": "의도 인식 · LLM",
+   "ITIL 5.0": "AI-Native · 8단계 생명주기 · AI Governance"
   }
  },
  "SC": {
@@ -5520,7 +5537,7 @@
         },
         {
          "t": "HNDL 공격",
-         "s": "선수집 후해독 · Mosca 정리",
+         "s": "선수집 후해독 · PQC 하이브리드",
          "topics": [
           "HNDL(Harvest Now Decrypt Later) 공격"
          ]
@@ -5691,6 +5708,13 @@
          "s": "반사 · 증폭 · Source IP Spoofing",
          "topics": [
           "DRDoS(Distributed Reflection DoS)"
+         ]
+        },
+        {
+         "t": "다중벡터 공격",
+         "s": "주의 분산 · 백도어",
+         "topics": [
+          "다중벡터 공격(Multi-Vector Attack)"
          ]
         }
        ]
@@ -5913,7 +5937,7 @@
         },
         {
          "t": "오펜시브 AI",
-         "s": "공격 자동화 · CTEM",
+         "s": "AI for Security · CTEM",
          "topics": [
           "오펜시브 AI(Offensive AI)"
          ]
@@ -5989,6 +6013,13 @@
          "s": "터널링 · SSL VPN · IPSec VPN",
          "topics": [
           "VPN(Virtual Private Network)"
+         ]
+        },
+        {
+         "t": "mTLS",
+         "s": "TLS 인증서 · 상호 인증",
+         "topics": [
+          "mTLS(Mutual TLS)"
          ]
         }
        ]
@@ -6528,7 +6559,7 @@
    "디지털 워터마킹(Digital Watermarking)": "비가시성 · 견조성",
    "핑거프린팅(Fingerprinting)": "구매자 정보 삽입 · 공모공격",
    "OWASP Top 10 for LLM Application 2025": "프롬프트 인젝션 · 과도한 대행",
-   "오펜시브 AI(Offensive AI)": "공격 자동화 · CTEM",
+   "오펜시브 AI(Offensive AI)": "AI for Security · CTEM · 적대적 훈련",
    "AI Agent 보안위협": "자율적 의사결정 · 인간 개입",
    "OWASP Agentic AI 위협 및 대응방안(Agentic AI Threats and Mitigations)": "메모리 오염 · Rogue Agents",
    "IPSec": "AH · ESP · IKE",
@@ -6590,7 +6621,9 @@
    "SLSA(Supply-chain Levels for Software Artifacts)": "Provenance · 격리 빌드 · 서명",
    "AI-SPM(AI Security Posture Management)": "AI-BOM · 섀도 AI · 공격 경로 분석",
    "MITRE ATLAS": "전술 · 기법 · AI 모델 접근",
-   "AiTM(Adversary-in-the-Middle)": "세션 쿠키 · MFA 우회 · FIDO2"
+   "AiTM(Adversary-in-the-Middle)": "세션 쿠키 · MFA 우회 · FIDO2",
+   "mTLS(Mutual TLS)": "TLS 인증서 · TLS 핸드셰이크 · 상호 인증",
+   "다중벡터 공격(Multi-Vector Attack)": "주의 분산 · 백도어 · 내부 시스템 이동"
   }
  },
  "DX": {
@@ -7090,6 +7123,13 @@
       {
        "arrow": "에이전틱 커머스",
        "boxes": [
+        {
+         "t": "에이전틱 커머스",
+         "s": "ReAct & LangGraph · Payment Tokenization",
+         "topics": [
+          "에이전틱 커머스(Agentic Commerce)"
+         ]
+        },
         {
          "t": "UCP",
          "s": "Checkout · Order · A2A",
@@ -7721,7 +7761,8 @@
    "고정밀 지도 국외 반출": "영상 보안처리 · 데이터 주권",
    "GPUaaS(GPU as a Service)": "GPU 가상화 · 자원 풀링 · 테넌트 격리",
    "스마트글라스(AI 스마트안경)": "웨이브가이드 · 하이브리드 추론 · 촬영 표시등",
-   "휴머노이드 로봇": "VLA · 액추에이터 · Sim2Real"
+   "휴머노이드 로봇": "VLA · 액추에이터 · Sim2Real",
+   "에이전틱 커머스(Agentic Commerce)": "ReAct & LangGraph · Universal Commerce Protocol · Payment Tokenization"
   }
  }
 }

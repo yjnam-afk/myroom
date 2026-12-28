@@ -2027,17 +2027,17 @@ export const ANSWER_SHEETS: Record<string, AnswerSheet> = {
         "rows": [
           [
             "응용 서비스",
-            "디지털트윈\nSDN·NFV",
+            "디지털 트윈\nSDN·NFV",
             "위치·환경 트윈\n맞춤형 서비스"
           ],
           [
             "통합설계/지능화",
-            "NWDAF·MEC\nAI/ML·ZTNA",
+            "NWDAF·MEC·AI/ML\nJoint Waveform design",
             "AI 센싱 분석\n자원 최적화"
           ],
           [
             "인프라 및 자원",
-            "XL-MIMO·RIS\nO-RAN·SDR·NTN",
+            "RIS·XL-MIMO·빔포밍\nmmWave·sub-THz",
             "지능형 안테나\n고정밀 감지"
           ]
         ],

@@ -49,6 +49,10 @@ export const KEYS_FIXED: Record<string, Keys> = {
  *     "개인정보보호"가 되면서 개인정보보호위원회·영향평가 문항까지 자기 이력으로 삼았다.
  */
 export const TRAP: Record<string, RegExp> = {
+  // 「ACP(Agentic Commerce Protocol)」는 규약 문항이다(2026-12-28 추가 교재 에이전틱 커머스)
+  agenticcommerce: /agenticcommerceprotocol/g,
+  // 병원정보시스템 정보공유센터(ISAC : Information Sharing Analysis Center) ↔ 6G ISAC
+  isac: /^[\s\S]*(?:informationsharing|정보공유)[\s\S]*$/,
   암호화: /암호화폐|암호화페/,
   // 침해사고 대응을 강화한 「정보통신망법」 개정(2026.10.1. 시행) 문항은 새 교재 토픽 것이다 — 데이터 3법·ISMS·클라우드 존 설계 답안이 붙었다(2026-12-28)
   정보통신망법: /^[\s\S]*침해사고예방[\s\S]*정보통신망법[\s\S]*개정[\s\S]*$/,

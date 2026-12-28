@@ -128,6 +128,21 @@ function hasWord(short: string, key: string, raw: string): boolean {
   return wordAt(short, key) >= 0 || latinWords(raw).some((w) => w === short || (w.startsWith(short) && /^\d+$/.test(w.slice(short.length))));
 }
 
+/**
+ * 품는가 — 영문 낱말 한가운데서 시작하는 것은 아니다(「ESS에 대하여 …」 답안이 「Test harness에 대하여 …」에, CDC 답안이 「MC/DC에 …」에 붙었다, 2026-12-28).
+ * 열쇠는 빈칸·기호를 떼어 낱말 경계가 없으므로, 앞 글자가 영문이면 원문에 그 첫 낱말이 따로 서 있는지 본다(「ISA/IEC 62443」 ↔ 「IEC 62443」은 맞다).
+ */
+function includesAtWord(q: string, mine: string, raw: string, title: string): boolean {
+  let i = q.indexOf(mine);
+  if (i < 0 || !/^[a-z0-9]/.test(mine)) return i >= 0;
+  for (; i >= 0; i = q.indexOf(mine, i + 1)) if (i === 0 || !/[a-z0-9]/.test(q[i - 1])) return true;
+  const words = (s: string): string[] => s.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  const slash = (s: string) => s.replace(/\//g, "");
+  const first = words(title)[0] ?? "";
+  const stands = words(raw).some((w) => w === first || (w.startsWith(first) && /^\d+$/.test(w.slice(first.length)))); // 「Oauth2.0」 ↔ 「Oauth 2.0」
+  return stands || words(slash(raw)).includes(words(slash(title))[0] ?? "");
+}
+
 /** 답안 제목이 짧을 때(6자 미만) — 긴 지문 가운데 낱말로 들어 있기만 한 것은 그 문제가 아니다. 문항이 짧거나(단답형) 머리에 있을 때만 */
 function shortTitleHit(mine: string, q: string, raw: string): boolean {
   if (isLatin(mine) && !hasWord(mine, q, raw)) return false;
@@ -149,7 +164,7 @@ export function peerAnswersForQuestion(question?: string, questionId?: string): 
     // (2026-11-07 소프트웨어 정의 로봇 2교시 문항에 SDR 라디오·로봇 답안이 붙었다)
     // 짧은 제목(「SDR」「로봇」)은 긴 지문 가운데 낱말로 들어도 그 문제가 아니다(2026-11-07 소프트웨어 정의 로봇 2교시 문항에 SDR 라디오·로봇 답안이 붙었다).
     // 짧은 쪽이 영문 약어면 어느 방향이든 낱말 단위로만 맞춘다(wordAt)
-    const ok = mine.length < 6 ? shortTitleHit(mine, q, question) : q.includes(mine);
+    const ok = mine.length < 6 ? shortTitleHit(mine, q, question) : includesAtWord(q, mine, question, a.question);
     const rev = mine.includes(q) && (q.length >= 6 || !isLatin(q) || hasWord(q, mine, a.question));
     if (ok || rev) out.push(a);
   }

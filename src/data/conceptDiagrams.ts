@@ -530,9 +530,9 @@ export const CONCEPT_DIAGRAMS: Record<string, ConceptSpec | ConceptSpec[]> = {
   "ISAC(Integrated Sensing and Communication)": {
     pattern: "layer",
     layers: [
-      { name: "응용 서비스", items: ["디지털트윈", "SDN·NFV"] },
-      { name: "통합설계/지능화", items: ["NWDAF·MEC", "AI/ML·ZTNA"] },
-      { name: "인프라 및 자원", items: ["XL-MIMO·RIS", "O-RAN·SDR·NTN"] },
+      { name: "응용 서비스", items: ["디지털 트윈", "SDN·NFV"] },
+      { name: "통합설계/지능화", items: ["NWDAF·MEC·AI/ML", "Joint Waveform design"] },
+      { name: "인프라 및 자원", items: ["RIS·XL-MIMO·빔포밍", "mmWave·sub-THz"] },
     ],
     hi: "통합설계/지능화",
     gloss: "Network Slice 할당·Open FH로 계층 연결, 단일 신호로 송수신·감지",
