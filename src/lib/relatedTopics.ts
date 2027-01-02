@@ -40,6 +40,8 @@ const STOP_EN = new Set([
   // 괄호 속 보조 키로 쓰면 아무 지문에나 걸린다 — "AI-DLC(AI-Driven Development
   // Life Cycle)" 문항이 「Kanban (development)」 토픽으로 갔다.
   "development", "deployment", "lifecycle",
+  // 예전 토픽 「SMART」(목표 세우기) — Smart Factory·Smart Glass 문항마다 이 칩과 스마트시티 답안이 붙었다(2027-01-03)
+  "smart",
   // 흔한 영어 한 낱말 — 다른 이름 안에 그대로 들어 있어 엉뚱한 토픽을 끌어온다.
   // FIDO(Fast IDentity Online) → 「엔티티(Entity)」, MVC → 「MVVM」(alias "view"),
   // "키(Key of Relation)" → 「릴레이션 키」가 아무 key 문항에나 붙던 식이다.
@@ -92,6 +94,9 @@ const isLatin = (s: string) => /^[a-z0-9]+$/.test(s);
 
 /** 표기가 완전히 다른 동의어 — 정확히 아는 것만 등록한다(오탐 방지). */
 const SYNONYM: Record<string, string[]> = {
+  "서버리스 아키텍처(Serverless Architecture)": ["서버리스 컴퓨팅", "Serverless Computing"],
+  스마트그리드: ["Smart Grid"],
+  "스마트 워크(워킹)": ["스마트웍", "Smart Work"],
   "토큰 경제": ["토큰 이코노미", "토큰 처리비용"],
   "고영향 인공지능(AI) 판단 가이드라인": ["고영향 인공지능"],
   "월드 파운데이션 모델(World Foundation Model)": ["월드 모델", "World Model"],

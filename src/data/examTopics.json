@@ -607,7 +607,7 @@
 {"name": "기술성 평가제도", "code": "SE", "area": "SW 사업·감리", "group": "사업 기획·발주", "n": 5, "past": 1, "legacy": true},
 {"name": "정보시스템 감리의 3단계 감리", "code": "SE", "area": "SW 사업·감리", "group": "감리·운영 성과", "n": 5, "past": 0, "under": "정보시스템 감리 의무 대상과 관점별 점검 기준", "rel": "종류"},
 {"name": "GSaaS(Ground Station as a Service)", "code": "NW", "area": "5G·6G 이동통신", "group": "5G 네트워크", "n": 2, "past": 0, "under": "비지상네트워크(NTN, Non-Terrestrial Networks)", "rel": "확장·발전"},
-{"name": "OPC UA(Open Platform Communication Unified Architecture)", "code": "DX", "area": "제조·IoT·로봇", "group": "스마트 제조", "n": 4, "past": 1, "under": "스마트 팩토리 시스템(Smart Factory System)", "rel": "구성·기법"},
+{"name": "OPC UA(Open Platform Communication Unified Architecture)", "alias": ["OPC UA", "Open Platform Communications Unified Architecture"], "code": "DX", "area": "제조·IoT·로봇", "group": "스마트 제조", "n": 4, "past": 1, "under": "스마트 팩토리 시스템(Smart Factory System)", "rel": "구성·기법"},
 {"name": "언택트 사회(Untact Society)", "code": "DX", "area": "데이터·디지털 사회·제도", "group": "법·제도·동향", "n": 2, "past": 0},
 {"name": "텍스트 추론(Textual Inference)", "code": "AI", "area": "NLP·트랜스포머·LLM", "group": "언어 처리", "n": 2, "past": 0, "under": "자연어처리(NLP, Natural Language Processing)", "rel": "구성·기법"},
 {"name": "MPEG-V", "code": "DX", "area": "스마트 시티·공간·양자", "group": "공간·몰입·웹", "n": 2, "past": 0},

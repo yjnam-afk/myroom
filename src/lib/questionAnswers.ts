@@ -38,6 +38,12 @@ export function topicsForQuestion(text: string): string[] {
   return out;
 }
 
+/** 「요구사항」은 「보안 요구사항」「역할과 요구사항」처럼 지나가는 말이 대부분이라, 딴 토픽이 있으면 칩에서도 답안에서도 뺀다(2027-01-03 — 188문항) */
+function dropWeak(titles: string[]): string[] {
+  const named = titles.filter((t) => t !== "요구사항");
+  return named.length ? named : titles;
+}
+
 /**
  * 문제 아래 「관련 토픽」 칩 — 교재 토픽(제목·별칭으로 걸리는 것까지) 먼저, 그다음 예전 토픽·교재 밖 토픽.
  * 예전엔 relatedTopics 만 써서 별칭으로만 걸리는 문항(「…원칙(일명 SOLID 원칙)」 → 객체지향 설계 원리)은 답안은 붙는데 칩이 없었다(2026-11-28).
@@ -48,7 +54,8 @@ export function topicChips(text: string, limit = 4): string[] {
   const rel = relatedTopics(text).filter((t) => !BOOK.has(t) || !trappedTitle(text, t));
   const book = rel.filter((t) => BOOK.has(t));
   for (const t of topicsForQuestion(text)) if (!book.includes(t)) book.push(t);
-  return [...book, ...rel.filter((t) => !BOOK.has(t))].slice(0, limit);
+  const all = [...book, ...rel.filter((t) => !BOOK.has(t))];
+  return dropWeak(all).slice(0, limit);
 }
 
 // ── 서브 토픽 이름으로 찾기 ─────────────────────────────────────────────
@@ -137,7 +144,9 @@ export function answersForQuestion(text: string, id?: string, period?: string): 
   const topical: PeerAnswer[] = [];
   for (const t of topicsForQuestion(text)) for (const a of peerAnswersFor(t)) topical.push(a);
   // 교재 밖 토픽(관련 토픽 칩에 보이는 것)에 걸어 둔 답안 — 「소프트웨어 안전성 분석기법」
-  for (const t of relatedTopics(text)) if (!BOOK.has(t)) for (const a of peerAnswersFor(t)) topical.push(a);
+  const related = relatedTopics(text);
+  const keep = new Set(dropWeak([...topicsForQuestion(text), ...related]));
+  for (const t of related) if (!BOOK.has(t) && keep.has(t)) for (const a of peerAnswersFor(t)) topical.push(a);
   for (const a of byCloseness(ask, topical)) push(a);
   if (!period) return out;
   const want = periodGroup(period);
